@@ -1,0 +1,922 @@
+{
+  "fixture_status": "candidate; independent review pending",
+  "root": "/private/tmp/map05-v4-search.jKrnyR/root",
+  "active_regional": {
+    "region": "pt-lisbon-addresses",
+    "edition": "m4-2026-11-11-v4",
+    "sha256": "bef0780dad31ad3ed04f5fc6e9932d60632633d04262d6278b3495e1a43b21ca",
+    "bytes": 40382464,
+    "state": "verified",
+    "recovery": null
+  },
+  "passed": true,
+  "passed_cases": 49,
+  "total_cases": 49,
+  "checks": [
+    {
+      "scope": "global",
+      "query": "Portugal",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:PRT"
+      ],
+      "actual_ids": [
+        "country:PRT"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "España",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:ESP"
+      ],
+      "actual_ids": [
+        "country:ESP"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Deutschland",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:DEU"
+      ],
+      "actual_ids": [
+        "country:DEU"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "França",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:FRA"
+      ],
+      "actual_ids": [
+        "country:FRA",
+        "country:PYF",
+        "country:ATF",
+        "city:1159148983"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "日本",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:JPN"
+      ],
+      "actual_ids": [
+        "country:JPN"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Italia",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:ITA"
+      ],
+      "actual_ids": [
+        "country:ITA"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Nederland",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:NLD"
+      ],
+      "actual_ids": [
+        "country:NLD"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Lisbon",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151273"
+      ],
+      "actual_ids": [
+        "city:1159151273"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "London",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151577",
+        "city:1159125229",
+        "city:1159131487"
+      ],
+      "actual_ids": [
+        "city:1159151577",
+        "city:1159125229",
+        "city:1159131487",
+        "city:1159149515",
+        "city:1159135089",
+        "city:1159124557"
+      ],
+      "first_result": {
+        "country": "United Kingdom",
+        "name": "London",
+        "match": "exact"
+      },
+      "expected_first_ids": [
+        "city:1159151577"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Madrid",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151503"
+      ],
+      "actual_ids": [
+        "city:1159151503"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "United States",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:USA"
+      ],
+      "actual_ids": [
+        "country:USA",
+        "country:MEX",
+        "country:UMI",
+        "country:VIR"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Brazil",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:BRA"
+      ],
+      "actual_ids": [
+        "country:BRA",
+        "country:BRI"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "India",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:IND"
+      ],
+      "actual_ids": [
+        "country:IND",
+        "city:1159146137",
+        "country:IOA",
+        "country:IOT",
+        "city:1159149289"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Sydney",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151623",
+        "city:1159150267"
+      ],
+      "actual_ids": [
+        "city:1159151623",
+        "city:1159150267"
+      ],
+      "first_result": {
+        "country": "Australia",
+        "name": "Sydney",
+        "match": "exact"
+      },
+      "expected_first_ids": [
+        "city:1159151623"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Valencia",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159150507",
+        "city:1159150791"
+      ],
+      "actual_ids": [
+        "city:1159150507",
+        "city:1159150791"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Atlanta",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151489"
+      ],
+      "actual_ids": [
+        "city:1159151489"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "New York",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151575"
+      ],
+      "actual_ids": [
+        "city:1159151575"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Tokyo",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151609"
+      ],
+      "actual_ids": [
+        "city:1159151609"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Atlantis",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "global",
+      "query": "NoSuchPlace12345",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "regional",
+      "query": "Lisboa",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:265958490"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:265958490",
+        "pt-lisbon-addresses:point:3904783600",
+        "pt-lisbon-addresses:point:6022965184",
+        "pt-lisbon-addresses:point:8822657985",
+        "pt-lisbon-addresses:point:4895135926",
+        "pt-lisbon-addresses:way:206021682:poi",
+        "pt-lisbon-addresses:relation:5654834:poi",
+        "pt-lisbon-addresses:way:98944311:poi",
+        "pt-lisbon-addresses:point:12697013430",
+        "pt-lisbon-addresses:point:1704810993"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:265958490"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Cascais",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:25611736"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:25611736",
+        "pt-lisbon-addresses:point:4980092922",
+        "pt-lisbon-addresses:point:10783321231",
+        "pt-lisbon-addresses:point:1140100094",
+        "pt-lisbon-addresses:point:1140100170",
+        "pt-lisbon-addresses:point:1140100183",
+        "pt-lisbon-addresses:point:1165383564",
+        "pt-lisbon-addresses:point:242798713",
+        "pt-lisbon-addresses:way:543798746:poi",
+        "pt-lisbon-addresses:address:12847828982"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:25611736"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Sintra",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:25611733"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:25611733",
+        "pt-lisbon-addresses:point:10290629730",
+        "pt-lisbon-addresses:point:1146426351",
+        "pt-lisbon-addresses:point:1146426354",
+        "pt-lisbon-addresses:point:1146426583",
+        "pt-lisbon-addresses:point:13277700527",
+        "pt-lisbon-addresses:point:13600661406",
+        "pt-lisbon-addresses:point:30482129",
+        "pt-lisbon-addresses:point:910327772",
+        "pt-lisbon-addresses:point:9752012625"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:25611733"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Rossio",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:way:1317749306:poi"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:way:1317749306:poi",
+        "pt-lisbon-addresses:point:6489237656",
+        "pt-lisbon-addresses:point:1122508364",
+        "pt-lisbon-addresses:point:1122508396",
+        "pt-lisbon-addresses:point:1122508511",
+        "pt-lisbon-addresses:point:1313280552",
+        "pt-lisbon-addresses:point:13516431901",
+        "pt-lisbon-addresses:point:13673046630",
+        "pt-lisbon-addresses:point:1599340134",
+        "pt-lisbon-addresses:point:205317599"
+      ],
+      "first_result": {
+        "name": "Praça Dom Pedro IV",
+        "kind": "attraction",
+        "match": "alias"
+      },
+      "expected_first_ids": [
+        "pt-lisbon-addresses:way:1317749306:poi"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Belém",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:206169708"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:206169708",
+        "pt-lisbon-addresses:point:1139052570",
+        "pt-lisbon-addresses:point:257950731",
+        "pt-lisbon-addresses:point:3904783581",
+        "pt-lisbon-addresses:point:4354488215",
+        "pt-lisbon-addresses:point:4379547128",
+        "pt-lisbon-addresses:point:4379567940",
+        "pt-lisbon-addresses:point:6295314772",
+        "pt-lisbon-addresses:point:6389528190",
+        "pt-lisbon-addresses:point:6389528191"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:206169708"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Praça do Comércio",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:way:677181958:poi"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:way:677181958:poi",
+        "pt-lisbon-addresses:point:1152804001",
+        "pt-lisbon-addresses:point:1152804318",
+        "pt-lisbon-addresses:point:12285192161",
+        "pt-lisbon-addresses:point:12285192162",
+        "pt-lisbon-addresses:point:12858913167",
+        "pt-lisbon-addresses:point:1599340129",
+        "pt-lisbon-addresses:point:4373110289",
+        "pt-lisbon-addresses:point:4373110290",
+        "pt-lisbon-addresses:point:4376749119"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:way:677181958:poi"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "São Bento",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:1148841800"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:1148841800",
+        "pt-lisbon-addresses:point:13722059197",
+        "pt-lisbon-addresses:point:13720660377",
+        "pt-lisbon-addresses:point:13720660376",
+        "pt-lisbon-addresses:point:14315161520",
+        "pt-lisbon-addresses:point:4692271866",
+        "pt-lisbon-addresses:point:12320534961",
+        "pt-lisbon-addresses:relation:20308167:poi",
+        "pt-lisbon-addresses:point:11042398896",
+        "pt-lisbon-addresses:way:1275393111:poi"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:1148841800"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Oriente",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:11515047634"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:11515047634",
+        "pt-lisbon-addresses:point:11515047731",
+        "pt-lisbon-addresses:point:13208076030",
+        "pt-lisbon-addresses:point:4473551007",
+        "pt-lisbon-addresses:point:11882171118",
+        "pt-lisbon-addresses:point:11882171119",
+        "pt-lisbon-addresses:point:333652165",
+        "pt-lisbon-addresses:point:4090735057",
+        "pt-lisbon-addresses:point:4090735058",
+        "pt-lisbon-addresses:point:4090735059"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Mosteiro dos Jerónimos",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:relation:11318514:poi"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:relation:11318514:poi",
+        "pt-lisbon-addresses:point:2484443621",
+        "pt-lisbon-addresses:point:4379446142",
+        "pt-lisbon-addresses:point:4379567943",
+        "pt-lisbon-addresses:point:5900602993",
+        "pt-lisbon-addresses:point:6389528188",
+        "pt-lisbon-addresses:point:6389528189",
+        "pt-lisbon-addresses:point:6389775453",
+        "pt-lisbon-addresses:point:6389775454",
+        "pt-lisbon-addresses:point:6412359055"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:relation:11318514:poi"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Rua do Comércio 75",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:address:33360497"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:address:33360497",
+        "pt-lisbon-addresses:address:5615258557"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Rua Professor João Barreira 1A",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:address:262369214"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:address:262369214"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Avenida da Liberdade 10",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:address:12386894081"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:address:12386894081",
+        "pt-lisbon-addresses:address:12388312655",
+        "pt-lisbon-addresses:address:1717001502",
+        "pt-lisbon-addresses:way:739102603:address",
+        "pt-lisbon-addresses:way:96192142:address"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Rua Augusta 100",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:address:5294867169"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:address:5294867169"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Rua Augusta 1",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "regional",
+      "query": "Rua da Prata 50",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "regional",
+      "query": "Almada",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:25619073"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:25619073",
+        "pt-lisbon-addresses:point:3716948725",
+        "pt-lisbon-addresses:point:1165384363",
+        "pt-lisbon-addresses:point:4259004495",
+        "pt-lisbon-addresses:point:4259004517",
+        "pt-lisbon-addresses:point:9297732646",
+        "pt-lisbon-addresses:point:6433307608",
+        "pt-lisbon-addresses:point:12047614402",
+        "pt-lisbon-addresses:point:5863089532",
+        "pt-lisbon-addresses:way:323478145:poi"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:25619073"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Oeiras",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:891706103"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:891706103",
+        "pt-lisbon-addresses:point:1167137457",
+        "pt-lisbon-addresses:point:1167138526",
+        "pt-lisbon-addresses:point:206273437",
+        "pt-lisbon-addresses:point:3904987582",
+        "pt-lisbon-addresses:point:6295314767",
+        "pt-lisbon-addresses:point:8896016187",
+        "pt-lisbon-addresses:way:1302364633:address",
+        "pt-lisbon-addresses:point:10290801321",
+        "pt-lisbon-addresses:point:10290801603"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:891706103"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Estoril",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:671839588"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:671839588",
+        "pt-lisbon-addresses:point:10783321230",
+        "pt-lisbon-addresses:point:1165384295",
+        "pt-lisbon-addresses:point:1168996168",
+        "pt-lisbon-addresses:point:242798658",
+        "pt-lisbon-addresses:point:8703248569",
+        "pt-lisbon-addresses:way:556269573:poi",
+        "pt-lisbon-addresses:point:12202328001",
+        "pt-lisbon-addresses:point:5442071067",
+        "pt-lisbon-addresses:point:6506989998"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:671839588"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Setúbal",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:25254931"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:25254931",
+        "pt-lisbon-addresses:point:10784532229",
+        "pt-lisbon-addresses:point:11508264327",
+        "pt-lisbon-addresses:point:1684548780",
+        "pt-lisbon-addresses:point:205038698",
+        "pt-lisbon-addresses:point:205040715",
+        "pt-lisbon-addresses:point:3922479384",
+        "pt-lisbon-addresses:point:3945076258",
+        "pt-lisbon-addresses:point:3945076259",
+        "pt-lisbon-addresses:point:3945076260"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:25254931"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "NoSuchAddress12345",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "regional",
+      "query": "Sao Bento",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:1148841800"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:1148841800",
+        "pt-lisbon-addresses:point:13722059197",
+        "pt-lisbon-addresses:point:13720660377",
+        "pt-lisbon-addresses:point:13720660376",
+        "pt-lisbon-addresses:point:14315161520",
+        "pt-lisbon-addresses:point:4692271866",
+        "pt-lisbon-addresses:point:12320534961",
+        "pt-lisbon-addresses:relation:20308167:poi",
+        "pt-lisbon-addresses:point:11042398896",
+        "pt-lisbon-addresses:way:1275393111:poi"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:1148841800"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Barreiro",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:25619069"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:25619069",
+        "pt-lisbon-addresses:point:10783321225",
+        "pt-lisbon-addresses:point:257971979",
+        "pt-lisbon-addresses:point:3906295257",
+        "pt-lisbon-addresses:point:569673717",
+        "pt-lisbon-addresses:point:7087052321",
+        "pt-lisbon-addresses:point:7087052322",
+        "pt-lisbon-addresses:point:7988848394",
+        "pt-lisbon-addresses:point:9906911788",
+        "pt-lisbon-addresses:way:993165896:poi"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:25619069"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Seixal",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:25619071",
+        "pt-lisbon-addresses:point:1113256115"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:25619071",
+        "pt-lisbon-addresses:point:1113256115",
+        "pt-lisbon-addresses:point:257949550",
+        "pt-lisbon-addresses:point:3906334138",
+        "pt-lisbon-addresses:way:1078859897:poi",
+        "pt-lisbon-addresses:way:440355726:poi",
+        "pt-lisbon-addresses:way:1078859864:poi",
+        "pt-lisbon-addresses:point:6257609176",
+        "pt-lisbon-addresses:point:2476993513",
+        "pt-lisbon-addresses:point:531913363"
+      ],
+      "first_result": {
+        "name": "Seixal",
+        "kind": "city",
+        "match": "exact"
+      },
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:25619071"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Rua Augusta 10",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "regional",
+      "query": "Praia Grande",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:point:13039348810"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:point:13039348810",
+        "pt-lisbon-addresses:point:10290799925",
+        "pt-lisbon-addresses:point:2374828411",
+        "pt-lisbon-addresses:point:3885344209",
+        "pt-lisbon-addresses:point:5781638399",
+        "pt-lisbon-addresses:point:8550550725"
+      ],
+      "expected_first_ids": [
+        "pt-lisbon-addresses:point:13039348810"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Largo da Boa Hora 15",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:relation:1384328:address"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:relation:1384328:address"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Convento da Boa Hora",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:relation:1384328:poi"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:relation:1384328:poi",
+        "pt-lisbon-addresses:way:375303711:poi"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "MUDE - Museu do Design",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:relation:1396217:poi"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:relation:1396217:poi"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "LoureShopping",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "pt-lisbon-addresses:relation:2915561:poi"
+      ],
+      "actual_ids": [
+        "pt-lisbon-addresses:relation:2915561:poi",
+        "pt-lisbon-addresses:point:13722147464"
+      ]
+    }
+  ],
+  "scope_measurements": {
+    "global": {
+      "warm_requests": 30,
+      "warm_p95_ms": 1.332790998276323,
+      "warm_ms": [
+        0.9285840205848217,
+        0.982375000603497,
+        0.8977499965112656,
+        1.0313750244677067,
+        1.0788750078063458,
+        0.9109580132644624,
+        0.9836669778451324,
+        0.8785410027485341,
+        0.9054170222952962,
+        0.8877920045051724,
+        0.9659999923314899,
+        0.9859169949777424,
+        0.9641250071581453,
+        0.9337500086985528,
+        0.8830000006128103,
+        0.901999999769032,
+        1.0179579840041697,
+        0.876334001077339,
+        0.8490830077789724,
+        0.8422919781878591,
+        0.916457996936515,
+        0.9989580139517784,
+        0.8885830175131559,
+        1.3209159951657057,
+        1.332790998276323,
+        2.068750007310882,
+        1.0722499864641577,
+        1.0038750187959522,
+        0.964250008109957,
+        0.9545420180074871
+      ],
+      "baseline_rss_bytes": 52674560,
+      "prior_peak_bytes": 52674560,
+      "peak_rss_bytes": 60358656,
+      "peak_growth_upper_bound_bytes": 7684096
+    },
+    "regional": {
+      "warm_requests": 30,
+      "warm_p95_ms": 5.239791993517429,
+      "warm_ms": [
+        7.529249996878207,
+        3.0677080212626606,
+        2.62920800014399,
+        1.3624159910250455,
+        1.7629590001888573,
+        2.1142910118214786,
+        2.821457979734987,
+        1.9976249895989895,
+        1.3838750019203871,
+        1.234292023582384,
+        1.1473340273369104,
+        1.5439590206369758,
+        1.7436670023016632,
+        1.4581659925170243,
+        1.112250000005588,
+        3.823207982350141,
+        2.6310420071240515,
+        1.9738339760806412,
+        3.999792010290548,
+        0.947291002376005,
+        4.326208989368752,
+        1.9619579834397882,
+        1.8158750026486814,
+        1.0364589979872108,
+        1.2913749960716814,
+        1.150583993876353,
+        1.733749988488853,
+        1.814124989323318,
+        0.9579579927958548,
+        5.239791993517429
+      ],
+      "baseline_rss_bytes": 52477952,
+      "prior_peak_bytes": 52477952,
+      "peak_rss_bytes": 147636224,
+      "peak_growth_upper_bound_bytes": 95158272
+    }
+  },
+  "network_isolation_verified": false,
+  "limitations": [
+    "Candidate cases need independent review.",
+    "TestClient bypasses browser network tracing and app startup.",
+    "Process maximum RSS is not search-only peak memory."
+  ]
+}

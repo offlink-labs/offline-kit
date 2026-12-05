@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/tokenwise-phrase-fusion-v5-holdout.json",
+  "holdout_sha256": "7cf8c356ef969405607010226b3eab306dc9ee750830cba669878bef69ecf5bb",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "source_checks": {
+    "fema-emergency-supply-list": {"path":"knowledge/survival/fema-emergency-supply-list.pdf","sha256":"375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"},
+    "book-section-3": {"path":"knowledge/books/pride-section-3.txt","sha256":"4e62857890230ef86f46b5131c310b205e03d1342764e093f4f98d8a53495387"}
+  },
+  "answerable_anchor_source_checks": "8/8",
+  "answerable_anchor_chunk_checks": "8/8",
+  "query_term_overlap_counts_by_case": {"M8-PF5-01":3,"M8-PF5-02":2,"M8-PF5-03":2,"M8-PF5-04":5,"M8-PF5-05":4,"M8-PF5-06":2,"M8-PF5-07":4,"M8-PF5-08":3},
+  "phrase_window_match_by_case": {"M8-PF5-01":true,"M8-PF5-02":true,"M8-PF5-03":true,"M8-PF5-04":true,"M8-PF5-05":true,"M8-PF5-06":true,"M8-PF5-07":true,"M8-PF5-08":true},
+  "unsupported_controls": 4,
+  "retrieval_probe": false,
+  "model_call": false
+}

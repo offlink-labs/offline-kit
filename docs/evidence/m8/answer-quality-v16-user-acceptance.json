@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "accepted_at_utc": "2026-11-18T14:35:27Z",
+  "accepted_by_user": true,
+  "recorded_reply": "Accept all 12 and authorize two repeats",
+  "accepted_holdout_sha256": "d94c7c6ec0b34c5b85a2ea31377d39a17585280c8147a15b148e17c61f66213a",
+  "source_snapshot_sha256": "347ed614ee222de714e6f58805f3b5ad278761a645b4be472c633e37d1780034",
+  "candidate_sha256_at_freeze_before_holdout_allowlist_update": "1551ca5c31cdbccc49d35a2c8e23e227dea94fd56566be7242d6f32c8b357e97",
+  "evaluator_sha256_at_run_authorization": "a136063864a043af13ec16a4959224dcd03011024731e0a6e60e34bc8a1c83b1",
+  "authorized_scope": "Exactly two paired local strict-FTS versus weighted-RRF repeats with paired validation over all 12 accepted cases.",
+  "max_attempts": 2,
+  "probes_started_after_acceptance": true,
+  "notes": "The earlier acceptance was for a different synthetic holdout hash that was replaced before catalog creation. This record captures the later explicit acceptance of the current NWS holdout."
+}

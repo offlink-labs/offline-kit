@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored fresh holdout; source-reviewed at user's prior request.",
+  "purpose": "Test whether corpus-IDF weighting of original-query per-term BM25 RRF rankings improves exact passage support beyond equal-weight tokenwise RRF.",
+  "sources": [
+    {
+      "id": "python313-path",
+      "path": "knowledge/programming/python313-path.html",
+      "version": "Python 3.13.18 pathlib documentation",
+      "sha256": "da02a59913db792408c91079876305d6568566844e19631f1b6d657947848267"
+    },
+    {
+      "id": "python312-path",
+      "path": "knowledge/programming/python312-path.html",
+      "version": "Python 3.12.16 pathlib documentation",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"
+    },
+    {
+      "id": "python312-data",
+      "path": "knowledge/programming/python312-data.html",
+      "version": "Python 3.12.16 tutorial, Data Structures",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920"
+    }
+  ],
+  "scoring": {
+    "answerable": "A selected top-four passage under 6000 characters must contain the exact reviewed anchor, belong to an expected source, and include at least two meaningful original-query terms in that same passage.",
+    "controls": "Controls are included for unsupported-scope auditing; no answer generation. They are never treated as supported solely for retrieving a related source.",
+    "threshold": "8/8 answerable exact-support checks and zero control false supports in each of two deterministic runs.",
+    "comparison": "Compare strict FTS, equal-weight per-term BM25 RRF, and corpus-IDF-weighted per-term BM25 RRF. Use 200-character chunks with 40-character overlap; top 50 BM25 chunks per unique meaningful query term; RRF k=60; weight each term list by 1+ln((N+1)/(df+1)), where N is total indexed chunks and df is the number of chunks containing that term; rank by descending weighted sum, then canonical path and chunk number. Use at most four passages under the existing 6000-character cap. No model or network calls; no answers."
+  },
+  "cases": [
+    {
+      "id": "M8-IWR1-01",
+      "question": "What sort of pattern does PurePath.full_match test a path against?",
+      "source_ids": [
+        "python313-path"
+      ],
+      "expected_passage": "Match this path against the provided glob-style pattern.",
+      "expected_claim": "PurePath.full_match checks whether a path matches a glob-style pattern.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR1-02",
+      "question": "What file relationship does hardlink_to create between this path and its target?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "Make this path a hard link to the same file as target.",
+      "expected_claim": "Path.hardlink_to makes this path a hard link to the same file as the target.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR1-03",
+      "question": "If touch finds an existing file and exist_ok is true, what happens to its modification time?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "If the file already exists, the function succeeds when exist_ok is true (and its modification time is updated to the current time)",
+      "expected_claim": "Path.touch succeeds for an existing file when exist_ok is true and updates its modification time.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR1-04",
+      "question": "By default, does Path.stat inspect the symlink itself or follow it?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "This method normally follows symlinks",
+      "expected_claim": "Path.stat normally follows symbolic links by default.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR1-05",
+      "question": "Which filesystem objects can make is_fifo return True?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "Return True if the path points to a FIFO (or a symbolic link pointing to a FIFO)",
+      "expected_claim": "Path.is_fifo returns True for a FIFO or a symbolic link pointing to a FIFO.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR1-06",
+      "question": "Which statement removes a list item by index rather than by matching its value?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "There is a way to remove an item from a list given its index instead of its value: the del statement.",
+      "expected_claim": "The del statement removes a list item by index rather than by matching its value.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR1-07",
+      "question": "After a for loop creates or overwrites x while building a list, what does the tutorial say about x when the loop ends?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "that still exists after the loop completes",
+      "expected_claim": "The tutorial says the loop variable x still exists after the for loop finishes.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR1-08",
+      "question": "How are two same-type sequences ordered when one is an initial subsequence of the other?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "the shorter sequence is the smaller (lesser) one.",
+      "expected_claim": "When one sequence is an initial subsequence of another, the shorter one is smaller.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR1-09",
+      "question": "What exact inode number will hardlink_to assign to its new path on every filesystem?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "one guaranteed exact inode number for a hard link"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-IWR1-10",
+      "question": "What maximum file size does Path.touch support on all operating systems?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "a universal maximum file size for Path.touch"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-IWR1-11",
+      "question": "How many nanoseconds is a Path.stat call guaranteed to take?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "a guaranteed duration for Path.stat"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-IWR1-12",
+      "question": "What big-O runtime does the Python tutorial guarantee for deleting a list item by index?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "a guaranteed asymptotic runtime for indexed list deletion"
+      ],
+      "expect_refusal": true
+    }
+  ]
+}

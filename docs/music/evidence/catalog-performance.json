@@ -1,0 +1,41 @@
+{
+  "system": "Darwin",
+  "os_version": "26.4.1",
+  "architecture": "arm64",
+  "python": "3.13.7",
+  "ffprobe": "ffprobe version 9.0.2 Copyright (c) 2007-2026 the FFmpeg developers",
+  "storage": "Temporary directory on host filesystem",
+  "scan": {
+    "files": 33,
+    "elapsed_s": 0.594,
+    "unchanged_rescan_s": 0.004
+  },
+  "search": {
+    "catalog_rows": 10000,
+    "transport": "authenticated in-process HTTP",
+    "first_request_ms": 3.78,
+    "warm_requests": 100,
+    "warm_p95_ms": 2.08,
+    "os_caches": "uncontrolled",
+    "page_offsets": [
+      0,
+      480,
+      4800,
+      9952
+    ],
+    "page_ms": [
+      1.78,
+      1.7,
+      2.14,
+      3.53
+    ]
+  },
+  "stream": {
+    "file_bytes": 134217772,
+    "max_body_chunk_bytes": 65536,
+    "sha256_verified": true,
+    "process_peak_rss_increase_bytes": 0,
+    "python_peak_alloc_bytes": 190145,
+    "transport": "authenticated ASGI response consumed incrementally in-process"
+  }
+}

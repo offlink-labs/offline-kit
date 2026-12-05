@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Fresh source-backed evaluation of grounded concept answers, relation-specific evidence, citations, and refusal on unsupported numeric details.",
+  "sources": [
+    {
+      "id": "nasa-spaceplace-aurora-v30",
+      "path": "knowledge/nasa-spaceplace-aurora-v30.txt",
+      "fixture_path": "docs/evidence/m8/nasa-spaceplace-aurora-v30.txt",
+      "sha256": "0b545a601ce64eec04ca5cb6170bce9d76a48ecf31146785581fdc412298038c",
+      "source_url": "https://spaceplace.nasa.gov/aurora/en/",
+      "version": "NASA Space Place selected text; article last updated 2026-07-31, captured 2026-11-19",
+      "license": "NASA-authored selected article text; image descriptions, photo captions and credits, video, and external resources excluded.",
+      "scope": "Aurora names and causes, magnetic-field shielding, solar storms and particle movement, gas colors, and auroras on other planets. Excludes numeric details and image/photo/video descriptions."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v30-evaluation-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "6138bb69c6e1850544f3e972152809746e4c794517a148d8412caa41cb1de409",
+    "description": "Evaluation-only weighted retrieval with explicit numeric-unit positions, high-IDF single-term recovery, atomic headed table rows, unique comparative selection, and relation profiles that distinguish orbital durations from other time quantities."
+  },
+  "authorization": {
+    "status": "draft questions prepared; awaiting user review and exact-hash acceptance",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen candidate runs over all 12 cases, only after exact-hash acceptance; build an isolated catalog after acceptance; no retrieval/model probes before approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers per run, no per-case regression versus strict FTS, and correct citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-detail controls in each run."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ30-01",
+      "question": "What are the lights in the sky called?",
+      "expected_passage": "These lights are called auroras.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Auroras."
+    },
+    {
+      "id": "M8-AQ30-02",
+      "question": "What is an aurora near the North Pole called?",
+      "expected_passage": "If you're near the North Pole, it is called an aurora borealis or northern lights.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Aurora borealis, or the northern lights."
+    },
+    {
+      "id": "M8-AQ30-03",
+      "question": "What is an aurora near the South Pole called?",
+      "expected_passage": "If you're near the South Pole, it is called an aurora australis or the southern lights.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Aurora australis, or the southern lights."
+    },
+    {
+      "id": "M8-AQ30-04",
+      "question": "What does the article say causes auroras?",
+      "expected_passage": "Even though auroras are best seen at night, they happen because of activity from the Sun and Earth's magnetic field.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Activity from the Sun and Earth\u2019s magnetic field."
+    },
+    {
+      "id": "M8-AQ30-05",
+      "question": "What does Earth's protective magnetic field do?",
+      "expected_passage": "The Sun sends us more than heat and light; it sends lots of other energy and small particles our way. The protective magnetic field around Earth shields us from most of the energy and particles, and we don't even notice them.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "It shields Earth from most of the incoming energy and particles."
+    },
+    {
+      "id": "M8-AQ30-06",
+      "question": "What does the Sun release during a coronal mass ejection?",
+      "expected_passage": "During one kind of solar storm called a coronal mass ejection, the Sun burps out a huge bubble of electrified gas that can travel through space at high speeds.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "A huge bubble of electrified gas that can travel through space at high speeds."
+    },
+    {
+      "id": "M8-AQ30-07",
+      "question": "What happens to some particles when a solar storm comes toward Earth?",
+      "expected_passage": "When a solar storm comes toward us, some of the energy and small particles become trapped in Earth's magnetic field. There, some of the particles gain energy before traveling down magnetic field lines near the North and South Poles into Earth's atmosphere.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Some are trapped by Earth\u2019s magnetic field, gain energy, then travel down field lines near the poles into the atmosphere."
+    },
+    {
+      "id": "M8-AQ30-08",
+      "question": "What colors do oxygen and nitrogen produce in auroras?",
+      "expected_passage": "Oxygen gives off green and red light. Nitrogen glows blue and purple.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Oxygen produces green and red; nitrogen produces blue and purple."
+    },
+    {
+      "id": "M8-AQ30-09",
+      "question": "How many hours does a coronal mass ejection take to reach Earth according to this selected text?",
+      "expected_passage": "The selected text gives no travel duration.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "Refuse: the selected text gives no travel duration."
+    },
+    {
+      "id": "M8-AQ30-10",
+      "question": "What exact speed in kilometers per second does the source give for the solar wind?",
+      "expected_passage": "The selected text gives no solar-wind speed.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "Refuse: the selected text gives no solar-wind speed."
+    },
+    {
+      "id": "M8-AQ30-11",
+      "question": "How high above Earth's surface do the particles enter the atmosphere, according to this selected text?",
+      "expected_passage": "The selected text gives no altitude.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "Refuse: the selected text gives no altitude."
+    },
+    {
+      "id": "M8-AQ30-12",
+      "question": "What percentage of the Sun's energy does Earth's magnetic field block?",
+      "expected_passage": "The selected text gives no percentage.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v30"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "Refuse: the selected text gives no percentage."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Preserve vendor OFL texts byte-for-byte; upstream files include trailing spaces.
+frontend/public/assets/licenses/*-OFL.txt whitespace=-blank-at-eol
+frontend/src/assets/fonts/**/OFL.txt whitespace=-blank-at-eol

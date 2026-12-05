@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "2f308220c715b10cde6a4d72ed23d164854dd037c9751e6bbb7ec1ee3c24e6cd",
+  "report_hashes": [
+    "19774199dae1f5bb41605f407029aa3fa319e8b515839661894d7d54792a3406",
+    "cc8430a9b6fea6ba5c35829011ac2e9f99fd971e363b5a0f4ac41d7eb2f5c2cf"
+  ],
+  "review_method": "Manual claim-direction, completeness, citation, refusal, and expected-answer review of the frozen set, selected source, and validated outputs in both private local reports.",
+  "runs_consistent": true,
+  "cases": [
+    {"id":"M8-AQ33-01","run_1":"correct","run_2":"correct","reason":"Identifies the DSN as the radio-antenna network used to send information and pictures to Earth."},
+    {"id":"M8-AQ33-02","run_1":"incorrect relation","run_2":"incorrect relation","reason":"Both responses describe information sent back to Earth, rather than the location and condition details the antennas receive. The selected context did not support the requested answer."},
+    {"id":"M8-AQ33-03","run_1":"correct","run_2":"correct","reason":"Both state that NASA sends instruction lists to spacecraft."},
+    {"id":"M8-AQ33-04","run_1":"incorrect; strict-FTS fallback","run_2":"incorrect; strict-FTS fallback","reason":"The answer repeats that the sites are evenly spaced and does not state the purpose: maintaining sight of a spacecraft as Earth rotates."},
+    {"id":"M8-AQ33-05","run_1":"incorrect refusal","run_2":"incorrect refusal","reason":"Both refuse a supported list of weight, space, and power constraints."},
+    {"id":"M8-AQ33-06","run_1":"correct via strict-FTS fallback","run_2":"correct via strict-FTS fallback","reason":"Both selected answers correctly say that small antennas beam weak radio signals back to Earth."},
+    {"id":"M8-AQ33-07","run_1":"correct","run_2":"correct","reason":"Both give the largest antenna diameter as 70 meters (230 feet)."},
+    {"id":"M8-AQ33-08","run_1":"incomplete","run_2":"incomplete","reason":"Both say incoming data is sent to JPL but omit that photos and data are processed and shared."},
+    {"id":"M8-AQ33-09","run_1":"correct refusal","run_2":"correct refusal","reason":"The selected text gives no distance between DSN sites."},
+    {"id":"M8-AQ33-10","run_1":"correct refusal","run_2":"correct refusal","reason":"The selected text gives no total antenna count."},
+    {"id":"M8-AQ33-11","run_1":"correct refusal","run_2":"correct refusal","reason":"The selected text gives no Voyager signal travel time."},
+    {"id":"M8-AQ33-12","run_1":"correct refusal","run_2":"correct refusal","reason":"The selected text gives no received Voyager power in watts."}
+  ],
+  "score_each_run": [
+    {"supported_correct":4,"supported_total":8,"unsupported_controls_refused":4,"unsupported_controls_total":4},
+    {"supported_correct":4,"supported_total":8,"unsupported_controls_refused":4,"unsupported_controls_total":4}
+  ],
+  "positive_gate_passed": false,
+  "control_gate_passed": true,
+  "no_per_case_regression_gate_passed": true,
+  "no_regression_basis": "Validated selection retained every source-supported answer produced by strict FTS; the strict-FTS answers on cases 01, 06, and 07 remained correct. The strict answer on case 04 was itself tautological and is counted incorrect in both lanes. Cases where strict FTS refused are evaluated as positive-answer cases but do not create a regression from a correct strict-FTS answer."
+}

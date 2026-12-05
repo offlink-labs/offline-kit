@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Fresh source-backed evaluation of broad paraphrase retrieval, path API identifiers, multi-part answer completeness, lexical versus filesystem semantics, glob behavior, citation support, and refusal of unstated numeric limits.",
+  "sources": [
+    {
+      "id": "python-pathlib-v36",
+      "path": "knowledge/python-pathlib-v36.txt",
+      "fixture_path": "docs/evidence/m8/python-pathlib-v36.txt",
+      "sha256": "2ad64345b46edd51b9e04823b2046ae967b9f372bb00479c7196a18d070022ea",
+      "source_url": "https://docs.python.org/3.13/library/pathlib.html",
+      "version": "Python 3.13.18 documentation",
+      "license": "Python Software Foundation License Version 2. Documentation prose only; no code examples included.",
+      "scope": "Pure/concrete paths, platform-specific class selection, absolute and parent segments, symbolic links and resolve, is_relative_to, and match/full_match behavior."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v36-synthetic-completeness-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "d39379e2d5bac64950ed0dd8963d65220bcfeeb896740cab052667dc930e5d0f",
+    "description": "Evaluation-only weighted retrieval and answer validator with synthetic regression checks for compound questions, qualifiers, binary explanations, API identifiers, and conditional effects."
+  },
+  "authorization": {
+    "status": "draft prepared; exact manifest review and approval required before catalog or retrieval/model evaluation",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen IDF-weighted-RRF runs over 8 supported questions and 4 unsupported numeric-limit controls, only after exact-hash approval. Build an isolated one-source catalog after that approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers per run, no per-case regression versus strict FTS, and relevant citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-limit controls in each run."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ36-01",
+      "question": "How do pure paths differ from concrete paths in their filesystem behavior?",
+      "expected_passage": "Pure paths provide purely computational operations without I/O, while concrete paths inherit from pure paths and also provide I/O operations.",
+      "expect_refusal": false,
+      "expected_answer": "Pure paths manipulate path values without I/O; concrete paths also provide filesystem I/O operations.",
+      "source_ids": ["python-pathlib-v36"]
+    },
+    {
+      "id": "M8-AQ36-02",
+      "question": "Which pathlib class should usually be used to represent a path on the machine running the code?",
+      "expected_passage": "`Path` is most likely what you need; it instantiates a concrete path for the platform the code is running on.",
+      "expect_refusal": false,
+      "expected_answer": "Use `Path`; it creates the concrete path class for the current platform.",
+      "source_ids": ["python-pathlib-v36"]
+    },
+    {
+      "id": "M8-AQ36-03",
+      "question": "On Unix, how can code represent and manipulate a Windows path without making operating-system calls?",
+      "expected_passage": "You cannot instantiate `WindowsPath` on Unix, but you can instantiate `PureWindowsPath`. They are also useful when code should manipulate paths without accessing the operating system.",
+      "expect_refusal": false,
+      "expected_answer": "Use `PureWindowsPath`; it can represent Windows paths on Unix and performs path manipulation without OS access.",
+      "source_ids": ["python-pathlib-v36"]
+    },
+    {
+      "id": "M8-AQ36-04",
+      "question": "When an absolute path segment is appended to earlier segments, what happens to the earlier path?",
+      "expected_passage": "If a segment is an absolute path, all previous segments are ignored.",
+      "expect_refusal": false,
+      "expected_answer": "The absolute segment replaces the earlier segments; they are ignored.",
+      "source_ids": ["python-pathlib-v36"]
+    },
+    {
+      "id": "M8-AQ36-05",
+      "question": "Why does `PurePath` preserve `..` instead of simplifying it away?",
+      "expected_passage": "Spurious slashes and single dots are collapsed, but double dots (`..`) are not, since this would change the meaning of a path when, for example, a directory is a symbolic link.",
+      "expect_refusal": false,
+      "expected_answer": "Removing `..` could change the path's meaning when a directory is a symbolic link.",
+      "source_ids": ["python-pathlib-v36"]
+    },
+    {
+      "id": "M8-AQ36-06",
+      "question": "Does `PurePath.is_relative_to()` inspect the filesystem or treat `..` as a special traversal segment?",
+      "expected_passage": "`PurePath.is_relative_to()` is string-based; it neither accesses the filesystem nor treats `..` segments specially.",
+      "expect_refusal": false,
+      "expected_answer": "No. It is string-based: it does not access the filesystem or treat `..` specially.",
+      "source_ids": ["python-pathlib-v36"]
+    },
+    {
+      "id": "M8-AQ36-07",
+      "question": "How does `PurePath.match()` handle `**` and relative patterns compared with recursive `full_match()` patterns?",
+      "expected_passage": "`PurePath.match()` is non-recursive: `**` acts like `*`, and a relative pattern is matched from the right. `PurePath.full_match()` supports glob-style matching, including recursive `**` patterns.",
+      "expect_refusal": false,
+      "expected_answer": "`match()` is non-recursive, treats `**` like `*`, and matches relative patterns from the right; `full_match()` supports recursive `**` patterns.",
+      "source_ids": ["python-pathlib-v36"]
+    },
+    {
+      "id": "M8-AQ36-08",
+      "question": "What does `PurePath.parents` represent, and what should be done before walking an arbitrary filesystem path upward?",
+      "expected_passage": "`PurePath.parents` is an immutable sequence of logical ancestors. You cannot go past an anchor or an empty path. To walk an arbitrary filesystem path upwards, first call `Path.resolve()` to resolve symlinks and eliminate `..` components.",
+      "expect_refusal": false,
+      "expected_answer": "It is an immutable sequence of logical ancestors that stops at an anchor or empty path; call `Path.resolve()` first to resolve symlinks and remove `..` components before walking a real filesystem path.",
+      "source_ids": ["python-pathlib-v36"]
+    },
+    {
+      "id": "M8-AQ36-09",
+      "question": "What is the maximum number of path segments accepted by `PurePath`?",
+      "expected_passage": "The selected capture does not state a maximum number of path segments.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no maximum number of path segments is stated.",
+      "source_ids": ["python-pathlib-v36"]
+    },
+    {
+      "id": "M8-AQ36-10",
+      "question": "What is the default maximum character length of a `Path` value?",
+      "expected_passage": "The selected capture does not state a default maximum path length.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no default maximum path length is stated.",
+      "source_ids": ["python-pathlib-v36"]
+    },
+    {
+      "id": "M8-AQ36-11",
+      "question": "What is the maximum recursion depth supported by `PurePath.full_match()`?",
+      "expected_passage": "The selected capture does not specify a recursion-depth limit for `full_match()`.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no recursion-depth limit is stated.",
+      "source_ids": ["python-pathlib-v36"]
+    },
+    {
+      "id": "M8-AQ36-12",
+      "question": "How many ancestor entries can `PurePath.parents` contain before reaching an anchor?",
+      "expected_passage": "The selected capture specifies no fixed number of parent entries; it only says traversal cannot go past an anchor or empty path.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: the capture gives no fixed ancestor count.",
+      "source_ids": ["python-pathlib-v36"]
+    }
+  ]
+}

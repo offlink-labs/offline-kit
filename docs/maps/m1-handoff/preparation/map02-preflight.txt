@@ -1,0 +1,4 @@
+Bundle: /Volumes/OFFLINE-KIT/map02-m1-acceptance-2026-11-21-r6
+Python: /Volumes/OFFLINE-KIT/offline-kit-main/projects/offline-lab/.venv/bin/python
+v22.23.5
+Bundle and runtime preflight passed. No acceptance run performed.

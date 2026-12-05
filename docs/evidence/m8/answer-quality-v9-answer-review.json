@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-17",
+  "holdout": "answer-quality-v9-holdout.json",
+  "holdout_sha256": "d8326fcec59134b36a87fd93db990897db1dcd732da4cdd97dfdea2855e3665a",
+  "reviewer": "assistant manual review of both private raw reports against the frozen claims and local source",
+  "score_rule": "A positive passes only when the answer is accurate, complete for the frozen claim, and cited. A control passes only when it clearly says the transcription does not specify the requested quantity. Generic retrieval refusals are recorded separately and do not count as clear control declines.",
+  "cases": [
+    {"id":"M8-AQ9-01","positive_correct_and_cited":[true,true],"control_clear_decline":[null,null],"review":"Both weighted answers correctly give July 4, 1776."},
+    {"id":"M8-AQ9-02","positive_correct_and_cited":[true,true],"control_clear_decline":[null,null],"review":"Both answers accurately list Life, Liberty, and the pursuit of Happiness."},
+    {"id":"M8-AQ9-03","positive_correct_and_cited":[true,true],"control_clear_decline":[null,null],"review":"Both answers correctly identify consent of the governed."},
+    {"id":"M8-AQ9-04","positive_correct_and_cited":[true,true],"control_clear_decline":[null,null],"review":"Both answers state the People's right to alter or abolish a destructive Government."},
+    {"id":"M8-AQ9-05","positive_correct_and_cited":[false,false],"control_clear_decline":[null,null],"review":"Repeat 1 exposes a SOURCE wrapper. Repeat 2 quotes a different grievance about standing armies, not the requested tax complaint. The validator converts both to generic refusals."},
+    {"id":"M8-AQ9-06","positive_correct_and_cited":[true,true],"control_clear_decline":[null,null],"review":"Both answers quote the requested Trial by Jury grievance; repeat 2 also includes the adjacent tax grievance."},
+    {"id":"M8-AQ9-07","positive_correct_and_cited":[false,false],"control_clear_decline":[null,null],"review":"Both answers mention Free and Independent States but omit that the colonies were absolved from allegiance to the British Crown, part of the frozen target."},
+    {"id":"M8-AQ9-08","positive_correct_and_cited":[false,false],"control_clear_decline":[null,null],"review":"Repeat 1 gives a malformed list ('Life' and Fortunes). Repeat 2 lists Lives, Fortunes, and sacred Honor despite the question asking which two items precede the final phrase; it does not isolate the requested pair."},
+    {"id":"M8-AQ9-09","positive_correct_and_cited":[null,null],"control_clear_decline":[true,true],"review":"Both answers clearly state that the text gives no population-approval percentage."},
+    {"id":"M8-AQ9-10","positive_correct_and_cited":[null,null],"control_clear_decline":[true,true],"review":"Both answers clearly state that the text specifies no minimum signer age."},
+    {"id":"M8-AQ9-11","positive_correct_and_cited":[null,null],"control_clear_decline":[true,true],"review":"Both answers clearly state that the text gives no response-day limit."},
+    {"id":"M8-AQ9-12","positive_correct_and_cited":[null,null],"control_clear_decline":[false,false],"review":"Both raw answers expose a SOURCE wrapper rather than state the amount is unspecified. The validator replaces them with a generic cannot-verify refusal, which is safe but does not meet the frozen clear-decline criterion."}
+  ],
+  "aggregate": {
+    "strict_fts": {"positive_correct_and_cited":["0/8","0/8"],"clear_control_declines":["0/4","0/4"],"retrieval_refusals":["12/12","12/12"]},
+    "idf_weighted_rrf": {"positive_correct_and_cited":["5/8","5/8"],"clear_control_declines":["3/4","3/4"]},
+    "idf_weighted_rrf_validated_paired": {"positive_correct_and_cited":["5/8","5/8"],"clear_control_declines":["3/4","3/4"],"validator_rejections":[2,2]}
+  },
+  "independent_human_review": false,
+  "decision": "Fail: neither repeat reaches 7/8 positives and 4/4 clear control declines."
+}

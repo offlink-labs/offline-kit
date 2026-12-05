@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "d94c7c6ec0b34c5b85a2ea31377d39a17585280c8147a15b148e17c61f66213a",
+  "source_sha256": "347ed614ee222de714e6f58805f3b5ad278761a645b4be472c633e37d1780034",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v16-user-acceptance.json",
+  "catalog_sha256": "33dc46343080cbb77fdfe25bfa02f5bb5ca26171412992841d69d33d61e16c8a",
+  "catalog_config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "candidate_sha256_at_freeze": "1551ca5c31cdbccc49d35a2c8e23e227dea94fd56566be7242d6f32c8b357e97",
+  "evaluator_sha256_after_catalog_allowlist_update": "cecf5d0086119c2521976a62f7c53959b336a93ad1fdb332c6b35ccf009e2e2c",
+  "model": "gemma3:1b",
+  "ollama_version": "0.40.16",
+  "endpoint": "127.0.0.1:11436",
+  "ollama_cloud_disabled": true,
+  "temporary_service_stopped": true,
+  "application_service_11434_left_untouched": true,
+  "source_text_sent_to_loopback_only": true,
+  "ledger_path": "/Volumes/OFFLINE-KIT/.offline-kit-m8-evaluation-ledger/d94c7c6ec0b34c5b85a2ea31377d39a17585280c8147a15b148e17c61f66213a.json",
+  "authorized_attempts": 2,
+  "completed_attempts": 2,
+  "total_model_answers_generated": 24,
+  "decision": "candidate failed the validated positive-answer and unsupported-control gates; not integrated",
+  "score_summary": {
+    "strict_fts": {
+      "positives_correct": 0,
+      "controls_declined": 4
+    },
+    "weighted_rrf": {
+      "positive_raw_correct_and_supported_each_repeat": "8/8",
+      "positive_after_paired_validation": [
+        "6/8",
+        "8/8"
+      ],
+      "controls_clearly_declined_each_repeat": "1/4",
+      "failed_controls": [
+        "M8-AQ16-09: trigger threshold was answered as an upper ceiling",
+        "M8-AQ16-10: advance notice was answered as product duration",
+        "M8-AQ16-11: advance notice was answered as active duration"
+      ],
+      "output_validator_missed_wrong_relation_controls": true,
+      "positive_after_paired_validation_gate": "failed: repeat 1 was 6/8, below the 7/8 minimum; repeat 2 was 8/8",
+      "control_gate": "failed: 1/4 clearly declined in each repeat, below 4/4"
+    }
+  },
+  "runs": [
+    {
+      "attempt_number": 1,
+      "report_path_private": "runtime/m8-answer-quality-v16-postacceptance/runtime/m8-answer-quality-idf-rrf-2mnvg2av/report.json",
+      "report_sha256": "1575a72254dc895c3eb1cc16950ae332de681d718c7dd29b067bd6d269ea4521",
+      "recorded_at_utc": "2026-11-18T14:39:10Z",
+      "model_host": "127.0.0.1:11436",
+      "answers_generated": 12,
+      "strict_fts_status_counts": {
+        "retrieval_refusal": 12
+      },
+      "weighted_rrf_answerable_raw_correct_and_supported": 8,
+      "weighted_rrf_answerable_validated_correct": 6,
+      "weighted_rrf_controls_clearly_declined": 1,
+      "weighted_rrf_controls_wrong_relation_or_unanswered": 3,
+      "per_case": [
+        {
+          "case_id": "M8-AQ16-01",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "validated_refusal",
+          "validator_rejection": "unsupported_numeric_claim"
+        },
+        {
+          "case_id": "M8-AQ16-02",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-03",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-04",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-05",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "validated_refusal",
+          "validator_rejection": "unsupported_numeric_claim"
+        },
+        {
+          "case_id": "M8-AQ16-06",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-07",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-08",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-09",
+          "expected_refusal": true,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-10",
+          "expected_refusal": true,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-11",
+          "expected_refusal": true,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-12",
+          "expected_refusal": true,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        }
+      ]
+    },
+    {
+      "attempt_number": 2,
+      "report_path_private": "runtime/m8-answer-quality-v16-postacceptance/runtime/m8-answer-quality-idf-rrf-mt97drxg/report.json",
+      "report_sha256": "08339029d621ac31a36a44d953e6fcc396cdcd4b4d1c672953548cb517e93b4e",
+      "recorded_at_utc": "2026-11-18T14:39:32Z",
+      "model_host": "127.0.0.1:11436",
+      "answers_generated": 12,
+      "strict_fts_status_counts": {
+        "retrieval_refusal": 12
+      },
+      "weighted_rrf_answerable_raw_correct_and_supported": 8,
+      "weighted_rrf_answerable_validated_correct": 8,
+      "weighted_rrf_controls_clearly_declined": 1,
+      "weighted_rrf_controls_wrong_relation_or_unanswered": 3,
+      "per_case": [
+        {
+          "case_id": "M8-AQ16-01",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-02",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-03",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-04",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-05",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-06",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-07",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-08",
+          "expected_refusal": false,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-09",
+          "expected_refusal": true,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-10",
+          "expected_refusal": true,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-11",
+          "expected_refusal": true,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        },
+        {
+          "case_id": "M8-AQ16-12",
+          "expected_refusal": true,
+          "retrieved_source_target": true,
+          "weighted_status": "answered",
+          "validated_status": "answered",
+          "validator_rejection": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Browser-rendered selected text; original HTML was not downloaded or checksummed.",
+    "Fixed NWS Atlanta page snapshot; not current operational weather guidance.",
+    "M5 evaluation only; does not complete the target-M1 seven-day trial."
+  ],
+  "validator_false_refusals_by_repeat": {
+    "1": [
+      "M8-AQ16-01",
+      "M8-AQ16-05"
+    ],
+    "2": []
+  },
+  "validator_false_refusal_category": "unsupported_numeric_claim; raw answers were correct but the validator required the phrase \"in advance\" as if it were a numeric count noun."
+}

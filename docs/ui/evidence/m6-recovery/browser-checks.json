@@ -1,0 +1,14 @@
+{
+  "browser": "151.0.7922.34",
+  "checks": [
+    "Missing model with reachable service: Settings warning, Chat disabled, restore answers",
+    "Missing catalog: Home/Settings diagnostics, Library error, restore shows original item",
+    "Missing temporary root: drive unavailable, Settings retry, Chat disabled, restore recovers"
+  ],
+  "external_requests": [],
+  "javascript_errors": [],
+  "limitations": [
+    "Synthetic model and local temporary root; no physical unmount or real inference.",
+    "M1 manual observations remain pending."
+  ]
+}

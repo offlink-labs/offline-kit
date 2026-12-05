@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "apps": {
+    "retroarch": {
+      "name": "RetroArch",
+      "website_url": "https://retroarch.com/",
+      "download_url": "https://www.retroarch.com/platforms.html",
+      "license": "GPL-3.0; cores and assets have separate licenses",
+      "license_url": "https://docs.libretro.com/development/licenses/",
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://www.retroarch.com/platforms.html",
+        "note": "Official publisher page reviewed; page verification does not verify downloaded binaries."
+      },
+      "description": "Run supported games through separately supplied emulator cores and game files."
+    },
+    "kiwix": {
+      "website_url": "https://kiwix.org/",
+      "download_url": "https://get.kiwix.org/en/solutions/applications/download-options/",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/kiwix/kiwix-apple/blob/main/LICENSE",
+      "name": "Kiwix",
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://get.kiwix.org/en/solutions/applications/download-options/",
+        "note": "Official publisher page reviewed; page verification does not verify downloaded binaries."
+      },
+      "description": "Read downloaded ZIM knowledge archives offline."
+    },
+    "vscode": {
+      "website_url": "https://code.visualstudio.com/",
+      "download_url": "https://code.visualstudio.com/Download",
+      "license": "Microsoft Software License Terms (VS Code distribution)",
+      "license_url": "https://code.visualstudio.com/License/",
+      "name": "Visual Studio Code",
+      "repository_open": true,
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://code.visualstudio.com/Download",
+        "note": "Official publisher page reviewed; page verification does not verify downloaded binaries."
+      },
+      "description": "Edit source code and work with local projects."
+    },
+    "opencode": {
+      "website_url": "https://opencode.ai/",
+      "download_url": "https://opencode.ai/desktop",
+      "name": "OpenCode",
+      "repository_open": true,
+      "license": "MIT; hosted services have separate terms",
+      "license_url": "https://github.com/anomalyco/opencode/blob/dev/LICENSE",
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://opencode.ai/desktop",
+        "note": "Official publisher page reviewed; page verification does not verify downloaded binaries."
+      },
+      "description": "Work with an AI coding agent in your projects. Model access may require internet."
+    },
+    "zed": {
+      "website_url": "https://zed.dev/",
+      "download_url": "https://zed.dev/download",
+      "name": "Zed",
+      "repository_open": true,
+      "license": "Distributed app: Zed terms; source: GPL-3.0 and Apache-2.0 by component",
+      "license_url": "https://zed.dev/software-overview",
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://zed.dev/download",
+        "note": "Official publisher page reviewed; page verification does not verify downloaded binaries."
+      },
+      "description": "Edit source code and work with local projects in Zed."
+    },
+    "onlyoffice": {
+      "website_url": "https://www.onlyoffice.com/desktop",
+      "download_url": "https://www.onlyoffice.com/download-desktop",
+      "license": "AGPL-3.0 (Desktop Editors; additional terms apply)",
+      "license_url": "https://www.onlyoffice.com/legalterms",
+      "name": "ONLYOFFICE",
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://www.onlyoffice.com/download-desktop",
+        "note": "Official publisher page reviewed; page verification does not verify downloaded binaries."
+      },
+      "description": "Create and edit documents, spreadsheets, and presentations."
+    },
+    "libreoffice": {
+      "website_url": "https://www.libreoffice.org/",
+      "download_url": "https://www.libreoffice.org/download/",
+      "license": "MPL-2.0; bundled components have additional licenses",
+      "license_url": "https://www.libreoffice.org/licenses/",
+      "name": "LibreOffice",
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://www.libreoffice.org/download/",
+        "note": "Official publisher page reviewed; page verification does not verify downloaded binaries."
+      },
+      "description": "Create and edit office documents with LibreOffice."
+    },
+    "vlc": {
+      "website_url": "https://www.videolan.org/vlc/",
+      "download_url": "https://www.videolan.org/vlc/download-macosx.html",
+      "license": "GPL-2.0-or-later; bundled components have additional licenses",
+      "license_url": "https://www.videolan.org/legal.html",
+      "name": "VLC",
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://www.videolan.org/vlc/download-macosx.html",
+        "note": "Official publisher page fetched directly with HTTP 200 after web-fetcher blocking; page verification does not verify binaries."
+      },
+      "description": "Play local audio and video files."
+    },
+    "word": {
+      "website_url": "https://www.microsoft.com/en-us/microsoft-365/word",
+      "download_url": "https://www.microsoft.com/en-us/microsoft-365/download-office",
+      "license": "Microsoft commercial software license; terms depend on edition",
+      "license_url": "https://www.microsoft.com/useterms",
+      "name": "Microsoft Word",
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://www.microsoft.com/en-us/microsoft-365/download-office",
+        "note": "Official publisher page reviewed; page verification does not verify downloaded binaries."
+      },
+      "description": "Create and edit Microsoft Word documents."
+    },
+    "excel": {
+      "website_url": "https://www.microsoft.com/en-us/microsoft-365/excel",
+      "download_url": "https://www.microsoft.com/en-us/microsoft-365/download-office",
+      "license": "Microsoft commercial software license; terms depend on edition",
+      "license_url": "https://www.microsoft.com/useterms",
+      "name": "Microsoft Excel",
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://www.microsoft.com/en-us/microsoft-365/download-office",
+        "note": "Official publisher page reviewed; page verification does not verify downloaded binaries."
+      },
+      "description": "Create and edit spreadsheets."
+    },
+    "powerpoint": {
+      "website_url": "https://www.microsoft.com/en-us/microsoft-365/powerpoint",
+      "download_url": "https://www.microsoft.com/en-us/microsoft-365/download-office",
+      "license": "Microsoft commercial software license; terms depend on edition",
+      "license_url": "https://www.microsoft.com/useterms",
+      "name": "Microsoft PowerPoint",
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://www.microsoft.com/en-us/microsoft-365/download-office",
+        "note": "Official publisher page reviewed; page verification does not verify downloaded binaries."
+      },
+      "description": "Create and edit presentations."
+    },
+    "calibre": {
+      "website_url": "https://calibre-ebook.com/",
+      "download_url": "https://calibre-ebook.com/download_osx",
+      "license": "GPL-3.0",
+      "license_url": "https://calibre-ebook.com/about",
+      "name": "Calibre",
+      "distribution": "download",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://calibre-ebook.com/download_osx",
+        "note": "Official publisher page reviewed; page verification does not verify downloaded binaries."
+      },
+      "description": "Read and manage ebooks."
+    },
+    "preview": {
+      "website_url": "https://support.apple.com/guide/preview/welcome/mac",
+      "download_url": null,
+      "license": "Included with macOS",
+      "license_url": "https://www.apple.com/legal/sla/",
+      "name": "Preview",
+      "distribution": "bundled_macos",
+      "source_review": {
+        "checked_on": "2026-11-27",
+        "status": "verified",
+        "evidence_url": "https://support.apple.com/guide/preview/welcome/mac",
+        "note": "Official publisher page fetched directly with HTTP 200 after web-fetcher blocking; page verification does not verify binaries."
+      },
+      "description": "View PDFs and images using the app included with macOS."
+    }
+  },
+  "installers": {
+    "git-host": {
+      "website_url": "https://git-scm.com/",
+      "download_url": "https://git-scm.com/downloads/mac"
+    },
+    "uv-host": {
+      "website_url": "https://docs.astral.sh/uv/",
+      "download_url": "https://docs.astral.sh/uv/getting-started/installation/"
+    },
+    "ollama-host": {
+      "website_url": "https://ollama.com/",
+      "download_url": "https://ollama.com/download/mac"
+    },
+    "node-host": {
+      "website_url": "https://nodejs.org/",
+      "download_url": "https://nodejs.org/en/download"
+    },
+    "npm-cli": {
+      "website_url": "https://www.npmjs.com/",
+      "download_url": "https://docs.npmjs.com/downloading-and-installing-node-js-and-npm"
+    },
+    "python-arm64": {
+      "website_url": "https://www.python.org/",
+      "download_url": "https://www.python.org/downloads/macos/"
+    }
+  }
+}

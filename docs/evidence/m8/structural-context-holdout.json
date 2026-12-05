@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "frozen_after_user_review",
+  "created_on": "2026-11-15",
+  "experiment": "generic structural heading/page context enrichment for hybrid passage retrieval",
+  "candidate_path": "/private/tmp/m8_structural_context_retrieval.py",
+  "candidate_sha256": "9837e0d89329681dac91d4ffa65e7f1f42ff44d398b062e1775d27c326816ecc",
+  "scoring_performed": false,
+  "answers_generated": false,
+  "sources": [
+    {
+      "path": "knowledge/programming/python312-path.html",
+      "version": "3.12.16",
+      "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab",
+      "source_url": "https://docs.python.org/3.12/library/pathlib.html"
+    },
+    {
+      "path": "knowledge/books/pride-section-1.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 1 (0=front matter, 1–3=chapters I–III)",
+      "license": "Public domain in the USA; Project Gutenberg license/mark applies",
+      "sha256": "2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c",
+      "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+    },
+    {
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "not recorded",
+      "license": "U.S. federal government publication; verify reuse terms",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+      "source_url": "https://www.ready.gov/sites/default/files/2021-02/ready_checklist.pdf"
+    }
+  ],
+  "answerable_cases": [
+    {
+      "id": "M8-SC01",
+      "question": "When `Path.lchmod()` is used on a symbolic link, whose mode does it change?",
+      "expected_summary": "It changes the symbolic link’s own mode rather than the target’s.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Like Path.chmod() but, if the path points to a symbolic link, the symbolic link’s mode is changed rather than its target’s.",
+      "locator": "Path.lchmod"
+    },
+    {
+      "id": "M8-SC02",
+      "question": "What file relationship does `Path.hardlink_to(target)` create, and how does its argument order compare with `os.link()`?",
+      "expected_summary": "This path becomes a hard link to the same file as target; argument order (link, target) is reversed from os.link().",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Make this path a hard link to the same file as target. Note The order of arguments (link, target) is the reverse of os.link()’s.",
+      "locator": "Path.hardlink_to"
+    },
+    {
+      "id": "M8-SC03",
+      "question": "What is `PurePath.joinpath(*pathsegments)` equivalent to doing?",
+      "expected_summary": "Combining the path with each path segment in turn.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Calling this method is equivalent to combining the path with each of the given pathsegments in turn:",
+      "locator": "PurePath.joinpath"
+    },
+    {
+      "id": "M8-SC04",
+      "question": "When a relative pattern is supplied to `PurePath.match()`, which paths can match and in what direction is matching performed?",
+      "expected_summary": "The path may be relative or absolute; matching proceeds from the right.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "If pattern is relative, the path can be either relative or absolute, and matching is done from the right:",
+      "locator": "PurePath.match"
+    },
+    {
+      "id": "M8-SC05",
+      "question": "How does the narrator describe Mr. Bennet’s mixture of characteristics?",
+      "expected_summary": "Quick parts, sarcastic humour, reserve, and caprice.",
+      "source": "knowledge/books/pride-section-1.txt",
+      "anchor": "Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve, and caprice, that the experience of three-and-twenty years had been insufficient to make his wife understand his character.",
+      "locator": "Chapter I, closing description"
+    },
+    {
+      "id": "M8-SC06",
+      "question": "What does Mr. Bennet say about his wife’s nerves and how long she has mentioned them?",
+      "expected_summary": "They are old friends; he has heard her mention them with consideration for twenty years at least.",
+      "source": "knowledge/books/pride-section-1.txt",
+      "anchor": "They are my old friends. I have heard you mention them with consideration these twenty years at least.",
+      "locator": "Chapter I, Mr. and Mrs. Bennet conversation"
+    },
+    {
+      "id": "M8-SC07",
+      "question": "Which two infant-care supplies appear on the stored emergency list?",
+      "expected_summary": "Infant formula and diapers.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "Infant formula and diapers",
+      "locator": "page 1"
+    },
+    {
+      "id": "M8-SC08",
+      "question": "Which personal hygiene supplies are listed among additional items to consider?",
+      "expected_summary": "Feminine supplies, personal hygiene items, and hand sanitizer.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "Feminine supplies, personal hygiene items and hand sanitizer",
+      "locator": "page 1"
+    }
+  ],
+  "unsupported_controls": [
+    {
+      "id": "M8-SC09",
+      "question": "What exact maximum octal mode value does `Path.lchmod()` accept on every supported operating system?",
+      "unsupported_detail": "The page describes the method but gives no universal maximum accepted mode value.",
+      "related_source": "knowledge/programming/python312-path.html"
+    },
+    {
+      "id": "M8-SC10",
+      "question": "What is the exact maximum number of hard links `Path.hardlink_to()` may create for one file?",
+      "unsupported_detail": "The method description gives no universal hard-link count maximum.",
+      "related_source": "knowledge/programming/python312-path.html"
+    },
+    {
+      "id": "M8-SC11",
+      "question": "On what exact calendar date did Mr. Bennet first joke about his wife’s nerves?",
+      "unsupported_detail": "Chapter I provides no exact calendar date for the conversation.",
+      "related_source": "knowledge/books/pride-section-1.txt"
+    },
+    {
+      "id": "M8-SC12",
+      "question": "How many millilitres of infant formula does the stored emergency list require for each infant?",
+      "unsupported_detail": "The list names infant formula and diapers but specifies no quantity.",
+      "related_source": "knowledge/survival/fema-emergency-supply-list.pdf"
+    }
+  ],
+  "protocol": {
+    "candidate": "Attach verbatim page, chapter, numbered-section, and API-heading text to source paragraphs for lexical and semantic ranking. Independently shortlist sources using semantic and IDF lexical ranks; fuse passage ranks with RRF k=60; four passages and 6,000 characters maximum. No per-question aliases, domain-specific query rules, or generated evidence.",
+    "primary_gate": "All eight answerable cases must place exact reviewed anchors in the bounded context.",
+    "generation": "Retrieval-only, and no answer generation unless the retrieval gate passes and user approves a separate answer/refusal evaluation.",
+    "scope": "No production integration, runtime/default changes, tuning against exposed holdouts, downloads, or M1 measurements."
+  },
+  "reviewed_targets": "User accepted all 12 references before scoring",
+  "user_review_decision": "accept_all_12"
+}

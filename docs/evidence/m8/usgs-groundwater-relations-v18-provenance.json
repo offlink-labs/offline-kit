@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "source_id": "usgs-groundwater-relations-v18",
+  "title": "Groundwater Flow and the Water Cycle",
+  "publisher": "U.S. Geological Survey, Water Science School",
+  "source_url": "https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle",
+  "page_date": "2026-09-17",
+  "captured_at_utc": "2026-11-18T15:35:05Z",
+  "capture_method": "Selected text captured from the official HTTPS page as rendered in the browser; only prose needed for this evaluation was retained. Original HTML bytes were not downloaded or checksummed.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/usgs-groundwater-relations-v18.txt",
+  "snapshot_bytes": 2599,
+  "approved_capture_limit_bytes": 20480,
+  "snapshot_sha256": "ca9e6de8cd3f5d430428fce71e2abfd0ee0a3d1cae5b579cfc5fa72fbe059ed8",
+  "source_reuse_review": {
+    "status": "supported for selected USGS-authored text in the United States",
+    "basis": "USGS states that USGS-authored or produced information is public domain in the United States, asks for source credit, and warns that some non-USGS images/media remain copyrighted. The capture includes selected prose only; no images, captions, or third-party media were copied.",
+    "official_policy_urls": [
+      "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+      "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    ],
+    "credit": "U.S. Geological Survey, “Groundwater Flow and the Water Cycle.”"
+  },
+  "scope": "Selected terminology and descriptions only. No location-specific depth, count, percentage, or duration is inferred. Not a current groundwater monitoring report.",
+  "limitations": [
+    "Selected browser-rendered text, not an archived copy of the full HTML page.",
+    "Original page bytes and page-level checksum are unavailable.",
+    "USGS is a previously used agency in M8; this exact article URL and target content are new in the answer-quality holdouts."
+  ]
+}

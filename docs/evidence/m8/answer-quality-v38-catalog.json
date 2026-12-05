@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-20T00:27:02Z",
+  "workspace": "runtime/m8-answer-quality-v38-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v38-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "ffe523eaeba209851988754ce15de90a44a06c0453d240f3a495ae10715180df",
+  "source_scope": "One selected Python 3.13.18 tempfile documentation text source only; isolated catalog/config; production catalog and settings untouched.",
+  "source_id": "python-tempfile-v38",
+  "source_sha256": "85b58db099378984062c7aa0380be0deb099c2e5bd456020e66557378ff4373b",
+  "source_manifest_sha256": "01e9c1f4fdfed63dc7675caf9af1ab7c8fcd075cde3240b89e72b5ca417bcb7b",
+  "config_sha256": "2db3cbe32836f3931a2aca9df55bafadff4c372df78967f1a4686c6de164c1c5",
+  "candidate_sha256_at_freeze": "f4748fdfebbb8ffb1a41f6e012012df11c1ea404108baad09950869bb5fee66b",
+  "evaluator_sha256_after_v38_holdout_and_catalog_allowlist_updates": "41deb3761a9dae63f36ad76e9fa0f4ebc95e45fb42cb584a5e0cf2957e1cf39a",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v38-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run_before_acceptance": false
+  }
+}

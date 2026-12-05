@@ -1,0 +1,10 @@
+/usr/bin/env -i \
+  PATH=/usr/bin:/bin \
+  HOME=/private/tmp/offline-kit-m7-rehearsal.77oxxd/runtime/home \
+  TMPDIR=/private/tmp/offline-kit-m7-rehearsal.77oxxd/runtime/tmp \
+  PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 \
+  PYTHONPATH=/private/tmp/offline-kit-m7-rehearsal.77oxxd/runtime/src \
+  /usr/bin/sandbox-exec \
+  -f /private/tmp/offline-kit-m7-rehearsal.77oxxd/runtime/loopback.sb \
+  /private/tmp/offline-kit-m7-rehearsal.77oxxd/python/project/.venv/bin/python \
+  /private/tmp/offline-kit-m7-rehearsal.77oxxd/runtime/check_runtime.py

@@ -1,0 +1,286 @@
+{
+  "browser": "151.0.7922.34",
+  "scope": "Synthetic shared React component review; no physical device acceptance",
+  "layoutCases": 12,
+  "checks": [
+    "42 semantic color pairs; dark primary remains dark-on-yellow; 12 responsive/text configurations",
+    "Signature accessible name, decorative arrow, keyboard activation and disabled/busy semantics",
+    "Keyboard activation/focus; busy blocks input; filter selected state; local search and recovery preserve query",
+    "All StatePanel roles; unknown provenance; indeterminate/cancelled/failed/retry operations",
+    "Dialog Cancel focus, focus cycle/return, busy blocks Escape/duplicates, persistent failed-operation message",
+    "Reduced motion preference/system; forced-color token override in all themes",
+    "UPI review retains legacy palette; brand opt-in absent",
+    "Brand entry excluded from production output"
+  ],
+  "pairs": [
+    {
+      "theme": "light",
+      "pairs": [
+        {
+          "a": "signature-text",
+          "b": "signature-background",
+          "min": 4.5,
+          "ratio": 19.673841542285896
+        },
+        {
+          "a": "signature-on-accent",
+          "b": "signature-accent",
+          "min": 4.5,
+          "ratio": 15.414852084976749
+        },
+        {
+          "a": "on-tint",
+          "b": "tint",
+          "min": 4.5,
+          "ratio": 17.028276540139593
+        },
+        {
+          "a": "text",
+          "b": "canvas",
+          "min": 4.5,
+          "ratio": 19.673841542285896
+        },
+        {
+          "a": "muted",
+          "b": "surface",
+          "min": 4.5,
+          "ratio": 7.236707937082944
+        },
+        {
+          "a": "on-accent",
+          "b": "accent-fill",
+          "min": 4.5,
+          "ratio": 15.074116161744836
+        },
+        {
+          "a": "selected-text",
+          "b": "selected",
+          "min": 4.5,
+          "ratio": 15.414852084976749
+        },
+        {
+          "a": "success",
+          "b": "success-surface",
+          "min": 4.5,
+          "ratio": 7.221907355866968
+        },
+        {
+          "a": "warning",
+          "b": "warning-surface",
+          "min": 4.5,
+          "ratio": 6.556913355819763
+        },
+        {
+          "a": "danger",
+          "b": "danger-surface",
+          "min": 4.5,
+          "ratio": 7.044449404246757
+        },
+        {
+          "a": "info",
+          "b": "info-surface",
+          "min": 4.5,
+          "ratio": 6.849872896750682
+        },
+        {
+          "a": "special",
+          "b": "special-surface",
+          "min": 4.5,
+          "ratio": 6.492014109888689
+        },
+        {
+          "a": "control-border",
+          "b": "surface",
+          "min": 3,
+          "ratio": 4.959506714647497
+        },
+        {
+          "a": "focus",
+          "b": "surface",
+          "min": 3,
+          "ratio": 7.1052564371563225
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "pairs": [
+        {
+          "a": "signature-text",
+          "b": "signature-background",
+          "min": 4.5,
+          "ratio": 19.673841542285896
+        },
+        {
+          "a": "signature-on-accent",
+          "b": "signature-accent",
+          "min": 4.5,
+          "ratio": 15.414852084976749
+        },
+        {
+          "a": "on-tint",
+          "b": "tint",
+          "min": 4.5,
+          "ratio": 13.126369828468928
+        },
+        {
+          "a": "text",
+          "b": "canvas",
+          "min": 4.5,
+          "ratio": 17.613725296648717
+        },
+        {
+          "a": "muted",
+          "b": "surface",
+          "min": 4.5,
+          "ratio": 8.918543393905939
+        },
+        {
+          "a": "on-accent",
+          "b": "accent-fill",
+          "min": 4.5,
+          "ratio": 15.074116161744836
+        },
+        {
+          "a": "selected-text",
+          "b": "selected",
+          "min": 4.5,
+          "ratio": 15.414852084976749
+        },
+        {
+          "a": "success",
+          "b": "success-surface",
+          "min": 4.5,
+          "ratio": 8.183423187282187
+        },
+        {
+          "a": "warning",
+          "b": "warning-surface",
+          "min": 4.5,
+          "ratio": 9.050181731363223
+        },
+        {
+          "a": "danger",
+          "b": "danger-surface",
+          "min": 4.5,
+          "ratio": 7.947113384196194
+        },
+        {
+          "a": "info",
+          "b": "info-surface",
+          "min": 4.5,
+          "ratio": 7.821841863744733
+        },
+        {
+          "a": "special",
+          "b": "special-surface",
+          "min": 4.5,
+          "ratio": 7.739163205966695
+        },
+        {
+          "a": "control-border",
+          "b": "surface",
+          "min": 3,
+          "ratio": 5.427004064610717
+        },
+        {
+          "a": "focus",
+          "b": "surface",
+          "min": 3,
+          "ratio": 9.854881702303146
+        }
+      ]
+    },
+    {
+      "theme": "contrast",
+      "pairs": [
+        {
+          "a": "signature-text",
+          "b": "signature-background",
+          "min": 4.5,
+          "ratio": 19.673841542285896
+        },
+        {
+          "a": "signature-on-accent",
+          "b": "signature-accent",
+          "min": 4.5,
+          "ratio": 15.414852084976749
+        },
+        {
+          "a": "on-tint",
+          "b": "tint",
+          "min": 4.5,
+          "ratio": 21
+        },
+        {
+          "a": "text",
+          "b": "canvas",
+          "min": 4.5,
+          "ratio": 21
+        },
+        {
+          "a": "muted",
+          "b": "surface",
+          "min": 4.5,
+          "ratio": 12.63465434445799
+        },
+        {
+          "a": "on-accent",
+          "b": "accent-fill",
+          "min": 4.5,
+          "ratio": 15.074116161744836
+        },
+        {
+          "a": "selected-text",
+          "b": "selected",
+          "min": 4.5,
+          "ratio": 15.414852084976749
+        },
+        {
+          "a": "success",
+          "b": "success-surface",
+          "min": 4.5,
+          "ratio": 10.401932173869449
+        },
+        {
+          "a": "warning",
+          "b": "warning-surface",
+          "min": 4.5,
+          "ratio": 9.843016220583566
+        },
+        {
+          "a": "danger",
+          "b": "danger-surface",
+          "min": 4.5,
+          "ratio": 9.561505327342724
+        },
+        {
+          "a": "info",
+          "b": "info-surface",
+          "min": 4.5,
+          "ratio": 6.849872896750682
+        },
+        {
+          "a": "special",
+          "b": "special-surface",
+          "min": 4.5,
+          "ratio": 6.492014109888689
+        },
+        {
+          "a": "control-border",
+          "b": "surface",
+          "min": 3,
+          "ratio": 12.63465434445799
+        },
+        {
+          "a": "focus",
+          "b": "surface",
+          "min": 3,
+          "ratio": 10.21793269722367
+        }
+      ]
+    }
+  ],
+  "external": [],
+  "errors": []
+}

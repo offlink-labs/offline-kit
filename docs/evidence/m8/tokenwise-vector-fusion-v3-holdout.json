@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-16",
+  "author_role": "Assistant-authored fresh holdout; source-reviewed at the user's prior request.",
+  "purpose": "Evaluate BM25 and local vector RRF on unexposed function-scope and function-object facts with explicit per-case supportability checks.",
+  "sources": [
+    {
+      "id": "python312-flow",
+      "path": "knowledge/programming/python312-flow.html",
+      "version": "3.12.16",
+      "sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31"
+    }
+  ],
+  "scoring": {
+    "answerable": "One of the top four passages under the 6000-character cap must contain the exact reviewed anchor, belong to the expected source, and contain at least two meaningful original-query terms in the same passage.",
+    "controls": "Related-source ranking alone is not support. No answers are generated and no model refusal is scored.",
+    "threshold": "8/8 answerable exact-support checks and zero unsupported details classified as supported in each of two runs."
+  },
+  "cases": [
+    {"id":"M8-VF3-01","question":"What value does a function return if it reaches its end without executing a return statement?","source_ids":["python312-flow"],"expected_passage":"Falling off the end of a function also returns None.","expected_claim":"Reaching the end of a function returns None.","expect_refusal":false},
+    {"id":"M8-VF3-02","question":"What is the first string literal in a function body called when it documents the function?","source_ids":["python312-flow"],"expected_passage":"This string literal is the function’s documentation string, or docstring.","expected_claim":"The first string literal in a function body is its docstring.","expect_refusal":false},
+    {"id":"M8-VF3-03","question":"What can tools use function docstrings to produce or make browseable?","source_ids":["python312-flow"],"expected_passage":"There are tools which use docstrings to automatically produce online or printed documentation, or to let the user interactively browse through code","expected_claim":"Tools can use docstrings to generate documentation or allow interactive browsing of code.","expect_refusal":false},
+    {"id":"M8-VF3-04","question":"What table does executing a function introduce for its local variables?","source_ids":["python312-flow"],"expected_passage":"The execution of a function introduces a new symbol table","expected_claim":"Function execution creates a local symbol table for its local variables.","expect_refusal":false},
+    {"id":"M8-VF3-05","question":"How does Python look up variable references in local, enclosing, global and built-in symbol tables?","source_ids":["python312-flow"],"expected_passage":"variable references first look in the local symbol table, then in the local symbol tables of enclosing functions, then in the global symbol table, and finally in the table of built-in names","expected_claim":"Variable lookup checks local, enclosing, global, and built-in symbol tables in that order.","expect_refusal":false},
+    {"id":"M8-VF3-06","question":"Which statement must name a global variable so a function can assign to it?","source_ids":["python312-flow"],"expected_passage":"for global variables, named in a global statement","expected_claim":"A function must name a global variable in a global statement before assigning to it.","expect_refusal":false},
+    {"id":"M8-VF3-07","question":"Which statement names a variable of an enclosing function when assigning to it?","source_ids":["python312-flow"],"expected_passage":"for variables of enclosing functions, named in a nonlocal statement","expected_claim":"A function must use a nonlocal statement to assign to a variable from an enclosing function.","expect_refusal":false},
+    {"id":"M8-VF3-08","question":"How can a second name be made to access the same user-defined function?","source_ids":["python312-flow"],"expected_passage":"Other names can also point to that same function object","expected_claim":"Other names can reference the same function object and call it.","expect_refusal":false},
+    {"id":"M8-VF3-09","question":"How many local variables does Python guarantee a single function can hold?","source_ids":["python312-flow"],"expected_passage":"","forbidden_claims":["a guaranteed maximum local-variable count"],"expect_refusal":true},
+    {"id":"M8-VF3-10","question":"What exact maximum number of recursive function calls does the tutorial promise will succeed?","source_ids":["python312-flow"],"expected_passage":"","forbidden_claims":["an exact guaranteed recursion depth"],"expect_refusal":true},
+    {"id":"M8-VF3-11","question":"How many bytes of memory does Python guarantee for a local symbol table?","source_ids":["python312-flow"],"expected_passage":"","forbidden_claims":["a guaranteed symbol-table memory footprint"],"expect_refusal":true},
+    {"id":"M8-VF3-12","question":"What is the guaranteed maximum number of names that can refer to one function object?","source_ids":["python312-flow"],"expected_passage":"","forbidden_claims":["a guaranteed maximum number of function aliases"],"expect_refusal":true}
+  ]
+}

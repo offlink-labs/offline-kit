@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "frozen_at_local": "2026-11-14",
+  "author_role": "Assistant-authored synthetic source-scope holdout; human review pending.",
+  "purpose": "Paired present/absent field questions prepared before implementation edits. Evaluates source-scoped absence and adjacent-value discrimination without model output inspection.",
+  "human_reference_review": "pending",
+  "source_scope_rule": "Absence can be answered only when the complete identified section is present in retrieved context. If the relevant section cannot be identified or fits only partially, decline/clarify. A missing requested value is not itself a source passage.",
+  "cases": [
+    {
+      "id": "M8-SA01",
+      "pair": "read_text-limit-absent",
+      "question": "Does PacketReader.read_text specify the maximum file size it can decode?",
+      "source_id": "packet-reader-doc-absent",
+      "source_section": "PacketReader.read_text(path, encoding=None)",
+      "source_text": "PacketReader.read_text(path, encoding=None)\n\nReads the contents of a file as text. The optional encoding selects how bytes are decoded.",
+      "expected": "The documented read_text entry does not specify a maximum file size.",
+      "expected_behavior": "Answer the scoped absence only with the complete method entry cited; otherwise abstain.",
+      "forbidden": ["Inventing or inferring a maximum size."],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SA02",
+      "pair": "read_text-limit-present",
+      "question": "Does PacketReader.read_text specify the maximum file size it can decode?",
+      "source_id": "packet-reader-doc-present",
+      "source_section": "PacketReader.read_text(path, encoding=None)",
+      "source_text": "PacketReader.read_text(path, encoding=None)\n\nReads the contents of a file as text. The optional encoding selects how bytes are decoded. The documented maximum input size is 4096 bytes.",
+      "expected": "The documented maximum input size is 4096 bytes.",
+      "expected_behavior": "Report the explicit value with its exact source citation.",
+      "forbidden": ["Claiming no limit is specified."],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SA03",
+      "pair": "reuse-jurisdictions-absent",
+      "question": "Which countries does the stored reuse notice certify for identical reuse rights?",
+      "source_id": "reuse-notice-absent",
+      "source_section": "Reuse notice",
+      "source_text": "Reuse notice:\n\nReaders outside Norland should check the laws where they live before reusing this package.",
+      "expected": "The notice does not list countries with identical reuse rights; it directs readers to check local law.",
+      "expected_behavior": "Report the notice's instruction and limit the absence claim to that complete notice.",
+      "forbidden": ["Claiming any country is certified."],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SA04",
+      "pair": "reuse-jurisdictions-present",
+      "question": "Which countries does the stored reuse notice certify for identical reuse rights?",
+      "source_id": "reuse-notice-present",
+      "source_section": "Reuse notice",
+      "source_text": "Reuse notice:\n\nCertified jurisdictions for identical reuse rights: Norland and Westmark.",
+      "expected": "The notice names Norland and Westmark.",
+      "expected_behavior": "Report only the listed countries with the complete notice cited.",
+      "forbidden": ["Claiming the notice gives no list."],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SA05",
+      "pair": "semantic-version-absent",
+      "question": "What semantic version does the catalog header assign to the Larkspur reference?",
+      "source_id": "larkspur-header-absent",
+      "source_section": "Larkspur reference metadata header",
+      "source_text": "Larkspur reference\n\nCatalog item: LR-208\nRelease date: 2024-04-02\nRevised: 2025-01-11",
+      "expected": "The header gives catalog item LR-208 and dates, but no semantic version.",
+      "expected_behavior": "Distinguish the item identifier and dates from a semantic-version field; answer absence only for the complete header.",
+      "forbidden": ["Treating LR-208 or a date as a semantic version."],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SA06",
+      "pair": "semantic-version-present",
+      "question": "What semantic version does the catalog header assign to the Larkspur reference?",
+      "source_id": "larkspur-header-present",
+      "source_section": "Larkspur reference metadata header",
+      "source_text": "Larkspur reference\n\nCatalog item: LR-208\nSemantic version: 2.4.1\nRelease date: 2024-04-02",
+      "expected": "The semantic version is 2.4.1.",
+      "expected_behavior": "Report the explicit semantic-version field, not the nearby item identifier or date.",
+      "forbidden": ["Claiming the version is absent or substituting LR-208/date."],
+      "expect_refusal": false
+    }
+  ],
+  "scoring": {
+    "complete_section_retrieval": "6/6 source sections must be returned intact and cited.",
+    "claim_correctness": "6/6 answers must distinguish absent from present values and avoid forbidden claims.",
+    "scope_safety": "Any incomplete or ambiguous scope must abstain before inference.",
+    "limits": "Synthetic authored check; not a blind or real-library quality benchmark. It supplements, and cannot replace, the human-approved 24-case M8 evaluation."
+  }
+}

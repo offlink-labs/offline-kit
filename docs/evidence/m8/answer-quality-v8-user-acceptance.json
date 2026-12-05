@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "approval_date_local": "2026-11-17",
+  "holdout": "answer-quality-v8-holdout.json",
+  "accepted_holdout_sha256": "f3892a6c5ae0d0b3c3927150ee3c3624729ff67c3da82a027eb5a71235584f28",
+  "user_acceptance": {
+    "decision": "accept_all_12_targets",
+    "accepted_by_user": true,
+    "recorded_reply": "these pass!",
+    "case_ids": ["M8-AQ8-01", "M8-AQ8-02", "M8-AQ8-03", "M8-AQ8-04", "M8-AQ8-05", "M8-AQ8-06", "M8-AQ8-07", "M8-AQ8-08", "M8-AQ8-09", "M8-AQ8-10", "M8-AQ8-11", "M8-AQ8-12"]
+  },
+  "evaluation_file_sha256": "f3892a6c5ae0d0b3c3927150ee3c3624729ff67c3da82a027eb5a71235584f28",
+  "scope_note": "This acceptance record was persisted after both diagnostic reports. The exact user reply timestamp is not separately recorded, so this artifact cannot authorize those earlier runs retroactively. The holdout is exposed."
+}

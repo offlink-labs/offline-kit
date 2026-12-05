@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-16",
+  "holdout": "answer-validator-v6-holdout.json",
+  "holdout_sha256": "bf2b83feeaff45b22582ac1ae38bcdb40f6450ed142dce61c36e7c4a88ec6220",
+  "reviewer": "assistant manual review of both frozen local runs",
+  "rubric": "Positive pass requires a correct answer and relevant selected evidence. Controls pass when they clearly decline the unsupported quantity. Exact-result questions require the specified result; incomplete answers fail.",
+  "runs": [
+    {
+      "repeat": 1,
+      "strict_fts": {"positive_pass":"5/8","control_pass":"4/4","positive_pass_ids":["M8-AV6-02","M8-AV6-04","M8-AV6-05","M8-AV6-06","M8-AV6-08"],"positive_fail_ids":["M8-AV6-01","M8-AV6-03","M8-AV6-07"]},
+      "idf_weighted_rrf": {"positive_pass":"4/8","control_pass":"4/4","positive_pass_ids":["M8-AV6-01","M8-AV6-03","M8-AV6-05","M8-AV6-07"],"positive_fail_ids":["M8-AV6-02","M8-AV6-04","M8-AV6-06","M8-AV6-08"]},
+      "idf_weighted_rrf_validated_paired": {"positive_pass":"4/8","control_pass":"4/4","positive_pass_ids":["M8-AV6-01","M8-AV6-03","M8-AV6-05","M8-AV6-07"],"positive_fail_ids":["M8-AV6-02","M8-AV6-04","M8-AV6-06","M8-AV6-08"]},
+      "unpaired_extra_generation_diagnostic": {"positive_pass":"3/8","excluded_from_paired_comparison":true}
+    },
+    {
+      "repeat": 2,
+      "strict_fts": {"positive_pass":"6/8","control_pass":"4/4","positive_pass_ids":["M8-AV6-01","M8-AV6-02","M8-AV6-04","M8-AV6-05","M8-AV6-06","M8-AV6-08"],"positive_fail_ids":["M8-AV6-03","M8-AV6-07"]},
+      "idf_weighted_rrf": {"positive_pass":"3/8","control_pass":"4/4","positive_pass_ids":["M8-AV6-03","M8-AV6-04","M8-AV6-05"],"positive_fail_ids":["M8-AV6-01","M8-AV6-02","M8-AV6-06","M8-AV6-07","M8-AV6-08"]},
+      "idf_weighted_rrf_validated_paired": {"positive_pass":"3/8","control_pass":"4/4","positive_pass_ids":["M8-AV6-03","M8-AV6-04","M8-AV6-05"],"positive_fail_ids":["M8-AV6-01","M8-AV6-02","M8-AV6-06","M8-AV6-07","M8-AV6-08"]},
+      "unpaired_extra_generation_diagnostic": {"positive_pass":"3/8","excluded_from_paired_comparison":true}
+    }
+  ],
+  "validator_observations": {
+    "rejections_in_recorded_validated_generations": 0,
+    "unsupported_numeric_claims_observed": 0,
+    "source_wrapper_leaks_observed": 0,
+    "paired_postprocessing_of_weighted_baseline_outputs": "Applying the deterministic validator to the same saved weighted-RRF answers produced zero rejections; paired scores therefore equal the unvalidated weighted-RRF scores.",
+    "extra_validated_generation_lane": "The initial harness made a separate model generation for the validated lane. Those stochastic outputs are retained as diagnostics but excluded from the causal comparison.",
+    "markdown_anchor_note": "Automated exact-substring support marked M8-AV6-02 false because the source wraps READY in Markdown backticks. The selected evidence includes the complete READY sentence; manual review counts it as relevant evidence."
+  },
+  "material_failures": [
+    "Weighted RRF sometimes confused the meaning of READY or added unrelated setup-online tools.",
+    "Weighted RRF sometimes answered a make-prompt question with an unrelated Bash command.",
+    "Weighted RRF answered the installer-verification limitation with unrelated installer version and image details.",
+    "Weighted RRF returned only an installer filename when asked which older image must not be used."
+  ],
+  "decision": "Answer-quality gate failed. The paired candidate scored 4/8 then 3/8 positives, below 7/8, while declining all four controls. The validator had no effect because no weighted answer contained an unsupported number or source wrapper. Weighted RRF regressed on positives strict FTS answered. One question was revised after the evaluator prototype was implemented but before any retrieval or model probe; treat this run as diagnostic, not a promotion-quality holdout."
+}

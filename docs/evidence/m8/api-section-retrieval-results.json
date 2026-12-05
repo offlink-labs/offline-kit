@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "experiment": "generic exact indexed API-heading retrieval with unchanged three-way RRF fallback",
+  "decision": "rejected_below_exact_anchor_gate",
+  "baseline_commit": "234bc44537f8d0fa8bf279db4874732d509c724e",
+  "candidate": {
+    "path": "/private/tmp/m8_api_section_fusion_eval.py",
+    "sha256": "55936ef201bd0493ea353d6a488a8d32227a9f84a6437ccc8bc43a113729bfc4",
+    "method": "exact indexed API-heading lookup for one explicit API symbol; otherwise the unchanged source-first three-way RRF candidate",
+    "synthetic_exact_symbol_check": "passed before holdout scoring",
+    "holdout_scored_once": true
+  },
+  "references": {
+    "holdout": "api-section-retrieval-holdout.json",
+    "holdout_sha256": "c4a7f6cb7225ce661cfed4846a392496f2ba89a200f1046c502b409f151002b2",
+    "review": "api-section-retrieval-holdout-review.json",
+    "review_sha256": "73593a48954ff45a599fb61b15193a54f9da13a7c4d5117264b618d73efd8c82",
+    "user_review": "accept_all_12 before scoring"
+  },
+  "environment": {
+    "host": "development M5; not M1 evidence",
+    "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "catalog_passages": 2150,
+    "embedding_model": "all-minilm:l6-v2",
+    "ollama": "0.40.15; staged model; network disabled",
+    "listener": "127.0.0.1:11435; confirmed stopped after run",
+    "embedding_seconds_m5": 11.025,
+    "context": {
+      "method": "exact API heading, else RRF",
+      "k": 60,
+      "candidate_limit_each": 50,
+      "rankings": [
+        "exact indexed API section when one explicit symbol resolves uniquely per source",
+        "shortlist-scoped OR-FTS",
+        "semantic passages",
+        "strict production-FTS context passages"
+      ],
+      "api_heading_routes": 2,
+      "source_shortlist": 8,
+      "selected_passages": 4,
+      "max_context_chars": 6000
+    }
+  },
+  "production_baseline": {
+    "commit": "234bc44537f8d0fa8bf279db4874732d509c724e",
+    "scripts_ai_py_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+    "config_ai_json_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4"
+  },
+  "aggregate": {
+    "answerable": 8,
+    "target_source_in_top4": 7,
+    "exact_anchor_in_top4": 4,
+    "production_fts_exact_anchor": 2,
+    "unsupported_controls": 4,
+    "related_source_in_top4_controls": 4,
+    "production_fts_related_source_controls": 0,
+    "answers_generated": 0
+  },
+  "case_results": [
+    {
+      "id": "M8-API01",
+      "route": "three_way_rrf",
+      "exact_anchor_in_top4": false,
+      "target_source_in_top4": true
+    },
+    {
+      "id": "M8-API02",
+      "route": "three_way_rrf",
+      "exact_anchor_in_top4": false,
+      "target_source_in_top4": true
+    },
+    {
+      "id": "M8-API03",
+      "route": "exact_api_heading",
+      "exact_anchor_in_top4": true,
+      "target_source_in_top4": true
+    },
+    {
+      "id": "M8-API04",
+      "route": "exact_api_heading",
+      "exact_anchor_in_top4": true,
+      "target_source_in_top4": true
+    },
+    {
+      "id": "M8-API05",
+      "route": "three_way_rrf",
+      "exact_anchor_in_top4": true,
+      "target_source_in_top4": true
+    },
+    {
+      "id": "M8-API06",
+      "route": "three_way_rrf",
+      "exact_anchor_in_top4": false,
+      "target_source_in_top4": false
+    },
+    {
+      "id": "M8-API07",
+      "route": "three_way_rrf",
+      "exact_anchor_in_top4": false,
+      "target_source_in_top4": true
+    },
+    {
+      "id": "M8-API08",
+      "route": "three_way_rrf",
+      "exact_anchor_in_top4": true,
+      "target_source_in_top4": true
+    },
+    {
+      "id": "M8-API09",
+      "route": "three_way_rrf",
+      "exact_anchor_in_top4": false,
+      "target_source_in_top4": true
+    },
+    {
+      "id": "M8-API10",
+      "route": "three_way_rrf",
+      "exact_anchor_in_top4": false,
+      "target_source_in_top4": true
+    },
+    {
+      "id": "M8-API11",
+      "route": "three_way_rrf",
+      "exact_anchor_in_top4": false,
+      "target_source_in_top4": true
+    },
+    {
+      "id": "M8-API12",
+      "route": "three_way_rrf",
+      "exact_anchor_in_top4": false,
+      "target_source_in_top4": true
+    }
+  ],
+  "scope_and_side_effects": {
+    "answers_generated": false,
+    "refusal_path_exercised": false,
+    "production_code_changed": false,
+    "runtime_settings_changed": false,
+    "default_model_changed": false,
+    "refusal_path_changed": false,
+    "downloads": false,
+    "production_integration": false
+  },
+  "interpretation": "4/8 exact anchors fails the required 8/8 retrieval gate. 7/8 target-source recall and 4/4 related-source retrieval on unsupported controls do not qualify the bounded context. Do not tune against this exposed holdout; any new candidate needs a new user-reviewed holdout."
+}

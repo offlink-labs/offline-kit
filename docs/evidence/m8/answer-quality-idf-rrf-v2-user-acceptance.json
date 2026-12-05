@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "approval_date_local": "2026-11-15",
+  "holdout": "answer-quality-idf-rrf-v2-holdout.json",
+  "holdout_sha256": "3918cad162a077cd8e6b3738d84fbc2682a9986e880977ae04f64e9cd01d9cc6",
+  "user_acceptance": {
+    "decision": "accept_all_12_targets",
+    "accepted_by_user": true,
+    "accepted_before_recorded_repeats": true,
+    "recorded_reply": "Accept all 12"
+  },
+  "scope": "Authorize two strict-FTS vs IDF-RRF answer-comparison repeats on the frozen synthetic holdout using local gemma3:1b. Source excerpts remain on this computer and are sent only to the cloud-disabled localhost service."
+}

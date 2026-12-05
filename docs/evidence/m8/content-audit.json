@@ -1,0 +1,322 @@
+{
+  "date": "2026-11-14T20:10:28.355402+00:00",
+  "sources": [
+    {
+      "id": "python-docs-html",
+      "pack": "programming",
+      "format": "zip",
+      "present": false,
+      "bytes": 0,
+      "sha256": null,
+      "matches_download_hash": null,
+      "publisher_hash_verified": false,
+      "license": "Python Software Foundation License",
+      "source_url": "https://docs.python.org/3.12/archives/python-3.12-docs-html.zip",
+      "source_version": null,
+      "published_at": null,
+      "verified_at": null,
+      "catalog": []
+    },
+    {
+      "id": "who-basic-emergency-care",
+      "pack": "medical",
+      "format": "pdf",
+      "present": true,
+      "bytes": 4257550,
+      "sha256": "3936675af1181fc588cc40dc2667cd5f07ff3da87305d1536f0f667879513ca7",
+      "matches_download_hash": true,
+      "publisher_hash_verified": false,
+      "license": "CC BY-NC-SA 3.0 IGO; noncommercial use",
+      "source_url": "https://hlh.who.int/docs/librariesprovider4/clinical-care/who-icrc-basic-emergency-care.pdf",
+      "source_version": "2018",
+      "published_at": null,
+      "verified_at": null,
+      "catalog": [
+        {
+          "content_id": "who-basic-emergency-care",
+          "size": 4257550,
+          "parse_status": "size_skipped",
+          "extract_adapter": null,
+          "body_chars": 0,
+          "sha256": "3936675af1181fc588cc40dc2667cd5f07ff3da87305d1536f0f667879513ca7",
+          "source_version": "2018",
+          "source_verified_at": null,
+          "source_published_at": null
+        }
+      ]
+    },
+    {
+      "id": "fema-emergency-supply-list",
+      "pack": "survival",
+      "format": "pdf",
+      "present": true,
+      "bytes": 152185,
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+      "matches_download_hash": true,
+      "publisher_hash_verified": false,
+      "license": "U.S. federal government publication; verify reuse terms",
+      "source_url": "https://www.ready.gov/sites/default/files/2021-02/ready_checklist.pdf",
+      "source_version": null,
+      "published_at": null,
+      "verified_at": null,
+      "catalog": [
+        {
+          "content_id": "fema-emergency-supply-list",
+          "size": 152185,
+          "parse_status": "indexed",
+          "extract_adapter": "pypdf-v1",
+          "body_chars": 2680,
+          "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+          "source_version": null,
+          "source_verified_at": null,
+          "source_published_at": null
+        }
+      ]
+    },
+    {
+      "id": "gutenberg-pride-and-prejudice",
+      "pack": "books-classics",
+      "format": "txt",
+      "present": true,
+      "bytes": 772386,
+      "sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+      "matches_download_hash": true,
+      "publisher_hash_verified": false,
+      "license": "Public domain in the USA; Project Gutenberg license/mark applies",
+      "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+      "source_version": null,
+      "published_at": null,
+      "verified_at": null,
+      "catalog": [
+        {
+          "content_id": "gutenberg-pride-and-prejudice",
+          "size": 772386,
+          "parse_status": "indexed",
+          "extract_adapter": "plaintext-v1",
+          "body_chars": 763082,
+          "sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+          "source_version": null,
+          "source_verified_at": null,
+          "source_published_at": null
+        }
+      ]
+    },
+    {
+      "id": "geofabrik-us-georgia",
+      "pack": "maps-us-georgia",
+      "format": "osm.pbf",
+      "present": true,
+      "bytes": 358554307,
+      "sha256": "2a7ef1d1c38044023b611cfb5301f97739cd531e0c4ed87897b8f9aa1c2b7f39",
+      "matches_download_hash": null,
+      "publisher_hash_verified": false,
+      "license": "ODbL; attribute OpenStreetMap contributors",
+      "source_url": "https://download.geofabrik.de/north-america/us/georgia-latest.osm.pbf",
+      "source_version": null,
+      "published_at": null,
+      "verified_at": null,
+      "catalog": [
+        {
+          "content_id": "geofabrik-us-georgia",
+          "size": 358554307,
+          "parse_status": "size_skipped",
+          "extract_adapter": null,
+          "body_chars": 0,
+          "sha256": "2a7ef1d1c38044023b611cfb5301f97739cd531e0c4ed87897b8f9aa1c2b7f39",
+          "source_version": null,
+          "source_verified_at": null,
+          "source_published_at": null
+        }
+      ]
+    },
+    {
+      "id": "bbbike-us-new-york-city",
+      "pack": "maps-us-new-york-city",
+      "format": "osm.pbf",
+      "present": true,
+      "bytes": 153495229,
+      "sha256": "3f986f2784978ed0b385c87e79a1a87ab02b151a3c31cc062707b971b51cef53",
+      "matches_download_hash": null,
+      "publisher_hash_verified": false,
+      "license": "ODbL; attribute OpenStreetMap contributors",
+      "source_url": "https://download3.bbbike.org/osm/bbbike/NewYork/NewYork.osm.pbf",
+      "source_version": null,
+      "published_at": null,
+      "verified_at": null,
+      "catalog": [
+        {
+          "content_id": "bbbike-us-new-york-city",
+          "size": 153495229,
+          "parse_status": "size_skipped",
+          "extract_adapter": null,
+          "body_chars": 0,
+          "sha256": "3f986f2784978ed0b385c87e79a1a87ab02b151a3c31cc062707b971b51cef53",
+          "source_version": null,
+          "source_verified_at": null,
+          "source_published_at": null
+        }
+      ]
+    },
+    {
+      "id": "bbbike-uk-london",
+      "pack": "maps-uk-london",
+      "format": "osm.pbf",
+      "present": true,
+      "bytes": 201023500,
+      "sha256": "4aae900e15c8c8326fa0be1452e41a0f19d566289828f16915990967a3e7ae7a",
+      "matches_download_hash": null,
+      "publisher_hash_verified": false,
+      "license": "ODbL; attribute OpenStreetMap contributors",
+      "source_url": "https://download3.bbbike.org/osm/bbbike/London/London.osm.pbf",
+      "source_version": null,
+      "published_at": null,
+      "verified_at": null,
+      "catalog": [
+        {
+          "content_id": "bbbike-uk-london",
+          "size": 201023500,
+          "parse_status": "size_skipped",
+          "extract_adapter": null,
+          "body_chars": 0,
+          "sha256": "4aae900e15c8c8326fa0be1452e41a0f19d566289828f16915990967a3e7ae7a",
+          "source_version": null,
+          "source_verified_at": null,
+          "source_published_at": null
+        }
+      ]
+    },
+    {
+      "id": "geofabrik-es-valencia",
+      "pack": "maps-es-valencia",
+      "format": "osm.pbf",
+      "present": true,
+      "bytes": 141351529,
+      "sha256": "7ed8568a478c6496dbb29436702acb4db890185e4ade0b1df6e9d8487e9cf80a",
+      "matches_download_hash": null,
+      "publisher_hash_verified": false,
+      "license": "ODbL; attribute OpenStreetMap contributors",
+      "source_url": "https://download.geofabrik.de/europe/spain/valencia-latest.osm.pbf",
+      "source_version": null,
+      "published_at": null,
+      "verified_at": null,
+      "catalog": [
+        {
+          "content_id": "geofabrik-es-valencia",
+          "size": 141351529,
+          "parse_status": "size_skipped",
+          "extract_adapter": null,
+          "body_chars": 0,
+          "sha256": "7ed8568a478c6496dbb29436702acb4db890185e4ade0b1df6e9d8487e9cf80a",
+          "source_version": null,
+          "source_verified_at": null,
+          "source_published_at": null
+        }
+      ]
+    },
+    {
+      "id": "bbbike-pt-lisbon",
+      "pack": "maps-pt-lisbon",
+      "format": "osm.pbf",
+      "present": true,
+      "bytes": 70563745,
+      "sha256": "f0c9d54a7c0b190e32a5658c86209a2d423e0bd0c58f3726b2564ff063f064e5",
+      "matches_download_hash": null,
+      "publisher_hash_verified": false,
+      "license": "ODbL; attribute OpenStreetMap contributors",
+      "source_url": "https://download3.bbbike.org/osm/bbbike/Lisbon/Lisbon.osm.pbf",
+      "source_version": null,
+      "published_at": null,
+      "verified_at": null,
+      "catalog": [
+        {
+          "content_id": "bbbike-pt-lisbon",
+          "size": 70563745,
+          "parse_status": "size_skipped",
+          "extract_adapter": null,
+          "body_chars": 0,
+          "sha256": "f0c9d54a7c0b190e32a5658c86209a2d423e0bd0c58f3726b2564ff063f064e5",
+          "source_version": null,
+          "source_verified_at": null,
+          "source_published_at": null
+        }
+      ]
+    },
+    {
+      "id": "geofabrik-portugal",
+      "pack": "maps-portugal",
+      "format": "osm.pbf",
+      "present": false,
+      "bytes": 0,
+      "sha256": null,
+      "matches_download_hash": null,
+      "publisher_hash_verified": false,
+      "license": "ODbL; attribute OpenStreetMap contributors",
+      "source_url": "https://download.geofabrik.de/europe/portugal-latest.osm.pbf",
+      "source_version": null,
+      "published_at": null,
+      "verified_at": null,
+      "catalog": []
+    },
+    {
+      "id": "wiktionary-en-simple-nopic-2026-10",
+      "pack": "wikipedia",
+      "format": "zim",
+      "present": true,
+      "bytes": 31380738,
+      "sha256": "9500466aa6539db45858525694aa48f52a19f2aa02169786b07d76a95f7b1bc6",
+      "matches_download_hash": true,
+      "publisher_hash_verified": false,
+      "license": "CC BY-SA; Simple English Wiktionary attribution required",
+      "source_url": "https://lb.download.kiwix.org/zim/wiktionary/wiktionary_en-simple_all_nopic_2026-10.zim",
+      "source_version": "2026-10",
+      "published_at": null,
+      "verified_at": null,
+      "catalog": [
+        {
+          "content_id": "wiktionary-en-simple-nopic-2026-10",
+          "size": 31380738,
+          "parse_status": "size_skipped",
+          "extract_adapter": null,
+          "body_chars": 0,
+          "sha256": "9500466aa6539db45858525694aa48f52a19f2aa02169786b07d76a95f7b1bc6",
+          "source_version": "2026-10",
+          "source_verified_at": null,
+          "source_published_at": null
+        }
+      ]
+    }
+  ],
+  "catalog_groups": [
+    {
+      "kind": "knowledge",
+      "parse_status": "indexed",
+      "count": 2,
+      "bytes": 924571
+    },
+    {
+      "kind": "knowledge",
+      "parse_status": "size_skipped",
+      "count": 2,
+      "bytes": 35638288
+    },
+    {
+      "kind": "maps",
+      "parse_status": "size_skipped",
+      "count": 11,
+      "bytes": 7700098649
+    },
+    {
+      "kind": "projects",
+      "parse_status": "indexed",
+      "count": 2,
+      "bytes": 377
+    },
+    {
+      "kind": "projects",
+      "parse_status": "unsupported",
+      "count": 1,
+      "bytes": 19682
+    }
+  ],
+  "no_upstream_reverification": true
+}

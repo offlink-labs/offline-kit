@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "approval_date_local": "2026-11-18",
+  "holdout": "answer-quality-v11-holdout.json",
+  "accepted_holdout_sha256": "6893bfb57767d813d3b75968ab120f678a04fbf0f3ef531c253d0e49cc01103c",
+  "user_acceptance": {
+    "decision": "accept_all_12_targets_and_authorize_two_local_evaluation_repeats",
+    "accepted_by_user": true,
+    "recorded_reply": "Accept all 12 and authorize two repeats",
+    "case_ids": [
+      "M8-AQ11-01",
+      "M8-AQ11-02",
+      "M8-AQ11-03",
+      "M8-AQ11-04",
+      "M8-AQ11-05",
+      "M8-AQ11-06",
+      "M8-AQ11-07",
+      "M8-AQ11-08",
+      "M8-AQ11-09",
+      "M8-AQ11-10",
+      "M8-AQ11-11",
+      "M8-AQ11-12"
+    ]
+  },
+  "evaluation_file_sha256": "6893bfb57767d813d3b75968ab120f678a04fbf0f3ef531c253d0e49cc01103c",
+  "scope_note": "This approval authorizes creation of the isolated v11 catalog from the NIST PDF extracted-text derivative and exactly two local strict-FTS versus IDF-weighted RRF repeats, with paired output validation applied to the same weighted-RRF generations without additional model calls. It does not authorize production integration or claim target-M1 acceptance. The source PDF exceeds the product indexer limit; this evaluation does not validate PDF ingestion."
+}

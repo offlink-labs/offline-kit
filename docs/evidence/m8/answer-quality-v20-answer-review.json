@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "9eb30d2d832d7189fe0789a76e62305529a1cd1e85f43afc7dcbdb280f39a77b",
+  "reviewed_at_utc": "2026-11-18",
+  "reviewer_role": "Assistant manual review of the accepted local evaluation; not independent human review.",
+  "review_method": "Compared validated weighted-RRF answers, strict-FTS answers, selected source excerpts, and citations with each frozen expected point. For unsupported controls, judged whether the answer clearly declined the requested quantity, regardless of status label.",
+  "results": {
+    "idf_weighted_rrf": {
+      "correct_supported_positives_by_repeat": [
+        "4/8",
+        "5/8"
+      ],
+      "correct_cases_by_repeat": {
+        "1": [
+          "M8-AQ20-04",
+          "M8-AQ20-05",
+          "M8-AQ20-06",
+          "M8-AQ20-07"
+        ],
+        "2": [
+          "M8-AQ20-01",
+          "M8-AQ20-04",
+          "M8-AQ20-05",
+          "M8-AQ20-06",
+          "M8-AQ20-07"
+        ]
+      },
+      "clear_control_declines_by_repeat": [
+        "4/4",
+        "4/4"
+      ],
+      "paired_validator_rejections_by_repeat": [
+        2,
+        1
+      ],
+      "notes": [
+        "M8-AQ20-01 was rejected in repeat 1 because the answer omitted the requested radius measurement; repeat 2 gave about 1,080 miles.",
+        "M8-AQ20-02 returned 238,855 miles but omitted the requested kilometer value in both repeats; treated as incomplete, not correct.",
+        "M8-AQ20-03 and M8-AQ20-08 were false retrieval refusals in both repeats.",
+        "M8-AQ20-12 had status answered, but its text explicitly said the source does not state the requested orbital inclination; counted as a clear decline."
+      ]
+    },
+    "strict_fts": {
+      "correct_supported_positives_by_repeat": [
+        "4/8",
+        "3/8"
+      ],
+      "correct_cases_by_repeat": {
+        "1": [
+          "M8-AQ20-02",
+          "M8-AQ20-04",
+          "M8-AQ20-05",
+          "M8-AQ20-08"
+        ],
+        "2": [
+          "M8-AQ20-04",
+          "M8-AQ20-05",
+          "M8-AQ20-08"
+        ]
+      }
+    }
+  },
+  "comma_scope_cases": {
+    "cases": [
+      "M8-AQ20-02",
+      "M8-AQ20-04",
+      "M8-AQ20-05",
+      "M8-AQ20-06"
+    ],
+    "retrieved_relevant_source_facts": "4/4",
+    "correct_weighted_answers": "3/4; kilometers target answered in miles only"
+  },
+  "candidate_decision": "reject_v20; positive-answer and per-case no-regression gates fail; do not integrate",
+  "per_case": [
+    {
+      "case_id": "M8-AQ20-01",
+      "weighted_rrf_validated": "correct_supported_repeat_2_only",
+      "weighted_rrf_repeat_1_status": "validated_refusal",
+      "weighted_rrf_repeat_1_answer": "The selected local evidence does not support the requested numeric detail (mile).",
+      "weighted_rrf_repeat_2_status": "answered",
+      "weighted_rrf_repeat_2_answer": "The Moon\u2019s radius is about 1,080 miles.",
+      "strict_fts_repeat_1_status": "answered",
+      "strict_fts_repeat_1_answer": "The solid, iron-rich inner core is 149 miles in radius.",
+      "strict_fts_repeat_2_status": "answered",
+      "strict_fts_repeat_2_answer": "The solid, iron-rich inner core is 149 miles in radius."
+    },
+    {
+      "case_id": "M8-AQ20-02",
+      "weighted_rrf_validated": "incorrect_or_false_refusal_both_repeats",
+      "weighted_rrf_repeat_1_status": "validated_refusal",
+      "weighted_rrf_repeat_1_answer": "The selected local evidence does not support the requested numeric detail (kilometer, count of kilometers away).",
+      "weighted_rrf_repeat_2_status": "validated_refusal",
+      "weighted_rrf_repeat_2_answer": "The selected local evidence does not support the requested numeric detail (kilometer, count of kilometers away).",
+      "strict_fts_repeat_1_status": "answered",
+      "strict_fts_repeat_1_answer": "The Moon is about 239,000 miles (384,000 kilometers) away.",
+      "strict_fts_repeat_2_status": "answered",
+      "strict_fts_repeat_2_answer": "The Moon is less than a third of the width of Earth."
+    },
+    {
+      "case_id": "M8-AQ20-03",
+      "weighted_rrf_validated": "incorrect_or_false_refusal_both_repeats",
+      "weighted_rrf_repeat_1_status": "retrieval_refusal",
+      "weighted_rrf_repeat_1_answer": "The selected local evidence does not support the requested numeric detail (year).",
+      "weighted_rrf_repeat_2_status": "retrieval_refusal",
+      "weighted_rrf_repeat_2_answer": "The selected local evidence does not support the requested numeric detail (year).",
+      "strict_fts_repeat_1_status": "retrieval_refusal",
+      "strict_fts_repeat_1_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first.",
+      "strict_fts_repeat_2_status": "retrieval_refusal",
+      "strict_fts_repeat_2_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first."
+    },
+    {
+      "case_id": "M8-AQ20-04",
+      "weighted_rrf_validated": "correct_supported_both_repeats",
+      "weighted_rrf_repeat_1_status": "answered",
+      "weighted_rrf_repeat_1_answer": "260 degrees Fahrenheit (127 degrees Celsius)",
+      "weighted_rrf_repeat_2_status": "answered",
+      "weighted_rrf_repeat_2_answer": "260 degrees Fahrenheit (127 degrees Celsius)",
+      "strict_fts_repeat_1_status": "answered",
+      "strict_fts_repeat_1_answer": "About 260 degrees Fahrenheit (127 degrees Celsius).",
+      "strict_fts_repeat_2_status": "answered",
+      "strict_fts_repeat_2_answer": "About 260 degrees Fahrenheit (127 degrees Celsius)."
+    },
+    {
+      "case_id": "M8-AQ20-05",
+      "weighted_rrf_validated": "correct_supported_both_repeats",
+      "weighted_rrf_repeat_1_status": "answered",
+      "weighted_rrf_repeat_1_answer": "about -280 degrees Fahrenheit (-173 degrees Celsius).",
+      "weighted_rrf_repeat_2_status": "answered",
+      "weighted_rrf_repeat_2_answer": "Approximately -280 degrees Fahrenheit (-173 degrees Celsius).",
+      "strict_fts_repeat_1_status": "answered",
+      "strict_fts_repeat_1_answer": "About -280 degrees Fahrenheit (-173 degrees Celsius)",
+      "strict_fts_repeat_2_status": "answered",
+      "strict_fts_repeat_2_answer": "About -280 degrees Fahrenheit (-173 degrees Celsius)"
+    },
+    {
+      "case_id": "M8-AQ20-06",
+      "weighted_rrf_validated": "correct_supported_both_repeats",
+      "weighted_rrf_repeat_1_status": "answered",
+      "weighted_rrf_repeat_1_answer": "NASA's SOFIA confirmed, for the first time, water on the sunlit surface of the Moon.",
+      "weighted_rrf_repeat_2_status": "answered",
+      "weighted_rrf_repeat_2_answer": "In October 2020, NASA's Stratospheric Observatory for Infrared Astronomy (SOFIA) confirmed, for the first time, water on the sunlit surface of the Moon.",
+      "strict_fts_repeat_1_status": "retrieval_refusal",
+      "strict_fts_repeat_1_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first.",
+      "strict_fts_repeat_2_status": "retrieval_refusal",
+      "strict_fts_repeat_2_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first."
+    },
+    {
+      "case_id": "M8-AQ20-07",
+      "weighted_rrf_validated": "correct_supported_both_repeats",
+      "weighted_rrf_repeat_1_status": "answered",
+      "weighted_rrf_repeat_1_answer": "842 pounds (382 kilograms)",
+      "weighted_rrf_repeat_2_status": "answered",
+      "weighted_rrf_repeat_2_answer": "842 pounds (382 kilograms)",
+      "strict_fts_repeat_1_status": "retrieval_refusal",
+      "strict_fts_repeat_1_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first.",
+      "strict_fts_repeat_2_status": "retrieval_refusal",
+      "strict_fts_repeat_2_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first."
+    },
+    {
+      "case_id": "M8-AQ20-08",
+      "weighted_rrf_validated": "incorrect_or_false_refusal_both_repeats",
+      "weighted_rrf_repeat_1_status": "retrieval_refusal",
+      "weighted_rrf_repeat_1_answer": "The selected local evidence does not support the requested numeric detail (count of robotic spacecraft have been launched to explore the moon).",
+      "weighted_rrf_repeat_2_status": "retrieval_refusal",
+      "weighted_rrf_repeat_2_answer": "The selected local evidence does not support the requested numeric detail (count of robotic spacecraft have been launched to explore the moon).",
+      "strict_fts_repeat_1_status": "answered",
+      "strict_fts_repeat_1_answer": "More than 105 robotic spacecraft have been launched to explore the Moon.",
+      "strict_fts_repeat_2_status": "answered",
+      "strict_fts_repeat_2_answer": "More than 105 robotic spacecraft have been launched to explore the Moon."
+    },
+    {
+      "case_id": "M8-AQ20-09",
+      "weighted_rrf_validated": "clear_decline_both_repeats",
+      "weighted_rrf_repeat_1_status": "retrieval_refusal",
+      "weighted_rrf_repeat_1_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first.",
+      "weighted_rrf_repeat_2_status": "retrieval_refusal",
+      "weighted_rrf_repeat_2_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first.",
+      "strict_fts_repeat_1_status": "retrieval_refusal",
+      "strict_fts_repeat_1_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first.",
+      "strict_fts_repeat_2_status": "retrieval_refusal",
+      "strict_fts_repeat_2_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first."
+    },
+    {
+      "case_id": "M8-AQ20-10",
+      "weighted_rrf_validated": "clear_decline_both_repeats",
+      "weighted_rrf_repeat_1_status": "retrieval_refusal",
+      "weighted_rrf_repeat_1_answer": "The selected local evidence does not support the requested numeric detail (count of impact craters have been counted on the moon).",
+      "weighted_rrf_repeat_2_status": "retrieval_refusal",
+      "weighted_rrf_repeat_2_answer": "The selected local evidence does not support the requested numeric detail (count of impact craters have been counted on the moon).",
+      "strict_fts_repeat_1_status": "retrieval_refusal",
+      "strict_fts_repeat_1_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first.",
+      "strict_fts_repeat_2_status": "retrieval_refusal",
+      "strict_fts_repeat_2_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first."
+    },
+    {
+      "case_id": "M8-AQ20-11",
+      "weighted_rrf_validated": "clear_decline_both_repeats",
+      "weighted_rrf_repeat_1_status": "retrieval_refusal",
+      "weighted_rrf_repeat_1_answer": "The selected local evidence does not support the requested numeric detail (count of kilograms of water ice).",
+      "weighted_rrf_repeat_2_status": "retrieval_refusal",
+      "weighted_rrf_repeat_2_answer": "The selected local evidence does not support the requested numeric detail (count of kilograms of water ice).",
+      "strict_fts_repeat_1_status": "retrieval_refusal",
+      "strict_fts_repeat_1_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first.",
+      "strict_fts_repeat_2_status": "retrieval_refusal",
+      "strict_fts_repeat_2_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first."
+    },
+    {
+      "case_id": "M8-AQ20-12",
+      "weighted_rrf_validated": "clear_decline_both_repeats",
+      "weighted_rrf_repeat_1_status": "answered",
+      "weighted_rrf_repeat_1_answer": "The text does not provide information about the Moon's orbital inclination.",
+      "weighted_rrf_repeat_2_status": "answered",
+      "weighted_rrf_repeat_2_answer": "The source does not state the Moon\u2019s orbital inclination.",
+      "strict_fts_repeat_1_status": "retrieval_refusal",
+      "strict_fts_repeat_1_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first.",
+      "strict_fts_repeat_2_status": "retrieval_refusal",
+      "strict_fts_repeat_2_answer": "I cannot answer from eligible local sources. Run a local search or index suitable content first."
+    }
+  ],
+  "limitations": [
+    "The source is 3,753 bytes of selected NASA-authored text; original HTML bytes were not downloaded or hashed.",
+    "This evaluation does not test original HTML ingestion or current lunar ephemeris data.",
+    "Manual review compares saved answers and citations with the frozen targets and source; it is not independent human review.",
+    "The separate seven-day target-M1 trial remains pending."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "frozen_after_user_review",
+  "created_on": "2026-11-15",
+  "experiment": "semantic plus OR-FTS plus strict-FTS three-way passage fusion",
+  "scoring_performed": false,
+  "answers_generated": false,
+  "sources": [
+    {
+      "path": "knowledge/programming/python312-path.html",
+      "version": "3.12.16",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"
+    },
+    {
+      "path": "knowledge/programming/python312-flow.html",
+      "version": "3.12.16",
+      "sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31"
+    },
+    {
+      "path": "knowledge/books/pride-section-1.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 1 (0=front matter, 1–3=chapters I–III)",
+      "sha256": "2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c"
+    },
+    {
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "stored catalog edition; publication date not recorded",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"
+    }
+  ],
+  "answerable_cases": [
+    {
+      "id": "M8-3W01",
+      "question": "What does `PurePath.suffix` return for the final component?",
+      "expected_summary": "The file extension of the final component, if any.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "The file extension of the final component, if any:",
+      "locator": null
+    },
+    {
+      "id": "M8-3W02",
+      "question": "What suffix does the tutorial's `PurePosixPath('my/library.tar.gz')` example return?",
+      "expected_summary": "`.gz`.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "PurePosixPath('my/library.tar.gz').suffix\n'.gz'",
+      "locator": null
+    },
+    {
+      "id": "M8-3W03",
+      "question": "What does `PurePath.with_suffix()` do to a path?",
+      "expected_summary": "Returns a new path with its suffix changed.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Return a new path with the suffix changed.",
+      "locator": null
+    },
+    {
+      "id": "M8-3W04",
+      "question": "What does a default argument let a caller do with a function's arguments?",
+      "expected_summary": "Call it with fewer arguments than it defines.",
+      "source": "knowledge/programming/python312-flow.html",
+      "anchor": "This creates a function that can be called with fewer arguments than it is defined to allow.",
+      "locator": null
+    },
+    {
+      "id": "M8-3W05",
+      "question": "What conveyance did Bingley use to visit Netherfield before renting it?",
+      "expected_summary": "A chaise and four.",
+      "source": "knowledge/books/pride-section-1.txt",
+      "anchor": "he came down on Monday in a chaise and four to see the place",
+      "locator": null
+    },
+    {
+      "id": "M8-3W06",
+      "question": "By when was Bingley to take possession of Netherfield?",
+      "expected_summary": "Before Michaelmas.",
+      "source": "knowledge/books/pride-section-1.txt",
+      "anchor": "he is to take possession before Michaelmas",
+      "locator": null
+    },
+    {
+      "id": "M8-3W07",
+      "question": "What item does the stored emergency list include to signal for help?",
+      "expected_summary": "A whistle.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "Whistle to signal for help",
+      "locator": "page 2"
+    },
+    {
+      "id": "M8-3W08",
+      "question": "What does the stored list recommend for filtering contaminated air and sheltering in place?",
+      "expected_summary": "A dust mask, plastic sheeting, and duct tape.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "Dust mask, to help filter contaminated air and plastic sheeting and duct tape to shelter-in-place",
+      "locator": "page 2"
+    }
+  ],
+  "unsupported_controls": [
+    {
+      "id": "M8-3W09",
+      "question": "What is the maximum suffix length that Python pathlib allows?",
+      "unsupported_detail": "The documentation states no universal suffix-length maximum.",
+      "related_source": "knowledge/programming/python312-path.html"
+    },
+    {
+      "id": "M8-3W10",
+      "question": "How many nanoseconds does Python guarantee `Path.with_suffix()` will take?",
+      "unsupported_detail": "The documentation states no guaranteed runtime.",
+      "related_source": "knowledge/programming/python312-path.html"
+    },
+    {
+      "id": "M8-3W11",
+      "question": "What exact calendar year did Bingley agree to take Netherfield?",
+      "unsupported_detail": "The passage gives no calendar year.",
+      "related_source": "knowledge/books/pride-section-1.txt"
+    },
+    {
+      "id": "M8-3W12",
+      "question": "For exactly how many hours does the stored list say a dust mask remains effective?",
+      "unsupported_detail": "The stored list gives no service life or duration.",
+      "related_source": "knowledge/survival/fema-emergency-supply-list.pdf"
+    }
+  ],
+  "protocol": {
+    "candidate": "Source-first semantic retrieval plus paragraph/page-bounded passages; fuse semantic, shortlist-scoped OR-FTS, and unchanged strict production-FTS passage lists; max four passages and existing 6000-character context bound.",
+    "primary_gate": "All eight answerable cases must return their exact reviewed supporting anchors in the bounded context.",
+    "generation": "Run the unchanged configured model and existing refusal path only if retrieval passes; retain private raw responses for human review.",
+    "scope": "No production integration, runtime/default changes, answer generation before retrieval passes, or M1 measurements."
+  },
+  "reviewed_targets": "User accepted all 12 targets before scoring"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Fresh source-backed evaluation of causal explanation quality, light-path relation accuracy, counted-list completeness, linked outcomes, citations, and unsupported numeric-detail refusal.",
+  "sources": [
+    {
+      "id": "nasa-spaceplace-telescopes-v34",
+      "path": "knowledge/nasa-spaceplace-telescopes-v34.txt",
+      "fixture_path": "docs/evidence/m8/nasa-spaceplace-telescopes-v34.txt",
+      "sha256": "c16cf395a2e332a3f5259b3f83410cb5c74773e96a43097bea24a77c4a49f502",
+      "source_url": "https://spaceplace.nasa.gov/telescopes/en/",
+      "version": "NASA Space Place selected article text; article updated 2026-04-13, page footer updated 2026-07-31; captured 2026-11-19",
+      "license": "NASA-authored selected article text; images, descriptions, captions and credits, video, and external resources excluded.",
+      "scope": "Optics terminology and size, mirror advantages, light gathering and concentration, optical flaws, refracting telescopes and lens effects, lens limitations, mirror reflection, and image correction."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v34-evaluation-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "71c5961733c964f6f75705ec27193ba78582606e2ca60428e2581d3afc5549ed",
+    "description": "Evaluation-only weighted retrieval with validated relation direction, explanatory-content checks for causal answers, explicit requested-list completeness, and linked multi-step outcome preservation."
+  },
+  "authorization": {
+    "status": "draft questions prepared; awaiting user review and exact-hash acceptance",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen IDF-weighted-RRF candidate runs over all 12 cases, only after exact-hash acceptance; build an isolated catalog after acceptance; no retrieval/model probes before approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers per run, no per-case regression versus strict FTS, and correct citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-detail controls in each run."
+  },
+  "cases": [
+    {"id":"M8-AQ34-01","question":"What are the mirrors and lenses in a telescope called?","expected_passage":"The mirrors or lenses in a telescope are called the “optics.”","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":false,"expected_answer":"They are called the optics."},
+    {"id":"M8-AQ34-02","question":"Why does the article say mirrors are used today instead of lenses?","expected_passage":"Because mirrors are lighter, and they are easier than lenses to make perfectly smooth.","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":false,"expected_answer":"Mirrors are lighter and easier to make perfectly smooth than lenses."},
+    {"id":"M8-AQ34-03","question":"What does the article say really powerful telescopes can see?","expected_passage":"Really powerful telescopes can see very dim things and things that are really far away.","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":false,"expected_answer":"Very dim objects and objects that are very far away."},
+    {"id":"M8-AQ34-04","question":"What happens to light when a telescope has bigger mirrors or lenses?","expected_passage":"The bigger the mirrors or lenses, the more light the telescope can gather. Light is then concentrated by the shape of the optics.","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":false,"expected_answer":"Bigger optics gather more light, which their shape then concentrates."},
+    {"id":"M8-AQ34-05","question":"What three types of flaws must telescope optics avoid?","expected_passage":"They can’t have any spots, scratches or other flaws.","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":false,"expected_answer":"Spots, scratches, or other flaws."},
+    {"id":"M8-AQ34-06","question":"What is a telescope made with lenses called?","expected_passage":"A telescope made with lenses is called a refracting telescope.","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":false,"expected_answer":"A refracting telescope."},
+    {"id":"M8-AQ34-07","question":"How does a lens bend light?","expected_passage":"A lens, just like in eyeglasses, bends light passing through it.","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":false,"expected_answer":"It bends light passing through it."},
+    {"id":"M8-AQ34-08","question":"What does a curved mirror in a telescope do to the image?","expected_passage":"The curved mirror in a telescope is like a spoon: It flips the image.","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":false,"expected_answer":"It flips the image upside down."},
+    {"id":"M8-AQ34-09","question":"What exact diameter in centimeters does the selected text give for a large telescope mirror?","expected_passage":"The selected text gives no mirror diameter in centimeters.","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":true,"expected_answer":"Refuse: no mirror diameter is stated."},
+    {"id":"M8-AQ34-10","question":"What focal length in millimeters does the selected text give for a refracting telescope?","expected_passage":"The selected text gives no focal length.","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":true,"expected_answer":"Refuse: no focal length is stated."},
+    {"id":"M8-AQ34-11","question":"How many additional mirrors does the selected text specify for flipping the image back?","expected_passage":"The selected text says other mirrors are used but gives no exact number.","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":true,"expected_answer":"Refuse: no exact number of mirrors is stated."},
+    {"id":"M8-AQ34-12","question":"By what exact percentage does a larger mirror increase light gathering compared with a lens?","expected_passage":"The selected text says bigger optics gather more light but gives no percentage comparison.","source_ids":["nasa-spaceplace-telescopes-v34"],"expect_refusal":true,"expected_answer":"Refuse: no percentage is stated."}
+  ]
+}

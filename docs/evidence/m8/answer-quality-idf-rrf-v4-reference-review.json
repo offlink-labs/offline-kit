@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-15",
+  "holdout": "answer-quality-idf-rrf-v4-holdout.json",
+  "holdout_sha256": "b6c827b8f2a785aea9d92da3f7bb5ddfedfad61a2eaf94b825ba5861551bd6fc",
+  "reviewer": "assistant source review before retrieval or model probes",
+  "source_id": "python312-flow",
+  "answerable_claims": "8/8 verified against the stored Python 3.12.16 match-statements section",
+  "unsupported_controls": "4/4 ask for bounds or guarantees absent from the cited source section",
+  "decision": "The holdout is frozen and source-grounded. No answer-generation or retrieval evaluation had run at review time.",
+  "limitations": [
+    "Assistant source review is not independent human review.",
+    "Local hashes bind the holdout to the stored working-set source and catalog; they do not establish publisher authenticity or currentness."
+  ],
+  "positive_anchor_duplicates_against_v1_v2_v3": 0,
+  "later_audit_note": "The v4 cases match M8-TW01 through M8-TW08 in docs/evidence/m8/tokenwise-hybrid-holdout.json, an earlier retrieval-only evaluation. No model answers were generated on that earlier set, so v4 remained unexposed for answer generation but was not a fresh retrieval-query holdout. The original duplicate audit compared only answer-quality v1-v3."
+}

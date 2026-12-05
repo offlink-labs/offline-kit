@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/idf-weighted-rrf-v2-holdout.json",
+  "holdout_sha256": "9182f82771b5db1936cb94ec839a241e85336ada8d1bfb999e0e1f3dba3d1e6e",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "source_checks": {
+    "book-section-1": {
+      "path": "knowledge/books/pride-section-1.txt",
+      "sha256": "2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c"
+    },
+    "fema-emergency-supply-list": {
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"
+    }
+  },
+  "answerable_anchor_source_checks": "8/8",
+  "answerable_anchor_chunk_checks": "8/8",
+  "query_term_overlap_counts_by_case": {
+    "M8-IWR2-01": 4,
+    "M8-IWR2-02": 4,
+    "M8-IWR2-03": 2,
+    "M8-IWR2-04": 2,
+    "M8-IWR2-05": 2,
+    "M8-IWR2-06": 2,
+    "M8-IWR2-07": 3,
+    "M8-IWR2-08": 2
+  },
+  "positive_targets_reused_from_prior_answerable_cases": 0,
+  "unsupported_controls": 4,
+  "retrieval_probe": false,
+  "model_call": false,
+  "network_call": false
+}

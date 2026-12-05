@@ -1,0 +1,117 @@
+................../private/tmp/map05-status-candidate/src/offline_kit/web.py:477: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  @app.on_event('startup')
+/tmp/offkit-pa02-qualification.neXWxo/ci-env/lib/python3.12/site-packages/fastapi/applications.py:4598: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+/private/tmp/map05-status-candidate/src/offline_kit/web.py:477: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  @app.on_event('startup')
+/tmp/offkit-pa02-qualification.neXWxo/ci-env/lib/python3.12/site-packages/fastapi/applications.py:4598: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+....................................................../private/tmp/map05-status-candidate/src/offline_kit/web.py:477: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  @app.on_event('startup')
+/tmp/offkit-pa02-qualification.neXWxo/ci-env/lib/python3.12/site-packages/fastapi/applications.py:4598: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+./private/tmp/map05-status-candidate/src/offline_kit/web.py:477: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  @app.on_event('startup')
+/tmp/offkit-pa02-qualification.neXWxo/ci-env/lib/python3.12/site-packages/fastapi/applications.py:4598: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+./private/tmp/map05-status-candidate/src/offline_kit/web.py:477: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  @app.on_event('startup')
+/tmp/offkit-pa02-qualification.neXWxo/ci-env/lib/python3.12/site-packages/fastapi/applications.py:4598: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+./private/tmp/map05-status-candidate/src/offline_kit/web.py:477: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  @app.on_event('startup')
+/tmp/offkit-pa02-qualification.neXWxo/ci-env/lib/python3.12/site-packages/fastapi/applications.py:4598: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+./private/tmp/map05-status-candidate/src/offline_kit/web.py:477: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  @app.on_event('startup')
+/tmp/offkit-pa02-qualification.neXWxo/ci-env/lib/python3.12/site-packages/fastapi/applications.py:4598: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+./private/tmp/map05-status-candidate/src/offline_kit/web.py:477: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  @app.on_event('startup')
+/tmp/offkit-pa02-qualification.neXWxo/ci-env/lib/python3.12/site-packages/fastapi/applications.py:4598: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+......
+----------------------------------------------------------------------
+Ran 83 tests in 0.700s
+
+OK

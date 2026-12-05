@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "accepted_at": "2026-11-19",
+  "accepted_by_user": true,
+  "recorded_reply": "Approve Python CSV excerpt",
+  "approved_source_url": "https://docs.python.org/3.13/library/csv.html",
+  "maximum_selected_text_bytes": 2048,
+  "approved_scope": "Capture under 2 KB of selected text from official Python 3.13 CSV documentation for a fresh broad-retrieval holdout.",
+  "catalog_or_probe_authorized": false,
+  "exact_holdout_hash_approval_required_before_catalog_or_probes": true
+}

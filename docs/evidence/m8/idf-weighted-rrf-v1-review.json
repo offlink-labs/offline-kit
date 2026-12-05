@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/idf-weighted-rrf-v1-holdout.json",
+  "holdout_sha256": "afbd1d984da27c5f547237e1a3c03b81cd6600cd92f729b95f9da8daad3d3f1a",
+  "reviewer": "assistant at user's prior request",
+  "assistant_reviewed_cases": [
+    "M8-IWR1-01",
+    "M8-IWR1-02",
+    "M8-IWR1-03",
+    "M8-IWR1-04",
+    "M8-IWR1-05",
+    "M8-IWR1-06",
+    "M8-IWR1-07",
+    "M8-IWR1-08",
+    "M8-IWR1-09",
+    "M8-IWR1-10",
+    "M8-IWR1-11",
+    "M8-IWR1-12"
+  ],
+  "answerable_anchors_found": "8/8",
+  "answerable_same_chunk_query_overlap": "8/8, at least two meaningful original-query terms",
+  "unsupported_controls_checked": "4/4",
+  "decision": "All positive claims are supported by the scoped Python documentation. The four control requests ask for universal or performance details the cited sources do not specify.",
+  "retrieval_or_model_probes_before_review": false,
+  "limitations": [
+    "This is an assistant source review requested by the user, not independent human review.",
+    "It does not validate retrieval behavior or generated answers."
+  ]
+}

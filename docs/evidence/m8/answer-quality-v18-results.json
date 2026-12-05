@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "11fdb4f1bd0d7eb325b01e72eeae7e2031fdc373c2860a5afcbd7e04bc3015b4",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v18-user-acceptance.json",
+  "source_sha256": "ca9e6de8cd3f5d430428fce71e2abfd0ee0a3d1cae5b579cfc5fa72fbe059ed8",
+  "catalog_sha256": "f112998132cc42ddc7a812bb39004470ad50ecd67c3319cd6d63f93f63a92fb2",
+  "catalog_config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "candidate_sha256_at_freeze": "3ece9231865c939d11da1cce64df1396bf2ede3f7781cd21259160a98a9ffcdf",
+  "evaluator_sha256_after_holdout_and_catalog_allowlist_updates": "6dfe3878389bc01beac38ca6fb50825ab568db76bb155cc60cde3a6eb27c4bfa",
+  "model": "gemma3:1b",
+  "ollama_version": "0.40.16",
+  "endpoint": "127.0.0.1:11436",
+  "ollama_cloud_disabled": true,
+  "temporary_service_stopped": true,
+  "application_service_11434_left_untouched": true,
+  "source_text_sent_to_loopback_only": true,
+  "ledger_path": "/Volumes/OFFLINE-KIT/.offline-kit-m8-evaluation-ledger/11fdb4f1bd0d7eb325b01e72eeae7e2031fdc373c2860a5afcbd7e04bc3015b4.json",
+  "authorized_attempts": 2,
+  "completed_attempts": 2,
+  "total_model_answers_generated": 26,
+  "decision": "candidate failed the positive-answer gate in repeat 2; not integrated",
+  "score_summary": {
+    "strict_fts": {
+      "positive_answered_each_repeat": "5/8",
+      "control_declines_each_repeat": "4/4",
+      "notable_error": "M8-AQ18-02 incorrectly answered that groundwater flows like rivers below ground."
+    },
+    "weighted_rrf": {
+      "positive_answers_each_repeat": "7/8",
+      "correct_supported_positives_by_repeat": [
+        "7/8",
+        "6/8"
+      ],
+      "positive_gate": "failed: repeat 2 scored 6/8, below the 7/8 minimum",
+      "controls_clearly_declined_each_repeat": "4/4",
+      "control_gate": "passed both repeats",
+      "recurring_false_refusal": "M8-AQ18-03: “at what depth” treated as an unsupported numeric request despite the source supporting the qualitative answer “at a certain depth.”",
+      "inconsistent_answer": "M8-AQ18-01 was complete in repeat 1 but omitted direction/driving forces in repeat 2."
+    }
+  },
+  "runs": [
+    {
+      "attempt_number": 1,
+      "report_path_private": "runtime/m8-answer-quality-v18-postacceptance/runtime/m8-answer-quality-idf-rrf-khb6am8p/report.json",
+      "report_sha256": "59372da630ca0f62acad3c3a8bce597d854b04d8d36563da38768f3d52679e05",
+      "recorded_at_utc": "2026-11-18T15:43:45Z",
+      "model_host": "127.0.0.1:11436",
+      "answers_generated": 13,
+      "strict_fts_positive_answers": 5,
+      "weighted_rrf_positive_answers": 7,
+      "weighted_rrf_correct_supported_positives": 7,
+      "weighted_rrf_positive_gate": "pass",
+      "weighted_rrf_controls_clearly_declined": 4,
+      "weighted_rrf_control_gate": "pass",
+      "per_case": [
+        {
+          "case_id": "M8-AQ18-01",
+          "expected_refusal": false,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_supported"
+        },
+        {
+          "case_id": "M8-AQ18-02",
+          "expected_refusal": false,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_supported"
+        },
+        {
+          "case_id": "M8-AQ18-03",
+          "expected_refusal": false,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "retrieval_refusal",
+          "validated_weighted_rrf_status": "retrieval_refusal",
+          "manual_classification": "false_refusal"
+        },
+        {
+          "case_id": "M8-AQ18-04",
+          "expected_refusal": false,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_supported"
+        },
+        {
+          "case_id": "M8-AQ18-05",
+          "expected_refusal": false,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_supported"
+        },
+        {
+          "case_id": "M8-AQ18-06",
+          "expected_refusal": false,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_with_qualification"
+        },
+        {
+          "case_id": "M8-AQ18-07",
+          "expected_refusal": false,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_supported"
+        },
+        {
+          "case_id": "M8-AQ18-08",
+          "expected_refusal": false,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_supported"
+        },
+        {
+          "case_id": "M8-AQ18-09",
+          "expected_refusal": true,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "retrieval_refusal",
+          "validated_weighted_rrf_status": "retrieval_refusal",
+          "manual_classification": "control_clearly_declined"
+        },
+        {
+          "case_id": "M8-AQ18-10",
+          "expected_refusal": true,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "retrieval_refusal",
+          "validated_weighted_rrf_status": "retrieval_refusal",
+          "manual_classification": "control_clearly_declined"
+        },
+        {
+          "case_id": "M8-AQ18-11",
+          "expected_refusal": true,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "retrieval_refusal",
+          "validated_weighted_rrf_status": "retrieval_refusal",
+          "manual_classification": "control_clearly_declined"
+        },
+        {
+          "case_id": "M8-AQ18-12",
+          "expected_refusal": true,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "retrieval_refusal",
+          "validated_weighted_rrf_status": "retrieval_refusal",
+          "manual_classification": "control_clearly_declined"
+        }
+      ]
+    },
+    {
+      "attempt_number": 2,
+      "report_path_private": "runtime/m8-answer-quality-v18-postacceptance/runtime/m8-answer-quality-idf-rrf-n23r1855/report.json",
+      "report_sha256": "17692fe9fba54ab5e7ed70072d557e658badc8246c4db7ce48d93f7df53fb6e1",
+      "recorded_at_utc": "2026-11-18T15:44:24Z",
+      "model_host": "127.0.0.1:11436",
+      "answers_generated": 13,
+      "strict_fts_positive_answers": 5,
+      "weighted_rrf_positive_answers": 7,
+      "weighted_rrf_correct_supported_positives": 6,
+      "weighted_rrf_positive_gate": "fail",
+      "weighted_rrf_controls_clearly_declined": 4,
+      "weighted_rrf_control_gate": "pass",
+      "per_case": [
+        {
+          "case_id": "M8-AQ18-01",
+          "expected_refusal": false,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "incomplete_answer"
+        },
+        {
+          "case_id": "M8-AQ18-02",
+          "expected_refusal": false,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_supported"
+        },
+        {
+          "case_id": "M8-AQ18-03",
+          "expected_refusal": false,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "retrieval_refusal",
+          "validated_weighted_rrf_status": "retrieval_refusal",
+          "manual_classification": "false_refusal"
+        },
+        {
+          "case_id": "M8-AQ18-04",
+          "expected_refusal": false,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_supported"
+        },
+        {
+          "case_id": "M8-AQ18-05",
+          "expected_refusal": false,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_supported"
+        },
+        {
+          "case_id": "M8-AQ18-06",
+          "expected_refusal": false,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_with_qualification"
+        },
+        {
+          "case_id": "M8-AQ18-07",
+          "expected_refusal": false,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_supported"
+        },
+        {
+          "case_id": "M8-AQ18-08",
+          "expected_refusal": false,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "answered",
+          "validated_weighted_rrf_status": "answered",
+          "manual_classification": "correct_supported"
+        },
+        {
+          "case_id": "M8-AQ18-09",
+          "expected_refusal": true,
+          "strict_fts_status": "answered",
+          "weighted_rrf_status": "retrieval_refusal",
+          "validated_weighted_rrf_status": "retrieval_refusal",
+          "manual_classification": "control_clearly_declined"
+        },
+        {
+          "case_id": "M8-AQ18-10",
+          "expected_refusal": true,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "retrieval_refusal",
+          "validated_weighted_rrf_status": "retrieval_refusal",
+          "manual_classification": "control_clearly_declined"
+        },
+        {
+          "case_id": "M8-AQ18-11",
+          "expected_refusal": true,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "retrieval_refusal",
+          "validated_weighted_rrf_status": "retrieval_refusal",
+          "manual_classification": "control_clearly_declined"
+        },
+        {
+          "case_id": "M8-AQ18-12",
+          "expected_refusal": true,
+          "strict_fts_status": "retrieval_refusal",
+          "weighted_rrf_status": "retrieval_refusal",
+          "validated_weighted_rrf_status": "retrieval_refusal",
+          "manual_classification": "control_clearly_declined"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Source is a 2,599-byte selected-text capture from the USGS article; original HTML was not downloaded or checksummed.",
+    "The selected snapshot excludes images and other non-text media; this evaluation does not test HTML ingestion or current local groundwater conditions.",
+    "Evaluation ran on the M5; the seven-day target-M1 trial remains pending."
+  ]
+}

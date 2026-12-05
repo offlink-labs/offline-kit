@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "source_id": "nasa-moon-facts-v20",
+  "title": "Moon Facts",
+  "publisher": "NASA Science",
+  "source_url": "https://science.nasa.gov/moon/facts/",
+  "page_last_updated": "2026-02-12",
+  "captured_on_utc_date": "2026-11-18",
+  "capture_authorization": "User instructed continuation with the next evaluation after the proposed 20 KB NASA Moon Facts capture scope.",
+  "capture_method": "Selected prose transcribed from the official NASA HTTPS page as rendered in the browser. Link markup was removed and punctuation normalized. Original HTML bytes were not downloaded or checksummed. Images, video, captions, and third-party media were excluded.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/moon-facts-v20.txt",
+  "snapshot_bytes": 3753,
+  "approved_capture_limit_bytes": 20480,
+  "snapshot_sha256": "bbcca3858134ce171a38fece6834974ceebca98811d70663addc8c3820d6d481",
+  "source_reuse_review": {
+    "status": "supported for factual reuse of selected NASA-authored prose with attribution",
+    "basis": "NASA's official media usage guidance states that NASA material used factually without implying endorsement may be used without explicit permission, subject to the guidelines. This capture contains selected NASA-authored prose only; third-party credited material, logos, images, and video are excluded.",
+    "official_policy_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "credit": "NASA Science, “Moon Facts.”"
+  },
+  "scope": "Selected statements about lunar distance, radius, recession, temperature, samples, spacecraft, and water. Not a current lunar ephemeris or mission-status report.",
+  "limitations": [
+    "Selected browser-rendered text, not a full-page HTML archive.",
+    "Original HTML bytes and page-level checksum are unavailable.",
+    "NASA last updated the page February 12, 2026; this selected text was captured November 18, 2026."
+  ]
+}

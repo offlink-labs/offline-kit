@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "approval_date_local": "2026-11-16",
+  "holdout": "answer-validator-v6-holdout.json",
+  "accepted_holdout_sha256": "48bd5d55eb6aa1d1bf84aeb5f44d70ac5fca9c628be3cd43eb00518359d0ada1",
+  "user_acceptance": {
+    "decision": "accept_all_12_targets",
+    "accepted_by_user": true,
+    "recorded_reply": "Accept all 12 targets"
+  },
+  "evaluation_file_sha256": "bf2b83feeaff45b22582ac1ae38bcdb40f6450ed142dce61c36e7c4a88ec6220",
+  "scope_note": "One question and its retrieval anchor were revised after the prototype changed but before probes. The user accepted the initial file, not the modified evaluation file; results are diagnostic only."
+}

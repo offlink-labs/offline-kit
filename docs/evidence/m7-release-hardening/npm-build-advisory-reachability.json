@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-13",
+  "npm": "11.21.2",
+  "node": "22.23.5",
+  "frontend_inputs_sha256": {
+    "package.json": "a01e577c52e5ce0d26679bad1ec3fbb75edf488a874a034d09ab1c6b2ca8cd4b",
+    "package-lock.json": "f3dbcdf161dd3f8cffa7f551fd7db8bd73393e7d8c5bb127ba1eb18a314abe24"
+  },
+  "limits": [
+    "Dynamic instrumentation covers CommonJS external glob/minimatch entry points, not proof over all npm commands",
+    "No frontend workspaces or lifecycle hooks beyond reviewed build command",
+    "Reassess if package config, lock, npm version, or permitted commands change",
+    "Both exact online CI command flags with a fresh cache and offline rebuild flags were exercised on Darwin; hosted CI remains a separate execution environment"
+  ],
+  "static_callpath_review": {
+    "minimatch": {
+      "advisory": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+      "condition": "Attacker-controlled glob pattern with optimizationLevel >=2; repeated globstar-parent pattern amplification",
+      "baseline": "Frontend declares no workspaces; map-workspaces returns before glob. Direct minimatch callsites use default optimizationLevel1. Package-json normalization globpatterns are fixed source constants. Actual ci/build invoked no instrumented matcher or glob APIs.",
+      "source_locations": [
+        "node_modules/@npmcli/map-workspaces/lib/index.js:95-119",
+        "node_modules/@npmcli/package-json/lib/normalize.js:390-479",
+        "node_modules/@npmcli/arborist/lib/release-age-exclude.js:22-29",
+        "node_modules/glob/dist/commonjs/glob.js:154"
+      ]
+    },
+    "glob": {
+      "advisory": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+      "condition": "Async traversal uses AbortSignal cancellation as resource bound; affected walkers continue after abort",
+      "baseline": "No relevant npm glob callsite passes AbortSignal; current no-workspace ci/build invoked no instrumented glob APIs. Process-level CI timeout is separate from the vulnerable AbortSignal mechanism.",
+      "source_locations": [
+        "lib/commands/ci.js:89-105",
+        "node_modules/@npmcli/map-workspaces/lib/index.js:109-119",
+        "node_modules/@npmcli/package-json/lib/normalize.js:390-479"
+      ]
+    }
+  },
+  "decision": "Reviewed unreachable for these exact online CI and offline rebuild inputs and commands only; advisories remain present in the tool bundle. Not a general npm safety claim.",
+  "executions": {
+    "offline": {
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--offline",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "network": "deny network* sandbox",
+      "observed_glob_minimatch_module_loads": 8,
+      "observed_instrumented_calls": [],
+      "positive_control_kinds": [
+        "minimatch.minimatch",
+        "Minimatch",
+        "glob.glob"
+      ]
+    },
+    "online": {
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "network": "HTTPS public registry; exact online CI flags; reviewed hash-verifying npm bootstrap helper",
+      "fresh_empty_cache": true,
+      "isolated_user_and_global_config": true,
+      "observed_glob_minimatch_module_loads": 8,
+      "observed_instrumented_calls": [],
+      "positive_control_kinds": [
+        "Minimatch",
+        "glob.glob",
+        "minimatch.minimatch"
+      ]
+    }
+  }
+}

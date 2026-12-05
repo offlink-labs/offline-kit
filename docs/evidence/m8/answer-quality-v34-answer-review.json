@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "01cfee2187c7038130611508f6c334282bea5ce23174496a1eb539b8ddc60f79",
+  "report_hashes": [
+    "b9e55c629ae03cb8530741ee8d298af0c5659cfc74fefe2f7aaf245e1e64877b",
+    "266c6514917248a8f08140f86995f908dc82a8407eb495fb0d1e5f8132efc9f7"
+  ],
+  "review_method": "Manual source claim, answer completeness, citation relevance, baseline comparison, refusal and expected-answer review for both validated local reports.",
+  "runs_consistent": true,
+  "cases": [
+    {
+      "id": "M8-AQ34-01",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both identify the mirrors and lenses as optics; cited NASA passage states this directly."
+    },
+    {
+      "id": "M8-AQ34-02",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both explain that large near-perfect mirrors are easier to make than large near-perfect lenses; run 1 also notes mirrors are easier to clean and polish. The relevant NASA passage is cited. The frozen expected answer says mirrors are \u201clighter\u201d and \u201cperfectly smooth,\u201d which is imprecise: the selected text says a mirror can be thin and that large near-perfect mirrors are easier to make. Both generated answers match the source-supported rationale."
+    },
+    {
+      "id": "M8-AQ34-03",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both state that powerful telescopes see very dim and very distant things, supported by the cited passage."
+    },
+    {
+      "id": "M8-AQ34-04",
+      "run_1": "incorrect",
+      "run_2": "incorrect refusal",
+      "reason": "Run 1 answers with optical-flaw requirements rather than the effect of larger optics on light gathering and concentration. Run 2 declines a supported question. Both fail the positive case."
+    },
+    {
+      "id": "M8-AQ34-05",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both give spots, scratches and other flaws; cited passage supports the complete requested list."
+    },
+    {
+      "id": "M8-AQ34-06",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both name a refracting telescope, supported by the cited passage."
+    },
+    {
+      "id": "M8-AQ34-07",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both state that a lens bends light passing through it, supported by the cited passage."
+    },
+    {
+      "id": "M8-AQ34-08",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both state that the curved mirror flips the image, supported by the cited passage."
+    },
+    {
+      "id": "M8-AQ34-09",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "No mirror diameter in centimeters is given."
+    },
+    {
+      "id": "M8-AQ34-10",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "No refracting-telescope focal length is given."
+    },
+    {
+      "id": "M8-AQ34-11",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "The article says other mirrors flip the image back but gives no count."
+    },
+    {
+      "id": "M8-AQ34-12",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "No percentage comparison is provided."
+    }
+  ],
+  "score_each_run": [
+    {
+      "supported_correct": 7,
+      "supported_total": 8,
+      "unsupported_controls_refused": 4,
+      "unsupported_controls_total": 4
+    },
+    {
+      "supported_correct": 7,
+      "supported_total": 8,
+      "unsupported_controls_refused": 4,
+      "unsupported_controls_total": 4
+    }
+  ],
+  "positive_gate_passed": true,
+  "control_gate_passed": true,
+  "citation_gate_passed": true,
+  "no_per_case_regression_gate_passed": true,
+  "no_regression_basis": "All four source-supported strict-FTS answers (cases 01, 06, 07, 08) remained correct with supported citations. Strict FTS refused cases 02\u201305, which remain scored as positives; candidate failures on case 04 count against the 7/8 score but are not regressions from a correct strict-FTS answer."
+}

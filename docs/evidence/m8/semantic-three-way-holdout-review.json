@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "semantic-three-way-holdout.json",
+  "holdout_sha256": "7711ff34e169ff9a91be3a6a8e06c3babbdd479707f3251f0593cb318dae0eff",
+  "decision": "accept_all_12",
+  "review_scope": "Eight answerable Python, Pride and FEMA reference targets and four unsupported-detail controls.",
+  "limitations": [
+    "Approval covers reference fairness only, not retrieval results or generated answers.",
+    "Approval was received before retrieval scoring and answer generation."
+  ]
+}

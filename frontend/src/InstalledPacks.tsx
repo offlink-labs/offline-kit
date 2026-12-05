@@ -1,0 +1,58 @@
+import React,{useEffect,useId,useRef,useState} from 'react';
+
+type Representation={file_id:number|null;member:string|null;format:string;status:string;preview:string;receipt_id:string};
+type Document={id:string;status:string;packs:string[];document:{title:string;edition:string;source_page:string|null;credits:{name:string;role:string}[];notice:string|null;rights:{license:string|null;attribution:string|null;copyright:string|null;modifications:string|null}};representations:Representation[]};
+type Data={packs:{id:string;title:string;edition:string;document_count:number;complete:boolean}[];documents:Document[];index_current:boolean;index_state:string;total:number;next_offset:number|null};
+const labels:Record<string,string>={index_pending:'Waiting for Library indexing',searchable:'Searchable',partial:'Partly searchable',indexed:'Searchable',not_downloaded:'Not downloaded',missing:'Local file missing',content_changed:'Local file changed — verification needed',unsupported:'Available for an external reader',metadata_only:'Metadata only',no_text:'No searchable text',member_missing:'Archive member missing'};
+const status=(value:string)=>labels[value]||`Text extraction unavailable (${value.replaceAll('_',' ')})`;
+export function InstalledPacks({compact=false,onOpen,onComplete,refreshKey=0}:{compact?:boolean;refreshKey?:number;onOpen?:(id:number)=>void;onComplete?:()=>void}){
+  const [data,setData]=useState<Data|null>(null),[error,setError]=useState(''),[pack,setPack]=useState(''),[query,setQuery]=useState(''),[offset,setOffset]=useState(0),[revision,setRevision]=useState(0),[busy,setBusy]=useState(false);
+  const packInput=useId();
+  const completion=useRef(onComplete);completion.current=onComplete;
+  const previous=useRef<string|undefined>(undefined);
+  useEffect(()=>{
+    const controller=new AbortController();let timer:number|undefined;
+    const load=async()=>{try{
+      const params=new URLSearchParams({q:query,offset:String(offset)});if(pack)params.set('pack',pack);
+      const response=await fetch(`/api/library/packs?${params}`,{cache:'no-store',signal:controller.signal});
+      if(response.status===404)return; // Allows an older local server during an upgrade.
+      if(!response.ok)throw new Error('Installed pack information is unavailable. Reconnect the drive and retry.');
+      const next:Data=await response.json();if(controller.signal.aborted)return;
+      if(previous.current==='running'&&next.index_state==='completed')completion.current?.();
+      previous.current=next.index_state;setData(next);setError('');
+      if(next.index_state==='running')timer=window.setTimeout(load,1500);
+    }catch(reason){if(!controller.signal.aborted)setError((reason as Error).message);}};
+    void load();return()=>{controller.abort();window.clearTimeout(timer);};
+  },[pack,query,offset,revision,refreshKey]);
+  async function refresh(){setBusy(true);setError('');try{
+    const session=await (await fetch('/api/session',{cache:'no-store'})).json();
+    const response=await fetch('/api/jobs/index',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token},body:JSON.stringify({confirm:true})});
+    if(!response.ok)throw new Error('Library indexing could not start. Retry after the current local operation finishes.');
+    previous.current='running';setData(value=>value?{...value,index_state:'running'}:value);
+    window.setTimeout(()=>setRevision(value=>value+1),1000);
+  }catch(reason){setError((reason as Error).message);}finally{setBusy(false);}}
+  if(error)return <section className="panel" aria-label="Installed packs"><p role="alert">{error}</p><button onClick={()=>setRevision(v=>v+1)}>Retry pack information</button></section>;
+  if(!data?.packs.length)return null;
+  const pending=!data.index_current||data.index_state==='failed';
+  return <section className="panel installed-packs" aria-label="Installed packs">
+    {(pending||data.index_state==='running')&&<div role="status"><p>{data.index_state==='running'?'Updating installed packs in Library…':data.index_state==='failed'?'Library indexing needs a retry. Downloaded files are retained.':'Downloaded packs are waiting for Library indexing.'}</p><button disabled={busy||data.index_state==='running'} onClick={()=>void refresh()}>Retry Library indexing</button><p>Uses local files; no download is needed.</p></div>}
+    {!compact&&<details><summary>Installed packs · {data.packs.length}</summary>
+      <label htmlFor={packInput}>Pack</label> <select id={packInput} value={pack} onChange={e=>{setPack(e.target.value);setOffset(0);}}><option value="">All installed packs</option>{data.packs.map(p=><option key={p.id} value={p.id}>{p.title} · {p.document_count} documents{p.complete?'':' · incomplete'}</option>)}</select>
+      <label>Search installed documents <input type="search" value={query} onChange={e=>{setQuery(e.target.value);setOffset(0);}}/></label>
+      <p>{data.total} documents{data.index_current?'':' · text search will be available after indexing'}</p>
+      {data.documents.map(item=><article key={item.id} className="panel"><h3>{item.document.title}</h3><p>Edition {item.document.edition} · {status(item.status)}</p>
+        {item.document.credits.map((credit,i)=><p key={i}>{credit.name} — {credit.role}</p>)}
+        <p>{item.document.rights.license||'License not recorded'}</p>
+        {[item.document.rights.attribution,item.document.rights.copyright,item.document.rights.modifications,item.document.notice].filter(Boolean).map((text,i)=><p key={i}>{text}</p>)}
+        {item.document.source_page&&<a href={item.document.source_page} target="_blank" rel="noopener noreferrer">Original source (online)</a>}
+        {item.representations.map((rep,i)=><div key={i}><p>{rep.format.toUpperCase()}{rep.member?` · ${rep.member}`:''} · {status(rep.status)}</p>
+          {rep.preview&&<details><summary>Read extracted text</summary><pre style={{whiteSpace:'pre-wrap'}}>{rep.preview}</pre><small>Preview limited to 12,000 characters.</small></details>}
+          {rep.file_id!==null&&!rep.member&&onOpen&&<button onClick={()=>onOpen(rep.file_id!)}>Open Library item</button>}
+          <a href={`/api/content/receipts/${rep.receipt_id}`} target="_blank" rel="noopener noreferrer">Installation receipt</a>
+        </div>)}
+      </article>)}
+      {offset>0&&<button onClick={()=>setOffset(Math.max(0,offset-50))}>Previous documents</button>}
+      {data.next_offset!==null&&<button onClick={()=>setOffset(data.next_offset!)}>More documents</button>}
+    </details>}
+  </section>;
+}

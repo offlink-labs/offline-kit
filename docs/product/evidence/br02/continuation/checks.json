@@ -1,0 +1,14 @@
+{
+  "browser": "151.0.7922.34",
+  "layouts": 24,
+  "checks": [
+    "24 responsive/theme/text cases; Home/Library scopes; Search/Chat/Download/Settings/embedded Maps approved theme adoption",
+    "Home search handoff; category filtering; detail keyboard focus/return; preview; app-needed action gating and unknown provenance",
+    "Empty and unavailable fixtures; recovery returns populated library",
+    "All remaining destinations render in approved palette; synthetic Map is package-unavailable",
+    "Mobile menu closes on navigation; forced colors and reduced motion in all themes"
+  ],
+  "errors": [],
+  "external": [],
+  "scope": "Actual React screens with synthetic API transport; no physical-device or live SSD acceptance"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-16",
+  "holdout": "tokenwise-vector-fusion-v2-holdout.json",
+  "holdout_sha256": "28a31b515b422933b1d3194da6d163ce339276f3a48fb7150c91dc3418a7514f",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "protocol": "For each answerable case, locate the exact expected anchor in the 200-character/40-overlap catalog chunks and count distinct ai.query_terms in that same chunk.",
+  "case_anchor_chunk_query_terms": {
+    "M8-VF2-01": ["commas", "separated", "values"],
+    "M8-VF2-02": ["item", "one", "tuple", "value"],
+    "M8-VF2-03": ["left", "sequence", "side", "unpacking", "variables"],
+    "M8-VF2-04": ["range"],
+    "M8-VF2-05": ["already", "key", "use", "value"],
+    "M8-VF2-06": ["dict", "directly"],
+    "M8-VF2-07": ["loop", "reverse", "sequence"],
+    "M8-VF2-08": ["elements", "loop", "order", "sequence", "sorted", "unique"]
+  },
+  "scorable_answerable_cases": "7/8",
+  "unscorable_case": "M8-VF2-04",
+  "unscorable_reason": "Its exact source anchor chunk contains only one original-question term, below the predeclared two-term minimum.",
+  "retrieval_or_model_call": false,
+  "interpretation": "This source-only audit does not change retrieval results. The holdout cannot decide the 8/8 candidate gate until a fresh set is reviewed with this overlap check prevalidated."
+}

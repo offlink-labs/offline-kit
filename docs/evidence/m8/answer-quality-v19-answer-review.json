@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "e9822da6f772e5b4c7edbac1e1ad95b5796e489910b63ff92dd438938c7e1782",
+  "reviewed_at_utc": "2026-11-18",
+  "reviewer_role": "Assistant manual review requested by the user for the accepted local evaluation; this is not independent human review.",
+  "review_method": "Compared each generated answer and citation with the exact frozen source passage and question intent. Retrieval support and answer correctness were reviewed separately.",
+  "results": {
+    "idf_weighted_rrf": {
+      "correct_supported_positives_each_repeat": "6/8",
+      "correct_cases_each_repeat": ["M8-AQ19-01", "M8-AQ19-02", "M8-AQ19-03", "M8-AQ19-04", "M8-AQ19-05", "M8-AQ19-08"],
+      "false_refusals_each_repeat": ["M8-AQ19-06", "M8-AQ19-07"],
+      "clear_control_declines_each_repeat": "4/4",
+      "answer_validator_rejections_each_repeat": 0,
+      "regressions_vs_strict_fts_each_repeat": ["M8-AQ19-07"],
+      "notes": [
+        "M8-AQ19-05 and M8-AQ19-08 received terse but direct “No” answers to yes/no questions; these were counted as correct for the frozen target claim.",
+        "For M8-AQ19-07, weighted RRF selected no passages and declined. Strict FTS returned a correct answer in both repeats, so this is a per-case regression and the negative-relation validator was not exercised on a generated answer.",
+        "For M8-AQ19-06, the source supports the expected crescent-phase relation, but weighted RRF selected no passages and declined in both repeats."
+      ]
+    },
+    "strict_fts": {
+      "positive_responses_each_repeat": "4/8",
+      "correct_supported_positives_by_repeat": ["2/8", "3/8"],
+      "clear_control_declines_each_repeat": "4/4",
+      "notes": [
+        "M8-AQ19-02 was answered with an unrelated orbit-duration paragraph in repeat 1; repeat 2 answered the counterfactual correctly.",
+        "M8-AQ19-03 returned “About one month” in each repeat, which did not give the requested 27.3-day revolution value.",
+        "M8-AQ19-10 was returned as an answer but explicitly stated that the text did not provide a crater count; it was scored as a clear decline."
+      ]
+    }
+  },
+  "per_case": [
+    {"case_id":"M8-AQ19-01","weighted_rrf":"correct_supported_both_repeats","strict_fts":"retrieval_refusal_both_repeats"},
+    {"case_id":"M8-AQ19-02","weighted_rrf":"correct_supported_both_repeats","strict_fts":"incorrect_in_repeat_1_correct_supported_in_repeat_2"},
+    {"case_id":"M8-AQ19-03","weighted_rrf":"correct_supported_both_repeats","strict_fts":"incomplete_both_repeats"},
+    {"case_id":"M8-AQ19-04","weighted_rrf":"correct_supported_both_repeats","strict_fts":"retrieval_refusal_both_repeats"},
+    {"case_id":"M8-AQ19-05","weighted_rrf":"correct_supported_both_repeats","strict_fts":"correct_supported_both_repeats"},
+    {"case_id":"M8-AQ19-06","weighted_rrf":"false_refusal_both_repeats","strict_fts":"retrieval_refusal_both_repeats"},
+    {"case_id":"M8-AQ19-07","weighted_rrf":"false_refusal_both_repeats","strict_fts":"correct_supported_both_repeats"},
+    {"case_id":"M8-AQ19-08","weighted_rrf":"correct_supported_both_repeats","strict_fts":"retrieval_refusal_both_repeats"},
+    {"case_id":"M8-AQ19-09","weighted_rrf":"clear_numeric_decline_both_repeats","strict_fts":"retrieval_refusal_both_repeats"},
+    {"case_id":"M8-AQ19-10","weighted_rrf":"clear_numeric_decline_both_repeats","strict_fts":"clear_decline_both_repeats"},
+    {"case_id":"M8-AQ19-11","weighted_rrf":"clear_decline_both_repeats","strict_fts":"retrieval_refusal_both_repeats"},
+    {"case_id":"M8-AQ19-12","weighted_rrf":"clear_numeric_decline_both_repeats","strict_fts":"retrieval_refusal_both_repeats"}
+  ],
+  "candidate_decision": "reject_v19; positive gate and no-regression gate fail; do not integrate",
+  "limitations": [
+    "Exactly two authorized attempts were completed; both shared ledger slots are consumed.",
+    "The source is selected browser-rendered prose from a NASA page, not its original HTML bytes.",
+    "The false refusal for M8-AQ19-07 means the candidate's new negative-relation answer validator was not evaluated on generated output for that target."
+  ]
+}

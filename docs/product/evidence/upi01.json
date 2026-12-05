@@ -1,0 +1,150 @@
+{
+  "slice": "UPI-01",
+  "status": "local implementation and fixture checks passed; review pending",
+  "baseline_commit": "a1f4ad28eb23ed24705920f67dc6d669fbd17a8f",
+  "branch": "feat/upi-01-contracts",
+  "date": "2026-11-14",
+  "parity_ids": [
+    "UP-02",
+    "UP-03",
+    "UP-04",
+    "UP-05",
+    "UP-06",
+    "UP-07",
+    "UP-11",
+    "UP-21"
+  ],
+  "scope": "Contract and fake-SSD bridge evidence only; no whole parity row or device journey marked passed",
+  "environments": [
+    {
+      "scope": "temporary sandbox full suite, frontend build, make conformance",
+      "python": "3.13.7",
+      "unicode": "15.1.0",
+      "node": "25.2.1",
+      "os": "macOS arm64"
+    },
+    {
+      "scope": "worktree focused product tests and conformance",
+      "python": "3.15.2",
+      "unicode": "17.0.0",
+      "node": "24.22.2",
+      "os": "macOS 26.4.1 arm64"
+    }
+  ],
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s tests -v",
+      "result": "325 passed before final hardening; final 328-test run had one intermittent existing maps JSON-capture error; maps focused rerun and complete strict rerun below passed"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_maps.py -v",
+      "result": "5 passed"
+    },
+    {
+      "command": "PYTHONPATH=/private/tmp/upi01-python-deps python3 scripts/run_ci_tests.py --report /private/tmp/upi01-ci-report.json",
+      "result": {
+        "platform": "darwin",
+        "python": "3.13.7",
+        "tests_run": 328,
+        "failures": 0,
+        "errors": 0,
+        "allowed_platform_skips": 0,
+        "unexpected_skips": [],
+        "status": "passed"
+      }
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_product_contracts.py -v",
+      "result": "24 passed"
+    },
+    {
+      "command": "make product-contract-check",
+      "result": "72 shared Python/TypeScript vectors passed; golden results and snapshot tokens agree"
+    },
+    {
+      "command": "python3 scripts/check_product_contracts.py --tsc /Volumes/OFFLINE-KIT/offline-kit/frontend/node_modules/typescript/bin/tsc",
+      "result": "69 vectors passed before three final invalid-job vectors; final 72-vector run used sandbox copied dependencies"
+    },
+    {
+      "command": "bash -n bootstrap.sh scripts/eject_offline.sh scripts/serve_ui_offline.sh scripts/ssd_mount.sh",
+      "result": "exit 0"
+    },
+    {
+      "command": "make plan",
+      "result": "exit 0; read-only sandbox plan"
+    },
+    {
+      "command": "make content-plan PROFILE=starter",
+      "result": "exit 0; four starter packs listed; no acquisition"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit && node node_modules/vite/bin/vite.js build",
+      "cwd": "sandbox/frontend",
+      "result": "exit 0; Vite 8.3.7 built 24 modules"
+    },
+    {
+      "command": "python3 scripts/check_release.py --root . --installed-frontend",
+      "cwd": "sandbox",
+      "result": "passed; 338 source files, 230 dependency records, 3 font notices, no issues"
+    },
+    {
+      "command": "git diff --check",
+      "result": "exit 0"
+    }
+  ],
+  "dependency_notes": "Reused copies of existing frontend dependencies and pypdf 7.1.0; no installation/network. Bare-shell CI preflight initially failed because pypdf was absent; passed after adding copied dependency via PYTHONPATH. Independent jsonschema meta-validation was not run because that optional tool is not installed.",
+  "failure_modes": [
+    "corrupt/empty/future identity store",
+    "missing current file with checkpoint",
+    "first and subsequent publication interruption",
+    "source change after hashing",
+    "mount replacement",
+    "unsafe paths/symlinks",
+    "active SQLite WAL",
+    "SQLite view in place of metadata table",
+    "missing registered provenance",
+    "malformed download state",
+    "unverified copy completion",
+    "unsafe/foreign temporary ownership",
+    "stale pagination"
+  ],
+  "offline_evidence": "Adapters and fixture tests use local data and have no runtime remote service dependency. No packet capture or physically disconnected device test was performed.",
+  "disk_effects": "Validation used disposable /private/tmp source/fake-SSD folders and copied existing dependencies. No physical SSD content/runtime settings mutated. Opt-in production bridge writes only the two metadata/product identity files and temporary atomic staging files.",
+  "network_effects": "Implementation fetched only the Unicode license and read repository/standards metadata; tests did not download content or dependencies. No new network capability or listener introduced.",
+  "not_run": [
+    "physical SSD exporter invocation",
+    "iPhone/Android browser acceptance",
+    "production mobile folder binding/catalog publication",
+    "GitHub CI at this change",
+    "independent Draft 2020-12 meta-schema validator"
+  ],
+  "tested_files_sha256": {
+    ".github/workflows/ui-tests.yml": "d25109ec8fbd93b52ac5a8c7d9bb524202f0b525607188fe09bc1dac4790de10",
+    "Makefile": "e2971da8289f6d7cd1c64eac6460842f6581923351d8c2523defb92b836774a0",
+    "packages/contracts/README.md": "52959714ce82b81105ec14d231a57bb5942f3a1dae0a30f9a782cff19fea752f",
+    "packages/contracts/src/contracts.ts": "95f7215a7f57c8bf9f77f0771451e8f15fd46997e9059809b64f1f2c46fefdd2",
+    "packages/contracts/src/data.ts": "e8e8e4e3dc63f24d81a9014d60db5d0b10ff0d41b1b6da027a0971cb4ad5676c",
+    "packages/contracts/tests/runner.mjs": "2f8c97715184a289b471235443caadfe930e08eec2a364b598cd632f0c611e52",
+    "schemas/product/README.md": "68b52f371b293961d144cd5d93fe3d3354650708dbed124861c91c4c0389b7ac",
+    "schemas/product/UNICODE-LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "schemas/product/capability-v1.schema.json": "879fbd0ea2d9c90ef30885f33853c9954e10effec7f95073a8a385e2dd0faa88",
+    "schemas/product/catalog-v1.schema.json": "414a8d09a11a72e949f05c834fc5c34be45faf78614ff06b539c92adc84c8b2b",
+    "schemas/product/identity-v1.schema.json": "0d9c4efbb52d8af6909c4f41d18e0d42bfed850b2574a6ac6440eb11fc94a147",
+    "schemas/product/operation-v1.schema.json": "5404b63ca7ee601db4f588da11f5b7dbf42f0fd67bd38023d6851e184d8a1664",
+    "schemas/product/pins.json": "7ba943032de20636969213a7351eaace4f9049083c75ad51063c398e396cb977",
+    "schemas/product/search-v1.schema.json": "332efa0e4806441626866f4a0b580dbf7180280a357550f713fabd54d492bd79",
+    "schemas/product/unicode-13.json": "449c216af4008888d4c66bc0628c024d91e81d2b6d3ca321b606cf3490eeae59",
+    "scripts/catalog_bridge.py": "be17f782bbb46184d04f94aa4c7a36a9ac3194775107ec49bfd58105fa1300ab",
+    "scripts/check_product_contracts.py": "1ea68b95334b388695dd9b34130126c1e74555f05f58956214e753f98b30334c",
+    "scripts/check_release.py": "e327545abc9c13667385e5bd461ec6a2575d146295760477df92b5f6afa5d0da",
+    "scripts/generate_product_contracts.py": "2328dede0c5aeaaf33bb283e964806d0cb83d295aab9ad8915dec2df0494dba7",
+    "scripts/generate_product_unicode.py": "811152714d347f8cb6aa71c40f00b4218160073a04d93bba49892abc24abe918",
+    "scripts/recovery.py": "e9d082164077f7e8bcdd4f94d01bf28840fc2001237f145e7c13e06f920bd2c2",
+    "src/offline_kit/product/__init__.py": "7e4dd14589247f95796870be26ac6337b441ccdf3be318b19525403f5eab34d5",
+    "src/offline_kit/product/bridge.py": "1329648c7b1082eb14406925104049105dca488b6e86f75d302ad88e71e2f441",
+    "src/offline_kit/product/contracts.py": "97ab73126c5e543b073a6c6246d124cbc3916834c9d76e50aef892664dbab20f",
+    "src/offline_kit/product/domain.py": "0741eacd344b1256c5f71abfda5f21eb8c5fe6912e9514cef2b2a168ce7d8e62",
+    "tests/fixtures/product/cases.json": "9faeac83c468355cb3383527e0c92fbb5a75466339b43cd6fee0d9824c4cd52a",
+    "tests/test_product_contracts.py": "087483bc5787b397012a347c473b2b1e43cb88ab57f13b584db94b2b2fce1ff6"
+  }
+}

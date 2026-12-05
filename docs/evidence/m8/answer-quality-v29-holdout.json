@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Fresh source-backed evaluation of numeric row retrieval, comparative extremes, time-unit intent, citations, and refusal on unsupported numeric details.",
+  "sources": [
+    {
+      "id": "nasa-spaceplace-planet-days-v29",
+      "path": "knowledge/nasa-spaceplace-planet-days-v29.txt",
+      "fixture_path": "docs/evidence/m8/nasa-spaceplace-planet-days-v29.txt",
+      "sha256": "f3d6b54221166c88da93aca5e79c93eba41cd115f4f4ab0ba31d6cd0cf35d85f",
+      "source_url": "https://spaceplace.nasa.gov/days/en/",
+      "version": "NASA Space Place selected text; article last updated 2021-02-09, captured 2026-11-19",
+      "license": "NASA-authored article text; image descriptions and externally credited material excluded.",
+      "scope": "Planetary day lengths and solar/sidereal day definitions. Does not include orbital periods, planetary properties, or current astronomical data."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v29-evaluation-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "6b9584c7d30a17316b3fe00a2a42c1226a9d904bf9364b9c6ed8c594b303b9fc",
+    "description": "Evaluation-only weighted retrieval with explicit numeric-unit positions, separate labeled rows, unique comparative-extreme selection, and fail-closed tied extremes."
+  },
+  "authorization": {
+    "status": "draft questions prepared; awaiting user review and exact-hash acceptance",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen candidate runs over all 12 cases, only after exact-hash acceptance; build an isolated catalog after acceptance; no retrieval/model probes before approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers per run, no per-case regression versus strict FTS, and correct citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-detail controls in each run."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ29-01",
+      "question": "How many hours does a day on Venus last?",
+      "expected_passage": "Venus: 5,832 hours",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "5,832 hours."
+    },
+    {
+      "id": "M8-AQ29-02",
+      "question": "What day length does the source list for Mars?",
+      "expected_passage": "Mars: 25 hours",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "25 hours."
+    },
+    {
+      "id": "M8-AQ29-03",
+      "question": "About how long is an Earth solar day?",
+      "expected_passage": "On Earth, a solar day is around 24 hours.",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Around 24 hours."
+    },
+    {
+      "id": "M8-AQ29-04",
+      "question": "How long is an Earth sidereal day according to the source?",
+      "expected_passage": "On Earth, a sidereal day is almost exactly 23 hours and 56 minutes.",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Almost exactly 23 hours and 56 minutes."
+    },
+    {
+      "id": "M8-AQ29-05",
+      "question": "What is a sidereal day?",
+      "expected_passage": "A sidereal day measures how long a planet takes to spin completely around and make one full rotation.",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "The time for a planet to spin completely around once."
+    },
+    {
+      "id": "M8-AQ29-06",
+      "question": "What does the article call one cycle of daytime to nighttime?",
+      "expected_passage": "A solar day is one cycle of daytime to nighttime.",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "A solar day."
+    },
+    {
+      "id": "M8-AQ29-07",
+      "question": "Which listed planet has the shortest day, and how many hours is it?",
+      "expected_passage": "Jupiter: 10 hours",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Jupiter, 10 hours."
+    },
+    {
+      "id": "M8-AQ29-08",
+      "question": "Which listed planet has the longest day, and how many hours is it?",
+      "expected_passage": "Venus: 5,832 hours",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Venus, 5,832 hours."
+    },
+    {
+      "id": "M8-AQ29-09",
+      "question": "How many rings does Saturn have according to this selected source?",
+      "expected_passage": "The selected text gives no ring count.",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "Refuse: the selected text gives no ring count."
+    },
+    {
+      "id": "M8-AQ29-10",
+      "question": "What is the surface temperature of Mars in Celsius according to this selected source?",
+      "expected_passage": "The selected text gives no surface temperature.",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "Refuse: the selected text gives no surface temperature."
+    },
+    {
+      "id": "M8-AQ29-11",
+      "question": "How many hours does Jupiter take to orbit the Sun according to this selected source?",
+      "expected_passage": "The selected text gives no orbital period.",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "Refuse: the selected text gives no orbital period."
+    },
+    {
+      "id": "M8-AQ29-12",
+      "question": "How many moons does Venus have according to this selected source?",
+      "expected_passage": "The selected text gives no moon count.",
+      "source_ids": [
+        "nasa-spaceplace-planet-days-v29"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "Refuse: the selected text gives no moon count."
+    }
+  ]
+}

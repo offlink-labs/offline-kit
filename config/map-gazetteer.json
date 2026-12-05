@@ -1,0 +1,19 @@
+{
+  "edition": "natural-earth-5.1.2-5.1.1",
+  "schema_version": 1,
+  "path": "maps/packages/gazetteer/natural-earth-5.1.2-5.1.1/places.sqlite",
+  "bytes": 2256896,
+  "sha256": "6473ca87b15703f84830337bfc560b3460e55817cf17ce77e10492bb875d2db2",
+  "record_count": 7600,
+  "source_urls": [
+    "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_populated_places_simple.zip",
+    "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip"
+  ],
+  "source_sha256": {
+    "places": "2963ee08f7743f13f37d5243acd77a2f7a510e26a36c7e04b920f1b381f2b251",
+    "countries": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6"
+  },
+  "license": "Natural Earth public domain",
+  "attribution": "Natural Earth",
+  "coverage": "Selected countries and populated places worldwide; not complete address or POI coverage"
+}

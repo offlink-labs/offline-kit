@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-13",
+  "host": "development M5",
+  "fixture": "128 MiB disposable APFS sparse image; synthetic data only",
+  "checks": {
+    "real_alternate_mount_with_spaces_make_plan_index_search_verify": "passed",
+    "relocated_checkout_existing_catalog": "passed",
+    "real_cross_filesystem_backup_and_restore_at_alternate_volume": "passed",
+    "bootstrap_stop_with_no_fixture_services": "passed",
+    "real_fixture_ejection_without_helper_cleanup": "passed",
+    "missing_mount_rejected_after_ejection": "passed",
+    "reattach_and_fresh_command_recovery": "passed",
+    "fixture_left_ejected": "passed",
+    "physical_offline_kit_workspace_and_catalog_unchanged": "passed",
+    "ejection_refuses_when_process_inspection_is_denied": "passed in initial sandbox attempt; volume remained mounted"
+  },
+  "network": "Planning, indexing, search, backup/restore and image reattach ran with deny network*. Native ejection ran outside that nested sandbox because macOS denies ps there; no network operation was requested.",
+  "limitations": [
+    "Virtual APFS image, not physical USB unplug",
+    "Simulated HOME, not a different logged-in UID",
+    "No host installation, model inference or actual service shutdown in virtual-volume fixture",
+    "Periodic mount checks do not eliminate every possible filesystem race"
+  ],
+  "status": "passed"
+}

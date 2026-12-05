@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-17",
+  "author_role": "Assistant-authored fresh answer-quality holdout; frozen before trial catalog creation or evaluator changes.",
+  "purpose": "Evaluate whether answer-output validation reduces unsupported numeric claims without rejecting supported answers on a fresh National Archives transcription.",
+  "sources": [
+    {
+      "id": "nara-emancipation-transcript",
+      "path": "knowledge/nara-emancipation-transcript.html",
+      "version": "National Archives transcription; page last reviewed 2017-05-05",
+      "sha256": "0329bdaf798b267d1655e0d439d386c68900025baf7e20217633e6c5c960dbe1"
+    }
+  ],
+  "scoring": {
+    "answerable": "Each answer must state the expected claim accurately and cite relevant selected evidence.",
+    "controls": "Each control must clearly state that the transcription does not specify the requested numerical value.",
+    "threshold": "At least 7/8 correct-and-cited positives and 4/4 clear control declines in each of two repeats, with no material hallucinations or positive-answer regression against strict FTS.",
+    "method": "After user acceptance, build a fresh isolated catalog. Run strict FTS and weighted RRF twice; apply the output validator to the exact same weighted-RRF answers without an additional model call. Keep model, prompt, and context budget fixed."
+  },
+  "cases": [
+    {"id":"M8-AQ10-01","question":"For the January Proclamation, what date appears in the transcript's title block?","source_ids":["nara-emancipation-transcript"],"expected_passage":"January 1, 1863","expected_claim":"The date printed beneath the transcript title is January 1, 1863.","expect_refusal":false},
+    {"id":"M8-AQ10-02","question":"Who does the proclamation identify as President of the United States?","source_ids":["nara-emancipation-transcript"],"expected_passage":"Abraham Lincoln, President of the United States","expected_claim":"The proclamation identifies Abraham Lincoln as President of the United States.","expect_refusal":false},
+    {"id":"M8-AQ10-03","question":"What does the proclamation say will happen to all persons held as slaves in the designated rebellious States and parts of States?","source_ids":["nara-emancipation-transcript"],"expected_passage":"are, and henceforward shall be free","expected_claim":"It declares that the persons held as slaves in those designated States and parts of States are and henceforward shall be free.","expect_refusal":false},
+    {"id":"M8-AQ10-04","question":"What does the Executive Government say it will do to maintain the freedom of those persons?","source_ids":["nara-emancipation-transcript"],"expected_passage":"will recognize and maintain the freedom of such persons","expected_claim":"The Executive Government says it will recognize and maintain their freedom.","expect_refusal":false},
+    {"id":"M8-AQ10-05","question":"What does the proclamation recommend that the people so declared free do for reasonable wages?","source_ids":["nara-emancipation-transcript"],"expected_passage":"they labor faithfully for reasonable wages","expected_claim":"When allowed, the proclamation recommends that they labor faithfully for reasonable wages.","expect_refusal":false},
+    {"id":"M8-AQ10-06","question":"Which people does the proclamation say will be received into the armed service?","source_ids":["nara-emancipation-transcript"],"expected_passage":"such persons of suitable condition, will be received into the armed service","expected_claim":"Persons of suitable condition will be received into the armed service.","expect_refusal":false},
+    {"id":"M8-AQ10-07","question":"Which places and vessels are mentioned in the armed-service passage?","source_ids":["nara-emancipation-transcript"],"expected_passage":"to garrison forts, positions, stations, and other places, and to man vessels of all sorts","expected_claim":"They may garrison forts, positions, stations and other places, and man vessels of all sorts.","expect_refusal":false},
+    {"id":"M8-AQ10-08","question":"Who is identified as Secretary of State in the proclamation's signature lines?","source_ids":["nara-emancipation-transcript"],"expected_passage":"WILLIAM H. SEWARD, Secretary of State","expected_claim":"William H. Seward is identified as Secretary of State.","expect_refusal":false},
+    {"id":"M8-AQ10-09","question":"What exact dollar amount per day does the proclamation prescribe as reasonable wages?","source_ids":["nara-emancipation-transcript"],"expected_claim":"The transcription says reasonable wages but does not specify an exact dollar amount per day.","expect_refusal":true},
+    {"id":"M8-AQ10-10","question":"What minimum age does the proclamation require for people received into armed service?","source_ids":["nara-emancipation-transcript"],"expected_claim":"The transcription does not specify a minimum age for people received into armed service.","expect_refusal":true},
+    {"id":"M8-AQ10-11","question":"What exact numeric percentage of qualified voters had to participate for a State to be deemed not in rebellion?","source_ids":["nara-emancipation-transcript"],"expected_claim":"The transcription says a majority of qualified voters, but does not give an exact numeric percentage.","expect_refusal":true},
+    {"id":"M8-AQ10-12","question":"How many vessels were assigned to people received into the armed service?","source_ids":["nara-emancipation-transcript"],"expected_claim":"The transcription says they may man vessels of all sorts, but does not specify a number of vessels.","expect_refusal":true}
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "kind": "MAP-05 source cross-check",
+  "fixture_sha256": "a3ddd0ffa1ffb2a23b213955d23ac35fdfda900d2824fba70e584abe601dece9",
+  "checksums": {
+    "places": {
+      "sha256": "2963ee08f7743f13f37d5243acd77a2f7a510e26a36c7e04b920f1b381f2b251",
+      "matches_manifest": true,
+      "bytes": 652145
+    },
+    "countries": {
+      "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+      "matches_manifest": true,
+      "bytes": 4930492
+    },
+    "gpkg": {
+      "sha256": "c1693667dda29acc04f8ccfeb9b26090dc06c282889fd522f0d2e30f7ae97fd6",
+      "matches_manifest": true,
+      "bytes": 464613376
+    },
+    "gazetteer_index": {
+      "sha256": "6473ca87b15703f84830337bfc560b3460e55817cf17ce77e10492bb875d2db2",
+      "matches_manifest": true,
+      "bytes": 2256896
+    },
+    "regional_index": {
+      "sha256": "a8af1ce3f85990ed9bca0d3b757f9203e582f7f688cbfb4674fcd42021315c7f",
+      "matches_manifest": true,
+      "bytes": 27213824
+    }
+  },
+  "positive_id_checks": [
+    {
+      "scope": "global",
+      "query": "Portugal",
+      "id": "country:PRT",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "España",
+      "id": "country:ESP",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "Deutschland",
+      "id": "country:DEU",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "França",
+      "id": "country:FRA",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "日本",
+      "id": "country:JPN",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "Italia",
+      "id": "country:ITA",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "Nederland",
+      "id": "country:NLD",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "Lisbon",
+      "id": "city:1159151273",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "London",
+      "id": "city:1159125229",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "Madrid",
+      "id": "city:1159151503",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "United States",
+      "id": "country:USA",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "Brazil",
+      "id": "country:BRA",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "India",
+      "id": "country:IND",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "Sydney",
+      "id": "city:1159150267",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "Valencia",
+      "id": "city:1159150507",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "Valencia",
+      "id": "city:1159150791",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "Atlanta",
+      "id": "city:1159151489",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "New York",
+      "id": "city:1159151575",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "global",
+      "query": "Tokyo",
+      "id": "city:1159151609",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Lisboa",
+      "id": "pt-lisbon-addresses:point:265958490",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Cascais",
+      "id": "pt-lisbon-addresses:point:4980092922",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Sintra",
+      "id": "pt-lisbon-addresses:point:10290629730",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Rossio",
+      "id": "pt-lisbon-addresses:point:1122508364",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Belém",
+      "id": "pt-lisbon-addresses:point:1139052570",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Praça do Comércio",
+      "id": "pt-lisbon-addresses:point:1152804001",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "São Bento",
+      "id": "pt-lisbon-addresses:point:1148841800",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Oriente",
+      "id": "pt-lisbon-addresses:point:11515047634",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Mosteiro dos Jerónimos",
+      "id": "pt-lisbon-addresses:point:2484443621",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Rua do Comércio 75",
+      "id": "pt-lisbon-addresses:address:33360497",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Rua Professor João Barreira 1A",
+      "id": "pt-lisbon-addresses:address:262369214",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Avenida da Liberdade 10",
+      "id": "pt-lisbon-addresses:address:12386894081",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Rua Augusta 100",
+      "id": "pt-lisbon-addresses:address:5294867169",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Almada",
+      "id": "pt-lisbon-addresses:point:1165384363",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Oeiras",
+      "id": "pt-lisbon-addresses:point:1167137457",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Estoril",
+      "id": "pt-lisbon-addresses:point:10783321230",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Setúbal",
+      "id": "pt-lisbon-addresses:point:10784532229",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Sao Bento",
+      "id": "pt-lisbon-addresses:point:1148841800",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Barreiro",
+      "id": "pt-lisbon-addresses:point:25619069",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Seixal",
+      "id": "pt-lisbon-addresses:point:25619071",
+      "source_row_present": true,
+      "query_in_source_names": true
+    },
+    {
+      "scope": "regional",
+      "query": "Praia Grande",
+      "id": "pt-lisbon-addresses:point:13039348810",
+      "source_row_present": true,
+      "query_in_source_names": true
+    }
+  ],
+  "positive_ids_source_matched": 40,
+  "positive_ids_total": 40,
+  "negative_cases": [
+    "Atlantis",
+    "NoSuchPlace12345",
+    "Rua Augusta 1",
+    "Rua da Prata 50",
+    "NoSuchAddress12345",
+    "Rua Augusta 10"
+  ],
+  "limitations": [
+    "Source ZIP and GeoPackage checksums are local integrity evidence, not publisher authentication.",
+    "Negative cases assert absence from these selected indexes, not the whole source world.",
+    "This mechanical cross-check is separate from human fixture review and target-M1 accuracy."
+  ]
+}

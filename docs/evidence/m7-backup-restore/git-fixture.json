@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "scope": "synthetic standalone Git project; disposable fake-SSD guard, no network or real project data",
+  "recovery_source_sha256": "160dae0dd8905290beb61f105dc3796ed32bfb0a4e562c9cc6a14e91debc22ed",
+  "snapshot_files": 36,
+  "verified_files": 36,
+  "restored_files": 36,
+  "checks": {
+    "git_head_preserved": true,
+    "git_log_preserved": true,
+    "git_fsck_full": "passed",
+    "dirty_worktree_status_preserved": true,
+    "untracked_file_preserved": true,
+    "tracked_and_untracked_content_identical": true,
+    "executable_mode": "0755",
+    "private_file_mode": "0600",
+    "generated_venv_excluded": true,
+    "original_worktree_status_unchanged": true
+  },
+  "limitations": [
+    "Does not validate linked Git worktrees or repositories using external object alternates.",
+    "Uses disposable directories on one host filesystem; independent encrypted-volume proof is separate."
+  ]
+}

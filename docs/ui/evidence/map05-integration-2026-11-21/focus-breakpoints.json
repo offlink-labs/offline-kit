@@ -1,0 +1,135 @@
+{
+  "temporaryRoot": true,
+  "breakpoints": [
+    {
+      "width": 390,
+      "scale": 100,
+      "contentWidth": 358,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "scale": 100,
+      "contentWidth": 736,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 791,
+      "scale": 100,
+      "contentWidth": 759,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 792,
+      "scale": 100,
+      "contentWidth": 760,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 793,
+      "scale": 100,
+      "contentWidth": 761,
+      "compact": false,
+      "passed": true
+    },
+    {
+      "width": 820,
+      "scale": 100,
+      "contentWidth": 788,
+      "compact": false,
+      "passed": true
+    },
+    {
+      "width": 1020,
+      "scale": 100,
+      "contentWidth": 988,
+      "compact": false,
+      "passed": true
+    },
+    {
+      "width": 1021,
+      "scale": 100,
+      "contentWidth": 757,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 1180,
+      "scale": 100,
+      "contentWidth": 916,
+      "compact": false,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "scale": 200,
+      "contentWidth": 326,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "scale": 200,
+      "contentWidth": 704,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 791,
+      "scale": 200,
+      "contentWidth": 727,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 792,
+      "scale": 200,
+      "contentWidth": 728,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 793,
+      "scale": 200,
+      "contentWidth": 729,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 820,
+      "scale": 200,
+      "contentWidth": 756,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 1020,
+      "scale": 200,
+      "contentWidth": 956,
+      "compact": false,
+      "passed": true
+    },
+    {
+      "width": 1021,
+      "scale": 200,
+      "contentWidth": 757,
+      "compact": true,
+      "passed": true
+    },
+    {
+      "width": 1180,
+      "scale": 200,
+      "contentWidth": 916,
+      "compact": false,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "hiddenUpdateAndBack": true,
+  "passed": true
+}

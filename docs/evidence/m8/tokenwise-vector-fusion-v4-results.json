@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-16",
+  "holdout_sha256": "22d8a122bbe37f6efe578db2a2d89bd6daafa0e6de7a8b07f2efc789a2bfe973",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "model": "all-minilm:l6-v2",
+  "model_manifest_sha256": "692629b6278dbb5874038a004782bf661d23d1fae05c1c551a3d70dc2e2fe092",
+  "model_blob_sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+  "ollama_version": "0.40.15",
+  "endpoint": "http://127.0.0.1:11435",
+  "cloud_disabled": true,
+  "temporary_service_stopped": true,
+  "existing_11434_listener_changed": false,
+  "answers_generated": 0,
+  "production_retrieval_changed": false,
+  "method": {
+    "chunk_chars": 200,
+    "chunk_overlap": 40,
+    "top_per_term": 50,
+    "top_vector": 50,
+    "rrf_k": 60,
+    "top_context": 4,
+    "context_char_limit": 6000,
+    "catalog_chunks": 1720
+  },
+  "runs": [
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-vector-fusion-yzgl3p3a/report.json",
+      "report_sha256": "2047936bf9ee7c9e822b065f083a5fff8c82c770a3e73aef522c6ffd380c63ae",
+      "strict_fts_support": "3/8",
+      "lexical_support": "7/8",
+      "vector_support": "5/8",
+      "fused_support": "7/8",
+      "control_related_source_hits": "4/4",
+      "control_false_supports": 0
+    },
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-vector-fusion-790bzgpn/report.json",
+      "report_sha256": "c73f9acc29f9b9e1cc9d52aa88d4c78f0f25f5aadd9f8fe331a124b2e8fcbb55",
+      "strict_fts_support": "3/8",
+      "lexical_support": "7/8",
+      "vector_support": "5/8",
+      "fused_support": "7/8",
+      "control_related_source_hits": "4/4",
+      "control_false_supports": 0
+    }
+  ],
+  "per_case": [
+    {"id":"M8-VF4-01","strict_fts":false,"lexical":true,"vector":false,"fused":true},
+    {"id":"M8-VF4-02","strict_fts":false,"lexical":true,"vector":true,"fused":true},
+    {"id":"M8-VF4-03","strict_fts":false,"lexical":false,"vector":false,"fused":false},
+    {"id":"M8-VF4-04","strict_fts":false,"lexical":true,"vector":true,"fused":true},
+    {"id":"M8-VF4-05","strict_fts":true,"lexical":true,"vector":true,"fused":true},
+    {"id":"M8-VF4-06","strict_fts":true,"lexical":true,"vector":false,"fused":true},
+    {"id":"M8-VF4-07","strict_fts":true,"lexical":true,"vector":true,"fused":true},
+    {"id":"M8-VF4-08","strict_fts":false,"lexical":true,"vector":true,"fused":true}
+  ],
+  "gate": "fail",
+  "decision": "Reject the candidate for general use; both v4 repeats missed one of eight fresh, scoreable answerable cases. Do not tune this exposed holdout or integrate the method.",
+  "interpretation_limits": ["Retrieval support only; generated answers were not evaluated.", "Related-source hits on unsupported controls are diagnostic and were not counted as support.", "This result does not close the M1 trial."]
+}

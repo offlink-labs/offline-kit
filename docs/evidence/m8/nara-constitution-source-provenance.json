@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "acquired_on_local": "2026-11-16",
+  "source_title": "The Constitution of the United States: A Transcription",
+  "publisher": "U.S. National Archives and Records Administration",
+  "source_url": "https://www.archives.gov/founding-docs/constitution-transcript",
+  "page_last_reviewed": "2026-09-08",
+  "retrieved_url": "https://www.archives.gov/founding-docs/constitution-transcript",
+  "retrieved_over_https": true,
+  "certificate_verification": "Python TLS validation using installed certifi CA bundle; no verification bypass",
+  "content_type": "text/html",
+  "bytes": 70555,
+  "sha256": "4d1f47f0f027078e0b1d0ab1fe9fa8f5b020c2b9e029bce16106f9d04ccdf1a2",
+  "local_path_ignored": "runtime/m8-source-staging/nara/nara-constitution-transcript.html",
+  "maximum_fetch_bytes": 2000000,
+  "extraction": "scripts/index.py DocumentHTMLParser, adapter html-v2; extracted text length 29535 characters",
+  "reuse_basis": "NARA policy states works produced by NARA are public domain and available for worldwide reuse under CC0 1.0 Universal. The downloaded content is retained only in ignored local M8 evaluation storage.",
+  "rights_url": "https://www.archives.gov/global-pages/privacy.html",
+  "attribution": "Credit the National Archives and Records Administration as the source.",
+  "production_library_changed": false,
+  "source_committed_to_git": false,
+  "evaluation_status": "Not used in v7 holdout; no retrieval or model probe run against this source."
+}

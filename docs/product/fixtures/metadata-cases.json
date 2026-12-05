@@ -1,0 +1,93 @@
+{
+  "fixture_version": 1,
+  "contract": "C-02",
+  "evidence_status": "expected_only",
+  "cases": [
+    {
+      "id": "all",
+      "query": "",
+      "library_ids": [],
+      "expected_refs": [
+        [
+          "fixture-alpha",
+          "notes"
+        ],
+        [
+          "fixture-beta",
+          "notes"
+        ],
+        [
+          "fixture-alpha",
+          "unicode"
+        ]
+      ]
+    },
+    {
+      "id": "duplicate-names",
+      "query": "notes",
+      "library_ids": [],
+      "expected_refs": [
+        [
+          "fixture-alpha",
+          "notes"
+        ],
+        [
+          "fixture-beta",
+          "notes"
+        ]
+      ]
+    },
+    {
+      "id": "tag",
+      "query": "coastal",
+      "library_ids": [],
+      "expected_refs": [
+        [
+          "fixture-alpha",
+          "notes"
+        ]
+      ]
+    },
+    {
+      "id": "unicode-casefold",
+      "query": "STRASSE",
+      "library_ids": [],
+      "expected_refs": [
+        [
+          "fixture-alpha",
+          "unicode"
+        ]
+      ]
+    },
+    {
+      "id": "library-filter",
+      "query": "notes",
+      "library_ids": [
+        "fixture-beta"
+      ],
+      "expected_refs": [
+        [
+          "fixture-beta",
+          "notes"
+        ]
+      ]
+    },
+    {
+      "id": "and-terms",
+      "query": "field coastal",
+      "library_ids": [],
+      "expected_refs": [
+        [
+          "fixture-alpha",
+          "notes"
+        ]
+      ]
+    },
+    {
+      "id": "no-match",
+      "query": "absent",
+      "library_ids": [],
+      "expected_refs": []
+    }
+  ]
+}

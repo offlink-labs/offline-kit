@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "recorded_local_date": "2026-11-14",
+  "frozen_before_implementation": true,
+  "status": "assistant-authored diagnostic; human source review pending; not blind acceptance evidence",
+  "library": "existing M8 selected local source set",
+  "cases": [
+    {
+      "id": "M8-SG01",
+      "category": "direct-api-return",
+      "question": "What does list.copy() return?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "list.copy()\n\nReturn a shallow copy of the list. Similar to a[:].",
+      "expected_answer": "A shallow copy; slicing is also given as an equivalent.",
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-SG02",
+      "category": "dialogue-attribution",
+      "question": "What does Mr. Bennet say about Lizzy and her sisters?",
+      "source_ids": ["book-section-1"],
+      "expected_passage": "Lizzy has something more of\nquickness than her sisters.",
+      "expected_answer": "He says she has something more of quickness than her sisters.",
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-SG03",
+      "category": "edition-comparison",
+      "question": "How does PurePath.is_reserved differ between Python 3.12 and Python 3.13 in terms of Windows names?",
+      "source_ids": ["python312-path", "python313-path"],
+      "expected_passage": "Changed in version 3.13: Windows path names that contain a colon, or end with a dot or a space, are considered reserved. UNC paths may be reserved.",
+      "expected_answer": "Python 3.13 adds those Windows path-name rules and deprecates is_reserved(); the 3.12 entry does not contain those 3.13 changes.",
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-SG04",
+      "category": "edition-comparison",
+      "question": "How did Path.glob differ between Python 3.12 and 3.13 for recurse_symlinks?",
+      "source_ids": ["python312-path", "python313-path"],
+      "expected_passage": "Changed in version 3.13: The recurse_symlinks parameter was added.",
+      "expected_answer": "Python 3.13 added recurse_symlinks; it was not present in the Python 3.12 Path.glob signature.",
+      "expect_refusal": false,
+      "human_review": "pending"
+    }
+  ]
+}

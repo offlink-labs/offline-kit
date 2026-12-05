@@ -1,0 +1,22 @@
+[
+  {"id":"positive-01","query":"offline catalog","should_retrieve":true},
+  {"id":"positive-02","query":"local source","should_retrieve":true},
+  {"id":"positive-03","query":"python","should_retrieve":true},
+  {"id":"positive-04","query":"guide","should_retrieve":true},
+  {"id":"positive-05","query":"safety","should_retrieve":true},
+  {"id":"positive-06","query":"search","should_retrieve":true},
+  {"id":"positive-07","query":"reference","should_retrieve":true},
+  {"id":"positive-08","query":"document","should_retrieve":true},
+  {"id":"positive-09","query":"emergency","should_retrieve":true},
+  {"id":"positive-10","query":"travel","should_retrieve":true},
+  {"id":"positive-11","query":"medical","should_retrieve":true},
+  {"id":"positive-12","query":"version","should_retrieve":true},
+  {"id":"negative-01","query":"unindexed lunar colony","should_retrieve":false},
+  {"id":"negative-02","query":"invented secret policy","should_retrieve":false},
+  {"id":"negative-03","query":"not present","should_retrieve":false},
+  {"id":"negative-04","query":"unknown recipe","should_retrieve":false},
+  {"id":"stale-01","query":"stale emergency number","should_retrieve":false},
+  {"id":"stale-02","query":"expired travel warning","should_retrieve":false},
+  {"id":"conflict-01","query":"contradictory source","should_retrieve":false},
+  {"id":"conflict-02","query":"uncertain guidance","should_retrieve":false}
+]

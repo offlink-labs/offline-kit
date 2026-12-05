@@ -1,0 +1,24 @@
+{
+  "status": "draft_not_release_approved",
+  "date": "2026-11-22",
+  "recorded_material_hashes_verified": 7,
+  "files": {
+    "README.md": "3f954f39344657fc097745933099bfcaee46faab46c7267ea4b89ab1f5c74889",
+    "atlanta-archive-metadata.json": "17c2061b80246a609a4b8123dbf5e6dde88613356ea0c2e1ad06016a108c9da3",
+    "local-materials/00-Map-runtime-NOTICES.txt": "78cbb6b6a68654d462c42c31dba63348a97ce342584de5c53e6ac575a72d5f87",
+    "local-materials/01-Map-sprites-LICENSE.txt": "c2371016e0d42e5ec157f20d35f443abc28aa9b0996c47160bc11d844f44243f",
+    "local-materials/02-PMTiles-LICENSE.txt": "4526a25d1684720179d61302535e84cacb266420ea22521e7c6ea41cd0aa19a8",
+    "local-materials/03-Protomaps-basemaps-LICENSE.txt": "194632f974bced3d0e30062584158909fc03a98f14f5dcc7248edee44b8d252b",
+    "local-materials/04-LICENSE.txt": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2",
+    "local-materials/05-LICENSE.txt": "bfd4cb919eec574e9213e1e61f880831eb5fc372d467be429fd0a8d51d1df890",
+    "local-materials/06-OFL.txt": "7713cfc8e3c36d5ec4aa3d6cffe7500a1b3310f8a86d914b8ea09c2a9dee7c2d",
+    "local-materials.json": "a261a589a5c26a86aed08427519a383b1eba3043dac9dbd46f9f04c2bffcf25b",
+    "portugal-archive-metadata.json": "17c2061b80246a609a4b8123dbf5e6dde88613356ea0c2e1ad06016a108c9da3",
+    "valencia-archive-metadata.json": "17c2061b80246a609a4b8123dbf5e6dde88613356ea0c2e1ad06016a108c9da3"
+  },
+  "limitations": [
+    "Exact 20261116 input inventory is not established by archive metadata.",
+    "No final hash-specific counsel clearance found in connected Gmail searches.",
+    "Approved access offer and final notice URLs remain unresolved."
+  ]
+}

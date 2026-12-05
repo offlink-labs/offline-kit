@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "accepted_at_utc": "2026-11-19T23:17:08Z",
+  "accepted_by_user": true,
+  "recorded_reply": "Approve exact set and two runs",
+  "accepted_holdout_sha256": "d3ba15cd782ec17354028cdb583a7582cec06e022c2095aa29b0c64bfb7a43fc",
+  "source_snapshot_sha256": "dca643d76c18dd9bfc1ca285876140df98704928a89dbac99fd34faf7503ccfe",
+  "candidate_script": "scripts/m8_answer_quality_idf_rrf.py",
+  "candidate_sha256_at_freeze": "7a529971358a050e64442f392b16ed1ebd61e47e3f3e665b0766fca684c65601",
+  "authorized_scope": "Up to two paired local strict-FTS versus frozen IDF-weighted-RRF runs over 8 supported and 4 unsupported numeric-limit cases.",
+  "max_attempts": 2,
+  "probes_started_after_acceptance": true,
+  "acceptance_basis": "User approved the exact v35 holdout manifest hash and authorized up to two paired local evaluation runs."
+}

@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-23",
+  "npm": "11.21.2",
+  "node": "22.23.5",
+  "frontend_inputs_sha256": {
+    "package.json": "cf8f21775a09f5db2aa0f24ce3dab643b1f284aadd44ea1690a158894bc4ef31",
+    "package-lock.json": "602fcbb761f9ceefd91404ca71eb3436c891c532767fd0d4fc3f2512ef2facd0"
+  },
+  "executions": {
+    "online": {
+      "fresh_empty_cache": true,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "observed_glob_minimatch_module_loads": 8,
+      "observed_instrumented_calls": [],
+      "positive_control_kinds": [
+        "glob.glob",
+        "Minimatch",
+        "minimatch.minimatch"
+      ],
+      "source_report_sha256": "06f2853c4107c0d69969d8e23898033c60b894ba26849bd139e2234896524ec1"
+    },
+    "offline": {
+      "fresh_empty_cache": false,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--offline",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "observed_glob_minimatch_module_loads": 8,
+      "observed_instrumented_calls": [],
+      "positive_control_kinds": [
+        "glob.glob",
+        "Minimatch",
+        "minimatch.minimatch"
+      ],
+      "source_report_sha256": "58da5ac1b24e9cc5ef074bbf937fe87a01db2ef1e1b46aaadba5c1871e93edbf"
+    }
+  },
+  "limits": [
+    "Exact enforced npm ci/build commands on Darwin; not a blanket waiver for other command paths.",
+    "npm --offline was used; browser checks separately blocked external requests."
+  ],
+  "static_callpath_review": "Retained main package/tool versions and command paths. Reconciled Makefile selects reviewed SSD tools; enforced online/offline builds reran with positive controls and zero observed instrumented calls."
+}

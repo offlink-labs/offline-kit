@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/tokenwise-phrase-transfer-v6-holdout.json",
+  "holdout_sha256": "285cb915c53ba5f0f3f97c3fd6e9c8536fe0c0ab045275514994a38466bf0319",
+  "reviewer": "assistant at user's prior request",
+  "assistant_reviewed_cases": ["M8-PT6-01","M8-PT6-02","M8-PT6-03","M8-PT6-04","M8-PT6-05","M8-PT6-06","M8-PT6-07","M8-PT6-08","M8-PT6-09","M8-PT6-10","M8-PT6-11","M8-PT6-12"],
+  "answerable_anchors_found": "8/8",
+  "answerable_same_chunk_query_overlap": "8/8, at least two meaningful original-query terms",
+  "phrase_window_anchor_chunk_hits": "0/8",
+  "unsupported_controls_checked": "4/4",
+  "decision": "All positive claims are supported by the listed sources. The four requested exact details are absent. Positive target anchors are not reused from prior answerable M8 cases.",
+  "retrieval_or_model_probes_before_review": false,
+  "limitations": ["This is an assistant source review requested by the user, not independent human review.", "It does not validate retrieval behavior or generated answers."]
+}

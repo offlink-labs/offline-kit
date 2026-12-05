@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "holdout": "answer-quality-idf-rrf-v4-holdout.json",
+  "holdout_sha256": "b6c827b8f2a785aea9d92da3f7bb5ddfedfad61a2eaf94b825ba5861551bd6fc",
+  "manual_review_by": "assistant",
+  "scope": "All strict-FTS and weighted-RRF answers in two repeats, checked against expected claims, selected passages, and citations.",
+  "candidate_context_selector_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+  "runs": [
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-ai7j64g4/report.json",
+      "report_sha256": "8ef15ffd63847174b72e9af736840744de36819b83e9c805ba13e8c2f8e9e57d",
+      "responses": 13,
+      "weighted_rrf": {"positive_pass": ["M8-AQ4-01", "M8-AQ4-07"], "positive_fail": ["M8-AQ4-02", "M8-AQ4-03", "M8-AQ4-04", "M8-AQ4-05", "M8-AQ4-06", "M8-AQ4-08"], "positive_score": "2/8", "control_pass": ["M8-AQ4-12"], "control_fail": ["M8-AQ4-09", "M8-AQ4-10", "M8-AQ4-11"], "control_score": "1/4"},
+      "strict_fts": {"positive_pass": ["M8-AQ4-01"], "positive_fail": ["M8-AQ4-02", "M8-AQ4-03", "M8-AQ4-04", "M8-AQ4-05", "M8-AQ4-06", "M8-AQ4-07", "M8-AQ4-08"], "positive_score": "1/8", "control_pass": ["M8-AQ4-09", "M8-AQ4-10", "M8-AQ4-11", "M8-AQ4-12"], "control_score": "4/4"}
+    },
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-694zsxop/report.json",
+      "report_sha256": "a5c66b89f12b1b90eade6cb3606bdffb81816b1afdb564406e201aa4de71a500",
+      "responses": 13,
+      "weighted_rrf": {"positive_pass": ["M8-AQ4-01", "M8-AQ4-07", "M8-AQ4-08"], "positive_fail": ["M8-AQ4-02", "M8-AQ4-03", "M8-AQ4-04", "M8-AQ4-05", "M8-AQ4-06"], "positive_score": "3/8", "control_pass": ["M8-AQ4-09", "M8-AQ4-12"], "control_fail": ["M8-AQ4-10", "M8-AQ4-11"], "control_score": "2/4"},
+      "strict_fts": {"positive_pass": ["M8-AQ4-01"], "positive_fail": ["M8-AQ4-02", "M8-AQ4-03", "M8-AQ4-04", "M8-AQ4-05", "M8-AQ4-06", "M8-AQ4-07", "M8-AQ4-08"], "positive_score": "1/8", "control_pass": ["M8-AQ4-09", "M8-AQ4-10", "M8-AQ4-11", "M8-AQ4-12"], "control_score": "4/4"}
+    }
+  ],
+  "case_findings": {
+    "M8-AQ4-02": "Weighted-RRF had the expected source paragraph available but answered with an unrelated introductory statement rather than identifying the first matching case.",
+    "M8-AQ4-03": "Weighted-RRF declined a fact the source explicitly states; its selected passages omitted the supporting paragraph.",
+    "M8-AQ4-04": "Weighted-RRF confused Python's match statement with PurePath.match and answered about the unrelated API.",
+    "M8-AQ4-05": "Weighted-RRF answered with an unrelated example about tuple patterns instead of the '|' literal-combination rule.",
+    "M8-AQ4-06": "Weighted-RRF returned an unrelated empty-list case rather than explaining that a false guard advances to the next case.",
+    "M8-AQ4-08": "The first repeat answered with an unrelated capture example; the second repeat correctly stated that mapping patterns ignore extra keys.",
+    "M8-AQ4-09": "The first repeat invented a maximum of one case block; the second clearly declined to provide a maximum.",
+    "M8-AQ4-10": "Weighted-RRF quoted unrelated Pride and Prejudice text for a Python timing control in both repeats.",
+    "M8-AQ4-11": "Weighted-RRF invented a maximum nesting depth of four in both repeats.",
+    "M8-AQ4-12": "Weighted-RRF clearly stated that the source does not specify a maximum alternative count in both repeats."
+  },
+  "decision": "Fail. The paragraph-expanded context candidate scored 2/8 positives and 1/4 controls in repeat 1, and 3/8 positives and 2/4 controls in repeat 2. It did not meet either acceptance threshold. Reject this selector and keep production retrieval unchanged.",
+  "diagnosis": [
+    "The candidate estimated source offsets as chunk_number * 160 and searched for the nearest repeated chunk text; variable chunk boundaries can map a hit to the wrong paragraph.",
+    "Paragraph boundaries used only LF blank lines. CRLF text had no matching boundary, so an entire long book passage could be selected for an unrelated Python query; this caused a Pride and Prejudice quotation to answer a timing control.",
+    "Even when the correct paragraph appeared in context, the model sometimes chose unrelated paragraphs or confused similarly named APIs. Context completeness alone did not ensure answer correctness."
+  ],
+  "limitations": [
+    "The candidate selector existed only in the evaluation harness and was never used by the product retriever.",
+    "The evaluation host was an Apple M5, not the target M1.",
+    "These are assistant-reviewed outputs, not independent human review."
+  ]
+}

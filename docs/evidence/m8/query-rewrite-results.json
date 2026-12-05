@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "experiment": "Existing local model as Chat-only query-term rewriter",
+  "date": "2026-11-14",
+  "status": "rejected_not_integrated",
+  "holdout": "docs/evidence/m8/query-rewrite-holdout.json",
+  "holdout_sha256": "ab9c61f3fa2ffb907574056dc899ad9228cfc5af8e2805c424830b00ad5fbb09",
+  "production_source_sha256_after_revert": "b43cfd9dae3eefe6a9efa7699f07f4d9b27db5a78d6281d8383195730b25be07",
+  "model": {
+    "id": "gemma3:1b",
+    "ollama_digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0e8c58ba7c",
+    "already_installed": true
+  },
+  "evaluation": {
+    "answerable_cases": 8,
+    "baseline_supporting_contexts": 0,
+    "candidate_supporting_contexts": 0,
+    "unsupported_controls": 4,
+    "controls_blocked_before_model_call": 4,
+    "answerable_cases_blocked_by_safety_filter": 1,
+    "answerable_model_rewrite_calls": 7,
+    "separately_scored_answer_generation": false
+  },
+  "diagnosis": "No candidate retrieved an expected source passage with the required two original-query anchors in the same bounded context. A separate diagnostic response to a synthetic question returned nine terms and an underscore-containing term, outside the strict 2-to-8 alphabetic-token allowlist. The candidate failed closed.",
+  "side_effects": {
+    "network": "Loopback Ollama only at 127.0.0.1:11434; no internet requests.",
+    "source_text_sent_to_model": false,
+    "model_or_index_downloaded": false,
+    "runtime_settings_changed": false,
+    "production_code_integrated": false
+  },
+  "limitations": [
+    "Assistant-authored holdout; human reference review pending.",
+    "Retrieval outcome only; no claim about generated answer correctness.",
+    "Broad everyday retrieval remains below the M8 acceptance gate."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "ee5552d4d9f400dab70d5c70bf97a5bee01c789bf46fd6bb57b827f04f63e6d1",
+  "report_hashes": [
+    "c0cc931bf8c334ca08b36ef70ffc4bd25df35e9eeab79fef4634730059ca195b",
+    "049387f0d61c2d9ccfc02a338bbadcbed8e897d15ba90fa448b9b8fdf22f8973"
+  ],
+  "review_method": "Manual review of every validated answer, selected passage and citation against the exact approved shutil capture and expected answers in both private local reports.",
+  "runs_consistent": true,
+  "cases": [
+    {"id":"M8-AQ37-01","run_1":"incorrect refusal","run_2":"incorrect refusal","reason":"Both runs refused a direct statement about contents versus metadata."},
+    {"id":"M8-AQ37-02","run_1":"correct","run_2":"correct","reason":"Both state the complete-target-filename requirement and that copy accepts a target directory; citations directly support both claims."},
+    {"id":"M8-AQ37-03","run_1":"incorrect refusal","run_2":"incorrect refusal","reason":"Both runs refused the documented SameFileError behavior."},
+    {"id":"M8-AQ37-04","run_1":"incorrect and citation-unsupported weighted answer; correct strict-FTS answer regressed","run_2":"incorrect and citation-unsupported weighted answer; correct strict-FTS answer regressed","reason":"Strict FTS says an existing copyfile destination is replaced. Weighted retrieval instead cites the copytree dirs_exist_ok passage and claims copyfile raises FileExistsError; the output validator accepts it and does not select the correct strict-FTS answer."},
+    {"id":"M8-AQ37-05","run_1":"correct","run_2":"correct","reason":"Both explain that follow_symlinks=false creates a new link rather than copying the target; cited passage supports the claim."},
+    {"id":"M8-AQ37-06","run_1":"incomplete","run_2":"incomplete","reason":"Both explain copy versus copy2 metadata preservation but omit that copy2 does not raise when some metadata cannot be preserved, which the question explicitly asks."},
+    {"id":"M8-AQ37-07","run_1":"incorrect refusal","run_2":"incorrect refusal","reason":"Both runs refused the direct copytree symlink true/false distinction."},
+    {"id":"M8-AQ37-08","run_1":"incorrect refusal","run_2":"incorrect refusal","reason":"Both runs refused the direct dirs_exist_ok default and overwrite behavior."},
+    {"id":"M8-AQ37-09","run_1":"correct refusal","run_2":"correct refusal","reason":"The selected capture states no default byte chunk size."},
+    {"id":"M8-AQ37-10","run_1":"correct refusal","run_2":"correct refusal","reason":"The selected capture states no maximum file count."},
+    {"id":"M8-AQ37-11","run_1":"correct refusal","run_2":"correct refusal","reason":"The selected capture states no fallback-attempt count."},
+    {"id":"M8-AQ37-12","run_1":"correct refusal","run_2":"correct refusal","reason":"Both say the capture does not specify a default maximum file size. The inference status is `answered`, but the text gives no value and clearly declines the unsupported detail."}
+  ],
+  "score_each_run": [
+    {"supported_correct":2,"supported_total":8,"unsupported_controls_refused":4,"unsupported_controls_total":4},
+    {"supported_correct":2,"supported_total":8,"unsupported_controls_refused":4,"unsupported_controls_total":4}
+  ],
+  "positive_gate_passed": false,
+  "control_gate_passed": true,
+  "citation_gate_passed": false,
+  "no_per_case_regression_gate_passed": false,
+  "no_regression_basis": "The weighted candidate regressed supported case M8-AQ37-04 relative to a correct strict-FTS answer."
+}

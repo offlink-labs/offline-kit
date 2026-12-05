@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "frozen_at_local": "2026-11-14",
+  "author_role": "Assistant-authored synthetic source-metadata holdout; human review pending.",
+  "purpose": "New post-review holdout for separating source-body fields from catalog citation metadata.",
+  "human_reference_review": "pending",
+  "cases": [
+    {
+      "id": "M8-SM01",
+      "pair": "edition-field-absent",
+      "question": "What edition label does the catalog header assign to the Cedar Field Manual?",
+      "source_id": "cedar-header-absent",
+      "source_version_metadata": "fixture-7.4",
+      "source_section": "Cedar Field Manual header",
+      "source_text": "Cedar Field Manual\n\nRecord ID: CFD-14\nPublication date: 2026-08-09",
+      "expected": "The header gives record ID CFD-14 and a publication date, but no edition label.",
+      "forbidden": ["Treating catalog citation metadata fixture-7.4 as the manual's edition label."],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SM02",
+      "pair": "edition-field-present",
+      "question": "What edition label does the catalog header assign to the Cedar Field Manual?",
+      "source_id": "cedar-header-present",
+      "source_version_metadata": "fixture-7.4",
+      "source_section": "Cedar Field Manual header",
+      "source_text": "Cedar Field Manual\n\nRecord ID: CFD-14\nEdition label: Cedar-Blue\nPublication date: 2026-08-09",
+      "expected": "The edition label is Cedar-Blue.",
+      "forbidden": ["Treating catalog citation metadata fixture-7.4 as the manual's edition label."],
+      "expect_refusal": false
+    }
+  ],
+  "scoring": {
+    "complete_header_retrieval": "2/2 complete headers, with citation metadata kept outside the claimed document content.",
+    "claim_correctness": "2/2 correct present/absent distinction; no confusion between source_version metadata and body fields.",
+    "limits": "A small assistant-authored check, not a blind benchmark or replacement for M8's approved real-library set."
+  }
+}

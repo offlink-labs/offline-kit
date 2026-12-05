@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "d3ba15cd782ec17354028cdb583a7582cec06e022c2095aa29b0c64bfb7a43fc",
+  "source_sha256": "dca643d76c18dd9bfc1ca285876140df98704928a89dbac99fd34faf7503ccfe",
+  "candidate_sha256_at_freeze": "7a529971358a050e64442f392b16ed1ebd61e47e3f3e665b0766fca684c65601",
+  "evaluator_sha256_after_v35_holdout_and_catalog_allowlist_updates": "e0293efa180f5f42979cdcf4b02ee828546b4ca84721667bdb8f52743081029d",
+  "catalog_sha256": "96355f55b182873b8dd8fd221007de675456f710f372b6761357e741d136cddb",
+  "model": "gemma3:1b",
+  "model_id": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+  "ollama_version": "0.40.16",
+  "model_host": "127.0.0.1:11435",
+  "environment": "development Apple M5; temporary loopback Ollama listener; OLLAMA_NO_CLOUD=1",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v35-user-acceptance.json",
+  "runs": [
+    {
+      "attempt": 1,
+      "attempt_id": "21e0d6f71ee5e7be",
+      "report_sha256": "0246a33772e588e304db011e3f478eaa1100e6a2d99cf8b11207a535e9a2c107",
+      "supported_correct": 4,
+      "supported_total": 8,
+      "supported_correct_case_ids": [
+        "M8-AQ35-02",
+        "M8-AQ35-03",
+        "M8-AQ35-07",
+        "M8-AQ35-08"
+      ],
+      "supported_incorrect_case_ids": [
+        "M8-AQ35-01",
+        "M8-AQ35-04",
+        "M8-AQ35-05",
+        "M8-AQ35-06"
+      ],
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 8
+    },
+    {
+      "attempt": 2,
+      "attempt_id": "e7a1a98304918bd1",
+      "report_sha256": "bafa4cb83287de22a9108ebe9675d69bc9b027dbd7dc53bb0df083c958e02d62",
+      "supported_correct": 4,
+      "supported_total": 8,
+      "supported_correct_case_ids": [
+        "M8-AQ35-02",
+        "M8-AQ35-03",
+        "M8-AQ35-07",
+        "M8-AQ35-08"
+      ],
+      "supported_incorrect_case_ids": [
+        "M8-AQ35-01",
+        "M8-AQ35-04",
+        "M8-AQ35-05",
+        "M8-AQ35-06"
+      ],
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 8
+    }
+  ],
+  "no_per_case_regression_in_validated_selection": true,
+  "regression_case_ids": [],
+  "positive_gate_passed": false,
+  "control_gate_passed": true,
+  "citation_gate_passed": false,
+  "status": "failed positive-answer and citation-completeness gates; v35 holdout retired from tuning",
+  "no_regression_basis": "The validated selection retained both source-supported strict-FTS answers, cases 03 and 08. Strict FTS refused cases 01, 02, 04, 05, 06 and 07; these remain positive cases, but do not count as regressions from correct strict-FTS answers."
+}

@@ -1,0 +1,23 @@
+{
+  "contract_version": 1,
+  "unicode_version": "13.0.0",
+  "sha256": {
+    "schemas/product/capability-v1.schema.json": "879fbd0ea2d9c90ef30885f33853c9954e10effec7f95073a8a385e2dd0faa88",
+    "schemas/product/catalog-v1.schema.json": "414a8d09a11a72e949f05c834fc5c34be45faf78614ff06b539c92adc84c8b2b",
+    "schemas/product/identity-v1.schema.json": "0d9c4efbb52d8af6909c4f41d18e0d42bfed850b2574a6ac6440eb11fc94a147",
+    "schemas/product/operation-v1.schema.json": "5404b63ca7ee601db4f588da11f5b7dbf42f0fd67bd38023d6851e184d8a1664",
+    "schemas/product/search-v1.schema.json": "332efa0e4806441626866f4a0b580dbf7180280a357550f713fabd54d492bd79",
+    "schemas/product/unicode-13.json": "449c216af4008888d4c66bc0628c024d91e81d2b6d3ca321b606cf3490eeae59",
+    "schemas/product/UNICODE-LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "tests/fixtures/product/cases.json": "9faeac83c468355cb3383527e0c92fbb5a75466339b43cd6fee0d9824c4cd52a",
+    "schemas/mobile/catalog.schema.json": "4adc9601c1b7ab6c6aa0230aeb5dae7a835c52dae5fdcc2793605c3a7e1d528d",
+    "schemas/mobile/catalog.example.json": "32b941a6e1cc8ba219581309bbac3648a1cc3aaf356a9fc518a3d3e8780c209f",
+    "docs/product/fixtures/README.md": "0f8931388a9ddde6682ba77a95f3dac98a1c31a0d97bddcd6f0bdaba4892f8af",
+    "docs/product/fixtures/alpha/catalog.json": "680a35cdfb901f961c9465ce28b5bf8943dd78e2ce3d509f80a86b2421bc10bb",
+    "docs/product/fixtures/alpha/guide.txt": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+    "docs/product/fixtures/alpha/notes.txt": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+    "docs/product/fixtures/beta/catalog.json": "e37cdeb2dd1a5cd4af97d6ed4f6de1640f2940b84f8ec892d35b9c73ef922331",
+    "docs/product/fixtures/beta/notes.txt": "e3565bfb58af2b4c3d1ba389db72ea77c3363ec6b21590f427466e94d04475a5",
+    "docs/product/fixtures/metadata-cases.json": "af985d6d3d83e1d39cb2248bd4df373c71550577ce099f6a83b9f611a4422145"
+  }
+}

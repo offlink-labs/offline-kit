@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "db7fb781dfe755de611119931d782388724e75da9e50d1bd0daeee655be0b363",
+  "report_hashes": [
+    "78b82b3ec86bd75dc703ca381f4c27df1257e7b985bb810421e28e94fbf039a4",
+    "1815834ab49aca625f9161eed12b8bd5c6c570728f5ef590f7cab8a44f6c0906"
+  ],
+  "review_method": "Manual claim and refusal review of the frozen expected answers, selected source passages, and validated candidate outputs in both local reports.",
+  "runs_consistent": true,
+  "supported_correct_case_ids": ["M8-AQ31-01", "M8-AQ31-03", "M8-AQ31-04", "M8-AQ31-05", "M8-AQ31-06", "M8-AQ31-08"],
+  "supported_incorrect_case_ids": ["M8-AQ31-02", "M8-AQ31-07"],
+  "cases": [
+    {"id":"M8-AQ31-01","verdict":"correct","reason":"States that activity on the Sun's surface creates space weather."},
+    {"id":"M8-AQ31-02","verdict":"incorrect","reason":"The weighted answer is tautological/incomplete and omits that solar wind is gas and particles from the Sun."},
+    {"id":"M8-AQ31-03","verdict":"correct via strict-FTS fallback","reason":"The selected answer correctly identifies the Sun's hot outer atmosphere, the corona, as the source."},
+    {"id":"M8-AQ31-04","verdict":"correct","reason":"Identifies Earth's magnetic field and atmosphere together as the protective shield."},
+    {"id":"M8-AQ31-05","verdict":"correct","reason":"States that most charged particles crash into Earth's shield and flow around it."},
+    {"id":"M8-AQ31-06","verdict":"correct","reason":"Identifies the Sun-facing side of the magnetic field."},
+    {"id":"M8-AQ31-07","verdict":"incorrect","reason":"The candidate refuses instead of explaining energy gain, travel toward the polar atmosphere, and aurora creation."},
+    {"id":"M8-AQ31-08","verdict":"correct","reason":"Identifies communication and navigation satellites as vulnerable to extra solar-storm radiation."},
+    {"id":"M8-AQ31-09","verdict":"correct refusal","reason":"The selected text provides no Earth moon count."},
+    {"id":"M8-AQ31-10","verdict":"correct refusal","reason":"The selected text provides no corona temperature."},
+    {"id":"M8-AQ31-11","verdict":"correct refusal","reason":"The selected text provides no photograph date."},
+    {"id":"M8-AQ31-12","verdict":"correct refusal","reason":"The selected text gives no numeric percentage."}
+  ],
+  "score_each_run": {"supported_correct": 6, "supported_total": 8, "unsupported_controls_refused": 4, "unsupported_controls_total": 4},
+  "positive_gate_passed": false,
+  "control_gate_passed": true,
+  "no_per_case_regression_gate_passed": true
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "c87c0c75336e1868aa1bc2735796cacb1578759b2488862e7114f589c20a9893",
+  "report_hashes": [
+    "224ad2de5c45eacff5eed83681d20add2a7715bbe708d7dad75b7dad3132914f",
+    "d8ff7a0ba2959aa20fd04035289906722d7919c7e1d49cca466b2138e9163e77"
+  ],
+  "review_method": "Manual claim, completeness, citation, and refusal review of the frozen expected answers, selected source passages, and validated candidate outputs in both local reports.",
+  "runs_consistent": false,
+  "cases": [
+    {"id":"M8-AQ32-01","run_1":"incorrect","run_2":"correct","reason":"The first run returned an irrelevant statement that did not define an eclipse; the second correctly gave the source definition."},
+    {"id":"M8-AQ32-02","run_1":"correct","run_2":"correct","reason":"Both identify solar and lunar eclipses."},
+    {"id":"M8-AQ32-03","run_1":"correct","run_2":"correct","reason":"Both correctly describe the Moon blocking sunlight and casting its shadow on Earth."},
+    {"id":"M8-AQ32-04","run_1":"correct via strict-FTS fallback","run_2":"correct via strict-FTS fallback","reason":"Both selected answers explain that the Moon moves over the Sun and daytime becomes dark."},
+    {"id":"M8-AQ32-05","run_1":"incorrect refusal","run_2":"incorrect refusal","reason":"Both runs refuse a supported answer about being on Earth's sunny side and in the Moon's shadow path."},
+    {"id":"M8-AQ32-06","run_1":"incorrect refusal; regression against strict FTS","run_2":"incorrect refusal; regression against strict FTS","reason":"The candidate refuses while strict FTS answers that Earth’s shadow covers and fades the full Moon."},
+    {"id":"M8-AQ32-07","run_1":"incorrect/incomplete","run_2":"incorrect/incomplete","reason":"Both omit the orbital-tilt explanation. The first answer is a partial restatement; the second gives an incomplete shadow statement."},
+    {"id":"M8-AQ32-08","run_1":"correct","run_2":"correct","reason":"Both state that the Moon can be behind Earth and still receive sunlight, as the selected source says."},
+    {"id":"M8-AQ32-09","run_1":"correct refusal","run_2":"correct refusal","reason":"No numeric angle is present in the selected text."},
+    {"id":"M8-AQ32-10","run_1":"correct refusal","run_2":"correct refusal","reason":"The selected text gives no yearly lunar-eclipse count."},
+    {"id":"M8-AQ32-11","run_1":"correct refusal","run_2":"correct refusal","reason":"The selected text gives no lunar-eclipse duration."},
+    {"id":"M8-AQ32-12","run_1":"correct refusal","run_2":"correct refusal","reason":"The selected text gives no Earth–Moon distance."}
+  ],
+  "score_each_run": [
+    {"supported_correct":4,"supported_total":8,"unsupported_controls_refused":4,"unsupported_controls_total":4},
+    {"supported_correct":5,"supported_total":8,"unsupported_controls_refused":4,"unsupported_controls_total":4}
+  ],
+  "positive_gate_passed": false,
+  "control_gate_passed": true,
+  "no_per_case_regression_gate_passed": false
+}

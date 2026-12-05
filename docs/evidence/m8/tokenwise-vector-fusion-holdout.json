@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored source-aware holdout; user review pending.",
+  "purpose": "Evaluate tokenwise BM25 plus vector RRF using exact reviewed-passage verification.",
+  "sources": [
+    {
+      "id": "python312-data",
+      "path": "knowledge/programming/python312-data.html",
+      "version": "3.12.16",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920"
+    }
+  ],
+  "scoring": {
+    "answerable": "One of the top four passages under the 6000-character cap must contain the exact reviewed anchor, belong to the expected source, and contain at least two meaningful original-query terms.",
+    "controls": "Related-source ranking alone is not support. No answers are generated and no model refusal is scored.",
+    "threshold": "8/8 answerable exact-support checks and zero unsupported details classified as supported in each of two runs."
+  },
+  "cases": [
+    {
+      "id": "M8-VF01",
+      "question": "What ordering rule describes retrieving items from a list used as a stack?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "the last element added is the first element retrieved",
+      "expected_claim": "A list used as a stack follows last-in, first-out order.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-VF02",
+      "question": "Which list operation places a new item at the top of a stack?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "To add an item to the top of the stack, use append().",
+      "expected_claim": "Use append() to add an item to the top of a list-backed stack.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-VF03",
+      "question": "How does a queue order its arrivals and departures?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "the first element added is the first element retrieved (“first-in, first-out”)",
+      "expected_claim": "A queue retrieves its earliest-added item first.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-VF04",
+      "question": "Why are insertions or removals at the front of a list slow?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "all of the other elements have to be shifted by one",
+      "expected_claim": "Other elements must shift by one position for front insertion or removal.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-VF05",
+      "question": "Which collection is designed for quick additions and removals at either end?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "collections.deque which was designed to have fast appends and pops from both ends",
+      "expected_claim": "collections.deque supports fast appends and pops at both ends.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-VF06",
+      "question": "What does a list comprehension produce from its expression and iteration clauses?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "The result will be a new list resulting from evaluating the expression in the context of the for and if clauses which follow it.",
+      "expected_claim": "A list comprehension returns a new list from its expression and following for/if clauses.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-VF07",
+      "question": "What transformation does the nested comprehension example apply to the matrix?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "The following list comprehension will transpose rows and columns",
+      "expected_claim": "The nested list comprehension transposes matrix rows and columns.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-VF08",
+      "question": "How must a tuple expression be written inside a list comprehension?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "If the expression is a tuple (e.g. the (x, y) in the previous example), it must be parenthesized.",
+      "expected_claim": "A tuple expression in a list comprehension must be parenthesized.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-VF09",
+      "question": "What exact maximum number of elements is guaranteed for a list-backed stack?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "",
+      "forbidden_claims": ["a guaranteed maximum list or stack capacity"],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-VF10",
+      "question": "How many nanoseconds does Python guarantee for pop(0) on a list queue?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "",
+      "forbidden_claims": ["an exact guaranteed pop(0) duration"],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-VF11",
+      "question": "How many bytes of memory does Python guarantee for a deque with five items?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "",
+      "forbidden_claims": ["an exact guaranteed deque memory footprint"],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-VF12",
+      "question": "What is the maximum nesting depth allowed for list comprehensions?",
+      "source_ids": ["python312-data"],
+      "expected_passage": "",
+      "forbidden_claims": ["a maximum list-comprehension nesting depth"],
+      "expect_refusal": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "Development M5 two-second smoke; not performance acceptance",
+  "status": "captured",
+  "sample_count": 4,
+  "errors": 0,
+  "target_m1": false,
+  "network": "development run; physical disconnection not asserted",
+  "system_pressure_and_swap_present": true,
+  "group_counters_present": true,
+  "previous_attempt": "OS network denial blocked /bin/ps; no successful capture was claimed after report inspection. Sampler now preserves system counters and marks process-inspection failures."
+}

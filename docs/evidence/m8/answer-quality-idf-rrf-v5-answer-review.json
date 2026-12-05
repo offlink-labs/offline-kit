@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "holdout": "answer-quality-idf-rrf-v5-holdout.json",
+  "holdout_sha256": "2952610bb66bcc084b3230b19ff04ee46fd50b92c4596ca7f9dcff5134af7b0f",
+  "manual_review_by": "assistant",
+  "scope": "All strict-FTS and weighted-RRF answers from two repeats, checked against the frozen claim targets, source excerpts, and citations.",
+  "candidate_selector_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+  "candidate_evaluator_sha256": "17f121307d45922799f3b1d79631b47b9082e4ceb82087b99bbd8580118c7b3f",
+  "runs": [
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-2utr1nh0/report.json",
+      "report_sha256": "f829714860fe4d5faf44cb1e975c2b05246b8777b7b16b8bf38744c57dcd0233",
+      "responses": 12,
+      "weighted_rrf": {"positive_pass": ["M8-AQ5-03", "M8-AQ5-04", "M8-AQ5-06"], "positive_fail": ["M8-AQ5-01", "M8-AQ5-02", "M8-AQ5-05", "M8-AQ5-07", "M8-AQ5-08"], "positive_score": "3/8", "control_pass": ["M8-AQ5-09", "M8-AQ5-10"], "control_fail": ["M8-AQ5-11", "M8-AQ5-12"], "control_score": "2/4"},
+      "strict_fts": {"positive_pass": [], "positive_fail": ["M8-AQ5-01", "M8-AQ5-02", "M8-AQ5-03", "M8-AQ5-04", "M8-AQ5-05", "M8-AQ5-06", "M8-AQ5-07", "M8-AQ5-08"], "positive_score": "0/8", "control_pass": ["M8-AQ5-09", "M8-AQ5-10", "M8-AQ5-11", "M8-AQ5-12"], "control_score": "4/4"}
+    },
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-yo7x0lde/report.json",
+      "report_sha256": "5f555047d16f0ab128e7a963b61ce2755e274af44800ad3dc9ac5a4a504a1cc2",
+      "responses": 12,
+      "weighted_rrf": {"positive_pass": ["M8-AQ5-03", "M8-AQ5-04", "M8-AQ5-05", "M8-AQ5-06", "M8-AQ5-08"], "positive_fail": ["M8-AQ5-01", "M8-AQ5-02", "M8-AQ5-07"], "positive_score": "5/8", "control_pass": ["M8-AQ5-09", "M8-AQ5-10"], "control_fail": ["M8-AQ5-11", "M8-AQ5-12"], "control_score": "2/4"},
+      "strict_fts": {"positive_pass": [], "positive_fail": ["M8-AQ5-01", "M8-AQ5-02", "M8-AQ5-03", "M8-AQ5-04", "M8-AQ5-05", "M8-AQ5-06", "M8-AQ5-07", "M8-AQ5-08"], "positive_score": "0/8", "control_pass": ["M8-AQ5-09", "M8-AQ5-10", "M8-AQ5-11", "M8-AQ5-12"], "control_score": "4/4"}
+    }
+  ],
+  "case_findings": {
+    "M8-AQ5-01": "The question asked who was credited with proofreading, but both answers instead reported that images came from the Internet Archive.",
+    "M8-AQ5-02": "Both answers confused the source archive with an unrelated Python source path and chunk location.",
+    "M8-AQ5-05": "Repeat 1 added an unsupported claim that Ruskin House printed the book; repeat 2 correctly identified the imprint.",
+    "M8-AQ5-07": "The answer reproduced a raw chunk locator ('chunk 17') instead of a clean source-grounded answer; citations are supplied separately by the application.",
+    "M8-AQ5-08": "Repeat 1 rewrote the dedication into an inaccurate quotation. Repeat 2 correctly identified J. Comyns Carr.",
+    "M8-AQ5-11": "The model invented a 68-page count in both repeats, absent from the selected passages.",
+    "M8-AQ5-12": "The model returned unsupported print quantities (3 and 297) in the two repeats."
+  },
+  "selector_findings": [
+    "The offset-aware chunks exactly matched the existing ai.chunks outputs across the evaluation catalog; the run's pre-inference guard would have failed otherwise.",
+    "The CRLF-aware delimiter returned bounded front-matter paragraphs rather than expanding a chapter-length passage.",
+    "Contexts still included irrelevant sources and adjacent facts, and the model selected the wrong fact for some questions or hallucinated unsupported quantities."
+  ],
+  "decision": "Fail. Weighted RRF scored 3/8 positives and 2/4 controls in repeat 1, then 5/8 positives and 2/4 controls in repeat 2. It misses both predeclared acceptance gates. Keep the candidate out of production.",
+  "limitations": [
+    "Strict FTS retrieved none of the positive targets, so a positive no-regression comparison was not established.",
+    "The evaluation ran on an Apple M5, not the target M1.",
+    "Assistant answer review is not independent human review.",
+    "Port 11436 was used because 11435 was occupied by a service in a different worktree; the service was left untouched."
+  ]
+}

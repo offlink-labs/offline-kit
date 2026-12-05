@@ -1,0 +1,611 @@
+{
+  "frontend_index_sha256": "1e547a52dc722650b71a9a2a0c852379dfe8f94f453e8b1665c186ecdafe0eaa",
+  "screenshots": [
+    {
+      "file": "atlanta-area-candidate-east.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-east.png",
+      "sha256": "78b6a71bb63592208f796da4c544cca9bfa72c11c2c2fdc75c032665ebfaf8a0",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-east-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-east-z12.png",
+      "sha256": "acf8456491d649493b0a939249099d68c2036a061dbd3722c23d1d322efe1ea4",
+      "committed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-east-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-east-z5.png",
+      "sha256": "9ba461cd3c1cac60a1a6a85f459a9f7f5d124e30a1b141c72cb0f07b69d74927",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-east-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-east-z8.png",
+      "sha256": "66ed4360b736b21a579b835ed4ea8c6db5b19b0a475d595bfbe80259eef2f75a",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-ne-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-ne-z12.png",
+      "sha256": "b285e58ae409f0dc9450a2b4db9838e0171562e213d1ecf269a41f66f6ed6761",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-ne-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-ne-z5.png",
+      "sha256": "18ded0321fe0713179bd822001917f7b2d61bfcebcbc62d9634895abd8acc886",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-ne-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-ne-z8.png",
+      "sha256": "b8fe8ef4b6979bf925777decb9f381b6fa35fddbb7b4dc632d7a1f68e7303cd0",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-north-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-north-z12.png",
+      "sha256": "ea4ef39e4cc0790fb9f7b86e463e5cfebb57228be9e58201e3e71b3be8114f1b",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-north-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-north-z5.png",
+      "sha256": "def669c85913efc369b2f33f0bfaf90e066e0b8891a44a8c5c44c9b286782631",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-north-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-north-z8.png",
+      "sha256": "300a4bac45cb28dedf1638b6e2994afbbb5ead5f1b0051f2ad4119ae99859d28",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-nw-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-nw-z12.png",
+      "sha256": "29d05d2b175f2c1941a4e31cbe48cbc82d538a5f54e929d284549d937f3cddb2",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-nw-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-nw-z5.png",
+      "sha256": "80f4b032beedf46b40e0ffe8fa2e858d95b5744c055adbd2fe16c52f2c52cefe",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-nw-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-nw-z8.png",
+      "sha256": "8d60984d8d05997ce6f0f80b326112e6f51f840396f5e3b64b189e4c2f3af2a5",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-se-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-se-z12.png",
+      "sha256": "3fed4ca6099679adb8e7304e7c342f3db6236351432a3223ce23c1451cba8573",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-se-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-se-z5.png",
+      "sha256": "28f9929955359e41a64a0fd35b50c3758d98776557db09bdfc22a4dfc068e3a9",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-se-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-se-z8.png",
+      "sha256": "cf742bd326aa844f8f3cf529673c6df7caabfd8c8e6e28c345554776660085db",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-south-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-south-z12.png",
+      "sha256": "869cb2a23e89eec1940cf7fac2307614f61c953766428d3b31557d8c4601b6a3",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-south-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-south-z5.png",
+      "sha256": "94da681a132d8c8032330f406ee7c3ea71afa60a9a440484c739c751156e6ccc",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-south-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-south-z8.png",
+      "sha256": "a656501591bd1403c59920ebdd7ac91ba8c535534e992c067807bfb0782a865c",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-sw-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-sw-z12.png",
+      "sha256": "8ce05f38f79a0f77384b34efc31ebbdaaa79a534801d1d1a15e2e2934793411c",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-sw-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-sw-z5.png",
+      "sha256": "1f53ea1e27a56cadcef17f4de5f91e5e842404808db5f54ac59003d10fc550a0",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-sw-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-sw-z8.png",
+      "sha256": "941bb2557604eef3a9e9ae616ef90fbb60edf6d926593eb5f28e4b332818d36e",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-west-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-west-z12.png",
+      "sha256": "bb0ca147764b9cf366a9ea51a2af0a096df01cc429e82aefe3c6bb981d2bbd2f",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-west-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-west-z5.png",
+      "sha256": "8849601e879f6643f5c27e0e4ca8c27482ae25de8dc5ca2863ee040793fd8667",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-west-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-fixed-west-z8.png",
+      "sha256": "fb349777e51dadc9f4340fba8cd2a2dd9834d72ca54f14c76c4e441021c8e061",
+      "committed": true
+    },
+    {
+      "file": "atlanta-area-candidate-north.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-north.png",
+      "sha256": "d7e28f1a1cb9f5237e941e26fd186c59caf884354b2cce8d0147e1db38a0d65a",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-south.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-south.png",
+      "sha256": "5242fc5bb081a69450163abe275413ae3126b3bac2ba9250ddd9db251194b010",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-west.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-west.png",
+      "sha256": "7cc4322bd1869f4577237cd0a8812dbb17f51734cee08f20bacb9e5f0fa9869d",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate-zoom-out.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate-zoom-out.png",
+      "sha256": "234a105b628a981ede42994269c987d27ef51e457006c31beb60390a592f7aa4",
+      "committed": false
+    },
+    {
+      "file": "atlanta-area-candidate.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/atlanta-area-candidate.png",
+      "sha256": "aaecd5864b71cb7c54d40ad606496e47157364ec3a93811afef59a78be4bf5cf",
+      "committed": true
+    },
+    {
+      "file": "overview-restored.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/overview-restored.png",
+      "sha256": "08994f708791705faa24d87f0b29da1639f34320939b91e9e5dd827e99fb9984",
+      "committed": true
+    },
+    {
+      "file": "portugal-area-candidate-east.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-east.png",
+      "sha256": "98dd7e7410067aa240ee553337c2da73831f8b2b9c0788546f3d9f3a3097cd4c",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-azores-z11.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-azores-z11.png",
+      "sha256": "40d8889e647f11ba43de5415cf271ef875de4c072e7d14961997942fbad30500",
+      "committed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-azores-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-azores-z5.png",
+      "sha256": "ac3cca45793c835f7945f772d1fa088fa925f8ffd9a6195e23807b47d29821d9",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-azores-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-azores-z8.png",
+      "sha256": "3835b7687d136e29a5438c5dbb6ca5c238bce1fd48d50876d8650d979ee6aeec",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-east-z11.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-east-z11.png",
+      "sha256": "3dd53029f2bfc13358e23215b1d574fb211cb4119a325fb186d7f54986071b89",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-east-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-east-z5.png",
+      "sha256": "8c2bda146e833329ff8daf6a249e25730a5ba6b394a0df00cbed28689e898eed",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-east-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-east-z8.png",
+      "sha256": "3fa163f92bdd5471e859220118fbd30b44f75d74b5f23749403a25457dc7cd58",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-lisbon-z11.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-lisbon-z11.png",
+      "sha256": "56b1bfd6bd00eb989ead0e165bd443002da6023365a12f3a31c37037ae191853",
+      "committed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-lisbon-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-lisbon-z5.png",
+      "sha256": "3e69858ce471981e927448f1404c8ee806954187b13715506b1da112d889b57b",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-lisbon-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-lisbon-z8.png",
+      "sha256": "120d00c7ad1eb055da543f3337f8b7818f1761496e16df4132113ed45a8011a1",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-madeira-z11.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-madeira-z11.png",
+      "sha256": "a280db56e0ac700af21c21592e97bd381148a6183fc814df0bf045c3c5cb204f",
+      "committed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-madeira-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-madeira-z5.png",
+      "sha256": "5ffb7b70675bb1497f8b65c3c7ecd24385680d9a9b6cc024ed114e07e94fbe61",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-madeira-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-madeira-z8.png",
+      "sha256": "22c5c125e7e27bd18c1184ebc40cad34ecd85cf13cec318621970cacd2d6e3f9",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-ne-z11.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-ne-z11.png",
+      "sha256": "939bdec1a8a28240675ff7ff4a7fa102a8caf2d2c674e01eed9d3bb99402122d",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-ne-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-ne-z5.png",
+      "sha256": "560d49f94be4e0a98b005cf6fedbd611896c354bd7f79fa6afea7981ba06da36",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-ne-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-ne-z8.png",
+      "sha256": "297e446ad4438bc57dd8d44e8b18b0ab8efd53b3646a3c1e8e70c70b78a7bade",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-north-z11.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-north-z11.png",
+      "sha256": "2c5f3817e0d0aa3f1a905e65df8281c198d4837c26b43952732aab273469a645",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-north-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-north-z5.png",
+      "sha256": "ba86b6b1aeb30628ddcabf7543bace6febd58c5a0fe11edc4a8bd79509e50d22",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-north-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-north-z8.png",
+      "sha256": "82f0d91e37854110df29a9694e433123b4f73da825dc35d57f74277d8f40c8ee",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-nw-z11.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-nw-z11.png",
+      "sha256": "2c5f3817e0d0aa3f1a905e65df8281c198d4837c26b43952732aab273469a645",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-nw-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-nw-z5.png",
+      "sha256": "1e396f613bc894e4784b6c59ce788c31338f0302f3b142f545c217305d2fd0eb",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-nw-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-nw-z8.png",
+      "sha256": "82f0d91e37854110df29a9694e433123b4f73da825dc35d57f74277d8f40c8ee",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-se-z11.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-se-z11.png",
+      "sha256": "41361c7577193c8fdfa59e939b54dcea95762529c2ec356dd5a97841549aa1a7",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-se-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-se-z5.png",
+      "sha256": "0c1c1daf3e660cbee134358148ce5c94c4d82b851259109377b60928e4d91573",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-se-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-se-z8.png",
+      "sha256": "82edc8270ff3768be72405caf3baf4e20a0c471c1f15edeba3286b75e98bd928",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-south-z11.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-south-z11.png",
+      "sha256": "2c5f3817e0d0aa3f1a905e65df8281c198d4837c26b43952732aab273469a645",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-south-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-south-z5.png",
+      "sha256": "d21932b28720a3e54edf1366102cbbb7799f993b8955cded1b991437547c18f8",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-south-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-south-z8.png",
+      "sha256": "82f0d91e37854110df29a9694e433123b4f73da825dc35d57f74277d8f40c8ee",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-sw-z11.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-sw-z11.png",
+      "sha256": "2c5f3817e0d0aa3f1a905e65df8281c198d4837c26b43952732aab273469a645",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-sw-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-sw-z5.png",
+      "sha256": "82f0d91e37854110df29a9694e433123b4f73da825dc35d57f74277d8f40c8ee",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-sw-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-sw-z8.png",
+      "sha256": "82f0d91e37854110df29a9694e433123b4f73da825dc35d57f74277d8f40c8ee",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-west-z11.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-west-z11.png",
+      "sha256": "a7bf344e399bdd82accf47ec4faec3058003052c35d56b44f858a4c1a722b912",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-west-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-west-z5.png",
+      "sha256": "29869e5d54091f5ded2428df303bb93dc88198f8a6a2b93156d7f18e7d312f25",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-fixed-west-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-fixed-west-z8.png",
+      "sha256": "82f0d91e37854110df29a9694e433123b4f73da825dc35d57f74277d8f40c8ee",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-north.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-north.png",
+      "sha256": "3320300024e42c1f807e95afab7690f6a42345b23bd933f15f8859725591167c",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-south.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-south.png",
+      "sha256": "32f692875d0ff073652e5e4992ebb2d404be575b7c6707a00006e3bbe58a0ab0",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-west.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-west.png",
+      "sha256": "8d13a2a46aab88f97737b10979641685270e5dcb2d03e9c4519e5c748009e427",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate-zoom-out.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate-zoom-out.png",
+      "sha256": "c591162ec968b208f3068be283da42d65b29758842a793384e052fae62837e94",
+      "committed": false
+    },
+    {
+      "file": "portugal-area-candidate.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/portugal-area-candidate.png",
+      "sha256": "1227dddbdeaa59264f3619e43ec1cc3074fdadc65517002c777f19a6ee02d6c1",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-east.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-east.png",
+      "sha256": "6e31801ba33c96465a215619eadf329c78c4d17e82031e35f25d1f47f409c591",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-east-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-east-z12.png",
+      "sha256": "2c5f3817e0d0aa3f1a905e65df8281c198d4837c26b43952732aab273469a645",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-east-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-east-z5.png",
+      "sha256": "6af8bbcc5bc77982acc8208002c36286ad146e4e53fcf40bfa6b438300a62d74",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-east-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-east-z8.png",
+      "sha256": "e89ccbd9636a5e55ee17e88e656378d9c4020a2039e650ff7f11983788b41259",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-ne-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-ne-z12.png",
+      "sha256": "86f7f47564e098ab1270fee9fcab30c8d679335a7767d01b90e84fc76692163d",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-ne-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-ne-z5.png",
+      "sha256": "e5f32be06e109fef68c273dc7e7e223e45c7e07e7127027682df248524d9c2f8",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-ne-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-ne-z8.png",
+      "sha256": "603fa2f080ab43ef755f0fca082262bbfde740bb2b5480d1de1288a1d437da07",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-north-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-north-z12.png",
+      "sha256": "f8525f4381004e5fc8f5e30ef330fb91e9151c6b69de931647179fb9316c3479",
+      "committed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-north-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-north-z5.png",
+      "sha256": "5d7176f0a2ef922b0c046b5caa839901a8b6fbe5754bcc954e4f0cfa0f00b6a8",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-north-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-north-z8.png",
+      "sha256": "a4ca1dddac143d2866eb6fd691724597a8bfa12a56d298d225858b42d792b5b6",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-nw-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-nw-z12.png",
+      "sha256": "3c4a6c33749a891766397612811ffaebfaa10d1c813e68bbc4dda26b71bced8d",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-nw-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-nw-z5.png",
+      "sha256": "7eb3e98b7cfa303192e12ae7bc61c614ac59d165bc99c435f3a3b90e3abfdbdc",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-nw-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-nw-z8.png",
+      "sha256": "10721ef9e4da94348565edcc0d6da6b8cd3b9d9c4362977a554d1fe8772a82f8",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-se-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-se-z12.png",
+      "sha256": "2c5f3817e0d0aa3f1a905e65df8281c198d4837c26b43952732aab273469a645",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-se-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-se-z5.png",
+      "sha256": "47800b543bfe1c9636214e5362ffacc180f35e682e5f4784d37e7a8468e54015",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-se-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-se-z8.png",
+      "sha256": "93507301b53e74fd1c6098abef8c0978088c7ea84585396b2ae0cd290a84385e",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-south-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-south-z12.png",
+      "sha256": "2c5f3817e0d0aa3f1a905e65df8281c198d4837c26b43952732aab273469a645",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-south-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-south-z5.png",
+      "sha256": "ae389500bd291ae4b826ee514545210b8959f4de6fb6d238347f720f76d4367d",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-south-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-south-z8.png",
+      "sha256": "4039c79a96e38433cafef7f5426282afa5edc1192504df660b7aa78a0abdd332",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-sw-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-sw-z12.png",
+      "sha256": "6024fc0147982e8cd9fae5b3a66e2404cb90c26f6524550b92e3a36e5a1f6d71",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-sw-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-sw-z5.png",
+      "sha256": "6b9f414cb4d1ea80d65b1f3095330163c3ede1165d19cde37b68b884758129a6",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-sw-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-sw-z8.png",
+      "sha256": "c9b3d868a9c2aef20700ac67f4209cc0058d5aff522acaf0bc9c5b2b39b02e41",
+      "committed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-west-z12.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-west-z12.png",
+      "sha256": "57420a1b14ee5f3d0d98c8ee3d6f69fbbebce52168ae44ce9936731c32f52155",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-west-z5.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-west-z5.png",
+      "sha256": "3592a151792e986b4ba09f69ecfb9de6bad63e1eefa6f34c00932ffa621a7857",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-fixed-west-z8.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-fixed-west-z8.png",
+      "sha256": "a1b9dbaac883d73e0003457fb5a74dba687631e30419259f6116b7f1124f6802",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-north.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-north.png",
+      "sha256": "438143abfc63f7e9db1649dfc6b9fcd567eab9cc12656cae883b685f69f69f3d",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-south.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-south.png",
+      "sha256": "078c5ead73a412040862323c07e561f28dcfc9d2d7171f68a9a56361985612f4",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-west.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-west.png",
+      "sha256": "4cad739f15c95d7b8aeedf9989ed8b612d31e3bc86c7b347b041119a283f6e60",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate-zoom-out.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate-zoom-out.png",
+      "sha256": "12e3a69f30c84e11cadb0a5bd72ccefee52bbf2d168e7f1fcf0c91b5150ccd72",
+      "committed": false
+    },
+    {
+      "file": "valencia-area-candidate.png",
+      "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/valencia-area-candidate.png",
+      "sha256": "0089652acd5209be7b2e62f2b05f03411989d559804056b9cd1a93aff6573fe2",
+      "committed": true
+    }
+  ],
+  "trace": {
+    "local_path": "/private/tmp/map02-label-fix-2026-11-21-final/trace.zip",
+    "bytes": 148197111,
+    "sha256": "8c4bb15157f6164f0827d3b5603a94ffa33e4ad57b010ded3f76b445f25d01b3",
+    "committed": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-18",
+  "holdout_sha256": "d94c7c6ec0b34c5b85a2ea31377d39a17585280c8147a15b148e17c61f66213a",
+  "source_snapshot_sha256": "347ed614ee222de714e6f58805f3b5ad278761a645b4be472c633e37d1780034",
+  "source_id": "nws-atlanta-heat-products-v16",
+  "checks": {
+    "all_8_positive_passages_exactly_present": true,
+    "all_12_targets_map_to_the_single_NWS_snapshot": true,
+    "exact_question_duplicates_in_prior_M8_answer_quality_holdouts": 0,
+    "four_controls_include_related_values_with_different_subject_or_relation": true,
+    "no_catalog_or_retrieval_or_model_probe_run": true
+  },
+  "control_review": {
+    "M8-AQ16-09": "105°F is a lower trigger threshold (>=105°F), not an upper ceiling.",
+    "M8-AQ16-10": "48 hours is advance notice; snapshot gives no duration for which watch conditions must persist.",
+    "M8-AQ16-11": "24 hours is advance notice; snapshot gives no product duration.",
+    "M8-AQ16-12": ">80% is forecast confidence, not the share of forecast temperatures that reach the criteria."
+  },
+  "novelty": "No exact question duplicate found in prior M8 answer-quality holdouts.",
+  "review_limit": "Source-target correspondence review only; this does not test retrieval or generated model answers."
+}

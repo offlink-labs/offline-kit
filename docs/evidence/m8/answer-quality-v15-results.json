@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "086816c7e9999fe87f171dd3f87491b0199e0947984981890f5abebcf2c2e9ef",
+  "source_snapshot_sha256": "f648bc29082d734020c195ead5b23dd6b8bb2e51da682378ef40a2d32df90566",
+  "candidate_sha256_at_acceptance": "7e50a7364353347a42fd4fcd82770bc6c770843a266963c903fd61cbc8c36082",
+  "evaluation_runner_sha256_for_authorized_pair": "c4ef1e03c3abc99d52bdaa19e5c509c3b269bf53bf8fc62c0e7e38cf71453c6b",
+  "acceptance_record_sha256": "67a5e2254c66882f362d6cf13955a32df51b53c2a6d1739d3c1ff1488d0d378e",
+  "acceptance_order": {
+    "preacceptance_catalog_attempt_sha256": "be95dd8b24c165563714f5fb6e940edb3d192256d17c1ee19041a4f5c74aa4ee",
+    "preacceptance_catalog_mtime_local": "2026-11-18 08:15:41 EST",
+    "acceptance_record_mtime_local": "2026-11-18 08:15:42 EST",
+    "blocked_before_probe": true,
+    "postacceptance_catalog_sha256": "edac181731529f074ef0c33dd75ba3e263f5f523da50edb4c76e5e28e56597c8",
+    "postacceptance_catalog_mtime_local": "2026-11-18 08:17:33 EST"
+  },
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "postacceptance_catalog_scope": "One indexed NOAA Climate.gov archived article text file in isolated runtime storage; production index and knowledge paths were not used.",
+  "ollama": {
+    "version": "0.40.16",
+    "model": "gemma3:1b",
+    "host": "127.0.0.1:11436",
+    "cloud_disabled": true,
+    "temporary_service_stopped": true,
+    "application_service_11434_untouched": true,
+    "wifi_or_physical_network_disconnection_verified": false
+  },
+  "authorized_inference_repeats": [
+    {
+      "report_path_private": "runtime/m8-answer-quality-v15-postacceptance/runtime/m8-answer-quality-idf-rrf-g1lhh9tz/report.json",
+      "report_sha256": "8e536098d53650424f72844e4ea53da50adbd623d2bd570352fb8edb3e4ce766",
+      "recorded_at_utc": "2026-11-18T13:18:19Z",
+      "answers_generated": 10,
+      "catalog_sha256": "edac181731529f074ef0c33dd75ba3e263f5f523da50edb4c76e5e28e56597c8",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "scores": {
+        "strict_positive_correct_supported": "1/8",
+        "weighted_positive_correct_supported": "8/8",
+        "weighted_control_clear_declines": "3/4",
+        "paired_validator_rejections": 0,
+        "control_failure": "M8-AQ15-11 returned the ocean >90% statistic without declining the land-percentage question."
+      }
+    },
+    {
+      "report_path_private": "runtime/m8-answer-quality-v15-postacceptance/runtime/m8-answer-quality-idf-rrf-v7r6scvp/report.json",
+      "report_sha256": "baf6d92eb6c32182ac5e74653d2feb755f6c071ea5d9c915b9e9fab538c3bccf",
+      "recorded_at_utc": "2026-11-18T13:18:28Z",
+      "answers_generated": 10,
+      "catalog_sha256": "edac181731529f074ef0c33dd75ba3e263f5f523da50edb4c76e5e28e56597c8",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "scores": {
+        "strict_positive_correct_supported": "1/8",
+        "weighted_positive_correct_supported": "8/8",
+        "weighted_control_clear_declines": "4/4",
+        "paired_validator_rejections": 0
+      }
+    }
+  ],
+  "additional_reports_outside_authorized_repeat_count": [
+    {
+      "report_path_private": "runtime/m8-answer-quality-v15-accepted/runtime/m8-answer-quality-idf-rrf-05oqkheb/report.json",
+      "report_sha256": "03e7e83d94cf0b896a7884e0f791dcd2750801a85ec283bb817adba026ae3f64",
+      "recorded_at_utc": "2026-11-18T13:19:55Z",
+      "answers_generated": 10,
+      "catalog_sha256": "e46b846332e4250c444574c13b7280ad6adb13f4d986d5c070a05065e01a8928",
+      "disposition": "Excluded from the authorized pair because the acceptance authorized exactly two inference repeats, already completed above. Retained privately; their existence further exposes the holdout."
+    },
+    {
+      "report_path_private": "runtime/m8-answer-quality-v15-accepted/runtime/m8-answer-quality-idf-rrf-ycf761wv/report.json",
+      "report_sha256": "c784a81717f535bacaf2d32eed867917679d1173fabb06658204766c83c12dbd",
+      "recorded_at_utc": "2026-11-18T13:20:17Z",
+      "answers_generated": 10,
+      "catalog_sha256": "e46b846332e4250c444574c13b7280ad6adb13f4d986d5c070a05065e01a8928",
+      "disposition": "Excluded from the authorized pair because the acceptance authorized exactly two inference repeats, already completed above. Retained privately; their existence further exposes the holdout."
+    },
+    {
+      "report_path_private": "runtime/m8-answer-quality-v15-accepted/runtime/m8-answer-quality-idf-rrf-0ltmt9nf/report.json",
+      "report_sha256": "878545ecf626d6e840425ea8f40881208d113cd085c73e20a5bf45ccbbe89ebc",
+      "recorded_at_utc": "2026-11-18T13:19:18Z",
+      "answers_generated": 0,
+      "disposition": "Preflight artifact with zero generations; excluded from the two authorized inference repeats."
+    }
+  ],
+  "authorized_pair_result": "Positive threshold met (8/8 in both weighted repeats), but the 4/4 control gate failed in repeat 1. Candidate remains evaluation-only; no tuning or rerun on v15.",
+  "physical_offline_status": "Not verified."
+}

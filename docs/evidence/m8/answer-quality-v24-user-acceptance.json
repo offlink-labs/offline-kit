@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "accepted_at_utc": "2026-11-19T03:00:21Z",
+  "accepted_by_user": true,
+  "recorded_reply": "Accept all 12; authorize exactly two repeats.",
+  "accepted_holdout_sha256": "8563a64f3c3e0d523f41895cd594a999b5900c4028ff56d2140b59d9fc0cbb9f",
+  "source_snapshot_sha256": "bcceaae0d0de3f8c924036dde525a8a891221ab67eb1020d2643dcb75f4654b6",
+  "candidate_sha256_at_freeze": "ab7a79915b35e43452a5d671940e94582011ec5b2982bd14003166aa63be71ca",
+  "authorized_scope": "Exactly two paired local strict-FTS versus weighted-RRF repeats with paired answer validation over all 12 accepted cases.",
+  "max_attempts": 2,
+  "probes_started_after_acceptance": true,
+  "evaluator_sha256_at_run_authorization": "42e13ceb6d44166f5ffee5df8107112d9e433ce694ffd8b6165d52a0c7bd23d7"
+}

@@ -1,0 +1,29 @@
+{
+  "platform": "darwin",
+  "python": "3.12.16",
+  "tests_run": 304,
+  "failures": 0,
+  "errors": 0,
+  "allowed_platform_skips": 0,
+  "unexpected_skips": [],
+  "status": "passed",
+  "date": "2026-11-14",
+  "scope": "Development-M5 regression verification of the measurement follow-up; separate from attached M1 capture",
+  "seconds": 36.8,
+  "network": "OS network denied for regression suite",
+  "command": "sandbox-exec -p '(version 1) (allow default) (deny network*)' /private/tmp/offline-kit-release-ci/venv/bin/python -B scripts/run_ci_tests.py --report /private/tmp/offline-kit-m1-final-regression.json",
+  "other_checks": {
+    "release_license_guard": "passed",
+    "shell_syntax": "passed",
+    "make_plan": "passed",
+    "make_content_plan_starter": "passed",
+    "git_diff_check": "passed",
+    "acceptance_document_links": "passed"
+  },
+  "source_sha256": {
+    "scripts/measure_m1.sh": "2d96250226ff57424f28b430614bedcca32cc60b9ffd42dff46272652329175d",
+    "scripts/measure_m1.py": "796b811ef5398ea660e392cda1002b22284173bf603dffa5d6ffa0a0625443bd",
+    "scripts/measure_m1_browser.js": "d1f58ea30febc5f814bd03f55a2ba1270369f8b55ce850c4e7b450c9ffd48006",
+    "tests/test_m1_measurement.py": "d2b44106265315fc0372d0276741298dc3e7061c567c9416d47594a1d4c9e660"
+  }
+}

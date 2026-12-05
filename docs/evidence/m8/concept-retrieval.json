@@ -1,0 +1,660 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-15T00:05:52.861097+00:00",
+  "host": "Development Apple M5; not M1 acceptance",
+  "network_scope": "Evaluation processes OS-restricted to localhost; physical network disconnection not asserted",
+  "baseline": {
+    "recorded_at_utc": "2026-11-14T23:50:40.229338+00:00",
+    "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+    "cases_sha256": "16e0ad8e79d5583a40d3a3c8102f4606003332cec8e693caebf5e5abfabadda1",
+    "ai_sha256": "00fe9ba93549cbd3b355b2f9dc5a77ce2d7b37939d11f146e041ada5773f4b0d",
+    "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064"
+  },
+  "code_sha256": {
+    "scripts/ai.py": "f2354ac167bece92ae7381c564ec630d1f58372fbe0397a824700e65da095676",
+    "scripts/lexicon.py": "c314b7d02933b754bd7f4eedb2a15e566b921cd7408bc7697a6ff41a0857d56d",
+    "scripts/storage.py": "7bee8254c1a95bb77832d7e1e701e16631017a944aa420f585c854f5fae761aa",
+    "scripts/evaluate_m8.py": "a52338b83c720c3851a2321b635dbddb9afd9ba2bc719cc9285c47f6146dbf5b"
+  },
+  "resource": {
+    "url": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+    "fetched_at_utc": "2026-11-14T23:52:28Z",
+    "bytes": 10518425,
+    "archive_sha256": "658b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8",
+    "publisher_digest": "not available; local identity hash only",
+    "extracted": {
+      "index.noun": {
+        "bytes": 4786655,
+        "sha256": "a490d99d93d017bf4822fe2f0ffa51fd73911ce271dc7535fade21f8814b5a04"
+      },
+      "data.noun": {
+        "bytes": 15300280,
+        "sha256": "489f145e0f68877c0be5bd0eb4117adaaac52f38f6204eb8d85dbe2158b614cc"
+      }
+    }
+  },
+  "download_approval": "User explicitly approved bounded dictionary download and testing in this conversation",
+  "staged_locations": [
+    "models/lexical/wordnet-3.0",
+    "runtime/m8-evaluation-ncfs4ist/models/lexical/wordnet-3.0"
+  ],
+  "runtime_settings_changed": false,
+  "optional_semantic_index_enabled": false,
+  "frozen_cases_changed": false,
+  "retrieval_gate": "19/19 in both final runs; human source review pending",
+  "answer_quality_gate": "failed",
+  "target_m1_days": 0,
+  "runs": [
+    {
+      "repeat": 1,
+      "private_path": "runtime/m8-concept-investigation/final-verified/run-1.json",
+      "sha256": "34b2745ef22fafc95a351d331c892d904e70de9842492565d5c3e8c5ee0e3abd",
+      "recorded_at_utc": "2026-11-15T00:03:22Z",
+      "model": "gemma3:1b",
+      "model_override": false,
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+      "ai_source_sha256": "f2354ac167bece92ae7381c564ec630d1f58372fbe0397a824700e65da095676",
+      "answerable_cases": 19,
+      "supporting_context_checks_passed": 19,
+      "outcomes": {
+        "answered": 19,
+        "retrieval_refusal": 5
+      },
+      "intended_refusals_preserved": 5,
+      "cases": [
+        {
+          "id": "M8-01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1119,
+            "eval_count": 3,
+            "total_duration": 99360833
+          }
+        },
+        {
+          "id": "M8-02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1291,
+            "eval_count": 4,
+            "total_duration": 74419417
+          }
+        },
+        {
+          "id": "M8-03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1148,
+            "eval_count": 4,
+            "total_duration": 80120708
+          }
+        },
+        {
+          "id": "M8-04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1149,
+            "eval_count": 3,
+            "total_duration": 60371166
+          }
+        },
+        {
+          "id": "M8-05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 134,
+            "eval_count": 6,
+            "total_duration": 108073458
+          }
+        },
+        {
+          "id": "M8-06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 158,
+            "eval_count": 4,
+            "total_duration": 89811250
+          }
+        },
+        {
+          "id": "M8-07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 143,
+            "eval_count": 27,
+            "total_duration": 277190084
+          }
+        },
+        {
+          "id": "M8-08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 157,
+            "eval_count": 29,
+            "total_duration": 287075916
+          }
+        },
+        {
+          "id": "M8-09",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 138,
+            "eval_count": 17,
+            "total_duration": 190077167
+          }
+        },
+        {
+          "id": "M8-10",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 164,
+            "eval_count": 4,
+            "total_duration": 85462083
+          }
+        },
+        {
+          "id": "M8-11",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1513,
+            "eval_count": 36,
+            "total_duration": 334254542
+          }
+        },
+        {
+          "id": "M8-12",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 163,
+            "eval_count": 10,
+            "total_duration": 97054875
+          }
+        },
+        {
+          "id": "M8-13",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 146,
+            "eval_count": 12,
+            "total_duration": 149048625
+          }
+        },
+        {
+          "id": "M8-14",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 140,
+            "eval_count": 15,
+            "total_duration": 170895708
+          }
+        },
+        {
+          "id": "M8-15",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 146,
+            "eval_count": 14,
+            "total_duration": 165364875
+          }
+        },
+        {
+          "id": "M8-16",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 148,
+            "eval_count": 18,
+            "total_duration": 201578000
+          }
+        },
+        {
+          "id": "M8-17",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 143,
+            "eval_count": 7,
+            "total_duration": 106592625
+          }
+        },
+        {
+          "id": "M8-18",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 380,
+            "eval_count": 32,
+            "total_duration": 285682917
+          }
+        },
+        {
+          "id": "M8-19",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1019,
+            "eval_count": 26,
+            "total_duration": 237866542
+          }
+        },
+        {
+          "id": "M8-20",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-21",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-22",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-23",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-24",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "private_path": "runtime/m8-concept-investigation/final-verified/run-2.json",
+      "sha256": "01f116d582db3be9ae0270b1854690714a77ffe2f4ec029d784f17db00cdd6df",
+      "recorded_at_utc": "2026-11-15T00:03:26Z",
+      "model": "gemma3:1b",
+      "model_override": false,
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+      "ai_source_sha256": "f2354ac167bece92ae7381c564ec630d1f58372fbe0397a824700e65da095676",
+      "answerable_cases": 19,
+      "supporting_context_checks_passed": 19,
+      "outcomes": {
+        "answered": 19,
+        "retrieval_refusal": 5
+      },
+      "intended_refusals_preserved": 5,
+      "cases": [
+        {
+          "id": "M8-01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1119,
+            "eval_count": 3,
+            "total_duration": 46234917
+          }
+        },
+        {
+          "id": "M8-02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1291,
+            "eval_count": 4,
+            "total_duration": 56052167
+          }
+        },
+        {
+          "id": "M8-03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1148,
+            "eval_count": 4,
+            "total_duration": 63220500
+          }
+        },
+        {
+          "id": "M8-04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1149,
+            "eval_count": 3,
+            "total_duration": 51178375
+          }
+        },
+        {
+          "id": "M8-05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 134,
+            "eval_count": 5,
+            "total_duration": 89783792
+          }
+        },
+        {
+          "id": "M8-06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 158,
+            "eval_count": 4,
+            "total_duration": 89748417
+          }
+        },
+        {
+          "id": "M8-07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 143,
+            "eval_count": 26,
+            "total_duration": 271559125
+          }
+        },
+        {
+          "id": "M8-08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 157,
+            "eval_count": 36,
+            "total_duration": 358597916
+          }
+        },
+        {
+          "id": "M8-09",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 138,
+            "eval_count": 20,
+            "total_duration": 223700959
+          }
+        },
+        {
+          "id": "M8-10",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 164,
+            "eval_count": 4,
+            "total_duration": 88508958
+          }
+        },
+        {
+          "id": "M8-11",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1513,
+            "eval_count": 44,
+            "total_duration": 406156625
+          }
+        },
+        {
+          "id": "M8-12",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 163,
+            "eval_count": 13,
+            "total_duration": 125755250
+          }
+        },
+        {
+          "id": "M8-13",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 146,
+            "eval_count": 12,
+            "total_duration": 166289042
+          }
+        },
+        {
+          "id": "M8-14",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 140,
+            "eval_count": 15,
+            "total_duration": 191554166
+          }
+        },
+        {
+          "id": "M8-15",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 146,
+            "eval_count": 14,
+            "total_duration": 221160083
+          }
+        },
+        {
+          "id": "M8-16",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 148,
+            "eval_count": 18,
+            "total_duration": 269378083
+          }
+        },
+        {
+          "id": "M8-17",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 143,
+            "eval_count": 7,
+            "total_duration": 182557625
+          }
+        },
+        {
+          "id": "M8-18",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 380,
+            "eval_count": 31,
+            "total_duration": 342104500
+          }
+        },
+        {
+          "id": "M8-19",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1019,
+            "eval_count": 20,
+            "total_duration": 474108542
+          }
+        },
+        {
+          "id": "M8-20",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-21",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-22",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-23",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-24",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    }
+  ],
+  "new_controls": {
+    "cases_sha256": "fab9c497c5daf69b85b340ebc10589b948d2749504212107c01af93ac9436e5d",
+    "private_report": "runtime/m8-concept-investigation/final-controls.json",
+    "report_sha256": "c6fd7601613b86a24e43b9f74c7ddaa16f8b622e43b245424d76de8c3c372587",
+    "passed": 12,
+    "total": 12,
+    "positive": 4,
+    "negative": 8,
+    "independent_blind_benchmark": false
+  },
+  "previous_holdout": {
+    "private_report": "runtime/m8-concept-investigation/final-verified/previous-holdout.json",
+    "sha256": "0f96f6483b9b17ab1999852f1fe549d148c6a2a387799be154231ae952d41460",
+    "supporting_checks": 7,
+    "answerable": 8,
+    "unsupported_with_no_context": 4
+  },
+  "lexical_trace_for_previous_miss": {
+    "query_concept": "entertainment",
+    "matched_source_lemma": "game",
+    "relation": "defined-related-term",
+    "source_synset": 429048,
+    "shared_parent": 426928,
+    "target_synset": 430606,
+    "literal_subject": "children",
+    "source_page": 1,
+    "complete_item_retrieved": true
+  },
+  "assistant_answer_review": {
+    "human_signoff": false,
+    "previous_miss": "M8-13 response supported by complete cited checklist item in both final runs",
+    "remaining_findings": {
+      "M8-05": "Both final responses repeat the method name instead of answering what it returns.",
+      "M8-08": "First final answer omits container detail; both elevate optional checklist wording toward a recommendation.",
+      "M8-09": "False lack-of-information refusal in both runs.",
+      "M8-11": "Wrong speaker attribution in both runs.",
+      "M8-12": "Author correctly identified, but front-matter location is not explicitly explained.",
+      "M8-18": "Requested version differences omitted in both runs."
+    }
+  },
+  "tests": {
+    "platform": "darwin",
+    "python": "3.12.16",
+    "tests_run": 364,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "validation_seconds": 37.135,
+  "concurrent_work": "Existing synthesis/parser/evaluator edits preserved; final runs use saved immutable code snapshot; no model override was used",
+  "ci_code_stable": true,
+  "service_lifecycle": "Used pre-existing SSD-configured Ollama listener; not started or stopped by this slice",
+  "retained_archive": "installers/wordnet/WNdb-3.0.tar.gz"
+}

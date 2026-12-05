@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "semantic-source-scope-holdout.json",
+  "holdout_sha256": "311f3e3a61fc0525ac143e524f360009f692b036cbad0adbde9970f77c0980a8",
+  "decision": "accept_all_12",
+  "review_scope": "Eight answerable Python/Pride reference targets and four unsupported-detail controls.",
+  "limitations": [
+    "Approval covers reference fairness only, not retrieval results or generated answers.",
+    "Approval was received before retrieval scoring and answer generation."
+  ]
+}

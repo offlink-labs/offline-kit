@@ -1,0 +1,129 @@
+{
+  "workspace": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-evaluation-ncfs4ist",
+  "download_cap_bytes": 5000000,
+  "downloaded_bytes": 771420,
+  "originals_unchanged": true,
+  "sources": [
+    {
+      "id": "python312-data",
+      "source_url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+      "version": "3.12.16",
+      "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920",
+      "bytes": 96503,
+      "local_path": "knowledge/programming/python312-data.html",
+      "upstream_verified_at": null,
+      "source_status": "fresh HTTPS retrieval and local hash; no publisher digest"
+    },
+    {
+      "id": "python312-flow",
+      "source_url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+      "version": "3.12.16",
+      "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+      "sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31",
+      "bytes": 137694,
+      "local_path": "knowledge/programming/python312-flow.html",
+      "upstream_verified_at": null,
+      "source_status": "fresh HTTPS retrieval and local hash; no publisher digest"
+    },
+    {
+      "id": "python312-path",
+      "source_url": "https://docs.python.org/3.12/library/pathlib.html",
+      "version": "3.12.16",
+      "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab",
+      "bytes": 210454,
+      "local_path": "knowledge/programming/python312-path.html",
+      "upstream_verified_at": null,
+      "source_status": "fresh HTTPS retrieval and local hash; no publisher digest"
+    },
+    {
+      "id": "python313-path",
+      "source_url": "https://docs.python.org/3.13/library/pathlib.html",
+      "version": "3.13.18",
+      "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+      "sha256": "da02a59913db792408c91079876305d6568566844e19631f1b6d657947848267",
+      "bytes": 244770,
+      "local_path": "knowledge/programming/python313-path.html",
+      "upstream_verified_at": null,
+      "source_status": "fresh HTTPS retrieval and local hash; no publisher digest"
+    },
+    {
+      "id": "python312-license",
+      "source_url": "https://docs.python.org/3.12/license.html",
+      "version": "3.12.16",
+      "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+      "sha256": "c3ac3c8efc55dd8c11f8c6d7c365ddf29624e9836c10fc0f3db20f4d5c5e1859",
+      "bytes": 81999,
+      "local_path": "knowledge/programming/python312-license.html",
+      "upstream_verified_at": null,
+      "source_status": "fresh HTTPS retrieval and local hash; no publisher digest"
+    },
+    {
+      "id": "gutenberg-pride-and-prejudice",
+      "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+      "version": null,
+      "license": "Public domain in the USA; Project Gutenberg license/mark applies",
+      "sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+      "bytes": 772386,
+      "local_path": "knowledge/books/pride-and-prejudice.txt",
+      "upstream_verified_at": null,
+      "source_status": "existing local copy; no upstream revalidation"
+    },
+    {
+      "id": "fema-emergency-supply-list",
+      "source_url": "https://www.ready.gov/sites/default/files/2021-02/ready_checklist.pdf",
+      "version": null,
+      "license": "U.S. federal government publication; verify reuse terms",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+      "bytes": 152185,
+      "local_path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "upstream_verified_at": null,
+      "source_status": "existing local copy; no upstream revalidation"
+    },
+    {
+      "id": "book-section-0",
+      "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 0 (0=front matter, 1\u20133=chapters I\u2013III)",
+      "license": "Public domain in the USA; Project Gutenberg license/mark applies",
+      "sha256": "06b230faf263d6c12f68a006cd10c895d3ffe052fc76ba00be69f6e463ae5a28",
+      "bytes": 36365,
+      "local_path": "knowledge/books/pride-section-0.txt",
+      "upstream_verified_at": null,
+      "source_status": "existing local copy; no upstream revalidation"
+    },
+    {
+      "id": "book-section-1",
+      "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 1 (0=front matter, 1\u20133=chapters I\u2013III)",
+      "license": "Public domain in the USA; Project Gutenberg license/mark applies",
+      "sha256": "2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c",
+      "bytes": 5036,
+      "local_path": "knowledge/books/pride-section-1.txt",
+      "upstream_verified_at": null,
+      "source_status": "existing local copy; no upstream revalidation"
+    },
+    {
+      "id": "book-section-2",
+      "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 2 (0=front matter, 1\u20133=chapters I\u2013III)",
+      "license": "Public domain in the USA; Project Gutenberg license/mark applies",
+      "sha256": "dfc4270a40e955582f83be330c9ce6428d7722cdda080ff5a8dc430595b4fec7",
+      "bytes": 4697,
+      "local_path": "knowledge/books/pride-section-2.txt",
+      "upstream_verified_at": null,
+      "source_status": "existing local copy; no upstream revalidation"
+    },
+    {
+      "id": "book-section-3",
+      "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 3 (0=front matter, 1\u20133=chapters I\u2013III)",
+      "license": "Public domain in the USA; Project Gutenberg license/mark applies",
+      "sha256": "4e62857890230ef86f46b5131c310b205e03d1342764e093f4f98d8a53495387",
+      "bytes": 10065,
+      "local_path": "knowledge/books/pride-section-3.txt",
+      "upstream_verified_at": null,
+      "source_status": "existing local copy; no upstream revalidation"
+    }
+  ]
+}

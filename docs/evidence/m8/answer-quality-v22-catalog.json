@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-18T22:47:50Z",
+  "workspace": "runtime/m8-answer-quality-v22-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v22-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "a0dcd0fea3885c8d97ee081206fc9fc45f5796182f1d13cb4e141f3c4d2dbc67",
+  "source_scope": "One indexed selected-text source only: knowledge/water-facts-v22.txt. Isolated catalog and configuration; production catalog unchanged.",
+  "source_sha256": "15067a88c95ec4535c48ba338bbc5240b93ef7ad76979b8a808b2c96905e9372",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "source_manifest_sha256": "684be9c53bdee3a78920af3105979ae4f01b3508b1b79fb6c08cf4caa5450c56",
+  "candidate_sha256_at_holdout_freeze": "b510b4706b9778ad2ccbc352bb36aa187fdaefbcc9a353a6f0530c4be0fb414b",
+  "evaluator_sha256_after_holdout_and_catalog_allowlist_updates": "8aa9cb5f0bb0699c16649cdf96ba4a0217b07d8abc826ed5e7ceeb3a013b5aea",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v22-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "retrieval_or_model_probe_run": false
+  }
+}

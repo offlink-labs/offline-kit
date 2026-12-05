@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-15",
+  "holdout": "answer-quality-idf-rrf-v3-holdout.json",
+  "holdout_sha256": "53ed3182cd2524894d1158be3ff9e4749c1e1031f52c40fb8fd2e7c8948558e3",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "sources": [
+    {
+      "id": "python312-data",
+      "path": "knowledge/programming/python312-data.html",
+      "version": "Python 3.12.16 documentation",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920",
+      "file_bytes": 96503,
+      "working_set_match": true
+    },
+    {
+      "id": "python312-path",
+      "path": "knowledge/programming/python312-path.html",
+      "version": "Python 3.12.16 documentation",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab",
+      "file_bytes": 210454,
+      "working_set_match": true
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "M8-AQ3-01",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-path",
+          "chunk_number": 184,
+          "query_term_overlap": [
+            "bytes",
+            "object",
+            "path",
+            "return"
+          ],
+          "chunk_chars": 199
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ3-02",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-path",
+          "chunk_number": 75,
+          "query_term_overlap": [
+            "absolute",
+            "purepath"
+          ],
+          "chunk_chars": 198
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ3-03",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-path",
+          "chunk_number": 118,
+          "query_term_overlap": [
+            "empty",
+            "suffix"
+          ],
+          "chunk_chars": 159
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ3-04",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-path",
+          "chunk_number": 177,
+          "query_term_overlap": [
+            "path",
+            "samefile"
+          ],
+          "chunk_chars": 197
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ3-05",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-path",
+          "chunk_number": 205,
+          "query_term_overlap": [
+            "glob",
+            "path",
+            "pattern"
+          ],
+          "chunk_chars": 185
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ3-06",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-data",
+          "chunk_number": 13,
+          "query_term_overlap": [
+            "copy",
+            "list"
+          ],
+          "chunk_chars": 195
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ3-07",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-data",
+          "chunk_number": 13,
+          "query_term_overlap": [
+            "copy",
+            "list",
+            "reverse"
+          ],
+          "chunk_chars": 195
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ3-08",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-data",
+          "chunk_number": 123,
+          "query_term_overlap": [
+            "b",
+            "c",
+            "chained"
+          ],
+          "chunk_chars": 191
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ3-09",
+      "answerable": false,
+      "anchor_chunk_matches": [],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ3-10",
+      "answerable": false,
+      "anchor_chunk_matches": [],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ3-11",
+      "answerable": false,
+      "anchor_chunk_matches": [],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ3-12",
+      "answerable": false,
+      "anchor_chunk_matches": [],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    }
+  ],
+  "summary": {
+    "positive_anchor_chunks": "8/8",
+    "unsupported_controls": "4/4",
+    "positive_anchor_duplicates_from_v1_v2": 0,
+    "retrieval_or_model_probes_before_source_check": 0,
+    "source_text_sent_to_model": false,
+    "publisher_digest_verification": "not established by these local hashes"
+  }
+}

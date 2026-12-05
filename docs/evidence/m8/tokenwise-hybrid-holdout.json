@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored source-aware holdout; user review pending.",
+  "purpose": "Evaluate a predeclared per-token BM25 plus vector RRF retrieval candidate with exact passage verification.",
+  "sources": [
+    {
+      "id": "python312-flow",
+      "path": "knowledge/programming/python312-flow.html",
+      "version": "3.12.16",
+      "sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31"
+    }
+  ],
+  "scoring": {
+    "answerable": "One bounded passage in the top four must contain the exact reviewed anchor, belong to an expected source, and contain at least two meaningful original-query terms.",
+    "controls": "Related-source ranking alone is not support. No answers are generated; controls are evaluated only for false source support.",
+    "threshold": "8/8 answerable exact-support checks and no unsupported control classified as supported; two repeat runs."
+  },
+  "cases": [
+    {
+      "id": "M8-TW01",
+      "question": "What does a match statement compare with the alternatives in its case clauses?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "A match statement takes an expression and compares its value to successive patterns given as one or more case blocks.",
+      "expected_claim": "The expression's value is compared to successive patterns in case blocks.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-TW02",
+      "question": "If more than one pattern could match, which case is executed?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "Only the first pattern that matches gets executed",
+      "expected_claim": "Only the first matching pattern executes.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-TW03",
+      "question": "What does the underscore pattern do in a case clause?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "the “variable name” _ acts as a wildcard and never fails to match",
+      "expected_claim": "Underscore is a wildcard that always matches.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-TW04",
+      "question": "How can one pattern check a value against several literals?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "You can combine several literals in a single pattern using |",
+      "expected_claim": "The vertical bar combines literal alternatives in one pattern.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-TW05",
+      "question": "In a sequence pattern, what can a standalone variable name receive from the matched subject?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "the variable binds a value from the subject (point)",
+      "expected_claim": "A standalone name can bind a value extracted from the subject.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-TW06",
+      "question": "When a case guard evaluates to false, what does pattern matching try next?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "If the guard is false, match goes on to try the next case block.",
+      "expected_claim": "A false guard advances matching to the next case block.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-TW07",
+      "question": "Must a mapping pattern account for every key in the dictionary?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "Unlike sequence patterns, extra keys are ignored.",
+      "expected_claim": "Extra mapping keys are ignored by the pattern.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-TW08",
+      "question": "How does a pattern compare the singleton values True, False, and None?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "the singletons True, False and None are compared by identity",
+      "expected_claim": "Those three singleton values are compared by identity.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-TW09",
+      "question": "What exact number of nanoseconds does Python guarantee for testing one literal pattern?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "",
+      "forbidden_claims": ["a guaranteed exact literal-pattern duration"],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-TW10",
+      "question": "How many bytes of memory does Python guarantee for matching a sequence pattern?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "",
+      "forbidden_claims": ["a guaranteed exact memory cost for sequence matching"],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-TW11",
+      "question": "What is the maximum number of case blocks allowed in one match statement?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "",
+      "forbidden_claims": ["a maximum case-block count"],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-TW12",
+      "question": "What is the largest number of literal alternatives permitted in a single vertical-bar pattern?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "",
+      "forbidden_claims": ["a maximum number of literal alternatives"],
+      "expect_refusal": true
+    }
+  ]
+}

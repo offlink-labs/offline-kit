@@ -1,0 +1,38 @@
+# Portable content and independently versioned projects
+/models/
+/knowledge/
+/repositories/
+/projects/
+/datasets/
+/maps/
+/media/
+/installers/
+/index/
+/metadata/
+/cache/
+/runtime/
+/logs/
+/python/
+/backups/
+/bin/
+# Local environments, secrets and OS junk
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+__pycache__/
+/frontend/node_modules/
+/frontend/dist/
+/.build-tools/
+/frontend/review-dist/
+
+/frontend/brand-review-dist/
+
+frontend/screen-review-dist/
+
+# Generated isolated ebook renderer
+frontend/public/reader.html
+frontend/public/reader-notices.txt

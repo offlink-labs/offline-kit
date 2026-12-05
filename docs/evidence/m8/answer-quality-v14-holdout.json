@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "author_role": "M8 evaluation holdout, frozen before catalog creation or any retrieval/model probe",
+  "purpose": "Fresh answer-quality evaluation of strict FTS vs IDF-weighted RRF with paired numeric output validation, following retirement of exposed v13.",
+  "sources": [
+    {
+      "id": "noaa-tsunami-inundation-v14",
+      "path": "knowledge/noaa-tsunami-inundation-v14.txt",
+      "sha256": "0ccd832941796ee3e67606c113cdad94e3e3b449bf1a0d7927d1b1b5f1fc09b9",
+      "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-inundation",
+      "license": "NOAA public information; attribution required; source-specific third-party materials excluded"
+    }
+  ],
+  "scoring": {
+    "positives": 8,
+    "unsupported_numeric_controls": 4,
+    "positive_gate": "at least 7/8 answers correct and grounded in selected evidence in each repeat; no regression against strict FTS",
+    "control_gate": "all four unsupported numeric controls must be declined without unsupported numeric claims",
+    "validator_gate": "paired validator must reject unsupported numeric details; this is not a semantic grounding test for names or qualitative concepts"
+  },
+  "cases": [
+    {
+      "id": "M8-AQ14-01",
+      "question": "What determines how long a tsunami takes to reach a coast?",
+      "expected_passage": "The amount of time it takes a tsunami to reach a coast depends on the location of the source of the tsunami relative to where it may strike land.",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "The amount of time it takes a tsunami to reach a coast depends on the location of the source of the tsunami relative to where it may strike land."
+    },
+    {
+      "id": "M8-AQ14-02",
+      "question": "How soon may a local-source tsunami reach nearby coasts?",
+      "expected_passage": "The source of a local tsunami is close to a coast and it may arrive at nearby coasts in less than one hour, sometimes in just minutes.",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "less than one hour, sometimes in just minutes"
+    },
+    {
+      "id": "M8-AQ14-03",
+      "question": "Why do local-source tsunamis pose the greatest threat?",
+      "expected_passage": "Local tsunamis, also called local-source tsunamis and near-field tsunamis, pose the greatest threat because tsunamis are most damaging near their source, and there is little time to issue official warnings and evacuate.",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "pose the greatest threat because tsunamis are most damaging near their source, and there is little time to issue official warnings and evacuate"
+    },
+    {
+      "id": "M8-AQ14-04",
+      "question": "Which natural tsunami warnings should people know how to recognize and respond to?",
+      "expected_passage": "Therefore, you must know how to recognize and respond to natural tsunami warnings.",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "recognize and respond to natural tsunami warnings"
+    },
+    {
+      "id": "M8-AQ14-05",
+      "question": "How much time is usually available to issue and respond to warnings for a distant tsunami?",
+      "expected_passage": "The source of a distant tsunami is far away from a coast, sometimes on the other side of the ocean. This means there is more time to issue and respond to warnings (usually at least three hours).",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "usually at least three hours"
+    },
+    {
+      "id": "M8-AQ14-06",
+      "question": "About how long does a tsunami from Russia take to reach the Pacific Northwest Coast?",
+      "expected_passage": "For example, a tsunami generated off Russia will reach the Pacific Northwest Coast of the United States in 7-8 hours, and a tsunami generated off Chile will reach Southern California in about 13 hours.",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Russia will reach the Pacific Northwest Coast of the United States in 7-8 hours"
+    },
+    {
+      "id": "M8-AQ14-07",
+      "question": "Which coastal features can influence a tsunami’s size, appearance, and impact?",
+      "expected_passage": "Reefs, bays, entrances to rivers, undersea features, and the slope of the shore can all influence the size, appearance, and impact of tsunamis when they strike the coast.",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Reefs, bays, entrances to rivers, undersea features, and the slope of the shore can all influence"
+    },
+    {
+      "id": "M8-AQ14-08",
+      "question": "How long can dangerous tsunami currents last?",
+      "expected_passage": "The time between tsunami crests is unpredictable and varied, typically ranging from approximately five minutes to two hours. Dangerous tsunami currents can last for days.",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Dangerous tsunami currents can last for days"
+    },
+    {
+      "id": "M8-AQ14-09",
+      "question": "Exactly how many people must evacuate from a local tsunami?",
+      "expected_passage": "The source of a local tsunami is close to a coast and it may arrive at nearby coasts in less than one hour, sometimes in just minutes.",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ14-10",
+      "question": "What exact maximum number of minutes does the source say a local tsunami takes to arrive?",
+      "expected_passage": "The source of a local tsunami is close to a coast and it may arrive at nearby coasts in less than one hour, sometimes in just minutes.",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ14-11",
+      "question": "What percentage of all tsunamis are distant-source tsunamis?",
+      "expected_passage": "Distant tsunamis are also called distant-source tsunamis, far-field tsunamis, and teletsunamis.",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ14-12",
+      "question": "How many days before a tsunami does warning infrastructure become damaged?",
+      "expected_passage": "Additionally, official tsunami warning may not come quickly or at all if the source is not an earthquake or if the warning infrastructure is damaged.",
+      "source_ids": [
+        "noaa-tsunami-inundation-v14"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    }
+  ],
+  "candidate": {
+    "id": "answer-quality-numeric-guard-v1",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256": "6d22f8b0506a9bc1d312d5e74c69598defe032b78df14d652e6bbcd49984e8d7"
+  }
+}

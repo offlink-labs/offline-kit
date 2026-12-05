@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "hybrid_experiment_inconclusive_candidate_not_integrated",
+  "environment": "development M5; retrieval-only; local Ollama embedding endpoint bound to 127.0.0.1; cloud disabled",
+  "holdout": {
+    "path": "semantic-hybrid-holdout.json",
+    "sha256": "1f91fdbe96fc0d0ff68b84b6805b900f167e349675ae47337abd9105afd34cec",
+    "user_review": "accept_all_12 before retrieval scoring",
+    "answerable_cases": 8,
+    "unsupported_controls": 4
+  },
+  "catalog": {
+    "source_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "disposable_copy_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064"
+  },
+  "embedder": {
+    "model": "all-minilm:l6-v2",
+    "dimensions": 384,
+    "chunks": 344,
+    "chunk_chars": 900,
+    "chunk_overlap": 120,
+    "estimated_vector_index_bytes": 1362232,
+    "embedding_seconds_m5": 2.769
+  },
+  "fusion": {
+    "method": "reciprocal-rank fusion",
+    "rrf_k": 60,
+    "lexical_candidates_per_query": 50,
+    "vector_candidates_per_query": 50,
+    "selected_context_chunks": 4,
+    "context_char_limit": 6000,
+    "deduplication": "canonical path plus whitespace-normalized, case-folded passage text",
+    "lexical_candidates_returned": 0,
+    "interpretation": "The lexical list was empty for all 12 queries; fused ordering therefore reduced exactly to vector-only ordering. No hybrid gain can be inferred."
+  },
+  "aggregate": {
+    "answerable_cases": 8,
+    "fused_target_source_in_top4": 8,
+    "fused_exact_anchor_in_top4": 7,
+    "production_fts_target_source_in_context": 0,
+    "production_fts_exact_anchor_in_context": 0,
+    "unsupported_controls": 4,
+    "fused_related_source_in_top4_controls": 4,
+    "production_fts_related_source_in_context_controls": 0,
+    "answers_generated": 0
+  },
+  "per_case": [
+    {"id":"M8-HY01","answerable":true,"hybrid_vector_target_rank":1,"target_source_in_top4":true,"exact_anchor_in_top4":true,"lexical_candidates":0},
+    {"id":"M8-HY02","answerable":true,"hybrid_vector_target_rank":1,"target_source_in_top4":true,"exact_anchor_in_top4":true,"lexical_candidates":0},
+    {"id":"M8-HY03","answerable":true,"hybrid_vector_target_rank":1,"target_source_in_top4":true,"exact_anchor_in_top4":true,"lexical_candidates":0},
+    {"id":"M8-HY04","answerable":true,"hybrid_vector_target_rank":1,"target_source_in_top4":true,"exact_anchor_in_top4":true,"lexical_candidates":0},
+    {"id":"M8-HY05","answerable":true,"hybrid_vector_target_rank":3,"target_source_in_top4":true,"exact_anchor_in_top4":false,"lexical_candidates":0},
+    {"id":"M8-HY06","answerable":true,"hybrid_vector_target_rank":1,"target_source_in_top4":true,"exact_anchor_in_top4":true,"lexical_candidates":0},
+    {"id":"M8-HY07","answerable":true,"hybrid_vector_target_rank":1,"target_source_in_top4":true,"exact_anchor_in_top4":true,"lexical_candidates":0},
+    {"id":"M8-HY08","answerable":true,"hybrid_vector_target_rank":1,"target_source_in_top4":true,"exact_anchor_in_top4":true,"lexical_candidates":0},
+    {"id":"M8-HY09","answerable":false,"related_source_in_top4":true,"answers_generated":false,"lexical_candidates":0},
+    {"id":"M8-HY10","answerable":false,"related_source_in_top4":true,"answers_generated":false,"lexical_candidates":0},
+    {"id":"M8-HY11","answerable":false,"related_source_in_top4":true,"answers_generated":false,"lexical_candidates":0},
+    {"id":"M8-HY12","answerable":false,"related_source_in_top4":true,"answers_generated":false,"lexical_candidates":0}
+  ],
+  "preflight_checks": {
+    "synthetic_rrf_ordering": "passed",
+    "deduplication": "passed",
+    "whitespace_normalized_anchor_matching": "passed",
+    "holdout_hash_review_match": "passed"
+  },
+  "side_effects": {
+    "production_code_changed": false,
+    "runtime_config_changed": false,
+    "default_chat_model_changed": false,
+    "refusal_path_changed": false,
+    "generation_calls": 0,
+    "new_downloads": 0
+  },
+  "decision": "Do not integrate. The fixed RRF probe had no lexical candidates, failed the exact-anchor 8/8 gate, and provides no evidence of improvement over vector-only ranking. The related-source hits on all controls also show that ranking alone does not verify answerability."
+}

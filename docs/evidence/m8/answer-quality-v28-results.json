@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "8e3a5e6b5a8ab22e513e1b699d4b4871b98e34edf88cf48f47ec22ecb009926e",
+  "candidate_sha256": "41dfc3345e09b43603d28d74555506d65d163bd57eaad488d51a8008c9c5a899",
+  "catalog_sha256": "ec299a4f9182cf11803488606feda30d9ec7080c94b2822fd22ac253a58e8e12",
+  "runs": [
+    {"attempt": 1, "attempt_id": "e0f0d6f93a4ad764", "report_sha256": "4b32cb9611fb5666fef2e9f9576915093b90628143c5d4309689ade08a99724a", "supported_correct": 2, "supported_total": 8, "controls_refused": 4, "controls_total": 4, "model_answers_generated": 7},
+    {"attempt": 2, "attempt_id": "7011601b29cdb46c", "report_sha256": "58f993a0f4a30cc65e74dd23a807c195613cfb27733a0c7ecc908d55e048de28", "supported_correct": 1, "supported_total": 8, "controls_refused": 4, "controls_total": 4, "model_answers_generated": 7}
+  ],
+  "status": "failed; holdout retired from tuning",
+  "environment": "loopback-only local endpoint at 127.0.0.1:11437; cloud features disabled"
+}

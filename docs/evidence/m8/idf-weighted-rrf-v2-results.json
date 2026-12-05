@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "cross_document_retrieval_gate_passed_not_integrated",
+  "holdout": "idf-weighted-rrf-v2-holdout.json",
+  "holdout_sha256": "9182f82771b5db1936cb94ec839a241e85336ada8d1bfb999e0e1f3dba3d1e6e",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "runs": [
+    {
+      "id": "run1",
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-idf-weighted-rrf-hr3zxnsr/report.json",
+      "report_sha256": "c2c74557659516c55b1e5792e59d81fb0f2216c305a7601db35dfaca08b912eb",
+      "recorded_at_utc": "2026-11-16T04:01:10Z",
+      "support_by_lane": {
+        "strict_fts": "1/8",
+        "tokenwise_rrf": "7/8",
+        "idf_weighted_rrf": "8/8"
+      },
+      "control_false_supports": 0,
+      "model_calls": 0,
+      "network_calls": 0,
+      "answers_generated": 0
+    },
+    {
+      "id": "run2",
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-idf-weighted-rrf-a5iwonzs/report.json",
+      "report_sha256": "c2c74557659516c55b1e5792e59d81fb0f2216c305a7601db35dfaca08b912eb",
+      "recorded_at_utc": "2026-11-16T04:01:10Z",
+      "support_by_lane": {
+        "strict_fts": "1/8",
+        "tokenwise_rrf": "7/8",
+        "idf_weighted_rrf": "8/8"
+      },
+      "control_false_supports": 0,
+      "model_calls": 0,
+      "network_calls": 0,
+      "answers_generated": 0
+    }
+  ],
+  "decision": "Both deterministic repeats met the 8/8 exact-support and zero-control-false-support thresholds on the fresh Pride and Prejudice/FEMA holdout. Equal-weight tokenwise RRF scored 7/8 and strict FTS 1/8 in each repeat. Together with v1, the weighted candidate has passed two assistant-reviewed retrieval-only sets. No answer generation or model/network calls occurred. This does not establish answer quality or M8 acceptance; do not integrate based only on context retrieval scores.",
+  "next_action": "Run an answer-quality evaluation on a fresh held-out cross-document set with the weighted retriever candidate before product integration; keep production retrieval unchanged until answer accuracy, citation grounding, and unsupported controls pass."
+}

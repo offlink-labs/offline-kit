@@ -1,0 +1,35 @@
+[
+  {
+    "file": "Protomaps-LICENSE_DATA.md",
+    "source_url": "https://raw.githubusercontent.com/protomaps/basemaps/64e5544d47521ea4fc199ba3e417faa60cd476e7/LICENSE_DATA.md",
+    "sha256": "9d9064bc0004a507ce105b92552538dd1484cd704afe42da02a9a74c3bd4a293",
+    "bytes": 3369,
+    "retrieved_on": "2026-11-22"
+  },
+  {
+    "file": "CC-BY-4.0.txt",
+    "source_url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+    "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "bytes": 18657,
+    "retrieved_on": "2026-11-22"
+  },
+  {
+    "file": "ODbL-1.0.txt",
+    "source_url": "https://opendatacommons.org/licenses/odbl/odbl-10.txt",
+    "sha256": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5",
+    "bytes": 25278,
+    "retrieved_on": "2026-11-22"
+  },
+  {
+    "file": "Natural-Earth-terms.html",
+    "source_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "error": "HTTP Error 406: Not Acceptable"
+  },
+  {
+    "file": "ESA-WorldCover.html",
+    "source_url": "https://esa-worldcover.org/en/data-access",
+    "sha256": "6f2db6e65a62a4a494ab52aeed88fbe30a6efc35e20112ca4f808a2a3060bdc1",
+    "bytes": 49919,
+    "retrieved_on": "2026-11-22"
+  }
+]

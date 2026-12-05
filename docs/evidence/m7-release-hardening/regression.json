@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-13",
+  "timezone": "America/New_York",
+  "candidate_base_commit": "c273a35190c3500cfb982e433c8ce73f6c8f8d50",
+  "state": "Uncommitted private candidate; no push, tag, merge, publication or visibility change",
+  "unit_and_fixture_tests": {
+    "platform": "darwin",
+    "python": "3.12.16",
+    "tests_run": 274,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed",
+    "duration_seconds": 35.8,
+    "command": "/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' <isolated-python3.12.16> scripts/run_ci_tests.py --report <temporary-report>"
+  },
+  "static_release_check": {
+    "status": "passed",
+    "source_files_checked": 252,
+    "dependency_records": 230,
+    "font_notices": 3,
+    "project_license": "AGPL-3.0-only",
+    "issues": [],
+    "scope": "Current release tree, high-confidence credential patterns and recorded license metadata; not full Git history or legal review"
+  },
+  "passed_commands": [
+    "bash -n bootstrap.sh scripts/eject_offline.sh scripts/serve_ui_offline.sh scripts/ssd_mount.sh",
+    "make plan",
+    "make content-plan PROFILE=starter",
+    "git diff --check"
+  ],
+  "provisioning": {
+    "status": "passed",
+    "macos": "27.2",
+    "artifacts_ready": 13,
+    "artifacts_total": 13,
+    "host_installation": false
+  },
+  "offline_frontend": {
+    "status": "passed",
+    "network": "OS network denial",
+    "identical_ui_output_files": 10,
+    "evidence": "node-upgrade.json"
+  },
+  "online_and_offline_build_instrumentation": {
+    "status": "passed",
+    "evidence": "npm-build-advisory-reachability.json"
+  },
+  "rollback": {
+    "status": "passed",
+    "network": "OS network denial",
+    "evidence": "rollback.json"
+  },
+  "advisories": {
+    "status": "no_applicable_advisories_with_reviewed_tool_matches",
+    "queried_coordinates": 217,
+    "raw_matches": 2,
+    "blocking_matches": 0,
+    "evidence": "dependency-audit.json"
+  },
+  "bound_source_hash_consistency": "passed",
+  "changed_implementation_inputs_sha256": {
+    ".github/workflows/dependency-audit.yml": "2b880cd675ab1134fc7ca5f7c52361337b9aeba1392078e2d46f060eaa705f54",
+    ".github/workflows/offline-tests.yml": "1e9e64ec9c03daf7131ea6018a3acfcc686beccb388a03d5d47e5f66588f9a7d",
+    ".github/workflows/ui-tests.yml": "a0238403a4f4e86e55a719b26875935c4dee9005d9d4c14b0b614dcd9b5c09da",
+    "LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+    "Makefile": "35792f8e5d8335a486dc0c6aa46251675342f8f308810a4df64b77a792b2c0c3",
+    "README.md": "91acf83260088ba3a16d6b7938529a54cd999163b960a375f707603de896c4dc",
+    "THIRD_PARTY_NOTICES.md": "d126a2e255998dbe2dfd148ec4a4f9987650965a3330d0a59ff6ad5e7c1180e1",
+    "config/dependency-advisory-review.json": "cb13380b12510ea1eabcfc18751323d3cada8c4a38babae6c4936030c6135070",
+    "config/provisioning-m1.json": "d3c2727aa7279dc7a9dd7d2c06452d603078f6163a572e68ea518881f01bead7",
+    "config/provisioning.json": "70fd296a6baa4fbc813aa6507e99824b7233b539bf7277ac98daa83daf59c37c",
+    "config/release-dependencies.json": "d8040f433cbba48288cb825fb47ecb78ac3b4cb3202d9a84cc83ff2075a03619",
+    "config/runtime.example.env": "9e73188b3086ca26d2fac754f3cd26ae705a3c9f93265cea45d81ccff91d50a0",
+    "frontend/.node-version": "b2afc67902c3f2fda89443fd46f58866d10ae3313e6b23257ecf6d4b322cfc90",
+    "frontend/package.json": "a01e577c52e5ce0d26679bad1ec3fbb75edf488a874a034d09ab1c6b2ca8cd4b",
+    "requirements-ci.txt": "58b29fbc798afbde239c4e7903e250740d1859794e7b555743784f0f6e9393bf",
+    "requirements-index.txt": "a326c92267fd5cfcffe509d26e16241da1cd248b37110a76fb0b95577cfec81b",
+    "scripts/audit_dependencies.py": "15e385e97d529a8f16d3b342fbfa318e9dc3938aed9605d6ce2c763f18091227",
+    "scripts/check_build_toolchain.py": "f96ff18303f208ba18b9d180c4f663c67e555aa3bc579a19a43d487a6c205404",
+    "scripts/check_release.py": "952e621d8b31caea30b08df03bd14fb3e7aa9061dc3bcfe00462db0ff850488a",
+    "scripts/index.py": "efb3def74f6a8cbee837c1d3e19da3215b65597fd9678d4b563f9fb309fe3757",
+    "scripts/install_ollama_offline.py": "08481a094da7c25034adbadf223114bd17fae325d651805790b8c6dc30d2b690",
+    "scripts/library.py": "28db3c748af5081b1bf6e174127cc786ad1fbe0f8f9a0843cacae1ff398350bc",
+    "scripts/package_ui_bundle.py": "350059eb8f552f2ce8d2b80183dd6293ecc1634c790113a05b7bc3ca8336e187",
+    "scripts/prepare_npm_ci.py": "d5db985c4a59673156cafc90fefbc30173f14d1dc7fa86dc5fc4f18e4c0c2ce9",
+    "scripts/provision.py": "e531a41d914932a642d021518af7e994c922fd8a35847157eedf0ef5cc1c2ff5",
+    "scripts/run_ci_tests.py": "cdc49a1bd38ca6ef1db663390cfc090cc1bb466fded142e6e8ada85e242d7d65",
+    "scripts/validate_release_rollback.py": "94f440b9eba338e7327f1382177d5f4a7c4aa53490f479cef60c0346fd428ba6",
+    "tests/test_build_toolchain.py": "887e6822ba1d374aed6fccd77f14b7c58c5f479a698d099a6efc5530eabb1cec",
+    "tests/test_ci_runner.py": "312dac1dcb3b52f9339f7cc23a69d691dabda480609ead0113be6a1d3282d6ed",
+    "tests/test_dependency_audit.py": "b42542a4ca20d79cf4e90d13a32e37a1ec5b05d023892ccd2e4b181ba6e48abe",
+    "tests/test_index.py": "fd329b1e9aaf97ce8dd4109c19fa816e25c70900a40a46a91abcf4c3cbb4908b",
+    "tests/test_library.py": "1604ee1089b4c44dfc18546c622fac9c59476d93f3d82ff22f20858349fe6a49",
+    "tests/test_ollama_offline_install.py": "5a43d14aa300ed5a6d56d39ecc8379030c8f05c487da5eebba38bd6968b70ae1",
+    "tests/test_package_ui_bundle.py": "ddeb3d836bbf0dddd03548185e9125d26722ef5cda4d2972f88f7433865e4e4c",
+    "tests/test_prepare_npm_ci.py": "1b734e09efd1cbcaf99c57aeafa41be76250a992f2bed40ad5e9eaf2e1312a35",
+    "tests/test_provision.py": "e5512baef32155edf49945b2a4fadeced3b2aca17e71723c8df8ceb0e439ab99",
+    "tests/test_release_checks.py": "ef61234b20434d1ee94d1748766a8beaff602f97339fb0eead1b9ce839375748",
+    "tests/test_release_rollback.py": "658481159de7f134cb1f629141b53187069b9d2a56691b77d2474e94428e7b76"
+  },
+  "limitations": [
+    "Hosted Linux/macOS/frontend/advisory workflows remain pending on the eventual committed revision.",
+    "M1 host installation, disconnected rebuild, actual alternate-user/physical recovery and performance acceptance remain pending.",
+    "Two npm build-tool advisory matches remain present and are reviewed unreachable only for bound commands and inputs; policy expires 2026-12-13.",
+    "Local checks are current-tree scoped, not a full-history secret scan or legal review."
+  ]
+}

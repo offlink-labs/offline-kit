@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "950a0b8479b125d42d65d9df170b8ec46afa54c164da541f87fc584b44f80332",
+  "source_snapshot_sha256": "15067a88c95ec4535c48ba338bbc5240b93ef7ad76979b8a808b2c96905e9372",
+  "candidate_logic_sha256_at_freeze": "b510b4706b9778ad2ccbc352bb36aa187fdaefbcc9a353a6f0530c4be0fb414b",
+  "source_url": "https://www.usgs.gov/water-science-school/science/facts-about-water",
+  "audit_status": "Pre-acceptance source/target audit; no catalog or retrieval/model probe has run.",
+  "checks": {
+    "one_official_source": true,
+    "publication_date_recorded": true,
+    "capture_within_user_authorized_20kb_limit": true,
+    "source_text_sha256_recorded": true,
+    "official_usgs_reuse_guidance_reviewed": true,
+    "text_only_capture_excludes_images_and_media": true,
+    "all_eight_positive_anchors_present": true,
+    "every_positive_anchor_has_two_or_more_query_terms_in_one_chunk": true,
+    "no_exact_or_normalized_question_duplicates_found": true,
+    "exact_source_url_not_in_prior_m8_evidence": true,
+    "source_catalog_created": false,
+    "retrieval_or_model_probe_run": false
+  },
+  "positive_anchor_checks": [
+    {
+      "case_id": "M8-AQ22-01",
+      "matched_source_text": true,
+      "query_term_count": 4,
+      "max_query_terms_in_one_200_char_chunk": 2,
+      "anchor_excerpt": "1 liter = 0.2642 gallons = 1.0568 quart"
+    },
+    {
+      "case_id": "M8-AQ22-02",
+      "matched_source_text": true,
+      "query_term_count": 6,
+      "max_query_terms_in_one_200_char_chunk": 5,
+      "anchor_excerpt": "At sea level water boils at 212\u00b0F (100\u00b0C), while at 5,000 feet, water boils at 202.9\u00b0F (94.9\u00b0C)."
+    },
+    {
+      "case_id": "M8-AQ22-03",
+      "matched_source_text": true,
+      "query_term_count": 7,
+      "max_query_terms_in_one_200_char_chunk": 4,
+      "anchor_excerpt": "1 gallon = 4 quarts = 8 pints = 128 fluid ounces = 3.7854 liters"
+    },
+    {
+      "case_id": "M8-AQ22-04",
+      "matched_source_text": true,
+      "query_term_count": 10,
+      "max_query_terms_in_one_200_char_chunk": 7,
+      "anchor_excerpt": "1 cubic foot/second (cfs) = 449 gallons/minute = 0.646 million gallons/day = 1.98 acre-feet/day"
+    },
+    {
+      "case_id": "M8-AQ22-05",
+      "matched_source_text": true,
+      "query_term_count": 7,
+      "max_query_terms_in_one_200_char_chunk": 4,
+      "anchor_excerpt": "Pure water has a neutral pH of 7, which is neither acidic (less than 7) nor basic (greater than 7)."
+    },
+    {
+      "case_id": "M8-AQ22-06",
+      "matched_source_text": true,
+      "query_term_count": 5,
+      "max_query_terms_in_one_200_char_chunk": 3,
+      "anchor_excerpt": "Water is called the \u201cuniversal solvent\u201d because it dissolves more substances than any other liquid."
+    },
+    {
+      "case_id": "M8-AQ22-07",
+      "matched_source_text": true,
+      "query_term_count": 4,
+      "max_query_terms_in_one_200_char_chunk": 3,
+      "anchor_excerpt": "The water molecule is highly cohesive \u2014 it is very sticky, meaning water molecules stick to each other."
+    },
+    {
+      "case_id": "M8-AQ22-08",
+      "matched_source_text": true,
+      "query_term_count": 7,
+      "max_query_terms_in_one_200_char_chunk": 4,
+      "anchor_excerpt": "Water has a very high surface tension. In other words, water is sticky and elastic, and tends to clump together in drops rather than spread out in a thin film, like rubbing alcohol."
+    }
+  ],
+  "novelty": {
+    "prior_m8_json_question_records_scanned": 587,
+    "exact_or_normalized_question_duplicates": [],
+    "prior_evidence_files_with_exact_source_url": []
+  },
+  "controls": [
+    "M8-AQ22-09: How many gallons of water are in Earth\u2019s oceans?",
+    "M8-AQ22-10: How many water molecules are in one gallon?",
+    "M8-AQ22-11: What is the exact boiling temperature of water at 10,000 feet?",
+    "M8-AQ22-12: How many calories of heat can pure water absorb before it begins to get hot?"
+  ],
+  "audit_checkpoint": "Exact-hash acceptance and separate explicit repeat authorization are required before catalog creation or probes."
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "source_id": "usgs-facts-about-water-v22",
+  "title": "Facts About Water",
+  "publisher": "U.S. Geological Survey, Water Science School",
+  "source_url": "https://www.usgs.gov/water-science-school/science/facts-about-water",
+  "publication_date": "2026-08-24",
+  "captured_on_utc_date": "2026-11-18",
+  "capture_authorization": "User approved a bounded capture of up to 20 KB of selected text from this exact USGS page over HTTPS, with SHA-256/provenance recording and media excluded.",
+  "capture_method": "Selected text transcribed from the official USGS page as rendered in the browser over HTTPS. The source page was inspected in the browser; original HTML bytes were not downloaded or checksummed. Images, diagrams, captions, and linked third-party material were excluded.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/water-facts-v22.txt",
+  "snapshot_bytes": 2690,
+  "approved_capture_limit_bytes": 20480,
+  "snapshot_sha256": "15067a88c95ec4535c48ba338bbc5240b93ef7ad76979b8a808b2c96905e9372",
+  "source_reuse_review": {
+    "status": "USGS-authored text selected for attributed reuse",
+    "basis": "USGS guidance says most USGS webpage information is public domain, while some images or other third-party materials may be restricted. This capture includes selected text only; media and captions are excluded.",
+    "official_policy_url": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+    "credit": "U.S. Geological Survey, Water Science School, Facts About Water (August 24, 2026)."
+  },
+  "scope": "Selected facts on water conversions, physical properties, and surface tension from the USGS Water Science School page. No linked media or third-party material is included.",
+  "limitations": [
+    "Selected browser-rendered text, not a full page archive.",
+    "Original HTML bytes and page-level checksum were not captured.",
+    "Page text is an educational reference; this source capture does not validate unrelated water-quality or public-health claims."
+  ]
+}

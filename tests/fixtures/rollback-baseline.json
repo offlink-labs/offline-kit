@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "source_commit": "c142608bff2075ac9cd7c38c78dfa0ee272c924a",
+  "archive_sha256": "2525fbfe46a9125aced1fe134d90dddb3d01cb4aa068ca97895adbffd7026682",
+  "files": {
+    "Makefile": "5f4b6f85b1730ccb52937978a979015cf9b380de1777dccdebef4020d8df797f",
+    "bootstrap.sh": "3cbb812b732b543b4705498a04cd75aaa74805839c637723869cda9bf440f99b",
+    "scripts/ai.py": "7b18589cabcb592f5fb67260bfc237e135de6d8784d6c55a2698e8dae68238a7",
+    "scripts/content.py": "2243e7c553b0e51de2ba1f9a8e3ca99e285e89b631580e79e2f039203bc71d88",
+    "scripts/eject_offline.sh": "86deaeeb564187dbe002085365f15f76642aadde268a6d459355119e8f64c759",
+    "scripts/index.py": "39200e8991cfc14e88ecd9be83da42c241cc9ff8e240f70c447eff19ff987f6b",
+    "scripts/install_ollama_offline.py": "ada640b930397299da4a1cbfca9545298c14bb65ce201007f040cb1df5a60ec7",
+    "scripts/kiwix.py": "e96e44222bb3148cdbc8661494fb26184309c118249185ac2700c02881c77dea",
+    "scripts/library.py": "ec6137896c30fb68cf10543d2c3d4021b758595d594cd52aa7a63d73db7c34b3",
+    "scripts/manifest.py": "4059b915446a9521532e281e3589fac79d6054e19d54ce462a752d2bce8afd87",
+    "scripts/maps.py": "d1fbf8acd3aab7bfbbeb1b03f5f3e81252ac11c2f8fc2c4aeed613a3a0125ce9",
+    "scripts/package_python_runtime.py": "529c8322a436f1ee368dd6fb336a05879b45cc206a3c4e41163828263e096cb9",
+    "scripts/package_ui_bundle.py": "080f9a827697403e9a4254850d280b12e0dd216ea2ae3d9248bc1f4d03b98e50",
+    "scripts/provision.py": "7c0fa19abea32806b635a30f472219e80966da6538852a8bb611e5c219c422ae",
+    "scripts/recovery.py": "2241ffce0edcde6419eb4520dad5b8c8642eba894e64ac527eb089ceabc9abbf",
+    "scripts/repos.py": "2c0a0d5d8a65f876d56415cd53b0fff58cd9d2f99b3cf0a644c8164a8351dba3",
+    "scripts/serve_ui_offline.sh": "af0d2b62e50b2d2bef7446c942e5fc10ba519a5cc67baa6725585b6bb5615a48",
+    "scripts/travel.py": "4a001e92d53de1fd67b5d18613ac08b8b5e44aab3e194be7df3e59216ed56c47",
+    "src/offline_kit/__init__.py": "4f5ef7ac71775ee3201d64c9d5a12141b1de1b59d27e4b6f854305e310888b20",
+    "src/offline_kit/ui_memory.py": "2d63b0236416dca673bac9165ca5980bb37aa750d82656f1809e4e642e570636",
+    "src/offline_kit/web.py": "550bc394911c161692166d73d884735e8f4d6fee76fb4dabec16ae1f0f619a73"
+  }
+}

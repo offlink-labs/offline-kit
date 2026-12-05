@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-25",
+  "baseline_commit": "659682aa1b3a93ab438fb03d55de943f28a2e7f2",
+  "baseline": {
+    "tests": 607,
+    "failures": 2,
+    "errors": 3
+  },
+  "final_regression": {
+    "tests": 616,
+    "failures": 2,
+    "errors": 3,
+    "new_failures": 0
+  },
+  "music_tests": {
+    "tests": 9,
+    "status": "passed"
+  },
+  "offline_build": "passed",
+  "typescript": "passed",
+  "shell_syntax": "passed",
+  "read_only_planning": "passed",
+  "physical_remount": "not_run",
+  "audible_output": "not_run",
+  "full_alpha": "incomplete",
+  "approved_design_sha256": "ed8d216b97c59edbdb09078a3695f07806259a0c5d3e6303f9cb4f2a272f33fa"
+}

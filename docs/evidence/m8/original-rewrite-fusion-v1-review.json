@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/original-rewrite-fusion-v1-holdout.json",
+  "holdout_sha256": "9922f760a0214dba231aef621923e8ce20a60f474b3db7d483b4752d817a5418",
+  "reviewer": "assistant at user's prior request",
+  "assistant_reviewed_cases": ["M8-ORF1-01","M8-ORF1-02","M8-ORF1-03","M8-ORF1-04","M8-ORF1-05","M8-ORF1-06","M8-ORF1-07","M8-ORF1-08","M8-ORF1-09","M8-ORF1-10","M8-ORF1-11","M8-ORF1-12"],
+  "answerable_anchors_found": "8/8",
+  "answerable_same_chunk_query_overlap": "8/8, at least two meaningful original-query terms",
+  "unsupported_controls_checked": "4/4",
+  "decision": "The positive target claims are supported by their scoped sources. The unsupported controls request unstated details or universal guarantees beyond those sources.",
+  "retrieval_or_model_probes_before_review": false,
+  "limitations": ["This is an assistant source review requested by the user, not independent human review.", "It does not validate retrieval behavior or generated answers."]
+}

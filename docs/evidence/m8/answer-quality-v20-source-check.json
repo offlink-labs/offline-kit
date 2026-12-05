@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "9eb30d2d832d7189fe0789a76e62305529a1cd1e85f43afc7dcbdb280f39a77b",
+  "source_snapshot_sha256": "bbcca3858134ce171a38fece6834974ceebca98811d70663addc8c3820d6d481",
+  "candidate_logic_sha256_at_freeze": "f3b35103c6a788376bc4917e4b5db14fcfff521682613819b02d6246acbf0227",
+  "source_url": "https://science.nasa.gov/moon/facts/",
+  "audit_status": "Pre-acceptance source and target audit completed at holdout freeze; no isolated catalog or evaluation probe has run.",
+  "checks": {
+    "one_official_source": true,
+    "source_page_date_recorded": true,
+    "capture_within_approved_20kb_limit": true,
+    "source_text_sha256_recorded": true,
+    "official_nasa_reuse_guidance_reviewed": true,
+    "third_party_media_images_and_video_excluded": true,
+    "all_eight_positive_anchors_present": true,
+    "every_positive_anchor_has_two_or_more_query_terms": true,
+    "no_exact_or_normalized_question_duplicates_found": true,
+    "exact_source_page_url_not_in_prior_m8_evidence": true,
+    "source_catalog_created": false,
+    "retrieval_or_model_probe_run": false
+  },
+  "positive_anchor_checks": [
+    {"case_id":"M8-AQ20-01","matched_source_text":true,"distinct_query_terms_in_anchor":["miles","moon","radius"],"query_term_count":3},
+    {"case_id":"M8-AQ20-02","matched_source_text":true,"distinct_query_terms_in_anchor":["average","away","earth","kilometers","moon"],"query_term_count":5},
+    {"case_id":"M8-AQ20-03","matched_source_text":true,"distinct_query_terms_in_anchor":["away","each","earth","farther","moon","year"],"query_term_count":6},
+    {"case_id":"M8-AQ20-04","matched_source_text":true,"distinct_query_terms_in_anchor":["full","moon","sun","temperature"],"query_term_count":4},
+    {"case_id":"M8-AQ20-05","matched_source_text":true,"distinct_query_terms_in_anchor":["darkness","moon","temperature"],"query_term_count":3},
+    {"case_id":"M8-AQ20-06","matched_source_text":true,"distinct_query_terms_in_anchor":["2020","moon","nasa","october","s","sofia"],"query_term_count":6},
+    {"case_id":"M8-AQ20-07","matched_source_text":true,"distinct_query_terms_in_anchor":["apollo","astronauts","back","lunar","rocks","soil","total"],"query_term_count":7},
+    {"case_id":"M8-AQ20-08","matched_source_text":true,"distinct_query_terms_in_anchor":["been","explore","launched","moon","robotic","spacecraft"],"query_term_count":6}
+  ],
+  "novelty": {
+    "prior_m8_json_questions_scanned": 563,
+    "exact_or_normalized_question_duplicates": [],
+    "prior_evidence_files_with_exact_page_url": [],
+    "note": "This exact NASA Moon Facts URL and all 12 normalized questions are new within the scanned prior M8 evidence."
+  },
+  "controls": [
+    "M8-AQ20-09: no exact lunar mass in kilograms is stated.",
+    "M8-AQ20-10: an individual crater width is stated, but the source gives no total impact-crater count.",
+    "M8-AQ20-11: polar water ice is mentioned, but the source states no mass or quantity in kilograms.",
+    "M8-AQ20-12: the source gives orbital periods and rotation, but no orbital inclination in degrees."
+  ],
+  "audit_checkpoint": "These checks describe the state at holdout freeze, before exact-hash acceptance, catalog creation, or probes."
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-15",
+  "holdout": "answer-quality-idf-rrf-v2-holdout.json",
+  "holdout_sha256": "3918cad162a077cd8e6b3738d84fbc2682a9986e880977ae04f64e9cd01d9cc6",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "sources": [
+    {
+      "id": "python312-path",
+      "path": "knowledge/programming/python312-path.html",
+      "version": "Python 3.12.16 pathlib documentation",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab",
+      "bytes": 210454,
+      "working_set_match": true
+    },
+    {
+      "id": "python312-data",
+      "path": "knowledge/programming/python312-data.html",
+      "version": "Python 3.12.16 tutorial, Data Structures",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920",
+      "bytes": 96503,
+      "working_set_match": true
+    },
+    {
+      "id": "fema-emergency-supply-list",
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "Stored FEMA Ready Campaign checklist",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+      "bytes": 152185,
+      "working_set_match": true
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "M8-AQ2-01",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-path",
+          "chunk_number": 89,
+          "overlap_terms": [
+            "match",
+            "matching",
+            "pattern",
+            "purepath",
+            "relative"
+          ],
+          "chunk_chars": 179
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ2-02",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-path",
+          "chunk_number": 175,
+          "overlap_terms": [
+            "device",
+            "path",
+            "return",
+            "true"
+          ],
+          "chunk_chars": 195
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ2-03",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-path",
+          "chunk_number": 182,
+          "overlap_terms": [
+            "file",
+            "path",
+            "return",
+            "text"
+          ],
+          "chunk_chars": 186
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ2-04",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-path",
+          "chunk_number": 252,
+          "overlap_terms": [
+            "path",
+            "return"
+          ],
+          "chunk_chars": 197
+        },
+        {
+          "source_id": "python312-path",
+          "chunk_number": 257,
+          "overlap_terms": [
+            "path",
+            "rename",
+            "return"
+          ],
+          "chunk_chars": 193
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ2-05",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-path",
+          "chunk_number": 265,
+          "overlap_terms": [
+            "chmod",
+            "follows",
+            "normally"
+          ],
+          "chunk_chars": 198
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ2-06",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-data",
+          "chunk_number": 126,
+          "overlap_terms": [
+            "arguments",
+            "evaluated",
+            "operators",
+            "or"
+          ],
+          "chunk_chars": 197
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ2-07",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "python312-data",
+          "chunk_number": 128,
+          "overlap_terms": [
+            "as",
+            "boolean",
+            "circuit",
+            "general",
+            "operator",
+            "return",
+            "short",
+            "used",
+            "value"
+          ],
+          "chunk_chars": 195
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ2-08",
+      "answerable": true,
+      "anchor_chunk_matches": [
+        {
+          "source_id": "fema-emergency-supply-list",
+          "chunk_number": 12,
+          "overlap_terms": [
+            "individuals",
+            "make",
+            "plan",
+            "ready"
+          ],
+          "chunk_chars": 194
+        }
+      ],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ2-09",
+      "answerable": false,
+      "anchor_chunk_matches": [],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ2-10",
+      "answerable": false,
+      "anchor_chunk_matches": [],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ2-11",
+      "answerable": false,
+      "anchor_chunk_matches": [],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    },
+    {
+      "case_id": "M8-AQ2-12",
+      "answerable": false,
+      "anchor_chunk_matches": [],
+      "exact_question_duplicate": false,
+      "exact_anchor_duplicate": false
+    }
+  ],
+  "summary": {
+    "positive_anchor_chunks": "8/8",
+    "unsupported_controls_checked": "4/4",
+    "exact_duplicate_question_or_anchor_count": 0,
+    "retrieval_or_model_probes": 0,
+    "source_text_sent_to_model": false
+  }
+}

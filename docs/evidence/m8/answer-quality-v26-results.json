@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "failed_candidate_retired",
+  "holdout_sha256": "1131837fd24ad552a916a3cf95495992a4f97c5b36e10e2c0453f636066d3cbf",
+  "source_sha256": "d60501b8b064b1597f7e594fbe3e1fd78943b1abb4a1b2e1cc20cb2121f7e83c",
+  "candidate_sha256_at_freeze": "9b7fba6f06cb6d34ee2a595eaafd1c29c38b6b0263c49a2da5c9a0daf64743ad",
+  "evaluator_sha256": "2176f91e83922d715e877c046a704354bea905c14b950ab13c7a9e12b50a1d9b",
+  "catalog_sha256": "ff8ba8ae2ff7fa4e06d0205a7f9ccf5829c10f279638fc827b4c9728d48a0c73",
+  "completed_paired_runs": 1,
+  "optional_runs_authorized": 2,
+  "answerable_cases": 8,
+  "supported_answers_correct": 0,
+  "positive_gate_required": 7,
+  "unsupported_numeric_controls": 4,
+  "controls_refused": 4,
+  "answers_generated": 0,
+  "strict_fts_status_counts": {
+    "retrieval_refusal": 11,
+    "generation_error": 1
+  },
+  "weighted_rrf_status_counts": {
+    "retrieval_refusal": 7,
+    "generation_error": 5
+  },
+  "private_report_sha256": "4b4eee4b8d464416eaf98948c5dae21b44469be923b30c9dcb3ef494c6fc5bad",
+  "private_report_retained_in_ignored_runtime": true,
+  "production_behavior_changed": false,
+  "cloud_metadata_refreshes_timed_out": 2,
+  "downloads_occurred": false,
+  "second_run_not_used_reason": "The frozen candidate failed with zero generated answers; v26 is retired and must not be reused for tuning."
+}

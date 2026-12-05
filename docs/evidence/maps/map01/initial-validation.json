@@ -1,0 +1,23 @@
+{
+  "stage": "Pre-fix findings, retained separately from final evidence",
+  "browser": [
+    {
+      "finding": "MapLibre 6 default worker URL was absent from production output",
+      "resolution": "Emit worker using Vite worker URL import"
+    },
+    {
+      "finding": "Four concurrent range slots rejected normal zoom bursts with 503",
+      "resolution": "Eight slots with bounded two-second acquisition wait; subsequent map requests all succeeded"
+    },
+    {
+      "finding": "Browser RSS 979632 KiB and zoom settling up to 998.7 ms approached budgets",
+      "resolution": "One worker, 32-tile cache, no label fades; see final browser.json"
+    }
+  ],
+  "regression": {
+    "tests": 406,
+    "failures": 2,
+    "reason": "Existing advisory-review hashes bound previous package.json and lockfile",
+    "resolution": "Re-executed both instrumented ci/build paths with positive controls before refreshing hashes"
+  }
+}

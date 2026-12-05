@@ -1,0 +1,47 @@
+{
+  "status": "draft incomplete inventory",
+  "files": [
+    {
+      "file": "local-materials/00-Map-runtime-NOTICES.txt",
+      "local_source": "frontend/public/assets/licenses/Map-runtime-NOTICES.txt",
+      "sha256": "78cbb6b6a68654d462c42c31dba63348a97ce342584de5c53e6ac575a72d5f87",
+      "status": "collected locally; completeness/version applicability still requires review"
+    },
+    {
+      "file": "local-materials/01-Map-sprites-LICENSE.txt",
+      "local_source": "frontend/public/assets/licenses/Map-sprites-LICENSE.txt",
+      "sha256": "c2371016e0d42e5ec157f20d35f443abc28aa9b0996c47160bc11d844f44243f",
+      "status": "collected locally; completeness/version applicability still requires review"
+    },
+    {
+      "file": "local-materials/02-PMTiles-LICENSE.txt",
+      "local_source": "frontend/public/assets/licenses/PMTiles-LICENSE.txt",
+      "sha256": "4526a25d1684720179d61302535e84cacb266420ea22521e7c6ea41cd0aa19a8",
+      "status": "collected locally; completeness/version applicability still requires review"
+    },
+    {
+      "file": "local-materials/03-Protomaps-basemaps-LICENSE.txt",
+      "local_source": "frontend/public/assets/licenses/Protomaps-basemaps-LICENSE.txt",
+      "sha256": "194632f974bced3d0e30062584158909fc03a98f14f5dcc7248edee44b8d252b",
+      "status": "collected locally; completeness/version applicability still requires review"
+    },
+    {
+      "file": "local-materials/04-LICENSE.txt",
+      "local_source": "frontend/node_modules/maplibre-gl/LICENSE.txt",
+      "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2",
+      "status": "collected locally; completeness/version applicability still requires review"
+    },
+    {
+      "file": "local-materials/05-LICENSE.txt",
+      "local_source": "frontend/node_modules/@maplibre/maplibre-gl-style-spec/LICENSE.txt",
+      "sha256": "bfd4cb919eec574e9213e1e61f880831eb5fc372d467be429fd0a8d51d1df890",
+      "status": "collected locally; completeness/version applicability still requires review"
+    },
+    {
+      "file": "local-materials/06-OFL.txt",
+      "local_source": "/private/tmp/offline-kit-map02-2026-11-18/app-root/maps/packages/global-overview/fonts/OFL.txt",
+      "sha256": "7713cfc8e3c36d5ec4aa3d6cffe7500a1b3310f8a86d914b8ea09c2a9dee7c2d",
+      "status": "collected locally; completeness/version applicability still requires review"
+    }
+  ]
+}

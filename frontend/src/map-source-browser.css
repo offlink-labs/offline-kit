@@ -1,0 +1,9 @@
+.map-source-browser,.map-download-jobs { display:grid; gap:.75rem; min-width:0; }
+.map-source-browser h3,.map-download-jobs h2 { margin:.25rem 0; }
+.map-source-browser > p,.map-download-jobs > p { color:var(--ui-muted); line-height:1.55; }
+.map-source-browser .map-region-filter { display:grid; gap:.5rem; }
+.map-source-browser input { box-sizing:border-box; width:100%; min-height:2.75rem; padding:.65rem .8rem; border:1px solid var(--ui-border); border-radius:var(--ui-input-radius); background:var(--ui-surface); color:var(--ui-text); font:inherit; }
+.map-source-browser .map-data-card,.map-download-jobs .map-data-card { min-width:0; padding:1rem 0; border-bottom:1px solid var(--ui-border); overflow-wrap:anywhere; }
+.map-source-browser .map-data-card h4,.map-source-browser .map-data-card h5,.map-download-jobs .map-data-card h3 { margin:.25rem 0 .5rem; }
+.map-source-browser details { margin:.75rem 0; }
+.map-source-browser progress,.map-download-jobs progress { display:block; width:100%; min-height:.65rem; margin:.65rem 0; }

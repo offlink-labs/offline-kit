@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "captured_on": "2026-11-19",
+  "source_url": "https://docs.python.org/3.13/library/shutil.html",
+  "license_url": "https://docs.python.org/3.13/license.html",
+  "title": "shutil — High-level file operations",
+  "version": "Python 3.13.18 documentation",
+  "license": "Python Software Foundation License Version 2. The selected capture contains documentation prose only; no code examples are included.",
+  "selected_capture_path": "docs/evidence/m8/python-shutil-v37.txt",
+  "selected_capture_bytes": 1597,
+  "selected_capture_sha256": "4893c57caff483453ef33fdbd4ca27a9dbd7619550580c5c9cfa64bbdd0620de",
+  "capture_scope": "Metadata limits of copy/copy2 by platform; copyfile destination, replacement, same-file and symlink behavior; copy/copy2 metadata differences; copytree symlink and existing-destination behavior; move rename and fallback semantics.",
+  "excluded": "Code examples, navigation, and third-party media descriptions.",
+  "publisher_verification": "Opened the official versioned Python 3.13 documentation and license pages on 2026-11-19. The documentation page identifies itself as Python 3.13.18; the license page identifies the documentation license as PSF License Version 2.",
+  "candidate_script_sha256": "f42dcaa62e975af6d19b40e332c8453de209951767ea2874cb63840022e47100",
+  "copyright_notice": "© 2001-2026, Python Software Foundation."
+}

@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "name": "Open EPUB and render position",
+      "passed": true
+    },
+    {
+      "name": "Separate reader origin",
+      "passed": true
+    },
+    {
+      "name": "Page navigation",
+      "passed": true
+    },
+    {
+      "name": "Contents and chapter navigation",
+      "passed": true
+    },
+    {
+      "name": "Bookmarks and theme",
+      "passed": true
+    },
+    {
+      "name": "Resume and persisted bookmarks",
+      "passed": true
+    },
+    {
+      "name": "Book search and result navigation",
+      "passed": true
+    },
+    {
+      "name": "Calibre fallback action",
+      "passed": true
+    },
+    {
+      "name": "Open and render MOBI",
+      "passed": true
+    },
+    {
+      "name": "Damaged-book fallback",
+      "passed": true
+    },
+    {
+      "name": "PDF remains external Preview",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15",
+  "handoffs": [
+    "calibre",
+    "preview"
+  ],
+  "source_unchanged": true,
+  "fixture": "Original synthetic books; external launches mocked"
+}

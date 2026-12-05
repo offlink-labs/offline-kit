@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-17",
+  "holdout": "answer-validator-v7-holdout.json",
+  "holdout_sha256": "3abc7df81113e9c4ea3ed59cab1beb70400ec000bb096eedadd63f2ed5b24ddd",
+  "source": "docs/mobile/compatibility-and-validation.md",
+  "source_sha256": "1b90c081003c0e2ecef100107ac3ad5ca764b520df1f4af3d98e21471d1b85b8",
+  "reviewer": "assistant source review before retrieval or model probes",
+  "positive_claims": "8/8 source-backed",
+  "unsupported_controls": "4/4 request exact values absent from the guide: maximum file size, minimum phone storage, maximum first-read time, and maximum nesting depth",
+  "duplicates": "No exact question or answer-anchor duplicates among 325 prior frozen M8 holdout JSON cases.",
+  "decision": "Ready for isolated evaluation; no retrieval or model probe ran before freeze.",
+  "limitations": [
+    "This is a local project guide rather than a third-party corpus source.",
+    "Assistant source review is not independent human review."
+  ]
+}

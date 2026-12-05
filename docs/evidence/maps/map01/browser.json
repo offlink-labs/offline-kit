@@ -1,0 +1,305 @@
+{
+  "hardware": "Apple M5 / 24 GiB; not target M1",
+  "browser": "157.0.8103.78",
+  "network": "Browser route blocks every non-loopback origin, including worker requests; physical Wi-Fi remains on",
+  "budgets": {
+    "firstRenderMs": 5000,
+    "warmSettleMs": 1000,
+    "browserRssKiB": 1048576,
+    "packageBytes": 100000000
+  },
+  "firstRenderMs": 412,
+  "zoomSettleMs": [
+    506.5,
+    514.7000000476837,
+    515.8999999761581
+  ],
+  "keyboardPan": true,
+  "narrowOverflow": false,
+  "reloadRenderMs": 958,
+  "packageBytes": 32826195,
+  "externalRequests": [],
+  "pageErrors": [],
+  "failedMapRequests": [],
+  "mapResponses": [
+    {
+      "path": "/api/maps/status",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/sprites/v4/light.json",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/sprites/v4/light.png",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Regular/1024-1279.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Regular/65024-65279.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Medium/256-511.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Regular/0-255.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Regular/768-1023.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Regular/11520-11775.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Regular/1536-1791.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Regular/64256-64511.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Regular/4608-4863.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Regular/4864-5119.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/status",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/sprites/v4/light.json",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/sprites/v4/light.png",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Regular/1024-1279.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/status",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/sprites/v4/light.json",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/sprites/v4/light.png",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/world.pmtiles",
+      "status": 206
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/assets/fonts/Noto%20Sans%20Regular/1024-1279.pbf",
+      "status": 200
+    }
+  ],
+  "peakBrowserRssKiB": 951792,
+  "browserCpuSeconds": 3.4863359999999997,
+  "passed": true
+}

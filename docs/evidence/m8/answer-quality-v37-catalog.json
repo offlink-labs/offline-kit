@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-20T00:16:09Z",
+  "workspace": "runtime/m8-answer-quality-v37-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v37-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "6ada6f5d14c5fae98ff7d853ccb3d8e3f5bbcbcd9e74108c4b26e45a7f5e5448",
+  "source_scope": "One selected Python 3.13.18 shutil documentation text source only; isolated catalog/config; production catalog and settings untouched.",
+  "source_id": "python-shutil-v37",
+  "source_sha256": "4893c57caff483453ef33fdbd4ca27a9dbd7619550580c5c9cfa64bbdd0620de",
+  "source_manifest_sha256": "54f64c54e61ff6766402ad682f7c71c78288fabf5a59ec6822031d421dc31935",
+  "config_sha256": "2db3cbe32836f3931a2aca9df55bafadff4c372df78967f1a4686c6de164c1c5",
+  "candidate_sha256_at_freeze": "f42dcaa62e975af6d19b40e332c8453de209951767ea2874cb63840022e47100",
+  "evaluator_sha256_after_v37_holdout_and_catalog_allowlist_updates": "fe25dba3a34007fc079763df667a94783b925d5b86ba163ec55a5f3eed510a0f",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v37-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run_before_acceptance": false
+  }
+}

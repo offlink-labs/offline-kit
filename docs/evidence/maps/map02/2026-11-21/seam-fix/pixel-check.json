@@ -1,0 +1,88 @@
+{
+  "scope": "Known gray-background regression only",
+  "max_gray_fraction": 0.01,
+  "known_bad": {
+    "file": "valencia-area-candidate.png",
+    "gray_fraction": 0.2833814169000341,
+    "passed": false
+  },
+  "complete_15_view_matrix": true,
+  "results": [
+    {
+      "file": "atlanta-area-candidate-east.png",
+      "gray_fraction": 8.460451618907417e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-north.png",
+      "gray_fraction": 0.00010293549469670691,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-south.png",
+      "gray_fraction": 5.7813086062534015e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-west.png",
+      "gray_fraction": 0.0001001153441570711,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-zoom-out.png",
+      "gray_fraction": 0.00010998587104579643,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-east.png",
+      "gray_fraction": 5.7813086062534015e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-north.png",
+      "gray_fraction": 5.6403010792716115e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-south.png",
+      "gray_fraction": 6.486346241162354e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-west.png",
+      "gray_fraction": 0.0001424176022516082,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-zoom-out.png",
+      "gray_fraction": 5.6403010792716115e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-east.png",
+      "gray_fraction": 7.473398930034885e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-north.png",
+      "gray_fraction": 6.063323660216982e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-south.png",
+      "gray_fraction": 5.7813086062534015e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-west.png",
+      "gray_fraction": 5.217278498326241e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-zoom-out.png",
+      "gray_fraction": 6.063323660216982e-05,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

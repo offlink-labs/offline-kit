@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-19T05:13:13Z",
+  "workspace": "runtime/m8-answer-quality-v28-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v28-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "ec299a4f9182cf11803488606feda30d9ec7080c94b2822fd22ac253a58e8e12",
+  "source_scope": "One selected NASA Space Place article text source only; isolated catalog and configuration; production catalog and settings untouched.",
+  "source_id": "nasa-spaceplace-planet-years-v28",
+  "source_sha256": "7bbe13e5e9b014731b33cf5c25ba5ca08f85530c0ae8230480d513c110f05634",
+  "source_manifest_sha256": "4f1a98fedb8afba1fdbe853c852b62f6765052c297f18a2890edc55dcc0da52e",
+  "config_sha256": "3bb7a26ee1f92e8841c0ab4922959fa64cfbcebaa8358618c1e9252922dffb7c",
+  "candidate_sha256_at_freeze": "41dfc3345e09b43603d28d74555506d65d163bd57eaad488d51a8008c9c5a899",
+  "evaluator_sha256_after_holdout_and_catalog_allowlist_updates": "a897aab648102c55f54baca34e8c7cc22a6b93e73e9e5dfb6eb6f3e3dcef1fd4",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v28-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run_before_acceptance": false
+  }
+}

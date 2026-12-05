@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/tokenwise-phrase-fusion-v5-holdout.json",
+  "holdout_sha256": "7cf8c356ef969405607010226b3eab306dc9ee750830cba669878bef69ecf5bb",
+  "reviewer": "assistant at user's prior request",
+  "assistant_reviewed_cases": ["M8-PF5-01","M8-PF5-02","M8-PF5-03","M8-PF5-04","M8-PF5-05","M8-PF5-06","M8-PF5-07","M8-PF5-08","M8-PF5-09","M8-PF5-10","M8-PF5-11","M8-PF5-12"],
+  "answerable_anchors_found": "8/8",
+  "answerable_same_chunk_query_overlap": "8/8, at least two meaningful original-query terms in each anchor-containing chunk",
+  "phrase_window_match": "8/8, at least one query phrase occurs in each anchor-containing chunk",
+  "unsupported_controls_checked": "4/4",
+  "decision": "The positive references and source scopes are accurate. Each control requests a detail absent from its scoped source. Case wording stays within the described facts.",
+  "retrieval_or_model_probes_before_review": false,
+  "limitations": ["This is an assistant source review requested by the user, not an independent human review.", "It does not validate retrieval behavior or generated answers."]
+}

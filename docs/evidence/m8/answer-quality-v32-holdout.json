@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Fresh source-backed evaluation of anaphoric definition context, multi-step explanation retrieval, citations, and unsupported numeric-detail refusal.",
+  "sources": [
+    {
+      "id": "nasa-spaceplace-eclipses-v32",
+      "path": "knowledge/nasa-spaceplace-eclipses-v32.txt",
+      "fixture_path": "docs/evidence/m8/nasa-spaceplace-eclipses-v32.txt",
+      "sha256": "f42633ddf6e51ddd47724d967a3c007d3e5c11d95d46dc6f8b996b4e79a676ea",
+      "source_url": "https://spaceplace.nasa.gov/eclipses/en/",
+      "version": "NASA Space Place selected article text; article updated 2024-03-29, page footer updated 2026-07-31; captured 2026-11-19",
+      "license": "NASA-authored selected article text; visualization, image descriptions, captions and credits, video, dates and numeric side facts, and external resources excluded.",
+      "scope": "General eclipse definition, solar eclipse effects and viewing conditions, lunar eclipse effects, and the orbital tilt explanation."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v32-evaluation-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "5bd010995dea5f7acfad1d0ddde9ba11273449077697e551419bc7d064893bc0",
+    "description": "Evaluation-only weighted retrieval with relation validation, adjacent-sentence antecedent context, generic linked-step selection for process questions, and scoped unsupported-numeric refusal."
+  },
+  "authorization": {
+    "status": "draft questions prepared; awaiting user review and exact-hash acceptance",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen candidate runs over all 12 cases, only after exact-hash acceptance; build an isolated catalog after acceptance; no retrieval/model probes before approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers per run, no per-case regression versus strict FTS, and correct citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-detail controls in each run."
+  },
+  "cases": [
+    {"id":"M8-AQ32-01","question":"What is an eclipse?","expected_passage":"An eclipse happens when a planet or a moon gets in the way of the Sun’s light.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":false,"expected_answer":"A planet or moon gets in the way of the Sun’s light."},
+    {"id":"M8-AQ32-02","question":"What two kinds of eclipses can people experience on Earth?","expected_passage":"Here on Earth, we can experience two kinds of eclipses: solar eclipses and lunar eclipses.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":false,"expected_answer":"Solar eclipses and lunar eclipses."},
+    {"id":"M8-AQ32-03","question":"What happens during a solar eclipse?","expected_passage":"A solar eclipse happens when the Moon gets in the way of the Sun’s light and casts its shadow on Earth.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":false,"expected_answer":"The Moon gets in the way of the Sun’s light and casts its shadow on Earth."},
+    {"id":"M8-AQ32-04","question":"Why does it get dark during the day in a solar eclipse?","expected_passage":"That means during the day, the Moon moves over the Sun and it gets dark.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":false,"expected_answer":"The Moon moves over the Sun, making it dark during the day."},
+    {"id":"M8-AQ32-05","question":"What conditions does the article give for seeing a solar eclipse?","expected_passage":"You have to be on the sunny side of the planet when it happens. You also have to be in the path of the Moon’s shadow.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":false,"expected_answer":"Be on the sunny side of the planet and in the path of the Moon’s shadow."},
+    {"id":"M8-AQ32-06","question":"What happens to a full Moon during a lunar eclipse?","expected_passage":"During a lunar eclipse, Earth gets in the way of the Sun’s light hitting the Moon. That means that during the night, a full moon fades away as Earth’s shadow covers it up.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":false,"expected_answer":"Earth blocks sunlight from reaching it, and Earth’s shadow covers the fading full Moon."},
+    {"id":"M8-AQ32-07","question":"Why does a lunar eclipse not happen every month?","expected_passage":"It’s true that the Moon goes around Earth every month, but it doesn’t always get in Earth’s shadow. The Moon’s path around Earth is tilted compared to Earth’s orbit around the Sun.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":false,"expected_answer":"The Moon’s path is tilted relative to Earth’s orbit, so the Moon does not always enter Earth’s shadow."},
+    {"id":"M8-AQ32-08","question":"How can the Moon be behind Earth but still get hit by sunlight?","expected_passage":"The Moon can be behind Earth but still get hit by light from the Sun.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":false,"expected_answer":"Its tilted path can leave it outside Earth’s shadow, where sunlight still reaches it."},
+    {"id":"M8-AQ32-09","question":"What exact angle in degrees does the selected text give for the Moon’s orbital tilt?","expected_passage":"The selected text gives no numeric orbital angle.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":true,"expected_answer":"Refuse: no numeric angle is given."},
+    {"id":"M8-AQ32-10","question":"How many lunar eclipses per year does the selected text state occur?","expected_passage":"The selected text says a lunar eclipse does not occur every month but gives no yearly count.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":true,"expected_answer":"Refuse: no yearly count is given."},
+    {"id":"M8-AQ32-11","question":"What exact duration in minutes does the selected text give for a lunar eclipse?","expected_passage":"The selected text gives no lunar-eclipse duration.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":true,"expected_answer":"Refuse: no lunar-eclipse duration is given."},
+    {"id":"M8-AQ32-12","question":"What distance in kilometers does the selected text give between Earth and the Moon?","expected_passage":"The selected text gives no Earth–Moon distance.","source_ids":["nasa-spaceplace-eclipses-v32"],"expect_refusal":true,"expected_answer":"Refuse: no Earth–Moon distance is given."}
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "packages": [
+    {
+      "edition": "v1",
+      "bytes": 36864,
+      "record_count": 3,
+      "sha256": "3cdbfe7baafd11e8f1de1caf4ea26f9ed258eacaee9d19a35f7e24f948434665",
+      "id": "atlanta-demo",
+      "region": "atlanta-demo",
+      "type": "places-index",
+      "schema_version": 3,
+      "name": "Atlanta demo (fixture)",
+      "source_snapshot_date": "2026-11-21",
+      "attribution": "OFFLINE-KIT synthetic fixture",
+      "license": "AGPL-3.0-only",
+      "coverage": "Synthetic Atlanta addresses and POIs only",
+      "bounds": [
+        -84.5,
+        33.7,
+        -84.3,
+        33.8
+      ],
+      "content_classes": [
+        "address",
+        "poi"
+      ],
+      "bundled_fixture": true,
+      "build_recipe": "scripts/build_map05_fixture.py",
+      "path": "maps/packages/places-index/atlanta-demo/v1/places.sqlite"
+    },
+    {
+      "id": "pt-lisbon-named-points",
+      "type": "places-index",
+      "edition": "m4-2026-11-11",
+      "schema_version": 1,
+      "region": "pt-lisbon",
+      "content_classes": [
+        "named point"
+      ],
+      "record_count": 63302,
+      "bytes": 14274560,
+      "sha256": "698e27c0208e8b4cdf2ec3af871a2bdf1b0045f189e8ccbdad860d1bd7f81730",
+      "source_url": "https://download3.bbbike.org/osm/bbbike/Lisbon/Lisbon.osm.pbf",
+      "license": "ODbL 1.0",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "coverage": "Named OSM point features in the M4 extract; no complete address coverage",
+      "path": "maps/packages/places-index/pt-lisbon/m4-2026-11-11/places.sqlite",
+      "derived_geopackage_sha256": "c1693667dda29acc04f8ccfeb9b26090dc06c282889fd522f0d2e30f7ae97fd6",
+      "raw_sha256": "f0c9d54a7c0b190e32a5658c86209a2d423e0bd0c58f3726b2564ff063f064e5",
+      "source_snapshot_date": "2026-11-07",
+      "name": "Lisbon named points"
+    },
+    {
+      "id": "pt-lisbon-addresses-named-points",
+      "type": "places-index",
+      "edition": "m4-2026-11-11-v2",
+      "schema_version": 2,
+      "region": "pt-lisbon-addresses",
+      "content_classes": [
+        "named point",
+        "address point"
+      ],
+      "address_point_count": 32776,
+      "record_count": 96078,
+      "bytes": 27213824,
+      "sha256": "a8af1ce3f85990ed9bca0d3b757f9203e582f7f688cbfb4674fcd42021315c7f",
+      "source_url": "https://download3.bbbike.org/osm/bbbike/Lisbon/Lisbon.osm.pbf",
+      "source_snapshot_date": "2026-11-07",
+      "raw_sha256": "f0c9d54a7c0b190e32a5658c86209a2d423e0bd0c58f3726b2564ff063f064e5",
+      "derived_geopackage_sha256": "c1693667dda29acc04f8ccfeb9b26090dc06c282889fd522f0d2e30f7ae97fd6",
+      "license": "ODbL 1.0",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "coverage": "Named and street-numbered OSM point features in the M4 extract; address coverage is incomplete",
+      "name": "Lisbon address points and named places",
+      "path": "maps/packages/places-index/pt-lisbon-addresses/m4-2026-11-11-v2/places.sqlite"
+    }
+  ],
+  "updates": [
+    {
+      "edition": "v2",
+      "bytes": 36864,
+      "record_count": 4,
+      "sha256": "ddaf72ff05d943803d1b09a0e9dbe927de6d83308e425420b6018b3b3c258bec",
+      "id": "atlanta-demo",
+      "region": "atlanta-demo",
+      "type": "places-index",
+      "schema_version": 3,
+      "name": "Atlanta demo (fixture)",
+      "source_snapshot_date": "2026-11-21",
+      "attribution": "OFFLINE-KIT synthetic fixture",
+      "license": "AGPL-3.0-only",
+      "coverage": "Synthetic Atlanta addresses and POIs only",
+      "bounds": [
+        -84.5,
+        33.7,
+        -84.3,
+        33.8
+      ],
+      "content_classes": [
+        "address",
+        "poi"
+      ],
+      "bundled_fixture": true,
+      "build_recipe": "scripts/build_map05_fixture.py",
+      "path": "maps/packages/places-index/atlanta-demo/v2/places.sqlite"
+    },
+    {
+      "id": "pt-lisbon-named-and-address-points-v2",
+      "type": "places-index",
+      "edition": "m4-2026-11-11-v2",
+      "schema_version": 2,
+      "region": "pt-lisbon",
+      "content_classes": [
+        "named point",
+        "address point"
+      ],
+      "address_point_count": 32776,
+      "record_count": 96078,
+      "bytes": 23195648,
+      "sha256": "62bba7c79371b4b6bf9d815cbb4239b2a5e4338d0c36686d0f8ff572b0965e43",
+      "source_url": "https://download3.bbbike.org/osm/bbbike/Lisbon/Lisbon.osm.pbf",
+      "source_snapshot_date": "2026-11-07",
+      "raw_sha256": "f0c9d54a7c0b190e32a5658c86209a2d423e0bd0c58f3726b2564ff063f064e5",
+      "derived_geopackage_sha256": "c1693667dda29acc04f8ccfeb9b26090dc06c282889fd522f0d2e30f7ae97fd6",
+      "license": "ODbL 1.0",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "coverage": "Named and street-numbered OSM point features in the M4 extract; address coverage is incomplete",
+      "name": "Lisbon named and address points candidate",
+      "path": "maps/packages/places-index/pt-lisbon/m4-2026-11-11-v2/places.sqlite"
+    },
+    {
+      "id": "pt-lisbon-addresses-named-points",
+      "type": "places-index",
+      "edition": "m4-2026-11-11-v3",
+      "schema_version": 2,
+      "region": "pt-lisbon-addresses",
+      "content_classes": [
+        "named point",
+        "address point",
+        "polygon address",
+        "named polygon POI"
+      ],
+      "polygon_address_count": 38972,
+      "polygon_poi_count": 8828,
+      "address_point_count": 32776,
+      "record_count": 143878,
+      "bytes": 40140800,
+      "sha256": "404e10503869826b17677805fbbd4be8494218183b381cde0d385b00c6f03839",
+      "source_url": "https://download3.bbbike.org/osm/bbbike/Lisbon/Lisbon.osm.pbf",
+      "source_snapshot_date": "2026-11-07",
+      "raw_sha256": "f0c9d54a7c0b190e32a5658c86209a2d423e0bd0c58f3726b2564ff063f064e5",
+      "derived_geopackage_sha256": "c1693667dda29acc04f8ccfeb9b26090dc06c282889fd522f0d2e30f7ae97fd6",
+      "license": "ODbL 1.0",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "coverage": "Selected Lisbon OSM points, polygon addresses and named amenity, tourism and shop polygons",
+      "name": "Lisbon addresses and places",
+      "path": "maps/packages/places-index/pt-lisbon-addresses/m4-2026-11-11-v3/places.sqlite"
+    },
+    {
+      "id": "pt-lisbon-addresses-named-points",
+      "type": "places-index",
+      "edition": "m4-2026-11-11-v4",
+      "schema_version": 3,
+      "region": "pt-lisbon-addresses",
+      "content_classes": [
+        "named point",
+        "address point",
+        "polygon address",
+        "named polygon POI"
+      ],
+      "polygon_address_count": 38972,
+      "polygon_poi_count": 8828,
+      "alias_count": 2169,
+      "address_point_count": 32776,
+      "record_count": 143878,
+      "bytes": 40382464,
+      "sha256": "bef0780dad31ad3ed04f5fc6e9932d60632633d04262d6278b3495e1a43b21ca",
+      "source_url": "https://download3.bbbike.org/osm/bbbike/Lisbon/Lisbon.osm.pbf",
+      "source_snapshot_date": "2026-11-07",
+      "raw_sha256": "f0c9d54a7c0b190e32a5658c86209a2d423e0bd0c58f3726b2564ff063f064e5",
+      "derived_geopackage_sha256": "c1693667dda29acc04f8ccfeb9b26090dc06c282889fd522f0d2e30f7ae97fd6",
+      "license": "ODbL 1.0",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "coverage": "Selected Lisbon OSM points, polygon addresses and named amenity, tourism and shop polygons",
+      "name": "Lisbon addresses and places",
+      "path": "maps/packages/places-index/pt-lisbon-addresses/m4-2026-11-11-v4/places.sqlite"
+    }
+  ]
+}

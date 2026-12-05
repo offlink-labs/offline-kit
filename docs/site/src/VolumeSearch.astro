@@ -1,0 +1,54 @@
+<button id="open-manual-search" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">Search</button>
+<dialog id="manual-search" aria-label="Search the handbook">
+  <form method="dialog"><label>Search the handbook <input type="search" autofocus /></label><button>Close</button></form>
+  <p role="status" aria-live="polite"></p>
+  <ul></ul>
+</dialog>
+<script is:inline src="/docs/searchindex.js"></script>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#manual-search')!;
+  const input = dialog.querySelector('input')!;
+  const results = dialog.querySelector('ul')!;
+  const status = dialog.querySelector('[role=status]')!;
+  const pages: { title: string; href: string; text: string }[] =
+    Reflect.get(window, 'manualSearchIndex') ?? [];
+  function search() {
+    results.replaceChildren();
+    const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const matches = words.length ? pages.filter(p =>
+      words.every(word => (p.title + ' ' + p.text).toLowerCase().includes(word))) : [];
+    for (const p of matches) {
+      const a = document.createElement('a');
+      a.href = p.href;
+      a.textContent = p.title;
+      const li = document.createElement('li');
+      li.append(a);
+      results.append(li);
+    }
+    status.textContent = words.length ? (matches.length ? matches.length + ' results' : 'No results') : '';
+  }
+  function open() { dialog.showModal(); input.focus(); input.select(); }
+  document.querySelector('#open-manual-search')!.addEventListener('click', open);
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (!dialog.open) open();
+    }
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); dialog.close(); }
+  });
+  input.addEventListener('input', search);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') { event.preventDefault(); results.querySelector('a')?.click(); }
+  });
+</script>
+<style>
+  #open-manual-search, dialog button, input { font: inherit; color: inherit; padding: .45rem .8rem; border: 1px solid var(--sl-color-gray-4); border-radius: .45rem; background: var(--sl-color-bg); }
+  #open-manual-search, dialog button { cursor: pointer; }
+  dialog { width: min(36rem, 92vw); max-height: 75vh; padding: 1.25rem; color: var(--sl-color-text); background: var(--sl-color-bg); border: 1px solid var(--sl-color-gray-4); border-radius: .65rem; }
+  dialog::backdrop { background: #13162099; }
+  form { display: flex; gap: 1rem; align-items: end; }
+  label, input { display: block; width: 100%; }
+  li { padding-block: .35rem; }
+</style>

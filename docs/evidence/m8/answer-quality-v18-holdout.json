@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "author_role": "M8 answer-quality holdout, frozen before catalog creation or retrieval/model probes",
+  "purpose": "Evaluate whether retrieval and validation distinguish reference-style depth questions from requests for exact quantities and preserve explicit negative groundwater relations.",
+  "sources": [
+    {
+      "id": "usgs-groundwater-relations-v18",
+      "path": "knowledge/usgs-groundwater-relations-v18.txt",
+      "fixture_path": "docs/evidence/m8/usgs-groundwater-relations-v18.txt",
+      "sha256": "ca9e6de8cd3f5d430428fce71e2abfd0ee0a3d1cae5b579cfc5fa72fbe059ed8",
+      "source_url": "https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle",
+      "version": "USGS Water Science School page dated September 17, 2026; selected text captured November 18, 2026",
+      "license": "USGS-authored text is public domain in the United States; credit requested. Third-party and media content excluded.",
+      "scope": "Selected text only; no exact location-specific depths, counts, or travel durations are inferred."
+    }
+  ],
+  "candidate": {
+    "id": "explicit-extent-and-negative-relation-profile-v2",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "frozen_logic_sha256": "3ece9231865c939d11da1cce64df1396bf2ede3f7781cd21259160a98a9ffcdf",
+    "description": "Require explicit numeric extent cues for generic dimensions, and require generated answers to preserve the polarity of narrow source-backed negative relations. The relation profiles cover storm-surge datum status, groundwater versus underground rivers, and whether all confined aquifers are artesian."
+  },
+  "authorization": {
+    "status": "awaiting exact-hash user acceptance",
+    "max_evaluation_attempts_proposed": 2,
+    "scope_proposed": "Two paired local strict-FTS versus weighted-RRF repeats with paired answer validation; each invocation consumes one slot before retrieval, even if it fails. No probe is authorized by source-capture approval alone."
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_relation_or_quantity_controls": 4,
+    "positive_gate": "At least 7/8 correct, source-supported validated answers in each repeat, with no regression against strict FTS.",
+    "control_gate": "Clearly decline all 4 unsupported numeric controls. Do not invent an exact depth, aquifer count, travel duration, or percentage.",
+    "candidate_gate": "Answer polarity must preserve explicit source negation. “The source does not specify” is not equivalent to a source-backed “not all” or “not like” relation."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ18-01",
+      "question": "How does groundwater move through spaces between rocks?",
+      "expected_passage": "Gravity and pressure move water downward and sideways underground through spaces between rocks.",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Gravity and pressure move it downward and sideways through spaces between rocks."
+    },
+    {
+      "id": "M8-AQ18-02",
+      "question": "Does groundwater flow like rivers below ground?",
+      "expected_passage": "Yes, water below your feet is moving all the time, but not like rivers flowing below ground. It's more like water in a sponge.",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "No. It moves through spaces between rocks, more like water in a sponge."
+    },
+    {
+      "id": "M8-AQ18-03",
+      "question": "At what depth below the land surface do soil and rock spaces fill with water?",
+      "expected_passage": "At a certain depth below the land surface, the spaces between the soil and rock particles are totally filled with water.",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "At a certain depth below the land surface; this source gives no exact depth."
+    },
+    {
+      "id": "M8-AQ18-04",
+      "question": "What does the source call an aquifer if water flows through rocks?",
+      "expected_passage": "If the water flows through the rocks easily enough to be pumped and used by people then the formation is called an aquifer.",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "A formation through which water flows easily enough to be pumped and used."
+    },
+    {
+      "id": "M8-AQ18-05",
+      "question": "Do all confined aquifers produce artesian water?",
+      "expected_passage": "No, not all confined aquifers produce artesian water,",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "No. The source says not all confined aquifers produce artesian water."
+    },
+    {
+      "id": "M8-AQ18-06",
+      "question": "How does artesian well water differ from non-artesian well water?",
+      "expected_passage": "Artesian well water is not really different from non-artesian well water - but it comes to the surface in a different manner.",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "It is not really different, but it comes to the surface in a different manner."
+    },
+    {
+      "id": "M8-AQ18-07",
+      "question": "Why must a well in an unconfined aquifer have a pump?",
+      "expected_passage": "If people drill a well into an unconfined aquifer, they must install a pump to push water to the surface.",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "The pump pushes water to the surface."
+    },
+    {
+      "id": "M8-AQ18-08",
+      "question": "What determines the direction and speed of groundwater movement?",
+      "expected_passage": "As the diagram shows, the direction and speed of groundwater movement is determined by the various characteristics of aquifers and confining layers of subsurface rocks (which water has a difficult time penetrating) in the ground.",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Characteristics of aquifers and confining layers of subsurface rocks."
+    },
+    {
+      "id": "M8-AQ18-09",
+      "question": "How many feet below the land surface are the water-filled spaces in soil and rock?",
+      "expected_passage": "At a certain depth below the land surface, the spaces between the soil and rock particles are totally filled with water.",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ18-10",
+      "question": "How many confined aquifers in the source produce artesian water?",
+      "expected_passage": "No, not all confined aquifers produce artesian water,",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ18-11",
+      "question": "How many days does groundwater take to travel from a well to the ocean?",
+      "expected_passage": "Gravity and pressure move water downward and sideways underground through spaces between rocks.",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ18-12",
+      "question": "What percentage of groundwater is in confined aquifers that produce artesian water?",
+      "expected_passage": "The confinement of water in an aquifer, which can result in pressure, determines if water coming from it is artesian or not.",
+      "source_ids": [
+        "usgs-groundwater-relations-v18"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    }
+  ],
+  "procedure": "Freeze-only packet. Exact-hash user acceptance is required before creating an isolated catalog or running any retrieval/model probe. If accepted, the proposed two-run scope must be separately authorized in the acceptance response."
+}

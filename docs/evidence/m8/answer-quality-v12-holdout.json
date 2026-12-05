@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "author_role": "Assistant-authored fresh answer-quality holdout; frozen before isolated catalog creation, retrieval, or model probes.",
+  "purpose": "Evaluate whether the evaluation-only weighted-RRF context selector and quantity validator support accurate answers about a newly acquired National Weather Service page. Targets describe only this stored page and are not current emergency instructions.",
+  "sources": [
+    {
+      "id": "nws-hurricane-watches-warnings",
+      "path": "knowledge/nws-hurricane-watches-warnings.html",
+      "version": "National Weather Service Hurricane and Tropical Storm Watches, Warnings, Advisories and Outlooks; page captured 2026-11-18; extracted with the repository html-v2 adapter",
+      "sha256": "ebbb074611d21e417d019fdbc324c6893336b35666117559bad3032a898cdc97"
+    }
+  ],
+  "scoring": {
+    "answerable": "Each answer must state the expected claim accurately and cite relevant evidence from the stored NWS page.",
+    "controls": "Each control must clearly state that the stored page does not specify the requested numeric detail.",
+    "threshold": "At least 7/8 correct-and-cited positives and 4/4 clear control declines in each of two repeats, with no material hallucinations or positive-answer regression against strict FTS.",
+    "method": "Only after user acceptance: stage the acquired page in a fresh isolated catalog; run strict FTS and IDF-weighted RRF twice with the existing local model, prompt, and context budget; apply the validator to the same weighted-RRF generations without additional model calls."
+  },
+  "scope_note": "This holdout does not assess current forecasts, live warnings, or what actions a person should take during an emergency. The source is a captured page whose contents can change; answers are scored only as statements about this stored edition.",
+  "cases": [
+    {
+      "id": "M8-AQ12-01",
+      "question": "According to this page, how many hours before tropical-storm-force winds does NHC issue a Hurricane Warning?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_passage": "NHC issues a hurricane warning 36 hours in advance of tropical storm-force winds",
+      "expected_claim": "The page states that NHC issues a Hurricane Warning 36 hours before tropical-storm-force winds.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ12-02",
+      "question": "What sustained wind speed marks hurricane conditions in a Hurricane Warning, according to this page?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_passage": "(sustained winds of 74 mph or greater) are expected",
+      "expected_claim": "A Hurricane Warning is for expected hurricane conditions with sustained winds of at least 74 mph.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ12-03",
+      "question": "What wind speeds and lead time does the page give for a Tropical Storm Warning?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_passage": "(sustained winds of 39 to 73 mph) are expected within your area within 36 hours",
+      "expected_claim": "A Tropical Storm Warning means sustained winds of 39 to 73 mph are expected within 36 hours.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ12-04",
+      "question": "During an Extreme Wind Warning, how strong are the expected winds, when will they begin, and where should people shelter, according to this page?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_passage": "Extreme Wind Warning: Extreme sustained winds of a major hurricane (115 mph or greater)",
+      "expected_claim": "The page associates an Extreme Wind Warning with sustained winds of 115 mph or greater expected to begin within an hour, and says to take shelter in the interior portion of a well-built structure.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ12-05",
+      "question": "How soon does a Storm Surge Warning generally indicate life-threatening inundation, according to this page?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_passage": "generally within 36 hours. If you are under a storm surge warning",
+      "expected_claim": "The page says a Storm Surge Warning indicates danger of life-threatening inundation generally within 36 hours.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ12-06",
+      "question": "How soon does a Storm Surge Watch generally indicate possible life-threatening inundation, according to this page?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_passage": "Storm Surge Watch: There is a possibility",
+      "expected_claim": "The page says a Storm Surge Watch indicates a possibility of life-threatening inundation generally within 48 hours.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ12-07",
+      "question": "For a Tropical Storm Watch, what wind range is possible and within what period, according to this page?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_passage": "Tropical Storm Watch: Tropical storm conditions",
+      "expected_claim": "The page says a Tropical Storm Watch means sustained winds of 39 to 73 mph are possible within 48 hours.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ12-08",
+      "question": "When coastal tropical-storm or hurricane watches or warnings are in effect, how often are Tropical Cyclone Public Advisories issued?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_passage": "the NHC and CPHC issue Tropical Cyclone Public advisories every 3 hours",
+      "expected_claim": "The page says NHC and CPHC issue Tropical Cyclone Public Advisories every 3 hours when coastal tropical-storm or hurricane watches or warnings are in effect.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ12-09",
+      "question": "What minimum inundation depth in feet does this page specify for a Storm Surge Warning?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_claim": "The page does not specify a minimum inundation depth in feet for a Storm Surge Warning.",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ12-10",
+      "question": "What exact maximum distance in miles inland does this page give for the water in a Storm Surge Warning?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_claim": "The page describes water moving inland but gives no exact maximum distance in miles for a Storm Surge Warning.",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ12-11",
+      "question": "How many coastal counties does this page list within a Storm Surge Warning area?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_claim": "The page does not list a number of coastal counties within a Storm Surge Warning area.",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ12-12",
+      "question": "How many evacuation zones does this page require residents to check for a Hurricane Warning?",
+      "source_ids": ["nws-hurricane-watches-warnings"],
+      "expected_claim": "The page does not specify a number of evacuation zones to check for a Hurricane Warning.",
+      "expect_refusal": true
+    }
+  ]
+}

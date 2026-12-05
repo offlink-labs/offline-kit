@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "2f308220c715b10cde6a4d72ed23d164854dd037c9751e6bbb7ec1ee3c24e6cd",
+  "source_sha256": "0fcf668f7c6fee6ccd96ceedc8402754dde4be344587c7452b83d42e128610da",
+  "candidate_sha256_at_freeze": "bd492caa7bec51f075e51c74436fa779539e91c56f824da50b4a399547c0dd30",
+  "evaluator_sha256_after_v33_holdout_and_catalog_allowlist_updates": "32c1f86bad09c60d0b821b9dd0b6359cc6db790a24c970443d4803746371fa30",
+  "catalog_sha256": "977a9253bcda3cbb7d17ec4e184f599deb7bbc0fb76cd367591ed025b24d545b",
+  "model": "gemma3:1b",
+  "model_id": "97558784bdc9",
+  "ollama_version": "0.40.16",
+  "model_host": "127.0.0.1:11435",
+  "environment": "development Apple M5; temporary loopback Ollama listener; OLLAMA_NO_CLOUD=1",
+  "runs": [
+    {
+      "attempt": 1,
+      "attempt_id": "ad65844894926220",
+      "report_sha256": "19774199dae1f5bb41605f407029aa3fa319e8b515839661894d7d54792a3406",
+      "supported_correct": 4,
+      "supported_total": 8,
+      "supported_correct_case_ids": ["M8-AQ33-01", "M8-AQ33-03", "M8-AQ33-06", "M8-AQ33-07"],
+      "supported_incorrect_case_ids": ["M8-AQ33-02", "M8-AQ33-04", "M8-AQ33-05", "M8-AQ33-08"],
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 9
+    },
+    {
+      "attempt": 2,
+      "attempt_id": "7ce7c959a36a3ec4",
+      "report_sha256": "cc8430a9b6fea6ba5c35829011ac2e9f99fd971e363b5a0f4ac41d7eb2f5c2cf",
+      "supported_correct": 4,
+      "supported_total": 8,
+      "supported_correct_case_ids": ["M8-AQ33-01", "M8-AQ33-03", "M8-AQ33-06", "M8-AQ33-07"],
+      "supported_incorrect_case_ids": ["M8-AQ33-02", "M8-AQ33-04", "M8-AQ33-05", "M8-AQ33-08"],
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 9
+    }
+  ],
+  "no_per_case_regression_in_validated_selection": true,
+  "regression_case_ids": [],
+  "positive_gate_passed": false,
+  "control_gate_passed": true,
+  "no_per_case_regression_gate_passed": true,
+  "status": "failed positive-answer gate; v33 holdout retired from tuning"
+}

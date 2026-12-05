@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-16",
+  "holdout": "answer-quality-idf-rrf-v5-holdout.json",
+  "holdout_sha256": "2952610bb66bcc084b3230b19ff04ee46fd50b92c4596ca7f9dcff5134af7b0f",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "sources": [
+    {
+      "id": "book-section-0",
+      "path": "knowledge/books/pride-section-0.txt",
+      "version": "Project Gutenberg ebook #1342, front matter",
+      "source_sha256": "06b230faf263d6c12f68a006cd10c895d3ffe052fc76ba00be69f6e463ae5a28",
+      "catalog_sha256": "06b230faf263d6c12f68a006cd10c895d3ffe052fc76ba00be69f6e463ae5a28",
+      "working_set_match": true
+    }
+  ],
+  "answerable": 8,
+  "unsupported_controls": 4,
+  "positive_anchor_duplicates_in_prior_holdouts": 0,
+  "positive_anchor_check": "8/8 exact source substrings <=200 chars; each appears in a 200-character evaluation chunk with >=2 query terms",
+  "retrieval_or_model_probes_before_freeze": 0,
+  "decision": "Frozen before modifying the evaluator chunk-offset/paragraph-boundary implementation.",
+  "duplicate_questions_in_prior_frozen_holdouts": 0
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-19T18:30:02Z",
+  "workspace": "runtime/m8-answer-quality-v31-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v31-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "dadde56657d5f56db1ff38dceaedb4c45274b9957e505aa5c155e17e0de486df",
+  "source_scope": "One selected NASA Space Place article text source only; isolated catalog and configuration; production catalog and settings untouched.",
+  "source_id": "nasa-spaceplace-space-weather-v31",
+  "source_sha256": "f9f7d01bb2349f8e2fe56b027bec4c05e6f38cce0b4ae58cb1a81fcb6786e3cd",
+  "source_manifest_sha256": "f389e240e3d2834817b08fbdce51051a20498e3aa459163b37f4c21ef420abbc",
+  "config_sha256": "3bb7a26ee1f92e8841c0ab4922959fa64cfbcebaa8358618c1e9252922dffb7c",
+  "candidate_sha256_at_freeze": "476d5926393756ec97698a24476a543e9ffe2b9b3ea0ce4a930249405c27d1d5",
+  "evaluator_sha256_after_v31_allowlist_update": "0efeb3ca54317238032d27031343d71bb655c82723914e061352f7bf78624b23",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v31-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run_before_acceptance": false
+  }
+}

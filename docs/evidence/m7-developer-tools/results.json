@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-14",
+  "timezone": "America/New_York",
+  "candidate_base_commit": "eeaab273b0030ee1135d3b1d8722516558c5f5e8",
+  "m1_user_report": {
+    "command_line_tools_installation": "passed",
+    "inventory_ready": 13,
+    "inventory_total": 13,
+    "git": "working",
+    "make": "working",
+    "previous_failure": "No active developer directory; standard CLT directory absent",
+    "evidence_type": "User report in this conversation, not direct automation on M1",
+    "exact_installed_versions": "not supplied",
+    "network_disconnection_for_this_installation": "not independently confirmed"
+  },
+  "implementation": {
+    "entry_point": "bash bootstrap.sh developer-tools",
+    "readiness": "Selected developer directory and successful direct Git/Make version calls; system launcher presence is insufficient",
+    "setup_online": "Refuses missing or unusable developer tools before network or workspace mutation",
+    "offline_guidance": "Compatible reviewed profile, hash-verified installer and recorded Apple package provenance; user repeats native signature check before manual installation",
+    "online_guidance": "Explicit xcode-select --install instruction, Apple dialog and Developer Downloads fallback; no automatic download"
+  },
+  "development_validation": {
+    "full_suite": {
+      "platform": "darwin",
+      "python": "3.12.16",
+      "tests_run": 287,
+      "failures": 0,
+      "errors": 0,
+      "allowed_platform_skips": 0,
+      "unexpected_skips": [],
+      "status": "passed",
+      "duration_seconds": 40.557,
+      "command": "/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' <isolated Python 3.12.16> scripts/run_ci_tests.py --report <temporary report>"
+    },
+    "focused_tests": {
+      "count": 13,
+      "status": "passed",
+      "command": "<isolated Python 3.12.16> -m unittest discover -s tests -p test_developer_tools.py -v",
+      "note": "Repeated after final instruction wording adjustment"
+    },
+    "native_ready_check": "passed on development M5; existing tools untouched",
+    "staged_selection": {
+      "native_macos_26_4_1": "Verified Command_Line_Tools_26.6_Apple_silicon.dmg",
+      "declared_m1_macos_27_2": "Verified Command_Line_Tools_27.2.dmg; selection run on development host, not an M1 installation"
+    },
+    "other_checks": [
+      "bash -n bootstrap.sh: passed",
+      "make plan: passed",
+      "make content-plan PROFILE=starter: passed",
+      "python3 scripts/check_release.py --root . --installed-frontend: passed",
+      "git diff --check: passed"
+    ]
+  },
+  "source_sha256": {
+    "bootstrap.sh": "2aace85aac2841082d28f0f0faf8956332e6bbb032b116dd6b32bad7debac61d",
+    "scripts/staged_developer_tools.py": "5ec07c0b36b4810e9268b049d85eef92984e4f94e4c43360f7065d229e25e70c",
+    "tests/test_developer_tools.py": "2b0e18e62403e4618e96db5dcedf4fb4d15977c4f53a19766b3f75ada3a722f9"
+  },
+  "side_effects": "Source/documentation changes, temporary fixtures, existing-tool version calls and staged-file reads only. No host installation, download, sudo action, developer-directory switch, installer launch, production service change, commit or push.",
+  "remaining": [
+    "M1 disposable Python/frontend reconstruction",
+    "Final M1 offline runtime and response/memory/pressure/swap measurements",
+    "Actual alternate macOS account access",
+    "Physical SSD eject/remount recovery",
+    "Hosted CI and review of this follow-up revision"
+  ]
+}

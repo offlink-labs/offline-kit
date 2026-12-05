@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "branch": "codex/m8-content-quality",
+  "commit": "246a65ea99f3cc08fe9cba33d3fccf7990f3be6d",
+  "source_sha256": {
+    "scripts/ai.py": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3"
+  },
+  "local_ci": {
+    "command": "python3 scripts/run_ci_tests.py --report <private temporary report>",
+    "checkout": "Disposable archive of the recorded commit",
+    "python": "3.13.7",
+    "platform": "darwin arm64",
+    "tests_run": 428,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "additional_checks": {
+    "bash_n_bootstrap_sh": "passed",
+    "make_plan": "passed",
+    "make_content_plan_profile_starter": "passed",
+    "git_diff_check": "passed"
+  },
+  "environment_note": "An initial suite run against the mounted working SSD timed out while verifying its real catalog. The same suite passed in the disposable checkout. Direct make index-verify on the SSD completed successfully in 19.909 seconds.",
+  "hosted_ci": {
+    "status": "passed",
+    "pull_request": 33,
+    "head": "fc62db383de06f6c61e5bbd44ea2f2ac6f146b77",
+    "workflows": [
+      {
+        "name": "Offline checks",
+        "run_id": 43727020785,
+        "conclusion": "success",
+        "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43727020785"
+      },
+      {
+        "name": "Dependency advisories",
+        "run_id": 43727020932,
+        "conclusion": "success",
+        "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43727020932"
+      },
+      {
+        "name": "Frontend build",
+        "run_id": 43727020780,
+        "conclusion": "success",
+        "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43727020780"
+      }
+    ]
+  },
+  "m1_trial": {
+    "status": "pending",
+    "note": "This record was produced on the development Mac and does not count as an M1 session."
+  },
+  "retrieval": {
+    "status": "open",
+    "note": "The frozen schema-constrained retrieval experiment produced 0/8 expected passages for both strict FTS and query rewriting; four unsupported-detail controls were blocked before model calls. Human reference review is pending; see M8_RETRIEVAL_NEXT_RESULTS.md."
+  },
+  "local_ci_network": "No network requests or content downloads were made during local CI. The separately recorded retrieval experiment used eight loopback model calls."
+}

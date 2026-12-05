@@ -1,0 +1,18 @@
+{
+  "prepared_before_dictionary_inspection": true,
+  "purpose": "Diagnostic lexical paraphrase controls; no tuning on final outcomes",
+  "cases": [
+    {"id":"C01","question":"physician appointment","source":"A doctor appointment lasts twenty minutes.","expected":true},
+    {"id":"C02","question":"automobile battery","source":"The car battery is under the hood.","expected":true},
+    {"id":"C03","question":"sofa cushion","source":"The couch cushion is blue.","expected":true},
+    {"id":"C04","question":"bicycle repair","source":"The bike repair takes one hour.","expected":true},
+    {"id":"C05","question":"physician appointment quasar","source":"A doctor appointment lasts twenty minutes.","expected":false},
+    {"id":"C06","question":"physician appointment without consent","source":"A doctor appointment requires consent.","expected":false},
+    {"id":"C07","question":"automobile battery","source":"A car is parked here.\n\nThe spacecraft battery is charged.","expected":false},
+    {"id":"C08","question":"children entertainment","source":"Adults enjoy games and puzzles.","expected":false},
+    {"id":"C09","question":"children entertainment","source":"Children must file tax returns and financial paperwork.","expected":false},
+    {"id":"C10","question":"children entertainment on Mars","source":"Books, games, puzzles or other activities for children.","expected":false},
+    {"id":"C11","question":"children entertainment without games","source":"Books, games, puzzles or other activities for children.","expected":false},
+    {"id":"C12","question":"doctor salary","source":"Physicians arrange appointments.","expected":false}
+  ]
+}

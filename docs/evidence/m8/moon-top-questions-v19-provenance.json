@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source_id": "nasa-moon-top-questions-v19",
+  "title": "Top Moon Questions",
+  "publisher": "NASA Science",
+  "source_url": "https://science.nasa.gov/moon/top-moon-questions/",
+  "page_last_updated": "2026-02-12",
+  "captured_on_utc_date": "2026-11-18",
+  "capture_method": "Selected prose captured from the official NASA HTTPS page as rendered in the browser. Original HTML bytes were not downloaded or checksummed. Images, video, captions, and third-party media were excluded.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/moon-top-questions-v19.txt",
+  "snapshot_bytes": 3293,
+  "approved_capture_limit_bytes": 20480,
+  "snapshot_sha256": "068083dda6c49b4f3ebe5a2afd0f019537a73e2abc9b29e954f51acdee96a353",
+  "source_reuse_review": {
+    "status": "supported for factual reuse of selected NASA-authored prose with attribution",
+    "basis": "NASA's official media usage guidance states that NASA material used factually without implying endorsement may be used without explicit permission, subject to the guidelines. The capture contains selected NASA prose only. Third-party credited material, NASA logos, imagery, and media are excluded.",
+    "official_policy_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "credit": "NASA Science, “Top Moon Questions.”"
+  },
+  "scope": "Selected educational statements about lunar rotation, orbit, phases, illumination, shape, and reflected sunlight. Does not provide a current lunar ephemeris or local mission data.",
+  "limitations": [
+    "Selected browser-rendered text, not a full-page HTML archive.",
+    "Original HTML bytes and page-level checksum are unavailable.",
+    "NASA last updated the page February 12, 2026; capture occurred November 18, 2026."
+  ]
+}

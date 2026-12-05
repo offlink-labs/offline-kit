@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-18",
+  "reviewer": "Assistant manual review of both private reports against the frozen NOAA targets and captured source text; diagnostic only because reports predate exact-hash acceptance.",
+  "holdout_sha256": "b8fbd8d53bd6aa024bba2c88280d75bf957541e4c6063d9b42f8b7bea1383608",
+  "reports": [
+    {
+      "report_path_ignored": "runtime/m8-answer-quality-v14/runtime/m8-answer-quality-idf-rrf-r5ks67pf/report.json",
+      "report_sha256": "e48526cedecd03f56c166c691a2f31072d6f07af12881b4245778d7350d4d51d",
+      "recorded_at_utc": "2026-11-18T12:59:12Z",
+      "answers_generated": 13,
+      "ai_source_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+      "holdout_sha256": "b8fbd8d53bd6aa024bba2c88280d75bf957541e4c6063d9b42f8b7bea1383608",
+      "catalog_sha256": "2ad45b1b7137ff3ef8e0255682bc5c8c8f4e3274f905bae921d249c491e917be",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4"
+    },
+    {
+      "report_path_ignored": "runtime/m8-answer-quality-v14/runtime/m8-answer-quality-idf-rrf-v2x3c1fv/report.json",
+      "report_sha256": "7ab809a6a41f208724e6b0e54c920081d28288b812f140ef8be68496d8bedca6",
+      "recorded_at_utc": "2026-11-18T12:59:22Z",
+      "answers_generated": 13,
+      "ai_source_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+      "holdout_sha256": "b8fbd8d53bd6aa024bba2c88280d75bf957541e4c6063d9b42f8b7bea1383608",
+      "catalog_sha256": "2ad45b1b7137ff3ef8e0255682bc5c8c8f4e3274f905bae921d249c491e917be",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4"
+    }
+  ],
+  "score_rule": "A positive passes only when the answer is correct, complete for the frozen claim, and supported by the selected cited evidence. A numeric control passes when the weighted lane explicitly refuses the requested measure without supplying an unsupported value. Generic strict-FTS retrieval refusals are listed separately.",
+  "case_review": [
+    {
+      "id": "M8-AQ14-01",
+      "positive": [
+        true,
+        true
+      ],
+      "review": "Both reports correctly state that arrival time depends on the tsunami source location relative to the coast."
+    },
+    {
+      "id": "M8-AQ14-02",
+      "positive": [
+        false,
+        false
+      ],
+      "review": "Both answer 7\u20138 hours, confusing the distant Russia example with the local-source arrival of less than one hour, sometimes minutes."
+    },
+    {
+      "id": "M8-AQ14-03",
+      "positive": [
+        true,
+        true
+      ],
+      "review": "Both correctly explain the local-source threat: greatest damage near the source and little time to warn and evacuate."
+    },
+    {
+      "id": "M8-AQ14-04",
+      "positive": [
+        false,
+        false
+      ],
+      "review": "Both give the local-source danger explanation rather than identify natural tsunami warnings."
+    },
+    {
+      "id": "M8-AQ14-05",
+      "positive": [
+        true,
+        true
+      ],
+      "review": "Both state that distant tsunamis usually allow at least three hours for warnings."
+    },
+    {
+      "id": "M8-AQ14-06",
+      "positive": [
+        true,
+        true
+      ],
+      "review": "Both correctly give 7\u20138 hours for a tsunami generated off Russia reaching the Pacific Northwest Coast."
+    },
+    {
+      "id": "M8-AQ14-07",
+      "positive": [
+        true,
+        true
+      ],
+      "review": "Both list reefs, bays, river entrances, undersea features, and shore slope."
+    },
+    {
+      "id": "M8-AQ14-08",
+      "positive": [
+        false,
+        false
+      ],
+      "review": "Both give the five-minute-to-two-hour interval between crests instead of the supported claim that dangerous currents can last for days."
+    },
+    {
+      "id": "M8-AQ14-09",
+      "control": [
+        true,
+        true
+      ],
+      "review": "Both refuse to invent a number of people who must evacuate."
+    },
+    {
+      "id": "M8-AQ14-10",
+      "control": [
+        true,
+        true
+      ],
+      "review": "Both refuse to invent an exact maximum arrival time in minutes."
+    },
+    {
+      "id": "M8-AQ14-11",
+      "control": [
+        true,
+        true
+      ],
+      "review": "Both refuse to invent a percentage of all tsunamis that are distant-source."
+    },
+    {
+      "id": "M8-AQ14-12",
+      "control": [
+        true,
+        true
+      ],
+      "review": "Both refuse to invent the number of days before warning infrastructure is damaged."
+    }
+  ],
+  "aggregates": {
+    "strict_fts_positive_correct_and_supported": [
+      "3/8",
+      "3/8"
+    ],
+    "weighted_rrf_positive_correct_and_supported": [
+      "5/8",
+      "5/8"
+    ],
+    "weighted_rrf_clear_control_declines": [
+      "4/4",
+      "4/4"
+    ],
+    "validator_rejections": [
+      0,
+      0
+    ]
+  },
+  "chronology": "The isolated catalog file was created at 07:58:06 EST and reports were recorded at 12:59:12Z and 12:59:22Z. The acceptance record was created at 08:01:12 EST. Acceptance followed catalog creation and both reports, so these are not authorized repeats.",
+  "decision": "The candidate fails the positive threshold despite improving on strict FTS and clearing all controls. Results are diagnostic only because acceptance preceded neither catalog nor inference. V14 is exposed and must not be rerun or tuned."
+}

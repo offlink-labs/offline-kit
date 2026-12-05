@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "fresh-retrieval-holdout.json",
+  "holdout_sha256": "21b1058d7b97a75c3b86f4c15e0314a9118bd8ebbd4344a743d76e2deb305fe5",
+  "decision": "accept_all_12",
+  "review_scope": "Eight answerable Python, Pride and FEMA targets plus four unsupported-detail controls.",
+  "limitations": [
+    "Approval covers reference fairness only, not retrieval results or generated answers.",
+    "Approval was received before retrieval scoring and answer generation."
+  ]
+}

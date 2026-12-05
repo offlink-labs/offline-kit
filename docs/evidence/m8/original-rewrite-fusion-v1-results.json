@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "recorded_on_local": "2026-11-15",
+  "status": "failed_candidate_not_integrated",
+  "holdout_sha256": "9922f760a0214dba231aef621923e8ce20a60f474b3db7d483b4752d817a5418",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "model": "gemma3:1b",
+  "temporary_server": "Ollama 0.40.15 at 127.0.0.1:11435 with cloud disabled; stopped after the two runs",
+  "source_text_sent": false,
+  "answers_generated": 0,
+  "method": {
+    "chunk_chars": 200,
+    "chunk_overlap": 40,
+    "top_per_term": 50,
+    "rrf_k": 60,
+    "top_context": 4,
+    "context_char_limit": 6000
+  },
+  "runs": [
+    {
+      "id": "run1",
+      "report_path_private": "runtime/m8-evaluation-ncfs4ist/runtime/m8-original-rewrite-fusion-2zbgjnh5/report.json",
+      "report_sha256": "f0a1b5c1d3cfa66b0f678b1df438b5accba62c3a2a7a67177012e2f78a109bd6",
+      "support_by_lane": {
+        "strict_fts": "1/8",
+        "original_query_tokenwise": "6/8",
+        "rewrite_only_fts": "0/8",
+        "hybrid_rrf": "6/8"
+      },
+      "rewrite_attempts": 8,
+      "valid_rewrites": 8,
+      "invalid_rewrites": 0,
+      "hybrid_misses": [
+        "M8-ORF1-01",
+        "M8-ORF1-06"
+      ],
+      "control_rewrite_calls": 0,
+      "control_false_supports": 0
+    },
+    {
+      "id": "run2",
+      "report_path_private": "runtime/m8-evaluation-ncfs4ist/runtime/m8-original-rewrite-fusion-xtmbc63l/report.json",
+      "report_sha256": "52427cbed2a680fdda755a500018b73dee9040e92de3aa72c7bdb2c241155fd7",
+      "support_by_lane": {
+        "strict_fts": "1/8",
+        "original_query_tokenwise": "6/8",
+        "rewrite_only_fts": "1/8",
+        "hybrid_rrf": "6/8"
+      },
+      "rewrite_attempts": 8,
+      "valid_rewrites": 8,
+      "invalid_rewrites": 0,
+      "hybrid_misses": [
+        "M8-ORF1-01",
+        "M8-ORF1-06"
+      ],
+      "control_rewrite_calls": 0,
+      "control_false_supports": 0
+    }
+  ],
+  "decision": "Rejected: hybrid RRF equals original-query tokenwise BM25 at 6/8 in both runs, below the 8/8 gate; rewrite-only support was 0/8 then 1/8. Two answerable misses recur in both runs. All controls were blocked before rewriting; no false supports."
+}

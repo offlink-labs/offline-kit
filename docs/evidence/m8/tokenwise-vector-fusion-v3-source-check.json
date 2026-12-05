@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-16",
+  "holdout": "docs/evidence/m8/tokenwise-vector-fusion-v3-holdout.json",
+  "holdout_sha256": "05f04082ab7a8c23238fc33f314bf756112b18766911bc07efdf670ba5f41c26",
+  "source_id": "python312-flow",
+  "source_path": "runtime/m8-evaluation-ncfs4ist/knowledge/programming/python312-flow.html",
+  "source_sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "answerable_anchor_source_checks": "8/8",
+  "answerable_anchor_chunk_checks": "8/8 exact whitespace-normalized anchors found in at least one 200-character chunk",
+  "query_term_overlap_counts_by_case": {
+    "M8-VF3-01": 3,
+    "M8-VF3-02": 3,
+    "M8-VF3-03": 5,
+    "M8-VF3-04": 4,
+    "M8-VF3-05": 9,
+    "M8-VF3-06": 2,
+    "M8-VF3-07": 2,
+    "M8-VF3-08": 6
+  },
+  "minimum_query_term_overlap": 2,
+  "unsupported_controls": 4,
+  "retrieval_probe": false,
+  "model_call": false
+}

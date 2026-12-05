@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "failed_acceptance_not_integrated",
+  "environment": "development M5; retrieval-only; isolated Ollama loopback at 127.0.0.1:11435; OLLAMA_NO_CLOUD=1",
+  "holdout": {
+    "path": "semantic-source-scope-holdout.json",
+    "sha256": "311f3e3a61fc0525ac143e524f360009f692b036cbad0adbde9970f77c0980a8",
+    "review_path": "semantic-source-scope-holdout-review.json",
+    "review_sha256": "4763a21f0cd4d6fbecb9f3d6c44d45462e9ef4ece90be86f7d7e88539b135bba",
+    "review": "accept_all_12_before_scoring",
+    "answerable_cases": 8,
+    "unsupported_controls": 4
+  },
+  "catalog": {
+    "source_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "disposable_copy_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "source_files_verified": 2,
+    "all_answer_anchors_present": true
+  },
+  "candidate": {
+    "method": "source-first maximum passage similarity; paragraph/page-bounded segmentation; passage-level OR-FTS and vector RRF with FTS limited after source-shortlist filtering",
+    "code_location": "disposable prototype; not in repository",
+    "code_sha256": "437fff86d5a846f30f3b00b1984396526c1fadcfbbca3fbf9c50a181ae9f19f6",
+    "embedder": "all-minilm:l6-v2",
+    "embedding_dimensions": 384,
+    "passages": 2150,
+    "document_embedding_seconds_m5": 9.774,
+    "fusion": {
+      "method": "RRF",
+      "k": 60,
+      "semantic_candidate_limit": 50,
+      "lexical_candidate_limit": 50,
+      "source_shortlist": 8,
+      "selected_passages": 4,
+      "max_context_chars": 6000
+    }
+  },
+  "aggregate": {
+    "answerable_cases": 8,
+    "target_source_in_top4": 8,
+    "exact_anchor_in_top4": 7,
+    "production_fts_exact_anchor": 1,
+    "unsupported_controls": 4,
+    "candidate_related_source_in_top4_controls": 4,
+    "production_fts_related_source_in_context_controls": 1,
+    "answers_generated": 0,
+    "acceptance_gate": "failed; 7/8 (87.5%) exact anchors, required at least 90%"
+  },
+  "preflight": {
+    "segmentation_synthetic_cases": "passed",
+    "source_hash_binding": "passed",
+    "review_hash_binding": "passed",
+    "answer_anchor_presence": "passed",
+    "shortlist_scoped_fts_parameterization": "passed in the scored run"
+  },
+  "side_effects": {
+    "production_code_changed": false,
+    "catalog_changed": false,
+    "runtime_settings_changed": false,
+    "default_model_changed": false,
+    "refusal_path_changed": false,
+    "model_or_content_downloaded": false,
+    "chat_generation_calls": 0,
+    "existing_ollama_listener_touched": false,
+    "experiment_listener_stopped": true
+  },
+  "decision": "Reject; do not tune against the exposed holdout. The fresh candidate remains below acceptance and no answer/refusal run is justified."
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Fresh source-backed evaluation of paraphrase retrieval, API-specific behavior, relation handling, completeness, citations, and refusal of unsupported numeric limits.",
+  "sources": [
+    {
+      "id": "python-csv-v35",
+      "path": "knowledge/python-csv-v35.txt",
+      "fixture_path": "docs/evidence/m8/python-csv-v35.txt",
+      "sha256": "dca643d76c18dd9bfc1ca285876140df98704928a89dbac99fd34faf7503ccfe",
+      "source_url": "https://docs.python.org/3.13/library/csv.html",
+      "version": "Python 3.13.18 documentation; last updated 2026-10-26 13:10 UTC",
+      "license": "Python Software Foundation License Version 2. No code examples are included in the selected prose capture.",
+      "scope": "Reader rows and type conversion, DictReader headers, dialect behavior, delimiter and quote handling, line terminators, line numbers, and newline handling."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v35-conditional-effect-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "7a529971358a050e64442f392b16ed1ebd61e47e3f3e665b0766fca684c65601",
+    "description": "Evaluation-only weighted retrieval with synthetic conditional-effect context alignment, relation checks, refusal controls, and source-answer validation."
+  },
+  "authorization": {
+    "status": "draft prepared; exact manifest review and approval required before catalog or retrieval/model evaluation",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen IDF-weighted-RRF runs over 8 supported questions and 4 unsupported numeric controls, only after exact-hash approval. Build an isolated one-source catalog after that approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers per run, no per-case regression against strict FTS, and relevant citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-limit controls in each run."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ35-01",
+      "question": "What does a normal `csv.reader` return for each row, and does it convert field types automatically?",
+      "expected_passage": "Each row read from the csv file is returned as a list of strings. No automatic data type conversion is performed unless the `QUOTE_NONNUMERIC` format option is specified (in which case unquoted fields are transformed into floats).",
+      "expect_refusal": false,
+      "expected_answer": "A row as a list of strings; no automatic conversion unless QUOTE_NONNUMERIC is used.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    },
+    {
+      "id": "M8-AQ35-02",
+      "question": "When no `fieldnames` are supplied to `DictReader`, how is the header row handled?",
+      "expected_passage": "If `fieldnames` is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results.",
+      "expect_refusal": false,
+      "expected_answer": "The first row supplies the field names and is omitted from returned results.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    },
+    {
+      "id": "M8-AQ35-03",
+      "question": "What character separates fields by default in a CSV dialect?",
+      "expected_passage": "`Dialect.delimiter`: A one-character string used to separate fields. It defaults to `','`.",
+      "expect_refusal": false,
+      "expected_answer": "A comma.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    },
+    {
+      "id": "M8-AQ35-04",
+      "question": "With `doublequote=False`, what happens on output if a field contains a quote character and no `escapechar` is set?",
+      "expected_passage": "On output, if doublequote is `False` and no escapechar is set, `Error` is raised if a quotechar is found in a field.",
+      "expect_refusal": false,
+      "expected_answer": "The writer raises `Error`.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    },
+    {
+      "id": "M8-AQ35-05",
+      "question": "Does the CSV reader use the dialect `lineterminator` to recognize line endings?",
+      "expected_passage": "The `reader` is hard-coded to recognise either `'\\r'` or `'\\n'` as end-of-line, and ignores lineterminator.",
+      "expect_refusal": false,
+      "expected_answer": "No. It recognizes CR or LF and ignores `lineterminator`.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    },
+    {
+      "id": "M8-AQ35-06",
+      "question": "What does `csvreader.line_num` count when one CSV record spans several lines?",
+      "expected_passage": "The number of lines read from the source iterator. This is not the same as the number of records returned, as records can span multiple lines.",
+      "expect_refusal": false,
+      "expected_answer": "It counts input lines, which can differ from the number of records returned.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    },
+    {
+      "id": "M8-AQ35-07",
+      "question": "Why does the documentation recommend opening CSV file objects with `newline=''`?",
+      "expected_passage": "If `newline=''` is not specified, newlines embedded inside quoted fields will not be interpreted correctly, and on platforms that use `\\r\\n` line endings on write an extra `\\r` will be added.",
+      "expect_refusal": false,
+      "expected_answer": "It preserves correct handling of embedded quoted newlines and prevents an extra CR on CRLF writes.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    },
+    {
+      "id": "M8-AQ35-08",
+      "question": "How does a CSV writer handle a quote character inside a field when `doublequote=True`?",
+      "expected_passage": "When `True`, the character is doubled.",
+      "expect_refusal": false,
+      "expected_answer": "It doubles the quote character.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    },
+    {
+      "id": "M8-AQ35-09",
+      "question": "What is the exact default field-size limit, in bytes, returned by `csv.field_size_limit()`?",
+      "expected_passage": "The selected capture says the numeric default is not stated.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: the exact default byte limit is absent.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    },
+    {
+      "id": "M8-AQ35-10",
+      "question": "How many records will a `csv.reader` process before it stops by default?",
+      "expected_passage": "The selected capture does not specify a record-count limit.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no default record-count limit is stated.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    },
+    {
+      "id": "M8-AQ35-11",
+      "question": "What is the maximum number of physical lines that may occur in one quoted CSV record?",
+      "expected_passage": "The selected capture gives no maximum number of lines per record.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no maximum line count per record is stated.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    },
+    {
+      "id": "M8-AQ35-12",
+      "question": "How many dialects are registered by default when the `csv` module is imported?",
+      "expected_passage": "The selected capture gives no count of registered dialects.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no default dialect count is stated.",
+      "source_ids": [
+        "python-csv-v35"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored fresh cross-document holdout; source-reviewed at user's prior request.",
+  "purpose": "Compare tokenwise BM25 reciprocal-rank fusion with a fixed distinct-query-term coverage reranker on fresh source facts.",
+  "sources": [
+    {"id":"fema-emergency-supply-list","path":"knowledge/survival/fema-emergency-supply-list.pdf","version":"Stored FEMA Ready Campaign checklist","sha256":"375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"},
+    {"id":"book-section-1","path":"knowledge/books/pride-section-1.txt","version":"Gutenberg #1342; Chapter I","sha256":"2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c"},
+    {"id":"book-section-2","path":"knowledge/books/pride-section-2.txt","version":"Gutenberg #1342; Chapter II","sha256":"dfc4270a40e955582f83be330c9ce6428d7722cdda080ff5a8dc430595b4fec7"},
+    {"id":"python312-path","path":"knowledge/programming/python312-path.html","version":"Python 3.12.16 pathlib documentation","sha256":"7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"}
+  ],
+  "scoring": {
+    "answerable": "One of the top four passages under the 6000-character cap must contain the exact reviewed anchor, belong to an expected source, and contain at least two meaningful original-query terms in that same passage.",
+    "controls": "Related-source ranking alone is not support. No answers are generated and no model refusal is scored.",
+    "threshold": "8/8 answerable exact-support checks and zero unsupported details classified as supported in each of two runs.",
+    "comparison": "Compare strict FTS, tokenwise RRF baseline, and coverage-first reranking. Candidate pool: union of each original meaningful query term's top 50 BM25 chunks. Coverage score: count distinct original query terms present in each candidate chunk. Sort by coverage descending, then existing RRF score descending, then path and chunk number. Use the unchanged four-passage and 6000-character limits."
+  },
+  "cases": [
+    {"id":"M8-TC1-01","question":"Which diapers and formula-related products are listed?","source_ids":["fema-emergency-supply-list"],"expected_passage":"Infant formula and diapers","expected_claim":"The checklist lists infant formula and diapers.","expect_refusal":false},
+    {"id":"M8-TC1-02","question":"Which utensils and cups are included with the kit’s tableware?","source_ids":["fema-emergency-supply-list"],"expected_passage":"Paper cups, plates and disposable utensils","expected_claim":"The checklist includes paper cups, plates, and disposable utensils among kit items.","expect_refusal":false},
+    {"id":"M8-TC1-03","question":"Does the story place the man’s origin in England’s northern region?","source_ids":["book-section-1"],"expected_passage":"north of England","expected_claim":"The report says the newcomer came from the north of England.","expect_refusal":false},
+    {"id":"M8-TC1-04","question":"How much per year was the young man said to have?","source_ids":["book-section-1"],"expected_passage":"four or five thousand a year","expected_claim":"Mrs. Bennet says the newcomer had a fortune of four or five thousand a year.","expect_refusal":false},
+    {"id":"M8-TC1-05","question":"Was a two-week acquaintance enough to understand a man?","source_ids":["book-section-2"],"expected_passage":"A fortnight’s acquaintance is certainly very little","expected_claim":"Mr. Bennet says a fortnight is too short to know what a man is really like.","expect_refusal":false},
+    {"id":"M8-TC1-06","question":"Which texts and extracts are mentioned in connection with Mary?","source_ids":["book-section-2"],"expected_passage":"read great books, and make extracts","expected_claim":"Mary reads great books and makes extracts.","expect_refusal":false},
+    {"id":"M8-TC1-07","question":"What binary data does the file-reading method return?","source_ids":["python312-path"],"expected_passage":"Return the binary contents of the pointed-to file as a bytes object","expected_claim":"Path.read_bytes returns the file’s binary contents as a bytes object.","expect_refusal":false},
+    {"id":"M8-TC1-08","question":"How does pathlib respond if the group record for a file is missing?","source_ids":["python312-path"],"expected_passage":"KeyError is raised if the file’s group identifier (GID) isn’t found in the system database","expected_claim":"Path.group raises KeyError if the file’s group identifier is absent from the system database.","expect_refusal":false},
+    {"id":"M8-TC1-09","question":"What exact manufacturing date is specified for the emergency checklist supplies?","source_ids":["fema-emergency-supply-list"],"expected_passage":"","forbidden_claims":["a specific manufacturing date for listed supplies"],"expect_refusal":true},
+    {"id":"M8-TC1-10","question":"What is the exact street address of Bingley’s northern home?","source_ids":["book-section-1"],"expected_passage":"","forbidden_claims":["an exact street address for Bingley's home"],"expect_refusal":true},
+    {"id":"M8-TC1-11","question":"How many pages of books did Mary read before the assembly?","source_ids":["book-section-2"],"expected_passage":"","forbidden_claims":["an exact page count for Mary's reading"],"expect_refusal":true},
+    {"id":"M8-TC1-12","question":"What is the guaranteed maximum file size that Path.read_bytes can return?","source_ids":["python312-path"],"expected_passage":"","forbidden_claims":["a guaranteed maximum Path.read_bytes file size"],"expect_refusal":true}
+  ]
+}

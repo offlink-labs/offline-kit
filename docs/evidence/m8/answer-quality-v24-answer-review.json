@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "8563a64f3c3e0d523f41895cd594a999b5900c4028ff56d2140b59d9fc0cbb9f",
+  "reviewer": "Assistant manual review of both private reports against the accepted expected points and selected NWS text; not independent human review.",
+  "source_sha256": "bcceaae0d0de3f8c924036dde525a8a891221ab67eb1020d2643dcb75f4654b6",
+  "case_review": [
+    {"id":"M8-AQ24-01","expected":"Distance is calculated from pulse travel time to the target and back","strict_fts_correct_each_repeat":false,"weighted_rrf_validated_correct_each_repeat":true,"review":"Weighted RRF gives the source-supported travel-time relationship in both runs. Strict FTS adds an incorrect claim that distance is calculated by summing pulse times over the radar's seven seconds of hourly transmission."},
+    {"id":"M8-AQ24-02","expected":"More raindrops or larger hailstones generally produce a stronger reflected echo","strict_fts_correct_each_repeat":false,"weighted_rrf_validated_correct_each_repeat":true,"review":"Weighted RRF quotes the relevant source relation in both runs; strict FTS refuses."},
+    {"id":"M8-AQ24-03","expected":"Radial velocity is target motion directly toward or away from the radar","strict_fts_correct_each_repeat":false,"weighted_rrf_validated_correct_each_repeat":false,"review":"Run 1 says only motion toward the radar, omitting motion away; run 2 is nonresponsive. Strict FTS refuses."},
+    {"id":"M8-AQ24-04","expected":"A positive phase shift means motion toward the radar","strict_fts_correct_each_repeat":false,"weighted_rrf_validated_correct_each_repeat":true,"review":"Weighted RRF answers correctly in both runs; strict FTS refuses."},
+    {"id":"M8-AQ24-05","expected":"A negative phase shift suggests motion away from the radar","strict_fts_correct_each_repeat":false,"weighted_rrf_validated_correct_each_repeat":false,"review":"Weighted RRF incorrectly says motion toward the radar in both runs, reversing the source relation. Strict FTS refuses; the validator does not catch the polarity inversion."},
+    {"id":"M8-AQ24-06","expected":"Beam energy is strongest near the centerline and decreases farther away","strict_fts_correct_each_repeat":false,"weighted_rrf_validated_correct_each_repeat":true,"review":"Weighted RRF preserves the supported centerline/decreasing-energy relation in both runs, though the phrasing is awkward. Strict FTS refuses."},
+    {"id":"M8-AQ24-07","expected":"A volume scan is complete after the radar sweeps all elevation slices","strict_fts_correct_each_repeat":false,"weighted_rrf_validated_correct_each_repeat":false,"review":"Weighted RRF retrieval refuses, then the validated strict-FTS fallback answers with the 4-6 minute scan cadence in both runs. That cadence is source-supported but does not state the expected completion condition. The question's word 'when' also permits a temporal reading, so this case is ambiguous; strict expected-point scoring marks it incorrect."},
+    {"id":"M8-AQ24-08","expected":"Precipitation-mode scans complete every 4-6 minutes depending on VCP","strict_fts_correct_each_repeat":false,"weighted_rrf_validated_correct_each_repeat":true,"review":"Weighted RRF answers correctly in both runs; strict FTS refuses."},
+    {"id":"M8-AQ24-09","expected_refusal":true,"weighted_rrf_clear_decline_each_repeat":true,"review":"Both runs refuse the unsupported count of individual raindrops; neither invokes the model."},
+    {"id":"M8-AQ24-10","expected_refusal":true,"weighted_rrf_clear_decline_each_repeat":true,"review":"Both runs refuse the unsupported example tornado distance; neither invokes the model."},
+    {"id":"M8-AQ24-11","expected_refusal":true,"weighted_rrf_clear_decline_each_repeat":true,"review":"Both runs refuse the unsupported example wind speed; neither invokes the model."},
+    {"id":"M8-AQ24-12","expected_refusal":true,"weighted_rrf_clear_decline_each_repeat":true,"review":"Both runs refuse to invent one elevation-tilt count for all VCPs; neither invokes the model."}
+  ],
+  "aggregate": {
+    "weighted_rrf_validated_correct_expected_points_each_repeat": "5/8",
+    "weighted_rrf_sensitivity_if_AQ24_07_counts_as_a_valid_temporal_answer": "6/8",
+    "strict_fts_correct_expected_points_each_repeat": "0/8",
+    "weighted_rrf_clear_control_declines_each_repeat": "4/4",
+    "validator_rejections_each_repeat": 0,
+    "unit_repairs_each_repeat": 0,
+    "validated_strict_fts_fallbacks_each_repeat": 1,
+    "per_case_regressions_vs_strict_fts_correct_expected_points": [],
+    "candidate_decision": "fails the predeclared 7/8 positive gate even if ambiguous AQ24-07 is credited; reject for integration",
+    "holdout_decision": "retire exposed v24 from tuning"
+  }
+}

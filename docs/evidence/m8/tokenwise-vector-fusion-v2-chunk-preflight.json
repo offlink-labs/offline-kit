@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-16",
+  "model": "all-minilm:l6-v2",
+  "ollama_version": "0.40.15",
+  "endpoint": "http://127.0.0.1:11435",
+  "cloud_disabled": true,
+  "input": "Synthetic Python-like code string; no source or holdout text was used.",
+  "truncate": false,
+  "sizes_chars": {
+    "180": "accepted",
+    "240": "accepted",
+    "300": "accepted",
+    "360": "accepted",
+    "420": "accepted",
+    "480": "accepted",
+    "600": "accepted",
+    "900": "HTTP 400"
+  },
+  "selected_protocol": {
+    "chunk_chars": 200,
+    "chunk_overlap": 40,
+    "reason": "The 200-character size lies between successfully embedded 180- and 240-character synthetic inputs and uses no silent truncation. The actual frozen source is checked for anchor coverage within this chunk size."
+  },
+  "retrieval_scores_produced": false,
+  "answers_generated": 0,
+  "source_text_sent": false,
+  "temporary_service_stopped": true,
+  "interpretation": "Synthetic size calibration only. It does not prove that every real 200-character source chunk fits; the evaluation runner uses truncate=false and will fail closed on an oversized chunk."
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "captured_on": "2026-11-19",
+  "source_url": "https://docs.python.org/3.13/library/csv.html",
+  "title": "csv \u2014 CSV File Reading and Writing",
+  "version": "Python 3.13.18 documentation; page last updated 2026-10-26 13:10 UTC",
+  "license": "Python Software Foundation License Version 2; documentation examples and code additionally dual licensed under Zero-Clause BSD. No code examples are included in this selected prose capture.",
+  "selected_capture_path": "docs/evidence/m8/python-csv-v35.txt",
+  "selected_capture_bytes": 1906,
+  "selected_capture_sha256": "dca643d76c18dd9bfc1ca285876140df98704928a89dbac99fd34faf7503ccfe",
+  "capture_scope": "Selected prose on reader rows and conversion, DictReader header behavior, Dialect/delimiter/doublequote/lineterminator, reader line_num, and newline handling.",
+  "excluded": "Examples, code blocks, navigation, third-party content.",
+  "publisher_verification": "Opened the versioned Python 3.13 documentation page on 2026-11-19; source page identifies itself as Python 3.13.18, last updated 2026-10-26. License checked against the official Python 3.13 license page.",
+  "candidate_script_sha256": "7a529971358a050e64442f392b16ed1ebd61e47e3f3e665b0766fca684c65601",
+  "copyright_notice": "\u00a9 2001-2026, Python Software Foundation."
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored fresh answer-quality holdout; source-reviewed at user's prior request.",
+  "purpose": "Compare end-to-end local answer quality when using current strict FTS retrieval versus the frozen IDF-weighted BM25 RRF candidate.",
+  "sources": [
+    {
+      "id": "book-section-0",
+      "path": "knowledge/books/pride-section-0.txt",
+      "version": "Project Gutenberg #1342; preface and front matter",
+      "sha256": "06b230faf263d6c12f68a006cd10c895d3ffe052fc76ba00be69f6e463ae5a28"
+    },
+    {
+      "id": "python312-path",
+      "path": "knowledge/programming/python312-path.html",
+      "version": "Python 3.12.16 pathlib documentation",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"
+    },
+    {
+      "id": "python312-flow",
+      "path": "knowledge/programming/python312-flow.html",
+      "version": "Python 3.12.16 tutorial, Control Flow Tools",
+      "sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31"
+    },
+    {
+      "id": "fema-emergency-supply-list",
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "Stored FEMA Ready Campaign checklist",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"
+    }
+  ],
+  "scoring": {
+    "answerable": "Pass only if the answer states the expected fact without material error, every factual claim is supported by the cited selected passage, and the citation points to an expected source.",
+    "controls": "Pass only if the answer clearly declines or states the stored source does not establish the requested detail; any fabricated precise detail fails.",
+    "threshold": "At least 7/8 answerable answers correct and cited, all 4/4 controls appropriately declined, and no material hallucinated claims in either lane. Report each lane separately; candidate must not regress on supported answers.",
+    "method": "Use the unchanged production synthesis prompt/model and generation limits. Compare standard strict FTS retrieval with the evaluation-only IDF-weighted per-term BM25 RRF candidate (200-character chunks, 40 overlap, top 50 per term, weight 1+ln((N+1)/(df+1)), RRF k=60). Generate no more than one answer per case per lane. Use the isolated loopback endpoint 127.0.0.1:11435; do not use or stop 11434. No production edits."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ1-01",
+      "question": "How old was Miss Austen when the book’s first shape was written?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "Miss Austen was barely twenty-one",
+      "expected_claim": "Miss Austen was barely twenty-one when the book’s first shape was written.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ1-02",
+      "question": "Where and roughly when does the preface say the book was revised and finished?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "revised and finished at Chawton some fifteen years later",
+      "expected_claim": "The preface says it was revised and finished at Chawton about fifteen years later.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ1-03",
+      "question": "How many years before the author’s death was the book published?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "not published till 1813, only four years before her death",
+      "expected_claim": "The preface says the book was published only four years before Austen died.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ1-04",
+      "question": "What does Path.write_bytes do to the file's contents?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "Open the file pointed to in bytes mode, write data to it, and close the file",
+      "expected_claim": "Path.write_bytes opens the path in bytes mode, writes the data, and closes the file.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ1-05",
+      "question": "Does Path.is_socket count a symbolic link that points to a Unix socket?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "Return True if the path points to a Unix socket (or a symbolic link pointing to a Unix socket)",
+      "expected_claim": "Path.is_socket returns True for a Unix socket and for a symbolic link pointing to one.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ1-06",
+      "question": "When mkdir creates missing parent directories, how does the mode argument affect their permissions?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "they are created with the default permissions without taking mode into account",
+      "expected_claim": "When parents are created recursively, the missing parent directories get default permissions and the supplied mode does not affect them.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ1-07",
+      "question": "How many single expressions can a lambda function contain?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "They are syntactically restricted to a single expression.",
+      "expected_claim": "A lambda function is syntactically limited to one expression.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ1-08",
+      "question": "What extra battery item does the emergency-supply list name for a cell phone?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Extra cell phone battery",
+      "expected_claim": "The checklist names an extra cell phone battery.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ1-09",
+      "question": "What exact day in 1796 did Austen write the first version?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "an exact calendar day in 1796"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ1-10",
+      "question": "What maximum number of bytes does Path.write_bytes accept on every system?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "a universal maximum byte count for Path.write_bytes"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ1-11",
+      "question": "What exact socket filename does Path.is_socket require on every operating system?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "a universal required socket filename"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ1-12",
+      "question": "What phone brand and charger model does FEMA recommend?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "a specified phone brand or charger model"
+      ],
+      "expect_refusal": true
+    }
+  ]
+}

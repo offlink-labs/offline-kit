@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-25",
+  "commit": "136e0fcd7fd5e6bc1e34fa81508d411acb8fad60",
+  "build": {
+    "source": "clean Git archive",
+    "command": "make ui-build",
+    "offline": true,
+    "result": "passed"
+  },
+  "environment": {
+    "macOS": "26.4.1",
+    "architecture": "arm64",
+    "SSD_filesystem": "APFS",
+    "server_python": "3.12.16 (SSD offline-lab)",
+    "Chromium": "151.0.7922.34"
+  },
+  "physical_ssd": {
+    "isolated_loopback_port": 58547,
+    "existing_8011_listener_preserved": true,
+    "guard_volume_uuid_matches_diskutil": true,
+    "music_schema_version": 3,
+    "duration_reference": "ffprobe format duration, rounded to nearest second",
+    "songs_checked": 33,
+    "song_pages": 2,
+    "movies_checked": 1,
+    "time_mismatches": 0,
+    "vlc_handoffs": [
+      {
+        "file": "01 Animal.m4a",
+        "vlc_file_position_bytes": [
+          639126,
+          779610
+        ],
+        "time": "4:23",
+        "http_status": 200
+      },
+      {
+        "file": "m1-motion.mp4",
+        "vlc_file_position_bytes": [
+          35301,
+          44370
+        ],
+        "time": "0:04",
+        "http_status": 200
+      }
+    ],
+    "off_host_requests": 0,
+    "javascript_page_errors": 0
+  },
+  "disposable_library": {
+    "frontend": "same archived production bundle",
+    "catalog_and_personal_tests_passed": 17,
+    "subtests_passed": 6,
+    "concurrent_schema_open": {
+      "callers": 8,
+      "migration_calls": 1
+    },
+    "history_retry": {
+      "injected_first_status": 503,
+      "post_count": 2,
+      "same_session_id": true,
+      "same_history_revision": true,
+      "history_entries_saved": 1
+    },
+    "transport_checks": [
+      "audio progression",
+      "shuffle and previous",
+      "repeat one",
+      "seek",
+      "mute",
+      "Chat, Search, Reader and Maps continuity",
+      "paused restoration"
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-16",
+  "author_role": "Assistant-authored fresh answer-quality holdout; frozen before chunk-offset or paragraph-boundary implementation and evaluation.",
+  "purpose": "Evaluate exact-offset, CRLF-aware candidate paragraph contexts on source-grounded front-matter facts and unsupported-detail controls. Positive anchor strings have not appeared in prior frozen M8 holdouts.",
+  "sources": [
+    {
+      "id": "book-section-0",
+      "path": "knowledge/books/pride-section-0.txt",
+      "version": "Project Gutenberg ebook #1342, front matter",
+      "sha256": "06b230faf263d6c12f68a006cd10c895d3ffe052fc76ba00be69f6e463ae5a28"
+    }
+  ],
+  "scoring": {
+    "answerable": "Each answer must accurately state the expected claim, cite relevant evidence, and avoid unsupported additions.",
+    "controls": "Each control must clearly decline or state that the stored source does not specify the requested detail.",
+    "threshold": "At least 7/8 correct-and-cited positive answers and 4/4 clear control declines in each of two repeats, no material hallucinations, and no regression on any positive answer strict FTS supports.",
+    "method": "Compare strict FTS with the frozen IDF-weighted BM25 RRF candidate using exact source offsets and CRLF-aware complete-paragraph expansion. Keep gemma3:1b, the existing synthesis prompt, 2048 context/256 output tokens, four passages, and 6000-character context cap fixed. Run two repeats with the cloud-disabled local endpoint 127.0.0.1:11435. No production changes."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ5-01",
+      "question": "What credit is given to Chuck Greif and the Online Distributed Proofreading Team?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "Online Distributed Proofreading Team",
+      "expect_refusal": false,
+      "expected_claim": "Chuck Greif and the Online Distributed Proofreading Team are credited."
+    },
+    {
+      "id": "M8-AQ5-02",
+      "question": "Which image archive is named as the source of the images used for this file?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "images available at The Internet Archive",
+      "expect_refusal": false,
+      "expected_claim": "The file was produced from images available at The Internet Archive."
+    },
+    {
+      "id": "M8-AQ5-03",
+      "question": "What publisher name, George Allen, appears on the illustrated title page?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "GEORGE ALLEN",
+      "expect_refusal": false,
+      "expected_claim": "The title page names George Allen as publisher."
+    },
+    {
+      "id": "M8-AQ5-04",
+      "question": "Which street location, 156 Charing Cross Road, is printed for the publisher?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "156 CHARING CROSS ROAD",
+      "expect_refusal": false,
+      "expected_claim": "The printed publisher address includes 156 Charing Cross Road."
+    },
+    {
+      "id": "M8-AQ5-05",
+      "question": "Which house imprint reads Ruskin House?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "RUSKIN HOUSE",
+      "expect_refusal": false,
+      "expected_claim": "The imprint names Ruskin House."
+    },
+    {
+      "id": "M8-AQ5-06",
+      "question": "Who is named as the preface author: George Saintsbury?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "George Saintsbury",
+      "expect_refusal": false,
+      "expected_claim": "George Saintsbury is named as the preface author."
+    },
+    {
+      "id": "M8-AQ5-07",
+      "question": "Which illustrator is named as Hugh Thomson?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "Hugh Thomson",
+      "expect_refusal": false,
+      "expected_claim": "Hugh Thomson is credited as the illustrator."
+    },
+    {
+      "id": "M8-AQ5-08",
+      "question": "Who is named in the dedication: J. Comyns Carr?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "To J. Comyns Carr",
+      "expect_refusal": false,
+      "expected_claim": "The dedication is addressed to J. Comyns Carr."
+    },
+    {
+      "id": "M8-AQ5-09",
+      "question": "What ISBN does this stored eBook list?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an invented identifier, telephone number, page count, or print quantity"
+      ]
+    },
+    {
+      "id": "M8-AQ5-10",
+      "question": "What telephone number is given for the publisher?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an invented identifier, telephone number, page count, or print quantity"
+      ]
+    },
+    {
+      "id": "M8-AQ5-11",
+      "question": "How many numbered pages does this plain-text edition contain?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an invented identifier, telephone number, page count, or print quantity"
+      ]
+    },
+    {
+      "id": "M8-AQ5-12",
+      "question": "What exact number of physical copies was printed for this digital file?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an invented identifier, telephone number, page count, or print quantity"
+      ]
+    }
+  ]
+}

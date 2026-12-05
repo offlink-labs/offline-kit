@@ -1,0 +1,1803 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-11-14T03:38:15.979574+00:00",
+  "service": "https://api.osv.dev/v1/querybatch",
+  "status": "no_applicable_advisories_with_reviewed_tool_matches",
+  "scope": "Pinned npm, CI Python and recorded operational packages; public names/versions only",
+  "input_sha256": {
+    "frontend/package-lock.json": "f3dbcdf161dd3f8cffa7f551fd7db8bd73393e7d8c5bb127ba1eb18a314abe24",
+    "requirements-ci.txt": "58b29fbc798afbde239c4e7903e250740d1859794e7b555743784f0f6e9393bf",
+    "config/release-dependencies.json": "d8040f433cbba48288cb825fb47ecb78ac3b4cb3202d9a84cc83ff2075a03619"
+  },
+  "queries": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "annotated-doc"
+      },
+      "version": "0.0.6"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "annotated-types"
+      },
+      "version": "0.8.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "anyio"
+      },
+      "version": "4.16.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "certifi"
+      },
+      "version": "2026.10.23"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "click"
+      },
+      "version": "8.5.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "duckdb"
+      },
+      "version": "1.5.6"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "fastapi"
+      },
+      "version": "0.136.3"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "fastapi"
+      },
+      "version": "0.162.4"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "h11"
+      },
+      "version": "0.16.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "httpcore"
+      },
+      "version": "1.0.9"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "httpx"
+      },
+      "version": "0.28.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "idna"
+      },
+      "version": "3.20"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "opentelemetry-api"
+      },
+      "version": "1.45.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pydantic"
+      },
+      "version": "2.14.3"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pydantic-core"
+      },
+      "version": "2.50.4"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pypdf"
+      },
+      "version": "7.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "starlette"
+      },
+      "version": "1.10.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "typing-extensions"
+      },
+      "version": "4.16.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "typing-inspection"
+      },
+      "version": "0.4.5"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "uvicorn"
+      },
+      "version": "0.48.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "uvicorn"
+      },
+      "version": "0.54.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@emnapi/core"
+      },
+      "version": "2.0.0-beta.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@emnapi/runtime"
+      },
+      "version": "2.0.0-beta.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@emnapi/wasi-threads"
+      },
+      "version": "2.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@gar/promise-retry"
+      },
+      "version": "1.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@isaacs/fs-minipass"
+      },
+      "version": "4.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@isaacs/string-locale-compare"
+      },
+      "version": "1.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@napi-rs/wasm-runtime"
+      },
+      "version": "1.2.6"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/agent"
+      },
+      "version": "4.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/arborist"
+      },
+      "version": "9.9.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/config"
+      },
+      "version": "10.14.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/fs"
+      },
+      "version": "5.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/git"
+      },
+      "version": "7.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/installed-package-contents"
+      },
+      "version": "4.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/map-workspaces"
+      },
+      "version": "5.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/metavuln-calculator"
+      },
+      "version": "9.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/name-from-folder"
+      },
+      "version": "4.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/node-gyp"
+      },
+      "version": "5.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/package-json"
+      },
+      "version": "7.0.5"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/promise-spawn"
+      },
+      "version": "9.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/query"
+      },
+      "version": "5.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/redact"
+      },
+      "version": "4.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@npmcli/run-script"
+      },
+      "version": "10.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@oxc-project/types"
+      },
+      "version": "0.156.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-android-arm-eabi"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-android-arm64"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-darwin-arm64"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-darwin-x64"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-freebsd-x64"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-arm-gnueabihf"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-arm64-gnu"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-arm64-musl"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-ppc64-gnu"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-s390x-gnu"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-x64-gnu"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-linux-x64-musl"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-openharmony-arm64"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-wasm32-wasi"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-win32-arm64-msvc"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/binding-win32-x64-msvc"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rolldown/pluginutils"
+      },
+      "version": "1.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@sigstore/bundle"
+      },
+      "version": "4.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@sigstore/core"
+      },
+      "version": "3.2.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@sigstore/protobuf-specs"
+      },
+      "version": "0.5.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@sigstore/sign"
+      },
+      "version": "4.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@sigstore/tuf"
+      },
+      "version": "4.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@sigstore/verify"
+      },
+      "version": "3.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tufjs/canonical-json"
+      },
+      "version": "2.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tufjs/models"
+      },
+      "version": "4.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@tybys/wasm-util"
+      },
+      "version": "0.10.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@types/react"
+      },
+      "version": "19.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@types/react-dom"
+      },
+      "version": "19.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "abbrev"
+      },
+      "version": "4.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "agent-base"
+      },
+      "version": "7.1.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "aproba"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "archy"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "balanced-match"
+      },
+      "version": "4.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "bin-links"
+      },
+      "version": "6.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "binary-extensions"
+      },
+      "version": "3.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "brace-expansion"
+      },
+      "version": "5.0.12"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cacache"
+      },
+      "version": "20.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "chalk"
+      },
+      "version": "5.6.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "chownr"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "ci-info"
+      },
+      "version": "4.4.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cidr-regex"
+      },
+      "version": "5.0.5"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cmd-shim"
+      },
+      "version": "8.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "common-ancestor-path"
+      },
+      "version": "2.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cssesc"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "csstype"
+      },
+      "version": "3.2.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "debug"
+      },
+      "version": "4.4.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "detect-libc"
+      },
+      "version": "2.1.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "diff"
+      },
+      "version": "8.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "env-paths"
+      },
+      "version": "2.2.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "exponential-backoff"
+      },
+      "version": "3.1.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "fastest-levenshtein"
+      },
+      "version": "1.0.16"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "fdir"
+      },
+      "version": "6.5.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "fs-minipass"
+      },
+      "version": "3.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "fsevents"
+      },
+      "version": "2.3.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "glob"
+      },
+      "version": "13.0.6"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "graceful-fs"
+      },
+      "version": "4.2.11"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "hosted-git-info"
+      },
+      "version": "9.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "http-cache-semantics"
+      },
+      "version": "4.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "http-proxy-agent"
+      },
+      "version": "7.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "https-proxy-agent"
+      },
+      "version": "7.0.6"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "iconv-lite"
+      },
+      "version": "0.7.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "ignore-walk"
+      },
+      "version": "8.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "ini"
+      },
+      "version": "6.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "init-package-json"
+      },
+      "version": "8.2.5"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "ip-address"
+      },
+      "version": "10.7.5"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "is-cidr"
+      },
+      "version": "6.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "isexe"
+      },
+      "version": "4.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "json-parse-even-better-errors"
+      },
+      "version": "5.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "json-stringify-nice"
+      },
+      "version": "1.1.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "jsonparse"
+      },
+      "version": "1.3.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "just-diff"
+      },
+      "version": "6.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "just-diff-apply"
+      },
+      "version": "5.5.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "libnpmaccess"
+      },
+      "version": "10.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "libnpmdiff"
+      },
+      "version": "8.1.14"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "libnpmexec"
+      },
+      "version": "10.3.5"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "libnpmfund"
+      },
+      "version": "7.0.28"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "libnpmorg"
+      },
+      "version": "8.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "libnpmpack"
+      },
+      "version": "9.1.15"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "libnpmpublish"
+      },
+      "version": "11.2.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "libnpmsearch"
+      },
+      "version": "9.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "libnpmteam"
+      },
+      "version": "8.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "libnpmversion"
+      },
+      "version": "8.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-android-arm64"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-darwin-arm64"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-darwin-x64"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-freebsd-x64"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-linux-arm-gnueabihf"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-linux-arm64-gnu"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-linux-arm64-musl"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-linux-x64-gnu"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-linux-x64-musl"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-win32-arm64-msvc"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lightningcss-win32-x64-msvc"
+      },
+      "version": "1.33.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lru-cache"
+      },
+      "version": "11.5.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "make-fetch-happen"
+      },
+      "version": "15.0.6"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "minimatch"
+      },
+      "version": "10.2.5"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "minipass"
+      },
+      "version": "3.3.6"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "minipass"
+      },
+      "version": "7.1.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "minipass-collect"
+      },
+      "version": "2.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "minipass-fetch"
+      },
+      "version": "5.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "minipass-flush"
+      },
+      "version": "1.0.6"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "minipass-pipeline"
+      },
+      "version": "1.2.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "minipass-sized"
+      },
+      "version": "2.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "minizlib"
+      },
+      "version": "3.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "ms"
+      },
+      "version": "2.1.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "mute-stream"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nanoid"
+      },
+      "version": "3.3.20"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "negotiator"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "node-gyp"
+      },
+      "version": "12.4.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nopt"
+      },
+      "version": "9.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm"
+      },
+      "version": "11.21.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm-audit-report"
+      },
+      "version": "7.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm-bundled"
+      },
+      "version": "5.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm-install-checks"
+      },
+      "version": "8.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm-normalize-package-bin"
+      },
+      "version": "5.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm-package-arg"
+      },
+      "version": "13.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm-packlist"
+      },
+      "version": "10.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm-pick-manifest"
+      },
+      "version": "11.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm-profile"
+      },
+      "version": "12.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm-registry-fetch"
+      },
+      "version": "19.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "npm-user-validate"
+      },
+      "version": "4.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "p-map"
+      },
+      "version": "7.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "pacote"
+      },
+      "version": "21.5.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "parse-conflict-json"
+      },
+      "version": "5.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "path-scurry"
+      },
+      "version": "2.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "picocolors"
+      },
+      "version": "1.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "picomatch"
+      },
+      "version": "4.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "picomatch"
+      },
+      "version": "4.0.7"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "postcss"
+      },
+      "version": "8.5.32"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "postcss-selector-parser"
+      },
+      "version": "7.1.6"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "proc-log"
+      },
+      "version": "6.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "proggy"
+      },
+      "version": "4.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "promise-all-reject-late"
+      },
+      "version": "1.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "promise-call-limit"
+      },
+      "version": "3.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "promzard"
+      },
+      "version": "3.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "qrcode-terminal"
+      },
+      "version": "0.12.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "react"
+      },
+      "version": "19.3.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "react-dom"
+      },
+      "version": "19.3.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "read"
+      },
+      "version": "5.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "read-cmd-shim"
+      },
+      "version": "6.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "rolldown"
+      },
+      "version": "1.2.19"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "safer-buffer"
+      },
+      "version": "2.1.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "scheduler"
+      },
+      "version": "0.28.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "semver"
+      },
+      "version": "7.8.6"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "signal-exit"
+      },
+      "version": "4.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "sigstore"
+      },
+      "version": "4.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "smart-buffer"
+      },
+      "version": "4.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "socks"
+      },
+      "version": "2.8.9"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "socks-proxy-agent"
+      },
+      "version": "8.0.5"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "source-map-js"
+      },
+      "version": "1.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "spdx-exceptions"
+      },
+      "version": "2.5.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "spdx-expression-parse"
+      },
+      "version": "4.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "spdx-license-ids"
+      },
+      "version": "3.0.23"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "ssri"
+      },
+      "version": "13.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "supports-color"
+      },
+      "version": "10.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "tar"
+      },
+      "version": "7.5.22"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "text-table"
+      },
+      "version": "0.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "tiny-relative-date"
+      },
+      "version": "2.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "tinyglobby"
+      },
+      "version": "0.2.17"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "treeverse"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "tslib"
+      },
+      "version": "2.9.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "tuf-js"
+      },
+      "version": "4.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "typescript"
+      },
+      "version": "6.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "undici"
+      },
+      "version": "6.29.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "util-deprecate"
+      },
+      "version": "1.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "validate-npm-package-name"
+      },
+      "version": "7.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "vite"
+      },
+      "version": "8.3.7"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "walk-up-path"
+      },
+      "version": "4.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "which"
+      },
+      "version": "6.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "write-file-atomic"
+      },
+      "version": "7.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "yallist"
+      },
+      "version": "4.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "yallist"
+      },
+      "version": "5.0.0"
+    }
+  ],
+  "results": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {
+      "vulns": [
+        {
+          "id": "GHSA-3g3m-2fjr-6pw4",
+          "modified": "2026-10-30T23:15:04.503965Z"
+        }
+      ]
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {
+      "vulns": [
+        {
+          "id": "GHSA-g3hv-75wg-m249",
+          "modified": "2026-11-04T17:01:25.850114Z"
+        }
+      ]
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+  ],
+  "advisory_matches": 2,
+  "limitations": "A point-in-time advisory lookup is not proof that dependencies are vulnerability-free.",
+  "applicability_review": {
+    "expires_at": "2026-12-13",
+    "policy_sha256": "cb13380b12510ea1eabcfc18751323d3cada8c4a38babae6c4936030c6135070",
+    "tool": {
+      "name": "npm",
+      "version": "11.21.2",
+      "artifact_path": "installers/staged/npm-11.21.2.tgz",
+      "artifact_sha256": "8ad8563b81e71b90ef405b140bccf3ba9b5e7884ab210bd49ee4e2f4bc6f61f5"
+    },
+    "evidence": {
+      "path": "docs/evidence/m7-release-hardening/npm-build-advisory-reachability.json",
+      "sha256": "6c054a06610f7c44e09414292b0df02661bd41f5a05c6bc6fe46cfd64a95c95d"
+    },
+    "classifications": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "glob"
+        },
+        "version": "13.0.6",
+        "advisory_id": "GHSA-3g3m-2fjr-6pw4",
+        "classification": "reviewed_unreachable"
+      },
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "minimatch"
+        },
+        "version": "10.2.5",
+        "advisory_id": "GHSA-g3hv-75wg-m249",
+        "classification": "reviewed_unreachable"
+      }
+    ]
+  },
+  "blocking_matches": 0
+}

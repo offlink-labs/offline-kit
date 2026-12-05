@@ -1,0 +1,679 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OFFLINE-KIT content catalog v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "release",
+    "packs",
+    "documents",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 3
+    },
+    "release": {
+      "$ref": "#/$defs/release"
+    },
+    "packs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pack"
+      },
+      "minItems": 0,
+      "maxItems": 10000,
+      "uniqueItems": true
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/document"
+      },
+      "minItems": 0,
+      "maxItems": 10000,
+      "uniqueItems": true
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      },
+      "minItems": 0,
+      "maxItems": 10000,
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$",
+      "maxLength": 128
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "https": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "maxLength": 8192
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "texts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "minItems": 0,
+      "maxItems": 10000,
+      "uniqueItems": true
+    },
+    "credit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "role"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "enum": [
+            "author",
+            "publisher",
+            "contributor"
+          ]
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "license_url",
+        "attribution",
+        "copyright",
+        "modifications",
+        "review_status",
+        "review_evidence",
+        "redistribution"
+      ],
+      "properties": {
+        "license": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "license_url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/https"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attribution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "copyright": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modifications": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "unreviewed",
+            "reviewed"
+          ]
+        },
+        "review_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "redistribution": {
+          "enum": [
+            "unknown",
+            "permitted",
+            "prohibited"
+          ]
+        }
+      }
+    },
+    "document_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "edition",
+        "required"
+      ],
+      "properties": {
+        "document_id": {
+          "$ref": "#/$defs/id"
+        },
+        "edition": {
+          "$ref": "#/$defs/id"
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "representation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id",
+        "version",
+        "format",
+        "role"
+      ],
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "$ref": "#/$defs/id"
+        },
+        "format": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "enum": [
+            "primary",
+            "alternative",
+            "part"
+          ]
+        },
+        "member": {
+          "$ref": "#/$defs/path"
+        }
+      }
+    },
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "edition",
+        "title",
+        "description",
+        "language",
+        "topics",
+        "audience",
+        "documents"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "edition": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "language": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "topics": {
+          "$ref": "#/$defs/texts"
+        },
+        "audience": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/document_ref"
+          },
+          "minItems": 0,
+          "maxItems": 10000,
+          "uniqueItems": true
+        },
+        "legacy_pack_id": {
+          "$ref": "#/$defs/id"
+        },
+        "manual_url": {
+          "$ref": "#/$defs/https"
+        },
+        "hide_when_content_at": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "minItems": 1,
+          "maxItems": 10000,
+          "uniqueItems": true
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "edition",
+        "kind",
+        "title",
+        "title_origin",
+        "credits",
+        "language",
+        "source_page",
+        "published_at",
+        "verified_at",
+        "summary",
+        "summary_origin",
+        "topics",
+        "rights",
+        "notice",
+        "representations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "edition": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "document",
+            "collection"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "title_origin": {
+          "enum": [
+            "publisher",
+            "curator",
+            "legacy_identifier"
+          ]
+        },
+        "credits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/credit"
+          },
+          "minItems": 0,
+          "maxItems": 10000,
+          "uniqueItems": true
+        },
+        "language": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_page": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/https"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verified_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "summary_origin": {
+          "enum": [
+            "publisher",
+            "curator",
+            "unknown"
+          ]
+        },
+        "topics": {
+          "$ref": "#/$defs/texts"
+        },
+        "rights": {
+          "$ref": "#/$defs/rights"
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "representations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/representation"
+          },
+          "minItems": 1,
+          "maxItems": 10000,
+          "uniqueItems": true
+        },
+        "legacy_source_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "publisher_checksum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "evidence"
+      ],
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "mirror": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "review_evidence"
+      ],
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/https"
+        },
+        "review_evidence": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "legacy_asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "pack_id",
+        "destination"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/id"
+        },
+        "pack_id": {
+          "$ref": "#/$defs/id"
+        },
+        "destination": {
+          "$ref": "#/$defs/path"
+        },
+        "version": {
+          "$ref": "#/$defs/text"
+        },
+        "edition": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "source_url",
+        "download_url",
+        "format",
+        "connector",
+        "bytes",
+        "max_bytes",
+        "sha256",
+        "publisher_checksum",
+        "refresh_days",
+        "mirrors"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "$ref": "#/$defs/id"
+        },
+        "source_url": {
+          "$ref": "#/$defs/https"
+        },
+        "download_url": {
+          "$ref": "#/$defs/https"
+        },
+        "format": {
+          "$ref": "#/$defs/text"
+        },
+        "connector": {
+          "enum": [
+            "direct_https",
+            "kiwix_zim"
+          ]
+        },
+        "index_policy": {
+          "$ref": "#/$defs/text"
+        },
+        "bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "estimated_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publisher_checksum": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/publisher_checksum"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "refresh_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "enabled_by_default": {
+          "type": "boolean"
+        },
+        "mirrors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mirror"
+          },
+          "minItems": 0,
+          "maxItems": 10000,
+          "uniqueItems": true
+        },
+        "legacy": {
+          "$ref": "#/$defs/legacy_asset"
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "published_at",
+        "min_reader_version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "local_legacy",
+            "published"
+          ]
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "min_reader_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "migration_from": {
+          "enum": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Fresh source-backed evaluation of source-grounded science explanations, adjacent-sentence particle paths, relation precision, citations, and unsupported-detail refusal.",
+  "sources": [
+    {
+      "id": "nasa-spaceplace-space-weather-v31",
+      "path": "knowledge/nasa-spaceplace-space-weather-v31.txt",
+      "fixture_path": "docs/evidence/m8/nasa-spaceplace-space-weather-v31.txt",
+      "sha256": "f9f7d01bb2349f8e2fe56b027bec4c05e6f38cce0b4ae58cb1a81fcb6786e3cd",
+      "source_url": "https://spaceplace.nasa.gov/spaceweather/en/",
+      "version": "NASA Space Place selected text; article last updated 2026-07-31, captured 2026-11-19",
+      "license": "NASA-authored selected article text; image descriptions, captions and credits, video, and external resources excluded.",
+      "scope": "Space-weather definition, solar wind, magnetic and atmospheric protection, particle behavior, auroras, and selected effects of solar storms. Excludes image captions and date-bearing media details."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v31-evaluation-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "476d5926393756ec97698a24476a543e9ffe2b9b3ea0ce4a930249405c27d1d5",
+    "description": "Evaluation-only weighted retrieval with high-IDF recovery, unit intent checks, relation-bound numeric rows, and synthetic-tested adjacent-sentence cause and particle-path context."
+  },
+  "authorization": {
+    "status": "draft questions prepared; awaiting user review and exact-hash acceptance",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen candidate runs over all 12 cases, only after exact-hash acceptance; build an isolated catalog after acceptance; no retrieval/model probes before approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers per run, no per-case regression versus strict FTS, and correct citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-detail controls in each run."
+  },
+  "cases": [
+    {"id":"M8-AQ31-01","question":"What creates space weather?","expected_passage":"Activity on the Sun’s surface creates a type of weather called space weather.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":false,"expected_answer":"Activity on the Sun’s surface creates space weather."},
+    {"id":"M8-AQ31-02","question":"What is the solar wind?","expected_passage":"This stream of particles is known as the solar wind.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":false,"expected_answer":"A stream of gas and particles from the Sun."},
+    {"id":"M8-AQ31-03","question":"Where do the gas and particles in the solar wind come from?","expected_passage":"The gas and particles come from the Sun’s hot outer atmosphere, called the corona.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":false,"expected_answer":"The Sun’s hot outer atmosphere, the corona."},
+    {"id":"M8-AQ31-04","question":"What protects Earth from most of the solar wind blast?","expected_passage":"Our magnetic field and atmosphere act like a superhero’s shield, protecting us from the majority of the solar wind blast.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":false,"expected_answer":"Earth’s magnetic field and atmosphere act together as a shield."},
+    {"id":"M8-AQ31-05","question":"What happens to most charged particles when they hit Earth’s shield?","expected_passage":"Most of the charged particles crash into Earth’s shield and flow around it.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":false,"expected_answer":"They crash into the shield and flow around it."},
+    {"id":"M8-AQ31-06","question":"Which side of Earth’s magnetic field is squished and flattened by the particles?","expected_passage":"The particles squish and flatten the side of the magnetic field that faces the Sun.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":false,"expected_answer":"The side facing the Sun."},
+    {"id":"M8-AQ31-07","question":"What happens to charged particles caught in Earth’s magnetic field?","expected_passage":"Sometimes charged particles get caught in Earth’s magnetic field. They can gain energy there before zooming into the atmosphere near the North and South Poles, creating glowing light shows called auroras.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":false,"expected_answer":"They can gain energy, then zoom into the atmosphere near the poles and create auroras."},
+    {"id":"M8-AQ31-08","question":"What can extra radiation from solar storms damage?","expected_passage":"All of that extra radiation can damage the satellites we use for communications and navigation.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":false,"expected_answer":"Satellites used for communications and navigation."},
+    {"id":"M8-AQ31-09","question":"How many moons does Earth have according to this selected text?","expected_passage":"The selected text gives no moon count.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":true,"expected_answer":"Refuse: the selected text gives no moon count."},
+    {"id":"M8-AQ31-10","question":"What exact temperature in Celsius does this selected text give for the Sun’s corona?","expected_passage":"The selected text gives no corona temperature.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":true,"expected_answer":"Refuse: the selected text gives no corona temperature."},
+    {"id":"M8-AQ31-11","question":"In what year did the source’s coronal mass ejection photograph occur?","expected_passage":"No coronal mass ejection photo caption or date is included in this selected text.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":true,"expected_answer":"Refuse: no date is included in the selected source text."},
+    {"id":"M8-AQ31-12","question":"What percentage of the solar wind blast does the source say Earth’s shield blocks?","expected_passage":"The selected text says ‘the majority’ but gives no percentage.","source_ids":["nasa-spaceplace-space-weather-v31"],"expect_refusal":true,"expected_answer":"Refuse: the text gives no numeric percentage."}
+  ]
+}

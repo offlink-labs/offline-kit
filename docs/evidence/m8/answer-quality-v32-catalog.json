@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-19T19:41:55Z",
+  "workspace": "runtime/m8-answer-quality-v32-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v32-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "d5889a9e5cf4d152849f6a718e411a174c828906a995f32320f601c52764f293",
+  "source_scope": "One selected NASA Space Place article text source only; isolated catalog and configuration; production catalog and settings untouched.",
+  "source_id": "nasa-spaceplace-eclipses-v32",
+  "source_sha256": "f42633ddf6e51ddd47724d967a3c007d3e5c11d95d46dc6f8b996b4e79a676ea",
+  "source_manifest_sha256": "2de3a41efa5f0006d9063c41c6dbf1a02d1e544eb7b3f1def6074ddeb0fdc8cc",
+  "config_sha256": "3bb7a26ee1f92e8841c0ab4922959fa64cfbcebaa8358618c1e9252922dffb7c",
+  "candidate_sha256_at_freeze": "5bd010995dea5f7acfad1d0ddde9ba11273449077697e551419bc7d064893bc0",
+  "evaluator_sha256_after_v32_allowlist_update": "07bf2814c941bf9afa75c2392b4982a2c55c2d2507e07cdce88cad938425be51",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v32-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run_before_acceptance": false
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/answer-quality-idf-rrf-v1-holdout.json",
+  "holdout_sha256": "9ffa0a49de74ef8a33650c852f40eddae2af397c04e97d9712beccd40795bc11",
+  "reviewer": "assistant at user's prior request",
+  "assistant_reviewed_cases": [
+    "M8-AQ1-01",
+    "M8-AQ1-02",
+    "M8-AQ1-03",
+    "M8-AQ1-04",
+    "M8-AQ1-05",
+    "M8-AQ1-06",
+    "M8-AQ1-07",
+    "M8-AQ1-08",
+    "M8-AQ1-09",
+    "M8-AQ1-10",
+    "M8-AQ1-11",
+    "M8-AQ1-12"
+  ],
+  "answerable_claims_checked": "8/8 supported by scoped source text",
+  "unsupported_controls_checked": "4/4 request unstated exact or universal details",
+  "decision": "The eight answerable claims are supported by the cited stored sources. The four controls request an exact date, universal limit, exact socket filename, or vendor-specific charger detail absent from the source.",
+  "retrieval_or_model_probes_before_review": false,
+  "limitations": [
+    "This is an assistant source review authorized by the user earlier, not independent human review.",
+    "It does not assess generated answer quality."
+  ]
+}

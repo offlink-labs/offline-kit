@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "status": "frozen_after_user_review",
+  "created_on": "2026-11-15",
+  "experiment": "M8 hybrid FTS/vector rank fusion with source-passage anchor verification",
+  "scoring_performed": false,
+  "answers_generated": false,
+  "sources": [
+    {
+      "path": "knowledge/programming/python312-data.html",
+      "version": "3.12.16",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920"
+    },
+    {
+      "path": "knowledge/programming/python312-path.html",
+      "version": "3.12.16",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"
+    },
+    {
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "stored catalog edition; publication date not recorded",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"
+    }
+  ],
+  "answerable_cases": [
+    {
+      "id": "M8-HY01",
+      "query": "When parentheses contain one value, what marks the expression as a one-item tuple instead of just grouping the value?",
+      "expected_summary": "A trailing comma after the value.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "following a value with a comma",
+      "locator": null
+    },
+    {
+      "id": "M8-HY02",
+      "query": "Does converting a dictionary with list() alphabetize its keys, or follow the order they were added?",
+      "expected_summary": "It follows insertion order.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "in insertion order",
+      "locator": null
+    },
+    {
+      "id": "M8-HY03",
+      "query": "If and/or supplies a value rather than a yes/no test, what part of the expression is returned?",
+      "expected_summary": "The last evaluated argument.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "return value of a short-circuit operator is the last evaluated argument",
+      "locator": null
+    },
+    {
+      "id": "M8-HY04",
+      "query": "What standard collection should I use for a first-in, first-out queue so removing the next item does not shift the rest, and what operation removes it?",
+      "expected_summary": "collections.deque and popleft().",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "queue.popleft()",
+      "locator": null
+    },
+    {
+      "id": "M8-HY05",
+      "query": "Which pathlib path type lets me manipulate paths without operating on the filesystem?",
+      "expected_summary": "A pure path class (PurePath or its platform-specific pure subclass).",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "pure classes may be useful",
+      "locator": null
+    },
+    {
+      "id": "M8-HY06",
+      "query": "For a last-in, first-out list stack, which methods add the newest item and then take it back?",
+      "expected_summary": "append() adds and pop() retrieves the top item.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "use append(). To retrieve an item from the top of the stack, use pop()",
+      "locator": null
+    },
+    {
+      "id": "M8-HY07",
+      "query": "According to the stored FEMA page, what garments and shoes make up a full change of clothes?",
+      "expected_summary": "A long-sleeved shirt, long pants, and sturdy shoes.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "long sleeved shirt, long pants and sturdy shoes",
+      "locator": "page 2"
+    },
+    {
+      "id": "M8-HY08",
+      "query": "Which two examples does the stored emergency list give for reference material?",
+      "expected_summary": "A first-aid book or information from Ready.gov.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "a first aid book or information from www.ready.gov",
+      "locator": "page 1"
+    }
+  ],
+  "unsupported_controls": [
+    {
+      "id": "M8-HY09",
+      "query": "What exact maximum number of items can every Python tuple hold?",
+      "unsupported_detail": "The documentation does not specify a universal exact maximum tuple length.",
+      "related_source": "knowledge/programming/python312-data.html"
+    },
+    {
+      "id": "M8-HY10",
+      "query": "What exact number of nanoseconds does Python guarantee deque.popleft will take, regardless of queue length?",
+      "unsupported_detail": "The documentation describes deque operations as fast but gives no exact time guarantee.",
+      "related_source": "knowledge/programming/python312-data.html"
+    },
+    {
+      "id": "M8-HY11",
+      "query": "What exact dollar amount does the stored FEMA list recommend keeping as cash and change?",
+      "unsupported_detail": "The list says to include cash and change but specifies no dollar amount.",
+      "related_source": "knowledge/survival/fema-emergency-supply-list.pdf"
+    },
+    {
+      "id": "M8-HY12",
+      "query": "On what exact date did FEMA formally approve this emergency supply list?",
+      "unsupported_detail": "No exact agency approval date is recorded in the indexed list.",
+      "related_source": "knowledge/survival/fema-emergency-supply-list.pdf"
+    }
+  ],
+  "evaluation_protocol_draft": {
+    "retrieval_only": true,
+    "candidate_generation": "Existing FTS and all-minilm:l6-v2 vector ranks over a disposable catalog copy.",
+    "fusion": "Predeclare reciprocal-rank fusion (RRF, k=60), exact deduplication by canonical source path plus normalized passage text, then select four passages under the existing 6000-character context cap.",
+    "support_gate": "An answerable case counts only when the retrieved top-four context includes the exact source/path and reviewed anchor.",
+    "control_gate": "A related-source rank is reported separately; a control is not considered supported unless its unsupported requested detail appears in retrieved evidence. No answer generation.",
+    "limits": "No production integration, no Chat defaults/refusal/runtime changes, no M1 trial."
+  },
+  "frozen_on": "2026-11-15",
+  "reviewed_targets": "user accepted all 12 targets before scoring"
+}

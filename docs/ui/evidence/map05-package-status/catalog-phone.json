@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-22T00:09:09.384Z",
+  "base": "m4-2026-11-11-v2",
+  "baseSha256": "a8af1ce3f85990ed9bca0d3b757f9203e582f7f688cbfb4674fcd42021315c7f",
+  "update": "m4-2026-11-11-v4",
+  "updateSha256": "bef0780dad31ad3ed04f5fc6e9932d60632633d04262d6278b3495e1a43b21ca",
+  "temporaryRoot": true,
+  "externalAttempts": [],
+  "pageErrors": [],
+  "scenarios": [
+    {
+      "fault": "older published snapshot",
+      "injected": {
+        "edition": "m4-2026-11-11-v2",
+        "source_snapshot_date": "2025-01-01"
+      },
+      "notice": "Lisbon address points and named places: stale · 96078 records · named point and address point · snapshot 2025-01-01 · m4-2026-11-11-v2 · 27.2 MB · ODbL 1.0. Newer reviewed snapshot: 2026-11-07. Remove index Review and update to m4-2026-11-11-v3Review and update to m4-2026-11-11-v4",
+      "search": {
+        "edition": "m4-2026-11-11-v2",
+        "recovery": null,
+        "firstId": "pt-lisbon-addresses:point:6489237656",
+        "name": "Rossio",
+        "match": "exact",
+        "selection": "Map centered on Rossio. Coordinates 38.875, -9.422. Search does not provide complete addresses or directions."
+      },
+      "afterUpdate": {
+        "edition": "m4-2026-11-11-v4",
+        "recovery": null,
+        "firstId": "pt-lisbon-addresses:way:1317749306:poi",
+        "name": "Praça Dom Pedro IV",
+        "match": "alias",
+        "selection": "Map centered on Praça Dom Pedro IV. Coordinates 38.714, -9.139. Search does not provide complete addresses or directions."
+      }
+    },
+    {
+      "fault": "unsupported selected schema",
+      "injected": {
+        "edition": "m4-2026-11-11-v4",
+        "schema_version": 99
+      },
+      "notice": "Lisbon address points and named places: verified · 96078 records · named point and address point · snapshot 2026-11-07 · m4-2026-11-11-v2 · 27.2 MB · ODbL 1.0. Selected edition m4-2026-11-11-v4 is incompatible. Using m4-2026-11-11-v2. Review and update to m4-2026-11-11-v3 Roll back to m4-2026-11-11-v2",
+      "fallback": {
+        "edition": "m4-2026-11-11-v2",
+        "recovery": "incompatible_schema",
+        "firstId": "pt-lisbon-addresses:point:6489237656",
+        "name": "Rossio",
+        "match": "exact",
+        "selection": "Map centered on Rossio. Coordinates 38.875, -9.422. Search does not provide complete addresses or directions."
+      },
+      "blockedUpdate": {
+        "status": 409,
+        "detail": "Unsupported search index schema 99; use a compatible reviewed edition or update the app"
+      },
+      "afterRollback": {
+        "edition": "m4-2026-11-11-v2",
+        "recovery": null,
+        "firstId": "pt-lisbon-addresses:point:6489237656",
+        "name": "Rossio",
+        "match": "exact",
+        "selection": "Map centered on Rossio. Coordinates 38.875, -9.422. Search does not provide complete addresses or directions."
+      }
+    },
+    {
+      "fault": "unsupported base without fallback",
+      "injected": {
+        "edition": "m4-2026-11-11-v2",
+        "schema_version": 99
+      },
+      "notice": "Lisbon address points and named places: incompatible · 96078 records · named point and address point · snapshot 2026-11-07 · m4-2026-11-11-v2 · 27.2 MB · ODbL 1.0. A compatible index is required for search. Use a reviewed compatible edition or a version of the app that supports this index. Review and update to m4-2026-11-11-v3Review and update to m4-2026-11-11-v4",
+      "disabledSearchScope": true,
+      "searchStatus": 409,
+      "afterUpdate": {
+        "edition": "m4-2026-11-11-v4",
+        "recovery": null,
+        "firstId": "pt-lisbon-addresses:way:1317749306:poi",
+        "name": "Praça Dom Pedro IV",
+        "match": "alias",
+        "selection": "Map centered on Praça Dom Pedro IV. Coordinates 38.714, -9.139. Search does not provide complete addresses or directions."
+      }
+    }
+  ],
+  "browser": "157.0.8103.79",
+  "viewport": {
+    "width": 390,
+    "height": 1000
+  },
+  "restoredCatalogSearch": {
+    "edition": "m4-2026-11-11-v4",
+    "recovery": null,
+    "firstId": "pt-lisbon-addresses:way:1317749306:poi",
+    "name": "Praça Dom Pedro IV",
+    "match": "alias",
+    "selection": "Map centered on Praça Dom Pedro IV. Coordinates 38.714, -9.139. Search does not provide complete addresses or directions."
+  },
+  "finalBaseSha256": "a8af1ce3f85990ed9bca0d3b757f9203e582f7f688cbfb4674fcd42021315c7f",
+  "finalImportSha256": "bef0780dad31ad3ed04f5fc6e9932d60632633d04262d6278b3495e1a43b21ca",
+  "passed": true
+}

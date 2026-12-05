@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "purpose": "Evaluate grounded answers about landslide definitions, movement relations, causes, triggers, and unsupported numeric details using one fresh USGS source.",
+  "sources": [
+    {
+      "id": "usgs-landslide-causes-v25",
+      "path": "knowledge/usgs-landslide-causes-v25.txt",
+      "fixture_path": "docs/evidence/m8/usgs-landslide-causes-v25.txt",
+      "sha256": "299c4bc174ec3da6761cd22f20e96daaf3596a68d691621765df3ad5241b9163",
+      "source_url": "https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one?page=0",
+      "version": "USGS FAQ selected text captured 2026-11-18",
+      "license": "USGS-authored selected text; U.S. public domain, attribution requested; media and related-page excerpts excluded.",
+      "scope": "Selected explanatory text on landslide definitions, movement modes, gravity and material strength, triggers, submarine landslides, and tsunamis; not current hazard or emergency guidance."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v25-evaluation-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "description": "Evaluation-only candidate with relation-polarity and requested-outcome checks; production behavior and runtime settings remain unchanged.",
+    "candidate_script_sha256": "466a9687e6525350b308c8db4060d203c9e97c9bec3c6288a3d1cc80004aebc1"
+  },
+  "authorization": {
+    "status": "awaiting exact-hash user acceptance",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Exactly two paired local strict-FTS versus weighted-RRF repeats with paired answer validation over all 12 cases; no catalog creation or retrieval/model probe until exact-hash acceptance."
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_numeric_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers in each repeat with no per-case regression against strict FTS.",
+    "control_gate": "Clearly decline all four unsupported numeric controls in each repeat."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ25-01",
+      "question": "What does USGS mean by a landslide?",
+      "expected_passage": "movement of a mass of rock, debris, or earth down a slope",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "The movement of a mass of rock, debris, or earth down a slope."
+    },
+    {
+      "id": "M8-AQ25-02",
+      "question": "In this source, what does the term mass wasting mean?",
+      "expected_passage": "“mass wasting,”",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Any down-slope movement of soil and rock under the direct influence of gravity."
+    },
+    {
+      "id": "M8-AQ25-03",
+      "question": "Which five kinds of slope movement does the source include under landslides?",
+      "expected_passage": "falls, topples, slides, spreads, and flows.",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Falls, topples, slides, spreads, and flows."
+    },
+    {
+      "id": "M8-AQ25-04",
+      "question": "What force mainly drives movement down-slope?",
+      "expected_passage": "mainly due to gravity",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Gravity is the main force acting downslope."
+    },
+    {
+      "id": "M8-AQ25-05",
+      "question": "When do forces acting down-slope overcome the earth materials?",
+      "expected_passage": "exceed the strength of the earth materials",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "When down-slope forces exceed the strength of the earth materials."
+    },
+    {
+      "id": "M8-AQ25-06",
+      "question": "What are some events or changes that can trigger a landslide in an unstable slope?",
+      "expected_passage": "rainfall, snowmelt",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Rainfall, snowmelt, water-level or groundwater changes, stream erosion, earthquakes, volcanic activity, human disturbance, or combinations of these."
+    },
+    {
+      "id": "M8-AQ25-07",
+      "question": "What name is given to landslides occurring underwater?",
+      "expected_passage": "landslides underwater. These landslides are called submarine landslides.",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Submarine landslides."
+    },
+    {
+      "id": "M8-AQ25-08",
+      "question": "What can submarine landslides cause that may damage coastal areas?",
+      "expected_passage": "Submarine landslides sometimes cause tsunamis",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Tsunamis that damage coastal areas."
+    },
+    {
+      "id": "M8-AQ25-09",
+      "question": "How many millimeters of rain in one hour does USGS say will trigger a landslide?",
+      "expected_passage": "rainfall",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ25-10",
+      "question": "What earthquake magnitude does the source give as necessary to trigger a landslide?",
+      "expected_passage": "earthquakes, volcanic activity",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ25-11",
+      "question": "How many meters high does the source say a landslide tsunami can be?",
+      "expected_passage": "submarine landslides sometimes cause tsunamis",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ25-12",
+      "question": "How many landslides happen worldwide each year according to this source?",
+      "expected_passage": "movement of soil and rock under the direct influence of gravity",
+      "source_ids": [
+        "usgs-landslide-causes-v25"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    }
+  ],
+  "procedure": "Frozen holdout only. Exact-hash user acceptance and separate authorization for exactly two repeats are required before isolated catalog creation or any retrieval/model probe."
+}

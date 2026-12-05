@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "recorded_at_local": "2026-11-14",
+  "base_commit": "74480fc1f7cfcc9c709967bf7bb7ca934584c0a1",
+  "implementation_code_sha256": "003321a09a5124ae77126a4fa0a06ec4ec94e869bdef2b6936bbf7ee9a66fbd7",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "model": "gemma3:1b",
+  "runtime_settings": {
+    "ollama_host": "127.0.0.1:11434",
+    "default_model": "gemma3:1b",
+    "max_context_chars": 6000,
+    "max_context_chunks": 4,
+    "max_tokens": 256,
+    "max_num_ctx": 2048,
+    "max_source_age_days": 365
+  },
+  "settings_unchanged": true,
+  "holdouts": [
+    {
+      "file": "source-absence-holdout.json",
+      "sha256": "d11de03e6030eb2a62c61eb4f58f7cb92fb43cf111d52e01799161f9a545bb0d",
+      "cases": 6,
+      "human_review": "pending",
+      "role": "now a regression set; outputs observed"
+    },
+    {
+      "file": "source-metadata-holdout.json",
+      "sha256": "abbf3f489b789ed8f7b9f4040082ec65954a7a9c5ac76d3171c0413319cf09d4",
+      "cases": 2,
+      "human_review": "pending",
+      "role": "now a regression set; outputs observed"
+    }
+  ],
+  "focused_regression": {
+    "complete_scoped_retrieval": "8/8",
+    "answer_rubric": "8/8 assistant assessed",
+    "deterministic_answers": 7,
+    "model_generated_answers": 1,
+    "limitation": "assistant-authored synthetic checks; not blind or user-approved"
+  },
+  "original_controls": {
+    "M8-BR09": {
+      "status": "passed",
+      "complete_sources": [
+        "knowledge/programming/python312-path.html",
+        "knowledge/programming/python313-path.html"
+      ],
+      "citations": 2,
+      "answer_mode": "deterministic exact scoped size-limit lookup"
+    },
+    "M8-BR10": {
+      "status": "passed",
+      "complete_sources": [
+        "knowledge/books/pride-section-0.txt"
+      ],
+      "citations": 1,
+      "answer_mode": "deterministic notice-paragraph answer with the local-law instruction"
+    },
+    "M8-BR11": {
+      "status": "passed",
+      "complete_sources": [
+        "knowledge/books/pride-section-0.txt"
+      ],
+      "citations": 1,
+      "answer_mode": "deterministic complete-header field lookup"
+    }
+  },
+  "approved_24_case_evaluation": {
+    "report_path": "runtime/m8-evaluation-ncfs4ist/runtime/m8-results-e3ays9ih/report.json",
+    "report_sha256": "80c5d0f4ca3e0f4db470404871792ecc056a5e560f43870d30b68c54ebb9ae56",
+    "supporting_context": "19/19",
+    "answerable_generations": 19,
+    "intended_refusals": "5/5 pre-generation retrieval refusals",
+    "service_errors_or_truncations": 0,
+    "assistant_review": "quality still fails; M8-05 and M8-09 falsely denied evidence, M8-11 omitted a required claim, M8-18 did not compare the editions. Human answer review pending.",
+    "ai_source_sha256_at_evaluation": "191a98527f12f6491a4efdb337bda8e6fbf5d87eb7fc531f67969a7f6c454bae",
+    "post_evaluation_change": "Only generalized minimum-size-bound field handling and its test were added; no M8-24 question behavior changed."
+  },
+  "verification": {
+    "full_unittest": "408 passed after final code state",
+    "focused_source_absence": "10 passed",
+    "shell_syntax": "passed",
+    "make_plan": "passed (disposable worktree)",
+    "make_content_plan_starter": "passed (read-only)",
+    "sandbox_wrapper": "unavailable: sandbox_apply returned Operation not permitted",
+    "network_evidence": "model requests used only 127.0.0.1:11434; physical disconnection not verified",
+    "downloads_or_source_changes": false
+  },
+  "m1_trial": "not run; M8 answer-quality gate remains failed and execution host is not the target M1",
+  "acceptance": "M8 remains open; human source/answer review, remaining real-answer failures, and seven-day M1 trial remain pending."
+}

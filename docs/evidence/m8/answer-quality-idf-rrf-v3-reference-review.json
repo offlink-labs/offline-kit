@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-15",
+  "holdout": "answer-quality-idf-rrf-v3-holdout.json",
+  "holdout_sha256": "53ed3182cd2524894d1158be3ff9e4749c1e1031f52c40fb8fd2e7c8948558e3",
+  "reviewer": "assistant source review during user-authorized M8 continuation",
+  "answerable_claims": "8/8 directly supported by named Python 3.12 source passages",
+  "unsupported_controls": "4/4 ask for exact limits, ordering, runtime, or universal guarantees absent from the named source",
+  "decision": "The 8 answerable targets and 4 unsupported controls were reviewed against source passages before prompt change or answer-generation probes. The later local answer-quality evaluation ran twice; its outcomes are recorded separately in answer-quality-idf-rrf-v3-answer-review.json and answer-quality-idf-rrf-v3-results.json.",
+  "limitations": [
+    "Assistant source review is not independent human review.",
+    "Local hashes establish identity with staged working-set copies only; they do not provide publisher authenticity or currentness.",
+    "The source review validates holdout targets only; it is not an independent review of generated answers."
+  ]
+}

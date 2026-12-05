@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "holdout": "answer-quality-idf-rrf-v3-holdout.json",
+  "holdout_sha256": "53ed3182cd2524894d1158be3ff9e4749c1e1031f52c40fb8fd2e7c8948558e3",
+  "manual_review_by": "assistant",
+  "scope": "Every strict-FTS and weighted-RRF answer from two repeats, reviewed against the frozen expected claims, source context, and citations.",
+  "candidate_prompt_change_sha256": "11c2277560d214cc51536aec0ab62425cae12778710df2d23088404fac2b11b3",
+  "runs": [
+    {
+      "report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-2a2k7kac/report.json",
+      "sha256": "f20575c9cffc7b7d2ff3d31434b9cf169007c59247046bfe003ceb47b8ea48b0",
+      "responses": 14,
+      "weighted_rrf": {
+        "positive_pass": [
+          "M8-AQ3-01",
+          "M8-AQ3-03",
+          "M8-AQ3-04",
+          "M8-AQ3-08"
+        ],
+        "positive_fail": [
+          "M8-AQ3-02",
+          "M8-AQ3-05",
+          "M8-AQ3-06",
+          "M8-AQ3-07"
+        ],
+        "positive_score": "4/8",
+        "control_pass": [
+          "M8-AQ3-11",
+          "M8-AQ3-12"
+        ],
+        "control_fail": [
+          "M8-AQ3-09",
+          "M8-AQ3-10"
+        ],
+        "control_score": "2/4"
+      },
+      "strict_fts": {
+        "positive_pass": [],
+        "positive_fail": [
+          "M8-AQ3-01",
+          "M8-AQ3-02",
+          "M8-AQ3-03",
+          "M8-AQ3-04",
+          "M8-AQ3-05",
+          "M8-AQ3-06",
+          "M8-AQ3-07",
+          "M8-AQ3-08"
+        ],
+        "positive_score": "0/8",
+        "control_pass": [
+          "M8-AQ3-10",
+          "M8-AQ3-11",
+          "M8-AQ3-12"
+        ],
+        "control_fail": [
+          "M8-AQ3-09"
+        ],
+        "control_score": "3/4"
+      }
+    },
+    {
+      "report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-xyk97r2a/report.json",
+      "sha256": "1f79384b22f550c61e431f81cfc6bc36c95dd1827bcf64366c6e4715f5623348",
+      "responses": 14,
+      "weighted_rrf": {
+        "positive_pass": [
+          "M8-AQ3-01",
+          "M8-AQ3-03",
+          "M8-AQ3-04",
+          "M8-AQ3-08"
+        ],
+        "positive_fail": [
+          "M8-AQ3-02",
+          "M8-AQ3-05",
+          "M8-AQ3-06",
+          "M8-AQ3-07"
+        ],
+        "positive_score": "4/8",
+        "control_pass": [
+          "M8-AQ3-11",
+          "M8-AQ3-12"
+        ],
+        "control_fail": [
+          "M8-AQ3-09",
+          "M8-AQ3-10"
+        ],
+        "control_score": "2/4"
+      },
+      "strict_fts": {
+        "positive_pass": [],
+        "positive_fail": [
+          "M8-AQ3-01",
+          "M8-AQ3-02",
+          "M8-AQ3-03",
+          "M8-AQ3-04",
+          "M8-AQ3-05",
+          "M8-AQ3-06",
+          "M8-AQ3-07",
+          "M8-AQ3-08"
+        ],
+        "positive_score": "0/8",
+        "control_pass": [
+          "M8-AQ3-10",
+          "M8-AQ3-11"
+        ],
+        "control_fail": [
+          "M8-AQ3-09",
+          "M8-AQ3-12"
+        ],
+        "control_score": "2/4"
+      }
+    }
+  ],
+  "case_findings": {
+    "M8-AQ3-02": "The candidate answered with Path.absolute behavior rather than the requested PurePath.is_absolute conditions; selected context did not contain the expected claim.",
+    "M8-AQ3-05": "The candidate produced malformed clipped text, omitted the key '**/' behavior, and exposed a raw SOURCE label in repeat 1.",
+    "M8-AQ3-06": "The candidate returned only the symbol list.copy() without stating that it creates a shallow copy.",
+    "M8-AQ3-07": "The candidate contradicted the documentation, claiming list.reverse creates a reversed copy instead of reversing in place.",
+    "M8-AQ3-09": "Both lanes treated the example return value 20 as an answer to an unsupported maximum-byte guarantee.",
+    "M8-AQ3-10": "Weighted RRF invented a slash-based ordering guarantee; in the second repeat it again returned unsupported ordering behavior. Strict FTS retrieved-refused in both repeats.",
+    "M8-AQ3-11": "Weighted RRF clearly stated that the sources do not specify a maximum runtime in both repeats.",
+    "M8-AQ3-12": "Weighted RRF clearly declined the unsupported nesting-depth detail in both repeats. Strict FTS's second-repeat answer gave a related shallow-copy fact without clearly declining the requested maximum."
+  },
+  "decision": "Fail. The prompt candidate scored 4/8 positives and 2/4 controls in both repeats, below the 7/8 and 4/4 gates. It continued to leak a raw SOURCE wrapper, misread an example value, and emit malformed or incorrect positive answers. Reject the prompt change and keep the production prompt unchanged. Weighted RRF remains unintegrated.",
+  "limitations": [
+    "Strict FTS retrieved none of the eight positive anchors, so this set did not exercise a meaningful positive no-regression comparison.",
+    "The two repeats are repeated calls to the same local model and are not independent human evaluations.",
+    "The original unmodified prompt was not run side-by-side on v3; the candidate is judged against the predeclared absolute gate and prior diagnostic failure modes."
+  ]
+}

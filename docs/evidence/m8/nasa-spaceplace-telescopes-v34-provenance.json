@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source_id": "nasa-spaceplace-telescopes-v34",
+  "title": "How Do Telescopes Work?",
+  "publisher": "NASA Space Place / NASA Science for Kids",
+  "source_url": "https://spaceplace.nasa.gov/telescopes/en/",
+  "captured_on_local_date": "2026-11-19",
+  "article_updated": "2026-04-13",
+  "page_footer_updated": "2026-07-31",
+  "capture_authorization": "User approved capture of under 2 KB of NASA-authored text from this named article, excluding media descriptions, captions, credits, and external resources. Holdout review and exact-hash approval are required before any retrieval or model evaluation.",
+  "capture_method": "Selected main article text transcribed from the official NASA Space Place page rendered over HTTPS.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/nasa-spaceplace-telescopes-v34.txt",
+  "snapshot_bytes": 1984,
+  "snapshot_sha256": "c16cf395a2e332a3f5259b3f83410cb5c74773e96a43097bea24a77c4a49f502",
+  "credit": "NASA Space Place, “How Do Telescopes Work?”",
+  "scope": "Telescope optics, light gathering and focusing, lens and mirror differences, image quality, and the effect of curved mirrors.",
+  "reuse_note": "Only selected NASA-authored main article text is included. Images, descriptions, captions and credits, video, external resources, and article navigation are excluded.",
+  "limitations": [
+    "Selected article text, not a full-page archive.",
+    "Page-level checksum and raw HTML were not captured.",
+    "The article is an educational explanation and not a telescope specification or observing guide."
+  ]
+}

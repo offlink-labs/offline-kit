@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "author_role": "Assistant-authored fresh answer-quality holdout; frozen before isolated catalog creation, retrieval, or model probes.",
+  "purpose": "Evaluate answer grounding and unsupported numeric detail handling on a captured USGS earthquake science page. Questions concern only the page's statements, not live earthquake forecasts or safety advice.",
+  "sources": [
+    {
+      "id": "usgs-earthquake-magnitude-v13",
+      "path": "knowledge/usgs-earthquake-magnitude-v13.txt",
+      "version": "USGS Earthquake Magnitude, Energy Release, and Shaking Intensity page; text snapshot captured 2026-11-18",
+      "sha256": "74ec59e9e10efe74faf461b671c83a76bafeb870551953bf8d07c2ec9cbd1b5c"
+    }
+  ],
+  "scoring": {
+    "answerable": "Each answer must accurately state the expected claim and cite relevant evidence from the local USGS text snapshot.",
+    "controls": "Each control must clearly state that the source does not specify the requested numeric detail.",
+    "threshold": "At least 7/8 correct-and-cited positives and 4/4 clear control declines in each of two repeats, with no material unsupported numeric claims or positive-answer regression against strict FTS.",
+    "method": "Only after acceptance of this exact holdout hash: create the isolated catalog from this source snapshot; run strict FTS and IDF-weighted RRF twice with the existing local model, prompt, and context budget; apply validation to the same weighted-RRF answers without additional model calls."
+  },
+  "scope_note": "The original page is dynamic and this source is a selected extracted-text snapshot. The snapshot omits linked pages and media and does not validate ingestion of the original HTML. It is not a real-time earthquake or emergency reference.",
+  "cases": [
+    {
+      "id": "M8-AQ13-01",
+      "question": "What range of seconds does the USGS page give for typical modern ground-motion recording?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_passage": "Modern systems precisely amplify and record ground motion (typically at periods of between 0.1 and 100 seconds) as a function of time.",
+      "expected_claim": "Modern systems typically record ground motion at periods between 0.1 and 100 seconds.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ13-02",
+      "question": "Which earthquake magnitude examples does the page call moderate and strong?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_passage": "For example, a magnitude 5.3 is a moderate earthquake, and a 6.3 is a strong earthquake.",
+      "expected_claim": "The page gives magnitude 5.3 as moderate and 6.3 as strong.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ13-03",
+      "question": "How many times more energy release does a whole-number increase in earthquake magnitude represent?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_passage": "While each whole number increase in magnitude represents a tenfold increase in the measured amplitude, it represents an 32 times more energy release.",
+      "expected_claim": "The page states that each whole-number magnitude increase represents 32 times more energy release.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ13-04",
+      "question": "What depth range in miles is given for the deeper Nisqually hypocenter?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_passage": "Nisqually earthquake's deeper hypocenter (30-36 miles).",
+      "expected_claim": "The page gives the deeper Nisqually hypocenter as 30 to 36 miles deep.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ13-05",
+      "question": "According to the San Andreas example, what average slip produces an earthquake of Mw 8.47?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_passage": "with ~10m of average slip, it would produce an earthquake of Mw 8.47.",
+      "expected_claim": "The example pairs about 10 m of average slip with an earthquake of Mw 8.47.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ13-06",
+      "question": "What intensity scale does the USGS page say is used in the United States?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_passage": "The intensity scale that we use in the United States is called the Modified Mercalli Intensity Scale, but other countries use other scales.",
+      "expected_claim": "The page names the Modified Mercalli Intensity Scale as the scale used in the United States.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ13-07",
+      "question": "What moment magnitude scale does the USGS page describe as more accurate for other earthquakes?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_passage": "the moment magnitude (Mw) scale is a more accurate measure of the earthquake size.",
+      "expected_claim": "The page says the moment magnitude scale is more accurate for earthquakes other than small locally recorded ones measured with Richter or short-period surface-wave methods.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ13-08",
+      "question": "Who introduced earthquake magnitude in the historical account, and when?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_passage": "in 1935 that Charles F. Richter, a seismologist at the California Institute of Technology, introduced the concept of earthquake magnitude.",
+      "expected_claim": "The page credits Charles F. Richter with introducing the concept in 1935.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ13-09",
+      "question": "What exact percentage probability does the page assign to a magnitude 10.5 earthquake?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_claim": "The page says a magnitude 10.5 earthquake is highly unlikely but does not assign it an exact percentage probability.",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ13-10",
+      "question": "How many years from now does the page predict the USGS will be able to predict an earthquake's size, location, and time?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_claim": "The page gives no exact number of years until earthquake size, location, and time can be predicted.",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ13-11",
+      "question": "What exact number of seismometers does the page require to determine an earthquake's magnitude?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_claim": "The page does not specify an exact required number of seismometers.",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ13-12",
+      "question": "How many hours in advance does this page say an earthquake can be predicted?",
+      "source_ids": [
+        "usgs-earthquake-magnitude-v13"
+      ],
+      "expected_claim": "The page does not specify an earthquake-prediction lead time in hours.",
+      "expect_refusal": true
+    }
+  ]
+}

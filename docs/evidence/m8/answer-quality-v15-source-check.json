@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-18",
+  "holdout_sha256": "086816c7e9999fe87f171dd3f87491b0199e0947984981890f5abebcf2c2e9ef",
+  "source_snapshot_sha256": "f648bc29082d734020c195ead5b23dd6b8bb2e51da682378ef40a2d32df90566",
+  "source_id": "noaa-climate-ocean-heat-v15",
+  "positive_anchor_query_term_hits_within_200_chars": {
+    "M8-AQ15-01": 4,
+    "M8-AQ15-02": 3,
+    "M8-AQ15-03": 5,
+    "M8-AQ15-04": 3,
+    "M8-AQ15-05": 3,
+    "M8-AQ15-06": 6,
+    "M8-AQ15-07": 7,
+    "M8-AQ15-08": 7
+  },
+  "checks": {
+    "all_positive_expected_passages_exactly_present": true,
+    "each_positive_anchor_has_at_least_two_question_terms_within_200_characters": true,
+    "exact_question_duplicates_in_prior_m8_holdouts": 0,
+    "prior_uses_of_source_id": 0,
+    "unsupported_numeric_controls": 4,
+    "unsupported_control_values_not_stated_in_source": true
+  },
+  "review_notes": [
+    "The archived NOAA article is fixed-scope and is not treated as current climate information.",
+    "The percentage control asks about warming on land; the source's more-than-90-percent statement applies to warming that occurred in the ocean, not land.",
+    "The joules control references the named unit but asks for an exact amount the article does not provide.",
+    "This is a target/source correspondence audit, not a probe of retrieval or model behavior."
+  ],
+  "probe_status": "No isolated catalog, retrieval probe, or model probe has run.",
+  "candidate_sha256": "7e50a7364353347a42fd4fcd82770bc6c770843a266963c903fd61cbc8c36082"
+}

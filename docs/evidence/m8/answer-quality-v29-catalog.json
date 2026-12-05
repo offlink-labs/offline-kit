@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-19T05:35:00Z",
+  "workspace": "runtime/m8-answer-quality-v29-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v29-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "44b55ff95a132dc0237c2ccc36b53a6838616b5bd28a0db036c3b83f5c4017d3",
+  "source_scope": "One selected NASA Space Place article text source only; isolated catalog and configuration; production catalog and settings untouched.",
+  "source_id": "nasa-spaceplace-planet-days-v29",
+  "source_sha256": "f3d6b54221166c88da93aca5e79c93eba41cd115f4f4ab0ba31d6cd0cf35d85f",
+  "source_manifest_sha256": "9a2ff6812b499009c893a88c386e219f4f606170413817ecbb5e827e21376926",
+  "config_sha256": "3bb7a26ee1f92e8841c0ab4922959fa64cfbcebaa8358618c1e9252922dffb7c",
+  "candidate_sha256_at_freeze": "6b9584c7d30a17316b3fe00a2a42c1226a9d904bf9364b9c6ed8c594b303b9fc",
+  "evaluator_sha256_after_holdout_and_catalog_allowlist_updates": "b109b4c04c4f21fa40f44b95d4bfc81e885dc6cddc1af17a787c4d79da35a1a8",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v29-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run_before_acceptance": false
+  }
+}

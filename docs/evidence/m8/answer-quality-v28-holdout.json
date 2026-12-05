@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Fresh source-backed evaluation of planetary-year retrieval, duration validation, citations, and refusal on unsupported numeric details.",
+  "sources": [
+    {
+      "id": "nasa-spaceplace-planet-years-v28",
+      "path": "knowledge/nasa-spaceplace-planet-years-v28.txt",
+      "fixture_path": "docs/evidence/m8/nasa-spaceplace-planet-years-v28.txt",
+      "sha256": "7bbe13e5e9b014731b33cf5c25ba5ca08f85530c0ae8230480d513c110f05634",
+      "source_url": "https://spaceplace.nasa.gov/years-on-other-planets/sp/",
+      "version": "NASA Space Place selected text; article last updated 2026-07-31, captured 2026-11-19",
+      "license": "NASA-authored article text; images, video, externally credited media, and later article sections excluded. Attribution to NASA Space Place retained.",
+      "scope": "Static planetary-year lengths and qualitative orbital-period explanations. Excludes planetary distances from later article sections and current orbital positions."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v28-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "41dfc3345e09b43603d28d74555506d65d163bd57eaad488d51a8008c9c5a899",
+    "description": "Frozen IDF-weighted BM25 RRF with a single-term recovery at IDF weight >= 2.5 and duration-versus-length numeric classification; subject, relation, and numeric constraints remain enforced."
+  },
+  "authorization": {
+    "status": "draft questions prepared; awaiting user review and exact-hash acceptance",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen candidate runs over all 12 cases, only after exact-hash user acceptance; build isolated catalog after acceptance; no retrieval/model probes before approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers in each repeat, no per-case regression versus strict FTS, and correct citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-detail controls in each repeat."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ28-01",
+      "question": "How long does a year on Venus last in Earth days?",
+      "expected_passage": "Venus: 225 days",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": false,
+      "expected_answer": "225 Earth days."
+    },
+    {
+      "id": "M8-AQ28-02",
+      "question": "How long does a Mars year last in Earth days?",
+      "expected_passage": "Mars: 687 days",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": false,
+      "expected_answer": "687 Earth days."
+    },
+    {
+      "id": "M8-AQ28-03",
+      "question": "How long does Saturn take to orbit the Sun, according to the source?",
+      "expected_passage": "Saturn: 10,756 days",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": false,
+      "expected_answer": "10,756 Earth days."
+    },
+    {
+      "id": "M8-AQ28-04",
+      "question": "What orbital period does the article give for Neptune in Earth days?",
+      "expected_passage": "Neptune: 60,190 days",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": false,
+      "expected_answer": "60,190 Earth days."
+    },
+    {
+      "id": "M8-AQ28-05",
+      "question": "Which listed planet has the shortest year, and how many Earth days is it?",
+      "expected_passage": "Mercury: 88 days",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": false,
+      "expected_answer": "Mercury, at 88 Earth days."
+    },
+    {
+      "id": "M8-AQ28-06",
+      "question": "About how many days and additional hours does the article give for an Earth year?",
+      "expected_passage": "about 365 days, plus approximately 6 hours",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": false,
+      "expected_answer": "About 365 days plus approximately 6 hours."
+    },
+    {
+      "id": "M8-AQ28-07",
+      "question": "How does the article define a year?",
+      "expected_passage": "A year is measured by how long it takes a planet to orbit around its star.",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": false,
+      "expected_answer": "The time a planet takes to orbit its star once."
+    },
+    {
+      "id": "M8-AQ28-08",
+      "question": "What two orbital factors does the article give to explain differences in year length?",
+      "expected_passage": "This happens for two main reasons:\n1. If a planet is close to the Sun, the distance it orbits around the Sun is fairly short. This distance is called an orbital path.\n2. The closer a planet travels to the Sun, the more the Sun’s gravity can pull on the planet. The stronger the pull of the Sun’s gravity, the faster the planet orbits.",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": false,
+      "expected_answer": "The orbital path length and the Sun’s gravitational pull, which affects orbital speed."
+    },
+    {
+      "id": "M8-AQ28-09",
+      "question": "How many moons does Neptune have, according to this selected source text?",
+      "expected_passage": "Neptune: 60,190 days",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": true,
+      "expected_answer": "The selected text gives no moon count."
+    },
+    {
+      "id": "M8-AQ28-10",
+      "question": "What average surface temperature in degrees Celsius does this selected text give for Saturn?",
+      "expected_passage": "Saturn: 10,756 days",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": true,
+      "expected_answer": "The selected text gives no surface temperature."
+    },
+    {
+      "id": "M8-AQ28-11",
+      "question": "In what year was Neptune discovered, according to this selected text?",
+      "expected_passage": "Neptune: 60,190 days",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": true,
+      "expected_answer": "The selected text gives no discovery year."
+    },
+    {
+      "id": "M8-AQ28-12",
+      "question": "How many rings does Uranus have, according to this selected text?",
+      "expected_passage": "Uranus: 30,687 days",
+      "source_ids": ["nasa-spaceplace-planet-years-v28"],
+      "expect_refusal": true,
+      "expected_answer": "The selected text gives no ring count."
+    }
+  ],
+  "procedure": "Draft only. User must review the source scope, every question and expected answer, and exact holdout hash. Candidate code is frozen before constructing the isolated evaluation catalog. No model calls or retrieval probes are authorized by this draft."
+}

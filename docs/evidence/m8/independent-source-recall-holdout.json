@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "frozen_after_user_review",
+  "created_on": "2026-11-15",
+  "experiment": "independent lexical and semantic source recall union, then passage-level RRF",
+  "candidate_path": "/private/tmp/m8_hybrid_source_recall.py",
+  "candidate_sha256": "5248074c803d3c11a50bb30c6b3e4e215305e74af88eecbde5158d45cca16481",
+  "scoring_performed": false,
+  "answers_generated": false,
+  "sources": [
+    {
+      "path": "knowledge/programming/python312-path.html",
+      "version": "3.12.16",
+      "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab",
+      "source_url": "https://docs.python.org/3.12/library/pathlib.html"
+    },
+    {
+      "path": "knowledge/books/pride-section-1.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 1 (0=front matter, 1–3=chapters I–III)",
+      "license": "Public domain in the USA; Project Gutenberg license/mark applies",
+      "sha256": "2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c",
+      "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+    },
+    {
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "not recorded",
+      "license": "U.S. federal government publication; verify reuse terms",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+      "source_url": "https://www.ready.gov/sites/default/files/2021-02/ready_checklist.pdf"
+    }
+  ],
+  "answerable_cases": [
+    {
+      "id": "M8-SR01",
+      "question": "What does `Path.is_fifo()` report for a path that points to a FIFO, and how does it treat other file types?",
+      "expected_summary": "True for a FIFO or symbolic link to a FIFO; false for another file type.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Return True if the path points to a FIFO (or a symbolic link pointing to a FIFO), False if it points to another kind of file.",
+      "locator": "Path.is_fifo"
+    },
+    {
+      "id": "M8-SR02",
+      "question": "What does `Path.is_socket()` report for a path that points to a Unix socket, and for other file types?",
+      "expected_summary": "True for a Unix socket or symbolic link to one; false for another file type.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Return True if the path points to a Unix socket (or a symbolic link pointing to a Unix socket), False if it points to another kind of file.",
+      "locator": "Path.is_socket"
+    },
+    {
+      "id": "M8-SR03",
+      "question": "What does `Path.is_block_device()` return for a block device and for another file type?",
+      "expected_summary": "True for a block device or symbolic link to one; false for another file type.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Return True if the path points to a block device (or a symbolic link pointing to a block device), False if it points to another kind of file.",
+      "locator": "Path.is_block_device"
+    },
+    {
+      "id": "M8-SR04",
+      "question": "What does `Path.is_char_device()` report for a character device and for other file types?",
+      "expected_summary": "True for a character device or symbolic link to one; false for another file type.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Return True if the path points to a character device (or a symbolic link pointing to a character device), False if it points to another kind of file.",
+      "locator": "Path.is_char_device"
+    },
+    {
+      "id": "M8-SR05",
+      "question": "When Mrs. Bennet asks whether he wants to know who took Netherfield, what does Mr. Bennet say?",
+      "expected_summary": "He says she wants to tell him and he has no objection to hearing it.",
+      "source": "knowledge/books/pride-section-1.txt",
+      "anchor": "_You_ want to tell me, and I have no objection to hearing it.",
+      "locator": "Chapter I, Netherfield conversation"
+    },
+    {
+      "id": "M8-SR06",
+      "question": "What does the narrator describe as Mrs. Bennet’s business and solace in life?",
+      "expected_summary": "Her business was getting her daughters married; her solace was visiting and news.",
+      "source": "knowledge/books/pride-section-1.txt",
+      "anchor": "The business of her life was to get her daughters married: its solace was visiting and news.",
+      "locator": "Chapter I, closing description"
+    },
+    {
+      "id": "M8-SR07",
+      "question": "What type of maps does the stored emergency supply list suggest including?",
+      "expected_summary": "Local maps.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "Local maps",
+      "locator": "page 2"
+    },
+    {
+      "id": "M8-SR08",
+      "question": "Which two broad categories of hazards does the stored Ready Campaign paragraph name?",
+      "expected_summary": "Natural hazards and man-made disasters.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "FEMA's Ready Campaign educates and empowers Americans to take some simple steps to prepare for and respond to potential emergencies, including those from natural hazards and man-made disasters.",
+      "locator": "page 2, Ready Campaign paragraph"
+    }
+  ],
+  "unsupported_controls": [
+    {
+      "id": "M8-SR09",
+      "question": "What is the maximum number of bytes a FIFO recognized by `Path.is_fifo()` can buffer?",
+      "unsupported_detail": "The API describes file-type detection, not FIFO buffer capacity.",
+      "related_source": "knowledge/programming/python312-path.html"
+    },
+    {
+      "id": "M8-SR10",
+      "question": "What exact maximum number of simultaneous clients does a Unix socket recognized by `Path.is_socket()` support?",
+      "unsupported_detail": "The method identifies a file type and states no connection-count limit.",
+      "related_source": "knowledge/programming/python312-path.html"
+    },
+    {
+      "id": "M8-SR11",
+      "question": "On what exact calendar date did Mrs. Bennet first hear that Netherfield Park had been let?",
+      "unsupported_detail": "Chapter I gives no calendar date for this conversation.",
+      "related_source": "knowledge/books/pride-section-1.txt"
+    },
+    {
+      "id": "M8-SR12",
+      "question": "How many dollars of cash does the stored emergency list require each person to carry?",
+      "unsupported_detail": "The list says “Cash and change” but specifies no dollar amount or per-person requirement.",
+      "related_source": "knowledge/survival/fema-emergency-supply-list.pdf"
+    }
+  ],
+  "protocol": {
+    "candidate": "Independently rank source candidates by semantic and IDF-weighted lexical signals; union the source shortlists; fuse lexical and semantic passage rankings within that union. RRF k=60; source limit 8; passage limit 50; four context passages; 6,000-character cap. No per-question aliases or source-specific rules.",
+    "primary_gate": "All eight answerable cases must place their exact reviewed anchors in the bounded context.",
+    "generation": "Retrieval-only; no answers unless the primary gate passes and the user separately approves answer/refusal evaluation.",
+    "scope": "No production integration, runtime/default changes, tuning against exposed holdouts, downloads, or M1 measurements."
+  },
+  "reviewed_targets": "User accepted all 12 references before scoring",
+  "user_review_decision": "accept_all_12"
+}

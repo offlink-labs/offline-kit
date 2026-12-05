@@ -1,0 +1,2484 @@
+[
+  {
+    "id": "valid-catalog",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "future-version",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 2,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "incompatible_version"
+    }
+  },
+  {
+    "id": "boolean-version",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": true,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "duplicate-id",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "bad-pack-reference",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode",
+              "missing"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "unsafe-path-'../secret'",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "../secret",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "unsafe-path-'/absolute'",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "/absolute",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "unsafe-path-'a/../b'",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "a/../b",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "unsafe-path-'a//b'",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "a//b",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "unsafe-path-'a\\\\b'",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "a\\b",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "unsafe-path-'%2e%2e/secret'",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "%2e%2e/secret",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "unsafe-path-'a\\x00b'",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "a\u0000b",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "bad-date-2026-02-30T00:00:00Z",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false,
+            "verified_at": "2026-02-30T00:00:00Z"
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "bad-date-2026-01-01",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false,
+            "verified_at": "2026-01-01"
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "bad-date-2026-01-01T00:00:00",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false,
+            "verified_at": "2026-01-01T00:00:00"
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "bad-date-0000-01-01T00:00:00Z",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false,
+            "verified_at": "0000-01-01T00:00:00Z"
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "bad-date-2026-01-01T00:00:00+25:00",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false,
+            "verified_at": "2026-01-01T00:00:00+25:00"
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "bad-uri-not a URI",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false,
+            "source_url": "not a URI"
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "bad-uri-https://",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false,
+            "source_url": "https://"
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "bad-uri-https://user:pass@example.org/a",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false,
+            "source_url": "https://user:pass@example.org/a"
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "bad-uri-https://example.org/%qq",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false,
+            "source_url": "https://example.org/%qq"
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "registered-without-source",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "registered",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "publisher-mismatch",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": true,
+            "publisher_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "integrity_failed"
+    }
+  },
+  {
+    "id": "unsafe-integer",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 9007199254740992,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "boolean-size",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": true,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "unicode-Straße Σςσ",
+    "input": {
+      "action": "normalize",
+      "value": "Straße Σςσ"
+    },
+    "expected": "strasse σσσ"
+  },
+  {
+    "id": "unicode-ＡＢＣ ﬁ",
+    "input": {
+      "action": "normalize",
+      "value": "ＡＢＣ ﬁ"
+    },
+    "expected": "abc fi"
+  },
+  {
+    "id": "unicode-Café",
+    "input": {
+      "action": "normalize",
+      "value": "Café"
+    },
+    "expected": "café"
+  },
+  {
+    "id": "unicode-café",
+    "input": {
+      "action": "normalize",
+      "value": "café"
+    },
+    "expected": "café"
+  },
+  {
+    "id": "unicode-𞀰",
+    "input": {
+      "action": "normalize",
+      "value": "𞀰"
+    },
+    "expected": "𞀰"
+  },
+  {
+    "id": "unicode-가",
+    "input": {
+      "action": "normalize",
+      "value": "가"
+    },
+    "expected": "가"
+  },
+  {
+    "id": "ssd-ready",
+    "input": {
+      "action": "readiness",
+      "value": {
+        "contract_version": 1,
+        "target": {
+          "library_id": "fixture-alpha",
+          "item_id": "notes",
+          "revision": "1"
+        },
+        "action": "read",
+        "locations": [
+          "ssd"
+        ],
+        "access": "readable",
+        "reader": "supported",
+        "copy_state": "absent"
+      }
+    },
+    "expected": {
+      "ready_offline": true,
+      "reason": null,
+      "recovery": null
+    }
+  },
+  {
+    "id": "reselect",
+    "input": {
+      "action": "readiness",
+      "value": {
+        "contract_version": 1,
+        "target": {
+          "library_id": "fixture-alpha",
+          "item_id": "notes",
+          "revision": "1"
+        },
+        "action": "read",
+        "locations": [
+          "ssd"
+        ],
+        "access": "selection_required",
+        "reader": "supported",
+        "copy_state": "absent"
+      }
+    },
+    "expected": {
+      "ready_offline": false,
+      "reason": "permission_required",
+      "recovery": "reselect"
+    }
+  },
+  {
+    "id": "saved-without-ssd",
+    "input": {
+      "action": "readiness",
+      "value": {
+        "contract_version": 1,
+        "target": {
+          "library_id": "fixture-alpha",
+          "item_id": "notes",
+          "revision": "1"
+        },
+        "action": "read",
+        "locations": [
+          "phone"
+        ],
+        "access": "unavailable",
+        "reader": "supported",
+        "copy_state": "ready"
+      }
+    },
+    "expected": {
+      "ready_offline": true,
+      "reason": null,
+      "recovery": null
+    }
+  },
+  {
+    "id": "bytes-but-no-reader",
+    "input": {
+      "action": "readiness",
+      "value": {
+        "contract_version": 1,
+        "target": {
+          "library_id": "fixture-alpha",
+          "item_id": "notes",
+          "revision": "1"
+        },
+        "action": "read",
+        "locations": [
+          "ssd"
+        ],
+        "access": "readable",
+        "reader": "unsupported",
+        "copy_state": "absent"
+      }
+    },
+    "expected": {
+      "ready_offline": false,
+      "reason": "unsupported_capability",
+      "recovery": "choose_reader"
+    }
+  },
+  {
+    "id": "no-verification-no-success",
+    "input": {
+      "action": "job",
+      "value": {
+        "id": "job",
+        "kind": "download",
+        "state": "completed"
+      }
+    },
+    "expected": {
+      "error": "integrity_failed"
+    }
+  },
+  {
+    "id": "index-counts-not-bytes",
+    "input": {
+      "action": "job",
+      "value": {
+        "id": "job",
+        "kind": "index",
+        "state": "completed",
+        "done": 5,
+        "total": 5
+      }
+    },
+    "expected": {
+      "contract_version": 1,
+      "id": "job",
+      "kind": "index",
+      "state": "completed",
+      "destination": "index",
+      "can_cancel": false
+    }
+  },
+  {
+    "id": "verified-download",
+    "input": {
+      "action": "job",
+      "value": {
+        "id": "job",
+        "kind": "download",
+        "state": "completed",
+        "verified": true
+      }
+    },
+    "expected": {
+      "contract_version": 1,
+      "id": "job",
+      "kind": "download",
+      "state": "completed",
+      "destination": "ssd",
+      "can_cancel": false,
+      "verified": true
+    }
+  },
+  {
+    "id": "unknown-job-state",
+    "input": {
+      "action": "job",
+      "value": {
+        "id": "job",
+        "kind": "index",
+        "state": "magic"
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "invalid-search-39",
+    "input": {
+      "action": "search",
+      "catalogs": [
+        {
+          "schema_version": 1,
+          "library_id": "fixture-alpha",
+          "revision": "1",
+          "generated_at": "2026-11-14T00:00:00Z",
+          "items": [
+            {
+              "id": "notes",
+              "revision": "1",
+              "title": "Field Notes",
+              "path": "notes.txt",
+              "mime_type": "text/plain",
+              "size_bytes": 21,
+              "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+              "tags": [
+                "coastal",
+                "field"
+              ],
+              "source_kind": "personal",
+              "integrity_verified_at": "2026-11-14T00:00:00Z",
+              "publisher_sha256_verified": false
+            },
+            {
+              "id": "unicode",
+              "revision": "1",
+              "title": "Straße Guide",
+              "path": "guide.txt",
+              "mime_type": "text/plain",
+              "size_bytes": 24,
+              "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+              "tags": [
+                "city"
+              ],
+              "source_kind": "personal",
+              "integrity_verified_at": "2026-11-14T00:00:00Z",
+              "publisher_sha256_verified": false
+            }
+          ],
+          "packs": [
+            {
+              "id": "all",
+              "title": "Synthetic pack",
+              "item_ids": [
+                "notes",
+                "unicode"
+              ]
+            }
+          ]
+        }
+      ],
+      "request": {
+        "contract_version": 1,
+        "query": "",
+        "filters": {
+          "unsupported": [
+            "x"
+          ]
+        }
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "invalid-search-40",
+    "input": {
+      "action": "search",
+      "catalogs": [
+        {
+          "schema_version": 1,
+          "library_id": "fixture-alpha",
+          "revision": "1",
+          "generated_at": "2026-11-14T00:00:00Z",
+          "items": [
+            {
+              "id": "notes",
+              "revision": "1",
+              "title": "Field Notes",
+              "path": "notes.txt",
+              "mime_type": "text/plain",
+              "size_bytes": 21,
+              "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+              "tags": [
+                "coastal",
+                "field"
+              ],
+              "source_kind": "personal",
+              "integrity_verified_at": "2026-11-14T00:00:00Z",
+              "publisher_sha256_verified": false
+            },
+            {
+              "id": "unicode",
+              "revision": "1",
+              "title": "Straße Guide",
+              "path": "guide.txt",
+              "mime_type": "text/plain",
+              "size_bytes": 24,
+              "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+              "tags": [
+                "city"
+              ],
+              "source_kind": "personal",
+              "integrity_verified_at": "2026-11-14T00:00:00Z",
+              "publisher_sha256_verified": false
+            }
+          ],
+          "packs": [
+            {
+              "id": "all",
+              "title": "Synthetic pack",
+              "item_ids": [
+                "notes",
+                "unicode"
+              ]
+            }
+          ]
+        }
+      ],
+      "request": {
+        "contract_version": 1,
+        "query": "",
+        "limit": 101
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "invalid-search-41",
+    "input": {
+      "action": "search",
+      "catalogs": [
+        {
+          "schema_version": 1,
+          "library_id": "fixture-alpha",
+          "revision": "1",
+          "generated_at": "2026-11-14T00:00:00Z",
+          "items": [
+            {
+              "id": "notes",
+              "revision": "1",
+              "title": "Field Notes",
+              "path": "notes.txt",
+              "mime_type": "text/plain",
+              "size_bytes": 21,
+              "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+              "tags": [
+                "coastal",
+                "field"
+              ],
+              "source_kind": "personal",
+              "integrity_verified_at": "2026-11-14T00:00:00Z",
+              "publisher_sha256_verified": false
+            },
+            {
+              "id": "unicode",
+              "revision": "1",
+              "title": "Straße Guide",
+              "path": "guide.txt",
+              "mime_type": "text/plain",
+              "size_bytes": 24,
+              "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+              "tags": [
+                "city"
+              ],
+              "source_kind": "personal",
+              "integrity_verified_at": "2026-11-14T00:00:00Z",
+              "publisher_sha256_verified": false
+            }
+          ],
+          "packs": [
+            {
+              "id": "all",
+              "title": "Synthetic pack",
+              "item_ids": [
+                "notes",
+                "unicode"
+              ]
+            }
+          ]
+        }
+      ],
+      "request": {
+        "contract_version": 1,
+        "query": "",
+        "filters": {
+          "availability": [
+            "magic"
+          ]
+        }
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "missing-snapshot",
+    "input": {
+      "action": "search",
+      "catalogs": [
+        {
+          "schema_version": 1,
+          "library_id": "fixture-alpha",
+          "revision": "1",
+          "generated_at": "2026-11-14T00:00:00Z",
+          "items": [
+            {
+              "id": "notes",
+              "revision": "1",
+              "title": "Field Notes",
+              "path": "notes.txt",
+              "mime_type": "text/plain",
+              "size_bytes": 21,
+              "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+              "tags": [
+                "coastal",
+                "field"
+              ],
+              "source_kind": "personal",
+              "integrity_verified_at": "2026-11-14T00:00:00Z",
+              "publisher_sha256_verified": false
+            },
+            {
+              "id": "unicode",
+              "revision": "1",
+              "title": "Straße Guide",
+              "path": "guide.txt",
+              "mime_type": "text/plain",
+              "size_bytes": 24,
+              "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+              "tags": [
+                "city"
+              ],
+              "source_kind": "personal",
+              "integrity_verified_at": "2026-11-14T00:00:00Z",
+              "publisher_sha256_verified": false
+            }
+          ],
+          "packs": [
+            {
+              "id": "all",
+              "title": "Synthetic pack",
+              "item_ids": [
+                "notes",
+                "unicode"
+              ]
+            }
+          ]
+        }
+      ],
+      "request": {
+        "contract_version": 1,
+        "query": "",
+        "offset": 1
+      }
+    },
+    "expected": {
+      "error": "conflict"
+    }
+  },
+  {
+    "id": "stale-snapshot",
+    "input": {
+      "action": "search",
+      "catalogs": [
+        {
+          "schema_version": 1,
+          "library_id": "fixture-alpha",
+          "revision": "1",
+          "generated_at": "2026-11-14T00:00:00Z",
+          "items": [
+            {
+              "id": "notes",
+              "revision": "1",
+              "title": "Field Notes",
+              "path": "notes.txt",
+              "mime_type": "text/plain",
+              "size_bytes": 21,
+              "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+              "tags": [
+                "coastal",
+                "field"
+              ],
+              "source_kind": "personal",
+              "integrity_verified_at": "2026-11-14T00:00:00Z",
+              "publisher_sha256_verified": false
+            },
+            {
+              "id": "unicode",
+              "revision": "1",
+              "title": "Straße Guide",
+              "path": "guide.txt",
+              "mime_type": "text/plain",
+              "size_bytes": 24,
+              "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+              "tags": [
+                "city"
+              ],
+              "source_kind": "personal",
+              "integrity_verified_at": "2026-11-14T00:00:00Z",
+              "publisher_sha256_verified": false
+            }
+          ],
+          "packs": [
+            {
+              "id": "all",
+              "title": "Synthetic pack",
+              "item_ids": [
+                "notes",
+                "unicode"
+              ]
+            }
+          ]
+        }
+      ],
+      "request": {
+        "contract_version": 1,
+        "query": "",
+        "snapshot": "old"
+      }
+    },
+    "expected": {
+      "error": "conflict"
+    }
+  },
+  {
+    "id": "invalid-json-{\"a\":NaN}",
+    "input": {
+      "action": "parse",
+      "value": "{\"a\":NaN}"
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "invalid-json-{\"a\":Infinity}",
+    "input": {
+      "action": "parse",
+      "value": "{\"a\":Infinity}"
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "invalid-json-[",
+    "input": {
+      "action": "parse",
+      "value": "["
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "invalid-json-\"\\ud800\"",
+    "input": {
+      "action": "parse",
+      "value": "\"\\ud800\""
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "delete-copy-retains-ssd-readiness",
+    "input": {
+      "action": "readiness",
+      "value": {
+        "contract_version": 1,
+        "target": {
+          "library_id": "fixture-alpha",
+          "item_id": "notes",
+          "revision": "1"
+        },
+        "action": "read",
+        "locations": [
+          "ssd",
+          "phone"
+        ],
+        "access": "readable",
+        "reader": "supported",
+        "copy_state": "deleting"
+      }
+    },
+    "expected": {
+      "ready_offline": true,
+      "reason": null,
+      "recovery": null
+    }
+  },
+  {
+    "id": "failed-job-recovery",
+    "input": {
+      "action": "job",
+      "value": {
+        "id": "job",
+        "kind": "copy",
+        "destination": "phone",
+        "state": "failed"
+      }
+    },
+    "expected": {
+      "contract_version": 1,
+      "id": "job",
+      "kind": "copy",
+      "destination": "phone",
+      "state": "failed",
+      "can_cancel": false,
+      "error": {
+        "code": "unknown",
+        "retryable": false,
+        "recovery": "inspect"
+      }
+    }
+  },
+  {
+    "id": "cancelled-job-recovery",
+    "input": {
+      "action": "job",
+      "value": {
+        "id": "job",
+        "kind": "copy",
+        "destination": "phone",
+        "state": "cancelled"
+      }
+    },
+    "expected": {
+      "contract_version": 1,
+      "id": "job",
+      "kind": "copy",
+      "destination": "phone",
+      "state": "cancelled",
+      "can_cancel": false,
+      "error": {
+        "code": "cancelled",
+        "retryable": true,
+        "recovery": "retry"
+      }
+    }
+  },
+  {
+    "id": "owned-temporary-data",
+    "input": {
+      "action": "validate",
+      "name": "operation",
+      "value": {
+        "contract_version": 1,
+        "id": "job",
+        "kind": "copy",
+        "destination": "phone",
+        "state": "cancelled",
+        "can_cancel": false,
+        "error": {
+          "code": "cancelled",
+          "retryable": true,
+          "recovery": "retry"
+        },
+        "temporary": {
+          "owner_operation_id": "job",
+          "paths": [
+            "staging/chunk.part"
+          ]
+        }
+      }
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "foreign-temporary-data",
+    "input": {
+      "action": "validate",
+      "name": "operation",
+      "value": {
+        "contract_version": 1,
+        "id": "job",
+        "kind": "copy",
+        "destination": "phone",
+        "state": "cancelled",
+        "can_cancel": false,
+        "error": {
+          "code": "cancelled",
+          "retryable": true,
+          "recovery": "retry"
+        },
+        "temporary": {
+          "owner_operation_id": "someone-else",
+          "paths": [
+            "staging/chunk.part"
+          ]
+        }
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "unsafe-temporary-data",
+    "input": {
+      "action": "validate",
+      "name": "operation",
+      "value": {
+        "contract_version": 1,
+        "id": "job",
+        "kind": "copy",
+        "destination": "phone",
+        "state": "cancelled",
+        "can_cancel": false,
+        "error": {
+          "code": "cancelled",
+          "retryable": true,
+          "recovery": "retry"
+        },
+        "temporary": {
+          "owner_operation_id": "job",
+          "paths": [
+            "../original"
+          ]
+        }
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "duplicate-identity-root",
+    "input": {
+      "action": "validate",
+      "name": "identity",
+      "value": {
+        "schema_version": 1,
+        "libraries": [
+          {
+            "root": "knowledge",
+            "library_id": "lib",
+            "revision": 1,
+            "items": []
+          },
+          {
+            "root": "knowledge",
+            "library_id": "lib",
+            "revision": 1,
+            "items": []
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "trailing-newline-generated_at",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z\n",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "trailing-newline-sha256",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "trailing-newline-source_url",
+    "input": {
+      "action": "validate",
+      "name": "catalog",
+      "value": {
+        "schema_version": 1,
+        "library_id": "fixture-alpha",
+        "revision": "1",
+        "generated_at": "2026-11-14T00:00:00Z",
+        "items": [
+          {
+            "id": "notes",
+            "revision": "1",
+            "title": "Field Notes",
+            "path": "notes.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 21,
+            "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+            "tags": [
+              "coastal",
+              "field"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false,
+            "source_url": "https://example.invalid/file\n"
+          },
+          {
+            "id": "unicode",
+            "revision": "1",
+            "title": "Straße Guide",
+            "path": "guide.txt",
+            "mime_type": "text/plain",
+            "size_bytes": 24,
+            "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+            "tags": [
+              "city"
+            ],
+            "source_kind": "personal",
+            "integrity_verified_at": "2026-11-14T00:00:00Z",
+            "publisher_sha256_verified": false
+          }
+        ],
+        "packs": [
+          {
+            "id": "all",
+            "title": "Synthetic pack",
+            "item_ids": [
+              "notes",
+              "unicode"
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "invalid-job-shape-0",
+    "input": {
+      "action": "job",
+      "value": null
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "invalid-job-shape-1",
+    "input": {
+      "action": "job",
+      "value": []
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  },
+  {
+    "id": "invalid-job-shape-2",
+    "input": {
+      "action": "job",
+      "value": {
+        "state": "queued"
+      }
+    },
+    "expected": {
+      "error": "invalid_contract"
+    }
+  }
+]

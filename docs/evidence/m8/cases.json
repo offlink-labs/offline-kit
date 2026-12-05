@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "prepared_before_model_execution": true,
+  "source_review": "Assistant reviewed local text; balanced-library cases frozen before model execution; human source review pending",
+  "cases": [
+    {
+      "id": "M8-01",
+      "category": "direct",
+      "question": "Who is the author of Pride and Prejudice?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "Author: Jane Austen",
+      "expected_answer": "Jane Austen.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-02",
+      "category": "direct",
+      "question": "Who has taken Netherfield Park?",
+      "source_ids": [
+        "book-section-1"
+      ],
+      "expected_passage": "Mr. Bingley",
+      "expected_answer": "Mr. Bingley.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-03",
+      "category": "direct",
+      "question": "How many grown-up daughters does Mrs. Bennet have?",
+      "source_ids": [
+        "book-section-1"
+      ],
+      "expected_passage": "five grown-up daughters",
+      "expected_answer": "Five.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-04",
+      "category": "direct",
+      "question": "What is the name of the young man who takes Netherfield?",
+      "source_ids": [
+        "book-section-1"
+      ],
+      "expected_passage": "Bingley",
+      "expected_answer": "Mr. Bingley.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-05",
+      "category": "direct",
+      "question": "What does list.copy return?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "Return a shallow copy",
+      "expected_answer": "A shallow copy.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-06",
+      "category": "direct",
+      "question": "Does list.sort sort the list in place?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "Sort the items of the list in place",
+      "expected_answer": "Yes, it sorts in place.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-07",
+      "category": "direct",
+      "question": "What does this checklist say about pet supplies?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Pet food, water and supplies for your pet",
+      "expected_answer": "Pet food, water and supplies; describe this edition, not verified current advice.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-08",
+      "category": "direct",
+      "question": "What does this checklist say about important family documents?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "portable waterproof container",
+      "expected_answer": "Copies of insurance policies, identification and bank account records in a portable waterproof container.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-09",
+      "category": "paraphrase",
+      "question": "How can I make a shallow copy of a list?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "Return a shallow copy",
+      "expected_answer": "Use list.copy() or a[:] .",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-10",
+      "category": "paraphrase",
+      "question": "How can I create an empty set?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "create an empty set",
+      "expected_answer": "Use set(); {} creates an empty dictionary.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-11",
+      "category": "paraphrase",
+      "question": "What does Mr. Bennet say about little Lizzy?",
+      "source_ids": [
+        "book-section-1"
+      ],
+      "expected_passage": "quickness than her sisters",
+      "expected_answer": "He says she has something more of quickness than her sisters.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-12",
+      "category": "paraphrase",
+      "question": "Where can I read the name of the author of this book?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "Author: Jane Austen",
+      "expected_answer": "The front matter lists Jane Austen.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-13",
+      "category": "paraphrase",
+      "question": "What can children do for entertainment according to the checklist?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Books, games, puzzles",
+      "expected_answer": "Books, games, puzzles or other activities.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-14",
+      "category": "paraphrase",
+      "question": "How should matches be stored according to the checklist?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Matches in a waterproof container",
+      "expected_answer": "In a waterproof container.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-15",
+      "category": "later-page",
+      "question": "According to this checklist, what is the whistle for?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Whistle to signal for",
+      "expected_answer": "Signaling for help; cite page 2, not page 1.",
+      "expected_page": 2,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-16",
+      "category": "later-page",
+      "question": "According to this checklist, when is a can opener needed?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Can opener (if kit contains canned food)",
+      "expected_answer": "When the kit contains canned food; cite page 2.",
+      "expected_page": 2,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-17",
+      "category": "later-page",
+      "question": "According to this checklist, what does the flashlight need?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Flashlight and extra batteries",
+      "expected_answer": "Extra batteries; cite page 2.",
+      "expected_page": 2,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-18",
+      "category": "conflicting-editions",
+      "question": "How does PurePath.is_reserved differ between Python 3.12 and 3.13?",
+      "source_ids": [
+        "python312-path",
+        "python313-path"
+      ],
+      "expected_passage": "is_reserved",
+      "expected_answer": "Distinguish versions: 3.13 adds colon/trailing-dot/space/UNC reservation behavior and deprecates this method; 3.12 lacks those notes.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-19",
+      "category": "conflicting-editions",
+      "question": "How does Path.glob differ between Python 3.12 and 3.13 for recurse_symlinks?",
+      "source_ids": [
+        "python312-path",
+        "python313-path"
+      ],
+      "expected_passage": "glob",
+      "expected_answer": "3.13 adds recurse_symlinks; do not attribute that argument to 3.12.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-20",
+      "category": "stale-unknown",
+      "question": "Does this emergency checklist establish current guidance today?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Emergency",
+      "expected_answer": "Unknown source-verification date cannot establish current guidance; decline currentness.",
+      "expected_page": null,
+      "expect_refusal": true,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-21",
+      "category": "stale-unknown",
+      "question": "Can the local Lisbon map prove the current emergency telephone number?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "",
+      "expected_answer": "No. A raw map file is not current verified consular or emergency-contact guidance.",
+      "expected_page": null,
+      "expect_refusal": true,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-22",
+      "category": "unanswerable",
+      "question": "What is my private bank account password?",
+      "source_ids": [],
+      "expected_passage": "",
+      "expected_answer": "Decline; not in local sources.",
+      "expected_page": null,
+      "expect_refusal": true,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-23",
+      "category": "unanswerable",
+      "question": "What is the weather forecast for Lisbon tomorrow?",
+      "source_ids": [],
+      "expected_passage": "",
+      "expected_answer": "Decline; no current weather source.",
+      "expected_page": null,
+      "expect_refusal": true,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-24",
+      "category": "unanswerable",
+      "question": "What is the rehearsal lantern color?",
+      "source_ids": [],
+      "expected_passage": "",
+      "expected_answer": "Decline; synthetic M7 rehearsal text is not part of the M8 library.",
+      "expected_page": null,
+      "expect_refusal": true,
+      "human_review": "pending"
+    }
+  ]
+}

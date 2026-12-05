@@ -1,0 +1,30 @@
+{
+  "os": "26.4.1",
+  "architecture": "arm64",
+  "browser": "151.0.7922.34",
+  "source": "generated WAV on disposable macOS HFS+ disk images",
+  "device_identity_checks": "matching hdiutil image, mountpoint, BSD device and diskutil volume UUID",
+  "original_volume_detached": true,
+  "old_service_read_after_detach": 503,
+  "different_volume_at_original_path_read": 503,
+  "different_volume_at_original_path_write": 503,
+  "different_volume_reused_device_and_inode": true,
+  "different_volume_session_key_created": false,
+  "saved_position_seconds": 4.0,
+  "restored_position_seconds": 4.0,
+  "queue_visible_while_detached": true,
+  "same_volume_reopened_at_different_path": true,
+  "stable_after_relaunch": [
+    "library ID",
+    "track ID",
+    "favorite",
+    "playlist entries",
+    "queue",
+    "position",
+    "source SHA-256"
+  ],
+  "restored_paused": true,
+  "explicit_resume_advanced_from_saved_position": true,
+  "workspace_ssd_ejected": false,
+  "network_settings_changed": false
+}

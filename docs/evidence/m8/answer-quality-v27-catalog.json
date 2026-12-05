@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-19T04:58:05Z",
+  "workspace": "runtime/m8-answer-quality-v27-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v27-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "5b830a7b8df06cff327b6ba550cf167d9123617853d8ca56e9862861a2286f73",
+  "source_scope": "One selected NASA Space Place article text source only; isolated catalog and configuration; production catalog and settings untouched.",
+  "source_id": "nasa-spaceplace-comets-v27",
+  "source_sha256": "fc6231d66e0a1d835aea66aab32cc615f13cc096f8dc73c48a2cc3ea87466156",
+  "source_manifest_sha256": "74934fb16b669f7a319538bbf936715c699319194c86c19b2f11363ce5174e0e",
+  "config_sha256": "3bb7a26ee1f92e8841c0ab4922959fa64cfbcebaa8358618c1e9252922dffb7c",
+  "candidate_sha256_at_freeze": "3862ed0bf1a5e4b5ebcb5bed0561c49759fece106cd5e74d7139c4b98ff77486",
+  "evaluator_sha256_after_holdout_and_catalog_allowlist_updates": "240dce83924b344e8c4b1b0e15db464db82bb8830e7eb165b0fa61d4be63677d",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v27-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run_before_acceptance": false
+  }
+}

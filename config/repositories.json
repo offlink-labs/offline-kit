@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "repositories": [
+    {
+      "name": "rea",
+      "kind": "reference",
+      "url": "https://github.com/morluto/rea.git",
+      "branch": "auto"
+    },
+    {
+      "name": "graphify",
+      "kind": "reference",
+      "url": "https://github.com/Graphify-Labs/graphify.git",
+      "branch": "auto"
+    }
+  ]
+}

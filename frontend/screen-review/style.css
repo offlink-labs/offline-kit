@@ -1,0 +1,5 @@
+.screen-review-controls {display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding:1rem 1.5rem;background:#0b0b0c;color:#fff;font-size:.75rem;}
+.screen-review-controls label {display:flex;gap:.5rem;align-items:center;margin:0;font-weight:400;}
+.screen-review-controls select {font-size:.75rem;padding:.5rem;color:#0b0b0c;background:white;border:1px solid #d6d8dc;}
+.screen-review-controls label {flex-wrap:wrap;min-width:0;max-width:100%;}
+.screen-review-controls select {min-width:0;max-width:100%;}

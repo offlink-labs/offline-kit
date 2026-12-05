@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-15T00:23:02.663081+00:00",
+  "approval_local_date": "2026-11-14",
+  "timezone": "America/New_York",
+  "reviewer": "User via conversation",
+  "question_verbatim": "Please review the [M8 human-review packet](/Volumes/OFFLINE-KIT/offline-kit/docs/M8_HUMAN_REVIEW.md). Do you approve its stored-edition scope and 24 reference targets, including the one-book meaning of M8-12 and the documented source-metadata defect in M8-21? This decision covers the reference targets; generated answers will receive a separate review.",
+  "answer_verbatim": "Approve reference targets and scope",
+  "decision": "approved",
+  "scope": {
+    "stored_edition_scope": "approved",
+    "reference_targets": "M8-01 through M8-24 approved",
+    "M8-12": "One-book meaning approved for this bounded evaluation",
+    "M8-21": "Documented source-metadata defect acknowledged; expected refusal and frozen metadata retained"
+  },
+  "not_approved": [
+    "generated candidate answers",
+    "model/runtime changes",
+    "M1 hardware acceptance",
+    "seven-day trial completion",
+    "final M8 completion"
+  ],
+  "candidate_answer_review": "pending",
+  "source_currentness_or_publisher_authenticity": "not newly established by this approval",
+  "review_packet_path": "docs/M8_HUMAN_REVIEW.md",
+  "review_packet_sha256_before_status_update": "3f7596b7dbb44da74f01efa65cd290b9cb3a4e9682d8231802be79e710020752",
+  "cases_path": "docs/evidence/m8/cases.json",
+  "cases_sha256": "16e0ad8e79d5583a40d3a3c8102f4606003332cec8e693caebf5e5abfabadda1",
+  "working_set_path": "docs/evidence/m8/working-set.json",
+  "working_set_sha256": "bd26eed580981f2d609242f968de4fb4082f288142e238b2e7c909183b7da77e",
+  "frozen_cases_changed": false,
+  "source_or_catalog_changed": false
+}

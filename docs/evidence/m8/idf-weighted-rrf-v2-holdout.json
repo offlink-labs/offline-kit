@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored independent cross-document holdout; source-reviewed at user's prior request.",
+  "purpose": "Assess generalization of the frozen corpus-IDF-weighted per-term BM25 RRF method on unseen targets from narrative and emergency-preparedness documents.",
+  "sources": [
+    {
+      "id": "book-section-1",
+      "path": "knowledge/books/pride-section-1.txt",
+      "version": "Project Gutenberg #1342; Chapter I",
+      "sha256": "2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c"
+    },
+    {
+      "id": "fema-emergency-supply-list",
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "Stored FEMA Ready Campaign checklist",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"
+    }
+  ],
+  "scoring": {
+    "answerable": "A selected top-four passage under 6000 characters must contain the exact reviewed anchor, belong to an expected source, and include at least two meaningful original-query terms in that same passage.",
+    "controls": "No answer generation; unsupported controls are checked against source scope and exact unsupported details.",
+    "threshold": "8/8 answerable exact-support checks and zero control false supports in two deterministic runs.",
+    "method": "Use the already-frozen v1 candidate without tuning: 200-character chunks with 40-character overlap; top 50 BM25 chunks for each unique meaningful original-query term; N is total indexed chunks; df(t) counts chunks containing t; weight is 1+ln((N+1)/(df+1)); score is sum of weight/(60+rank); tie-break by canonical path then chunk number; top four passages under the existing 6000-character limit. Compare strict FTS, equal-weight tokenwise RRF, and weighted RRF. No model or network calls; no answers."
+  },
+  "cases": [
+    {
+      "id": "M8-IWR2-01",
+      "question": "Who reported that a young man had taken Netherfield?",
+      "source_ids": [
+        "book-section-1"
+      ],
+      "expected_passage": "Mrs. Long says that Netherfield is taken by a young man of large fortune from the north of England",
+      "expected_claim": "Mrs. Long told Mrs. Bennet that a wealthy young man had taken Netherfield.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR2-02",
+      "question": "What did Bingley do after he liked the place he visited with Mr. Morris?",
+      "source_ids": [
+        "book-section-1"
+      ],
+      "expected_passage": "he came down on Monday in a chaise and four to see the place, and was so much delighted with it that he agreed with Mr. Morris immediately",
+      "expected_claim": "After liking the property, Bingley immediately agreed with Mr. Morris to take it.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR2-03",
+      "question": "By what point was Bingley expected to take possession of Netherfield?",
+      "source_ids": [
+        "book-section-1"
+      ],
+      "expected_passage": "he is to take possession before Michaelmas",
+      "expected_claim": "Bingley was expected to take possession before Michaelmas.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR2-04",
+      "question": "What does Mrs Bennet say Bingley may fall in love with?",
+      "source_ids": [
+        "book-section-1"
+      ],
+      "expected_passage": "very likely that he _may_ fall in love with one of them",
+      "expected_claim": "Mrs. Bennet thought Bingley might fall in love with one of her daughters.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR2-05",
+      "question": "Which two health-related items does the emergency checklist recommend packing?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Prescription medications and glasses",
+      "expected_claim": "The checklist includes prescription medications and glasses.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR2-06",
+      "question": "What supplies does the list recommend setting aside for a household pet?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Pet food, water and supplies for your pet",
+      "expected_claim": "The checklist recommends pet food, water, and other supplies for the pet.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR2-07",
+      "question": "What kind of written reference material could be useful in an emergency kit?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Emergency reference material such as a first aid book or information",
+      "expected_claim": "An emergency kit can include reference material such as a first-aid book or information.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR2-08",
+      "question": "What activities does the supply list suggest for keeping children occupied?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Books, games, puzzles or other activities for children",
+      "expected_claim": "The list suggests books, games, puzzles, or other activities for children.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-IWR2-09",
+      "question": "What exact calendar day did Mr. Morris and Bingley make their agreement?",
+      "source_ids": [
+        "book-section-1"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "an exact calendar date for the agreement with Mr. Morris"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-IWR2-10",
+      "question": "What is the precise expiration date of the recommended prescription medications?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "a specific medication expiration date"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-IWR2-11",
+      "question": "How many pets does FEMA guarantee each household can support with the listed supplies?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "a guaranteed household pet capacity"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-IWR2-12",
+      "question": "What is the exact title of the first-aid book recommended for the kit?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "a specific title for the first-aid reference book"
+      ],
+      "expect_refusal": true
+    }
+  ]
+}

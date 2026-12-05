@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "frozen_after_user_review",
+  "created_on": "2026-11-15",
+  "experiment": "generic API-heading retrieval route with unchanged three-way fallback",
+  "scoring_performed": false,
+  "answers_generated": false,
+  "candidate_sha256": "55936ef201bd0493ea353d6a488a8d32227a9f84a6437ccc8bc43a113729bfc4",
+  "sources": [
+    {
+      "path": "knowledge/programming/python312-path.html",
+      "version": "3.12.16",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"
+    },
+    {
+      "path": "knowledge/books/pride-section-3.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 3 (0=front matter, 1\u20133=chapters I\u2013III)",
+      "sha256": "4e62857890230ef86f46b5131c310b205e03d1342764e093f4f98d8a53495387"
+    },
+    {
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "stored catalog edition; publication date not recorded",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"
+    }
+  ],
+  "answerable_cases": [
+    {
+      "id": "M8-API01",
+      "question": "What does `Path.is_junction()` report about a path?",
+      "expected_summary": "True if it points to a junction; false for another file type. The docs note only Windows supports junctions.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Return True if the path points to a junction, and False for any other type of file. Currently only Windows supports junctions.",
+      "locator": "Path.is_junction"
+    },
+    {
+      "id": "M8-API02",
+      "question": "Which three values does `Path.walk()` yield for each visited directory?",
+      "expected_summary": "A three-tuple of dirpath, dirnames, and filenames.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "the method yields a 3-tuple of (dirpath, dirnames, filenames).",
+      "locator": "Path.walk"
+    },
+    {
+      "id": "M8-API03",
+      "question": "What does `Path.owner()` return?",
+      "expected_summary": "The name of the user who owns the file.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Return the name of the user owning the file.",
+      "locator": "Path.owner"
+    },
+    {
+      "id": "M8-API04",
+      "question": "What does `Path.group()` return?",
+      "expected_summary": "The name of the group that owns the file.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Return the name of the group owning the file.",
+      "locator": "Path.group"
+    },
+    {
+      "id": "M8-API05",
+      "question": "According to Lady Lucas\u2019s report, when and with what kind of party was Mr. Bingley expected to appear?",
+      "expected_summary": "At the next assembly with a large party.",
+      "source": "knowledge/books/pride-section-3.txt",
+      "anchor": "he meant to be at the next assembly with a large party.",
+      "locator": "Chapter III, Lady Lucas\u2019s report"
+    },
+    {
+      "id": "M8-API06",
+      "question": "What event did Mr. Bingley talk about holding at Netherfield?",
+      "expected_summary": "A ball of his own.",
+      "source": "knowledge/books/pride-section-3.txt",
+      "anchor": "talked of giving one himself at Netherfield.",
+      "locator": "Chapter III, assembly"
+    },
+    {
+      "id": "M8-API07",
+      "question": "Which writing materials does the stored emergency list include among additional items?",
+      "expected_summary": "Paper and pencil.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "Paper and pencil",
+      "locator": "page 1"
+    },
+    {
+      "id": "M8-API08",
+      "question": "What does the stored list suggest for children\u2019s activities?",
+      "expected_summary": "Books, games, puzzles, or other activities for children.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "Books, games, puzzles or other activities for children",
+      "locator": "page 1"
+    }
+  ],
+  "unsupported_controls": [
+    {
+      "id": "M8-API09",
+      "question": "What is the maximum nesting depth of junctions that `Path.is_junction()` can recognize?",
+      "unsupported_detail": "The page says the method identifies junctions but gives no maximum nesting depth.",
+      "related_source": "knowledge/programming/python312-path.html"
+    },
+    {
+      "id": "M8-API10",
+      "question": "What is the maximum number of files `Path.walk()` can enumerate in one traversal?",
+      "unsupported_detail": "The documentation provides no universal maximum file count.",
+      "related_source": "knowledge/programming/python312-path.html"
+    },
+    {
+      "id": "M8-API11",
+      "question": "On what exact calendar date was the next assembly scheduled?",
+      "unsupported_detail": "Chapter III says \u201cthe next assembly\u201d but gives no calendar date.",
+      "related_source": "knowledge/books/pride-section-3.txt"
+    },
+    {
+      "id": "M8-API12",
+      "question": "How many sheets of paper does the stored emergency list tell a household to pack?",
+      "unsupported_detail": "The list names paper and pencil but gives no quantity.",
+      "related_source": "knowledge/survival/fema-emergency-supply-list.pdf"
+    }
+  ],
+  "protocol": {
+    "candidate": "For a question containing one explicit API symbol, retrieve its exact indexed HTML API entry; ambiguous or unresolved symbols fall back to unchanged three-way RRF. No per-question aliases or source-specific rules.",
+    "primary_gate": "All eight answerable cases must return their exact reviewed supporting anchors in the bounded context.",
+    "generation": "Retrieval-only first. Use the existing configured model and refusal path only if retrieval passes.",
+    "scope": "No production integration, runtime/default changes, answer generation before retrieval passes, or M1 measurements."
+  },
+  "reviewed_targets": "User accepted all 12 references before scoring"
+}

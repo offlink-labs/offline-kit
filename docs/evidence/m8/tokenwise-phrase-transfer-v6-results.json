@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "holdout_sha256": "285cb915c53ba5f0f3f97c3fd6e9c8536fe0c0ab045275514994a38466bf0319",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "model": "all-minilm:l6-v2",
+  "model_manifest_sha256": "692629b6278dbb5874038a004782bf661d23d1fae05c1c551a3d70dc2e2fe092",
+  "model_blob_sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+  "endpoint": "127.0.0.1:11435",
+  "cloud_disabled": true,
+  "default_11434_listener_touched": false,
+  "server_stopped_after_runs": true,
+  "catalog_chunks_per_run": 1720,
+  "model_calls_per_run": 39,
+  "answers_generated": 0,
+  "runs": [
+    {"run":1,"private_report":"runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-phrase-fusion-n1sdnh6a/report.json","report_sha256":"341cef4da2cea46c4c044f4487f661d5a2daa5fd984ce8790aab5549165f2358","strict_fts_support":"1/8","lexical_support":"6/8","phrase_support":"0/8","vector_support":"3/8","fused_support":"6/8","control_related_source_hits":"4/4","control_false_supports":0},
+    {"run":2,"private_report":"runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-phrase-fusion-ce1cl1_i/report.json","report_sha256":"a18c6bdce47c045c9803c7f96de4e2c35a72e4cd148b98614a0d3e4c231d35b0","strict_fts_support":"1/8","lexical_support":"6/8","phrase_support":"0/8","vector_support":"3/8","fused_support":"6/8","control_related_source_hits":"4/4","control_false_supports":0}
+  ],
+  "evidence_correction": {
+    "corrected_on": "2026-11-15",
+    "issue": "The original run-1 hash referenced a v5 report instead of the v6 private report.",
+    "replacement_run_1_report_sha256": "341cef4da2cea46c4c044f4487f661d5a2daa5fd984ce8790aab5549165f2358",
+    "verification": "Both private reports have the frozen v6 holdout and catalog hashes; both report 6/8 fused support with identical misses."
+  },
+  "gate": "failed in both valid repeats",
+  "rejected_candidate": "phrase fusion as a broad paraphrase fix",
+  "production_integration": "not approved",
+  "limitations": ["The holdout is exposed and must not be reused for tuning.", "No answers were generated or scored.", "This is not M1 trial evidence."]
+}

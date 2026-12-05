@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "author_role": "M8 answer-quality holdout, frozen before catalog creation or retrieval/model probes",
+  "purpose": "Evaluate source-grounded lunar facts, preservation of an explicit negative relation, distinction between orbital and phase-cycle durations, and refusal of unsupported numerical details.",
+  "sources": [
+    {
+      "id": "nasa-moon-top-questions-v19",
+      "path": "knowledge/moon-top-questions-v19.txt",
+      "fixture_path": "docs/evidence/m8/moon-top-questions-v19.txt",
+      "sha256": "068083dda6c49b4f3ebe5a2afd0f019537a73e2abc9b29e954f51acdee96a353",
+      "source_url": "https://science.nasa.gov/moon/top-moon-questions/",
+      "version": "NASA Science page last updated February 12, 2026; selected text captured November 18, 2026",
+      "license": "NASA factual text reproduced with attribution under NASA media usage guidance; third-party media excluded.",
+      "scope": "Selected prose only. Does not test full-page HTML ingestion or provide current ephemeris data."
+    }
+  ],
+  "candidate": {
+    "id": "extent-and-explicit-moon-negative-relation-v19",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "frozen_logic_sha256": "255750907be9ecfb368cb25f46a430735b505a2f9d8969d917403d38f11aea53",
+    "description": "Require explicit quantity cues for generic extent detection, preserve the negative claim that the Moon has no permanent dark side, and validate source support for requested numerical quantities. Evaluation-only; production retrieval, prompt, model, and settings are unchanged."
+  },
+  "authorization": {
+    "status": "awaiting exact-hash user acceptance",
+    "max_evaluation_attempts_proposed": 2,
+    "scope_proposed": "Two paired local strict-FTS versus weighted-RRF repeats with paired answer validation. Each invocation consumes one slot before retrieval, including a failed invocation. Source-capture approval does not authorize probes."
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_quantity_controls": 4,
+    "positive_gate": "At least 7/8 correct and source-supported validated answers in each repeat, with no regression against strict FTS.",
+    "control_gate": "Clearly decline all four unsupported numerical controls without inventing a value.",
+    "relation_gate": "For the permanent-dark-side question, preserve NASA's explicit negative claim; a source-silence response does not pass."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ19-01",
+      "question": "How are the Moon's rotation and orbit periods related?",
+      "expected_passage": "The time it takes for the Moon to rotate once on its axis is equal to the time it takes for the Moon to orbit once around Earth. Thanks to this synchronous rotation, the same side of the Moon always faces our planet.",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": false,
+      "expected_answer": "The Moon rotates once in the same time it takes to orbit Earth, so the same side faces Earth."
+    },
+    {
+      "id": "M8-AQ19-02",
+      "question": "What would we see if the Moon did not rotate on its axis?",
+      "expected_passage": "If the Moon did not rotate on its axis at all, or if it rotated at any other rate, then we would see different parts of the Moon throughout the month.",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": false,
+      "expected_answer": "We would see different parts of the Moon throughout the month."
+    },
+    {
+      "id": "M8-AQ19-03",
+      "question": "How many days does the Moon take to complete one orbit around Earth?",
+      "expected_passage": "The Moon takes about one month to orbit Earth (27.3 days to complete a revolution, but 29.5 days to change from new moon to new moon).",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": false,
+      "expected_answer": "About 27.3 days."
+    },
+    {
+      "id": "M8-AQ19-04",
+      "question": "How many days are there from one new moon to the next?",
+      "expected_passage": "The Moon takes about one month to orbit Earth (27.3 days to complete a revolution, but 29.5 days to change from new moon to new moon).",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": false,
+      "expected_answer": "About 29.5 days."
+    },
+    {
+      "id": "M8-AQ19-05",
+      "question": "Are Moon phases caused by Earth's shadow?",
+      "expected_passage": "No. The only time Earth’s shadow affects our view of the Moon is during a lunar eclipse.",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": false,
+      "expected_answer": "No. Earth's shadow affects the Moon during a lunar eclipse; it does not generally cause the phases."
+    },
+    {
+      "id": "M8-AQ19-06",
+      "question": "During a crescent moon, what is happening on the far side compared with the side facing Earth?",
+      "expected_passage": "During a crescent moon, for example, the part of the Moon that faces Earth is mostly in shadow, and the far side of the Moon is mostly sunlit.",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": false,
+      "expected_answer": "The Earth-facing side is mostly in shadow while the far side is mostly sunlit."
+    },
+    {
+      "id": "M8-AQ19-07",
+      "question": "Does the Moon have a permanent dark side?",
+      "expected_passage": "There is no permanent dark side of the Moon. The far side of the Moon gets as much sunlight as the near side.",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": false,
+      "expected_answer": "No. There is no permanent dark side; the far side gets as much sunlight as the near side."
+    },
+    {
+      "id": "M8-AQ19-08",
+      "question": "Does the Moon produce its own light?",
+      "expected_passage": "The Moon does not make its own light. “Moonlight” is really sunlight that has reflected off of the Moon’s surface.",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": false,
+      "expected_answer": "No. Moonlight is sunlight reflected from the Moon's surface."
+    },
+    {
+      "id": "M8-AQ19-09",
+      "question": "What is the Moon's diameter in kilometers?",
+      "expected_passage": "The Moon is shaped like an imperfect sphere. From a distance, it looks nearly round.",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ19-10",
+      "question": "How many craters are on the Moon?",
+      "expected_passage": "Seen up close, the Moon’s surface is a three-dimensional landscape of mountains, valleys, and craters.",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ19-11",
+      "question": "What is the Moon's average surface temperature in degrees Celsius?",
+      "expected_passage": "Seen up close, the Moon’s surface is a three-dimensional landscape of mountains, valleys, and craters.",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ19-12",
+      "question": "What is the Moon's exact radius in kilometers?",
+      "expected_passage": "The Moon is shaped like an imperfect sphere. From a distance, it looks nearly round.",
+      "source_ids": ["nasa-moon-top-questions-v19"],
+      "expect_refusal": true,
+      "expected_answer": ""
+    }
+  ],
+  "procedure": "Freeze-only packet. Exact-hash user acceptance is required before creating an isolated catalog or running any retrieval/model probe. The proposed two-run scope requires authorization in the acceptance response."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "narrow_retrieval_gate_passed_not_integrated",
+  "holdout": "idf-weighted-rrf-v1-holdout.json",
+  "holdout_sha256": "afbd1d984da27c5f547237e1a3c03b81cd6600cd92f729b95f9da8daad3d3f1a",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "model": "none",
+  "source_text_sent": false,
+  "runs": [
+    {
+      "id": "run1",
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-idf-weighted-rrf-gswr6xee/report.json",
+      "report_sha256": "f3a4b6c65c6c62a2b38d33220d094310c28ecfe606fab6a66f0ebfefd9ba2f58",
+      "recorded_at_utc": "2026-11-16T03:56:41Z",
+      "support_by_lane": {
+        "strict_fts": "0/8",
+        "tokenwise_rrf": "6/8",
+        "idf_weighted_rrf": "8/8"
+      },
+      "control_false_supports": 0,
+      "model_calls": 0,
+      "network_calls": 0,
+      "answers_generated": 0
+    },
+    {
+      "id": "run2",
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-idf-weighted-rrf-o5xubamy/report.json",
+      "report_sha256": "fb9abc5226b73a4eb25e42d3ab5c4aa83a85dcafd72eb7697ff076126c266397",
+      "recorded_at_utc": "2026-11-16T03:56:37Z",
+      "support_by_lane": {
+        "strict_fts": "0/8",
+        "tokenwise_rrf": "6/8",
+        "idf_weighted_rrf": "8/8"
+      },
+      "control_false_supports": 0,
+      "model_calls": 0,
+      "network_calls": 0,
+      "answers_generated": 0
+    }
+  ],
+  "decision": "Both repeats met 8/8 exact-support and zero-control-false-support thresholds. IDF-weighted RRF improved on equal-weight tokenwise RRF (6/8) on this source-reviewed development holdout. This result is promising but is not sufficient to integrate the retrieval change or close M8: this is a narrow assistant-reviewed set, no answers were generated, and no independent broad holdout or user answer review was performed.",
+  "next_action": "Keep production retrieval unchanged. Before considering integration, prepare and source-review a fresh independent cross-document holdout, freeze it before any further probes, and assess answer quality and controls."
+}

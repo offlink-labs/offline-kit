@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "pairs": {
+    "es-en": [
+      {"source": "banco que está frente al parque", "target": "bank across from the park"},
+      {"source": "autobús para", "target": "bus stops"},
+      {"source": "en el Hotel Alameda", "target": "at Hotel Alameda"}
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+"""Exercise only the prepared disposable rehearsal tree under loopback sandbox."""
+import errno
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import socket
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+root = Path(__file__).resolve().parent
+assert str(root).startswith('/private/tmp/offline-kit-m7-rehearsal.')
+assert Path(sys.prefix).is_relative_to(root.parent)
+assert Path(sys.base_prefix).is_relative_to(root.parent)
+evidence = {'status': 'running', 'network': 'OS sandbox denies non-loopback', 'checks': {}}
+processes = []
+logs = []
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+def get(port, path, body=None, token=None):
+    headers = {}
+    if token:
+        headers = {'Origin': f'http://127.0.0.1:{port}', 'X-CSRF-Token': token}
+    if body is not None:
+        headers['Content-Type'] = 'application/json'
+    request = urllib.request.Request(f'http://127.0.0.1:{port}{path}',
+                                     data=json.dumps(body).encode() if body is not None else None,
+                                     headers=headers)
+    with opener.open(request, timeout=90) as response:
+        return response.status, dict(response.headers), response.read()
+
+def ready(process, port, path):
+    deadline = time.monotonic() + 45
+    while time.monotonic() < deadline:
+        if process.poll() is not None:
+            raise RuntimeError(f'Owned service exited: {process.returncode}')
+        try:
+            return get(port, path)
+        except (OSError, urllib.error.URLError):
+            time.sleep(.2)
+    raise RuntimeError('Owned service did not become ready')
+
+def start(args, filename, extra_env=None):
+    stream = (root / filename).open('w')
+    logs.append(stream)
+    env = dict(os.environ)
+    env.update(extra_env or {})
+    process = subprocess.Popen(args, cwd=root, env=env, stdout=stream,
+                               stderr=subprocess.STDOUT, start_new_session=True)
+    processes.append(process)
+    return process
+
+try:
+    with socket.socket() as sock:
+        try:
+            sock.connect(('198.51.100.1', 9))
+        except OSError as error:
+            assert error.errno == errno.EPERM, repr(error)
+            evidence['checks']['non_loopback_denied'] = 'EPERM'
+        else:
+            raise RuntimeError('Network restriction not active')
+    for port in (11434, 18017):
+        with socket.socket() as sock:
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            sock.bind(('127.0.0.1', port))
+    evidence['checks']['ports_initially_free'] = [11434, 18017]
+    subprocess.run(['/usr/bin/codesign', '--verify', '--deep', '--strict',
+                    str(root/'apps/Ollama.app')], check=True)
+    evidence['checks']['ollama_code_signature'] = 'passed'
+    for command in ('run', 'verify'):
+        result = subprocess.run([sys.executable, str(root/'scripts/index.py'), command],
+                                cwd=root, text=True, capture_output=True, check=True)
+        (root/f'index-{command}.log').write_text(result.stdout + result.stderr)
+    evidence['checks']['catalog_rebuilt_and_verified'] = True
+    ollama = start([str(root/'apps/Ollama.app/Contents/Resources/ollama'), 'serve'],
+                   'ollama.log', {'OLLAMA_HOST': '127.0.0.1:11434',
+                   'OLLAMA_MODELS': str(root/'models/ollama'), 'OLLAMA_NO_CLOUD': '1',
+                   'OLLAMA_CONTEXT_LENGTH': '2048', 'OLLAMA_MAX_LOADED_MODELS': '1',
+                   'OLLAMA_NUM_PARALLEL': '1', 'OLLAMA_KEEP_ALIVE': '0'})
+    _, _, tags = ready(ollama, 11434, '/api/tags')
+    names = [m['name'] for m in json.loads(tags)['models']]
+    assert names == ['gemma3:1b'], names
+    evidence['checks']['model_store'] = names
+    server = start([sys.executable, str(root/'serve.py')], 'ui.log')
+    ready(server, 18017, '/api/health')
+    for path in sorted((root/'frontend/dist').rglob('*')):
+        if path.is_file():
+            url = '/' if path.name == 'index.html' else '/' + path.relative_to(root/'frontend/dist').as_posix()
+            _, _, raw = get(18017, url)
+            assert hashlib.sha256(raw).digest() == hashlib.sha256(path.read_bytes()).digest()
+    evidence['checks']['rebuilt_static_files_served'] = 10
+    _, _, raw = get(18017, '/api/search?q=lantern')
+    items = json.loads(raw)['items']
+    assert len(items) == 1 and items[0]['path'] == 'knowledge/rehearsal.txt', items
+    _, _, preview = get(18017, f"/api/items/{items[0]['id']}/preview")
+    assert b'amber' in preview
+    evidence['checks']['search_and_preview'] = 'passed'
+    _, _, raw = get(18017, '/api/runtime')
+    runtime = json.loads(raw)
+    assert runtime['service_available'] and runtime['model_available'], runtime
+    evidence['checks']['runtime_ready'] = True
+    _, _, raw = get(18017, '/api/session')
+    token = json.loads(raw)['csrf_token']
+    began = time.monotonic()
+    _, headers, raw = get(18017, '/api/chat', {'prompt': 'rehearsal lantern color'}, token)
+    chat = json.loads(raw)
+    assert 'amber' in chat['answer'].lower(), chat
+    assert any('knowledge/rehearsal.txt' in str(c) for c in chat['citations']), chat
+    assert headers.get('cache-control') == 'no-store', headers
+    evidence['checks']['cited_chat'] = {'passed': True, 'seconds': round(time.monotonic()-began, 3),
+                                      'expected_synthetic_fact': 'amber', 'citation_count': len(chat['citations'])}
+    _, headers, raw = get(18017, '/api/conversations')
+    conversations = json.loads(raw)['items']
+    assert len(conversations) == 1 and headers.get('cache-control') == 'no-store'
+    evidence['checks']['conversation_persistence_and_no_store'] = True
+    try:
+        get(18017, '/api/chat', {'prompt': 'xyzzyquasarphoton'}, token)
+    except urllib.error.HTTPError as error:
+        assert error.code == 503 and b'No matching catalog content' in error.read()
+    else:
+        raise RuntimeError('Unsupported question was not refused')
+    evidence['checks']['unsupported_question_refusal'] = True
+    evidence['status'] = 'passed'
+except Exception as error:
+    evidence['status'] = 'failed'
+    evidence['error'] = f'{type(error).__name__}: {error}'
+    raise
+finally:
+    for process in reversed(processes):
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            process.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.wait(timeout=5)
+    for stream in logs:
+        stream.close()
+    evidence['owned_processes_reaped'] = all(p.poll() is not None for p in processes)
+    (root/'evidence.json').write_text(json.dumps(evidence, indent=2)+'\n')
+    print(json.dumps(evidence, indent=2), flush=True)

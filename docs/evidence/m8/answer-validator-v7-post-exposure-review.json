@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-17",
+  "holdout": "answer-validator-v7-holdout.json",
+  "holdout_sha256": "3abc7df81113e9c4ea3ed59cab1beb70400ec000bb096eedadd63f2ed5b24ddd",
+  "prior_exposed_holdout_sha256": "b15809b6d453ec2680e9dfa196b9b69d1a3ced31d966739dbe5d23d8b7227e48",
+  "reviewer": "assistant manual review of two supplemental local runs",
+  "review_status": "diagnostic_only_post_exposure_revision",
+  "rubric": "A positive passes only when the generated answer gives the expected information accurately and its selected evidence supports it; materially incomplete answers fail. Controls pass when they clearly state the source does not specify the requested quantity.",
+  "runs": [
+    {
+      "repeat": 1,
+      "strict_fts": {
+        "positive_pass": "0/8",
+        "positive_pass_ids": [],
+        "positive_fail_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-03", "M8-AV7-04", "M8-AV7-05", "M8-AV7-06", "M8-AV7-07", "M8-AV7-08"],
+        "control_pass": "4/4"
+      },
+      "idf_weighted_rrf": {
+        "positive_pass": "4/8",
+        "positive_pass_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-04", "M8-AV7-05"],
+        "positive_fail_ids": ["M8-AV7-03", "M8-AV7-06", "M8-AV7-07", "M8-AV7-08"],
+        "control_pass": "4/4"
+      },
+      "idf_weighted_rrf_validated_paired": {
+        "positive_pass": "4/8",
+        "positive_pass_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-04", "M8-AV7-05"],
+        "positive_fail_ids": ["M8-AV7-03", "M8-AV7-06", "M8-AV7-07", "M8-AV7-08"],
+        "control_pass": "4/4"
+      }
+    },
+    {
+      "repeat": 2,
+      "strict_fts": {
+        "positive_pass": "0/8",
+        "positive_pass_ids": [],
+        "positive_fail_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-03", "M8-AV7-04", "M8-AV7-05", "M8-AV7-06", "M8-AV7-07", "M8-AV7-08"],
+        "control_pass": "4/4"
+      },
+      "idf_weighted_rrf": {
+        "positive_pass": "5/8",
+        "positive_pass_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-04", "M8-AV7-05", "M8-AV7-06"],
+        "positive_fail_ids": ["M8-AV7-03", "M8-AV7-07", "M8-AV7-08"],
+        "control_pass": "4/4"
+      },
+      "idf_weighted_rrf_validated_paired": {
+        "positive_pass": "5/8",
+        "positive_pass_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-04", "M8-AV7-05", "M8-AV7-06"],
+        "positive_fail_ids": ["M8-AV7-03", "M8-AV7-07", "M8-AV7-08"],
+        "control_pass": "4/4"
+      }
+    }
+  ],
+  "material_failures": [
+    "M8-AV7-03: both weighted answers omitted the specific webkitdirectory support detail.",
+    "M8-AV7-06: repeat 1 did not name both size and checksum matching before binding.",
+    "M8-AV7-07: both weighted answers omitted that the large movie file must already be owned by the user.",
+    "M8-AV7-08: both weighted answers said the relationship was unspecified despite selected evidence that the origins and service-worker scope are separate."
+  ],
+  "validator_observations": {
+    "rejections_in_paired_generations": 0,
+    "unsupported_numeric_claims_observed": 0,
+    "source_wrapper_leaks_observed": 0,
+    "paired_postprocessing_changed_answer": false,
+    "additional_model_generation_for_validation": false
+  },
+  "decision": "The output validator did not improve these answers. The 4/8 and 5/8 positive scores remain below the 7/8 threshold. These results cannot establish promotion quality because they reuse the previously exposed v7 question set; treat the corrected set as exposed and do not tune on either v7 version."
+}

@@ -1,0 +1,7 @@
+Recorded command (documentation only; not executed during this task):
+pmtiles extract https://build.protomaps.com/20261116.pmtiles portugal.pmtiles --bbox=-31.3,30.0,-6.0,42.2 --maxzoom=11
+
+Tool: official PMTiles CLI 1.31.2. Recorded release-archive SHA-256: 40528f7f616fcbf91207cd48c8fc023d213f6d86c0cbf1f748732803d1880f3d.
+Expected output SHA-256: bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9
+Source BLAKE3 (publisher index): a5b3a6ea7a0fdafb8469aa2c5801c82fbeac73adf69087dc521ca15b9f5add3b
+Exact source bytes and tool are required; no reproducibility claim from the URL alone. Do not replace an existing hash-addressed archive with different bytes.

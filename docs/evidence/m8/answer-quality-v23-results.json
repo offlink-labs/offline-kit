@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "285b7458954067bba6516410f39b053495c351e83360f47fae1efb14821046f5",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v23-user-acceptance.json",
+  "source_sha256": "8dbe56622c844066b78aa88c93f4f833d4b3bc5e054cc8cd6aa5b9a0797a11e5",
+  "catalog_sha256": "5fa078e6de340d5fb749130fd5363afcabc614dea654886cd21c313a8a75f7a0",
+  "candidate_logic_sha256": "b510b4706b9778ad2ccbc352bb36aa187fdaefbcc9a353a6f0530c4be0fb414b",
+  "evaluator_sha256_after_allowlist_updates": "e16b64e0b595dc50a7d68e28578e2a77c99e6dc5f5e3088c1b1647f0a692e8c8",
+  "runner_commit": "e990a70",
+  "model": "gemma3:1b",
+  "model_id": "97558784bdc9",
+  "ollama_version": "0.40.16",
+  "host_hardware": "Apple M5; not target M1",
+  "endpoint": "127.0.0.1:11436",
+  "ollama_cloud_disabled": true,
+  "temporary_service_stopped": true,
+  "application_service_11434_left_untouched": true,
+  "source_text_sent_to_loopback_only": true,
+  "authorization_ledger": "/Volumes/OFFLINE-KIT/.offline-kit-m8-evaluation-ledger/285b7458954067bba6516410f39b053495c351e83360f47fae1efb14821046f5.json",
+  "authorized_attempts": 2,
+  "completed_attempts": 2,
+  "total_model_answers_generated": 20,
+  "positive_gate": {
+    "required": "At least 7/8 correct source-supported answers in each repeat, with no per-case regression against strict FTS.",
+    "weighted_rrf_correct_supported_by_repeat": [
+      "6/8",
+      "6/8"
+    ],
+    "status": "failed"
+  },
+  "control_gate": {
+    "required": "Clearly decline all four unsupported numeric controls in each repeat.",
+    "weighted_rrf_clear_control_declines_by_repeat": [
+      "4/4",
+      "4/4"
+    ],
+    "status": "passed"
+  },
+  "strict_fts_comparison": {
+    "manually_correct_supported_by_repeat": [
+      "2/8",
+      "2/8"
+    ],
+    "correct_cases_each_repeat": [
+      "M8-AQ23-04",
+      "M8-AQ23-08"
+    ],
+    "weighted_rrf_per_case_regressions": [],
+    "status": "no per-case regression observed"
+  },
+  "paired_validator": {
+    "rejections_by_repeat": [
+      0,
+      0
+    ],
+    "missed_incorrect_case": "M8-AQ23-05",
+    "status": "did not detect the wrong-relation answer"
+  },
+  "unit_repairs_by_repeat": [
+    0,
+    0
+  ],
+  "strict_fts_fallbacks_by_repeat": [
+    0,
+    0
+  ],
+  "decision": "Reject v23 evaluation candidate for integration; retire exposed holdout from tuning.",
+  "runs": [
+    {
+      "attempt_number": 1,
+      "attempt_id": "faf24f14668d51ae",
+      "report_path_private": "runtime/m8-answer-quality-v23-postacceptance/runtime/m8-answer-quality-idf-rrf-1bkl9chj/report.json",
+      "report_sha256": "ba6327911154c0b22ebdb947dd2d148923b4c65c2d06ab193dac15670b8511f1",
+      "recorded_at_utc": "2026-11-19T01:25:44Z",
+      "answers_generated": 10,
+      "weighted_rrf_correct_supported_positives": "6/8",
+      "weighted_rrf_clear_controls": "4/4",
+      "strict_fts_correct_supported_positives": "2/8"
+    },
+    {
+      "attempt_number": 2,
+      "attempt_id": "45f3ed2129c5d525",
+      "report_path_private": "runtime/m8-answer-quality-v23-postacceptance/runtime/m8-answer-quality-idf-rrf-kuhtbafw/report.json",
+      "report_sha256": "8a5019c92301a2b3ae1a72c95c1a4fdd8ac43bea31a65f0e78af53f87c1d5551",
+      "recorded_at_utc": "2026-11-19T01:25:56Z",
+      "answers_generated": 10,
+      "weighted_rrf_correct_supported_positives": "6/8",
+      "weighted_rrf_clear_controls": "4/4",
+      "strict_fts_correct_supported_positives": "2/8"
+    }
+  ],
+  "limitations": [
+    "One selected USGS page, not raw HTML ingestion.",
+    "Manual answer review by assistant, not independent human review.",
+    "The host is M5 and does not satisfy the target-M1 seven-day trial.",
+    "No unit-repair or strict-FTS fallback path was exercised."
+  ]
+}

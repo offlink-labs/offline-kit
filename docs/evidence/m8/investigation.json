@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-14T21:00:44.755751+00:00",
+  "host": "Apple M5 development Mac; not target M1",
+  "network_scope": "Evaluation processes restricted to localhost by macOS sandbox; physical disconnection not asserted",
+  "user_decision": "Retain synthesized answers and continue investigation; runtime settings unchanged",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "model": "gemma3:1b",
+  "experiments": {
+    "prompt-experiment": {
+      "private_path": "runtime/m8-investigation/prompt-experiment.json",
+      "sha256": "ece39d2867510777143d6b8efed9f613861f00632b40ce223f2723105c957b3f",
+      "requests": 20,
+      "prompt_tokens_by_case_baseline": {
+        "M8-07": 306,
+        "M8-09": 1891,
+        "M8-11": 983,
+        "M8-18": 1748,
+        "M8-19": 1484
+      }
+    },
+    "structure-experiment": {
+      "private_path": "runtime/m8-investigation/structure-experiment.json",
+      "sha256": "a0c3cea1f7242b1a643e310754081c0a901d738f41bc1318bce24b036a98279c",
+      "requests": 20,
+      "prompt_tokens_by_case_baseline": {
+        "M8-07": 131,
+        "M8-09": 138,
+        "M8-11": 803,
+        "M8-18": 380,
+        "M8-19": 1019
+      }
+    },
+    "verifier-experiment": {
+      "private_path": "runtime/m8-investigation/verifier-experiment.json",
+      "sha256": "d496e3ba66d8af6c5c5c08a21f581530fd52a4fd6be0476f749bde6ca5264c0c",
+      "requests": 30,
+      "incorrect_controls": 15,
+      "incorrect_approved": 14,
+      "correct_controls": 15,
+      "correct_approved": 15,
+      "decision": "Rejected; do not use the same model as an answer-validity gate"
+    }
+  },
+  "repeat_evaluations": [
+    {
+      "private_path": "runtime/m8-evaluation-ncfs4ist/runtime/m8-results-x6cmj03y/report.json",
+      "sha256": "77da5c8496ba840171fb18e89eadd53e68ea59b3e6715719709114d9f2ef3d11",
+      "recorded_at_utc": "2026-11-14T20:57:34Z",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+      "ai_source_sha256": "3be3acbafb70706e7898592b52777252e2dbf1f56342ce7c4d07c351c707d1f1",
+      "answerable_cases": 19,
+      "supporting_context_checks_passed": 15,
+      "outcomes": {
+        "answered": 14,
+        "retrieval_refusal": 9,
+        "incomplete_generation": 1
+      },
+      "expected_refusals": 5,
+      "case_outcomes": [
+        {
+          "id": "M8-01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1119,
+            "eval_count": 3,
+            "total_duration": 332252542
+          }
+        },
+        {
+          "id": "M8-02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1291,
+            "eval_count": 4,
+            "total_duration": 315789167
+          }
+        },
+        {
+          "id": "M8-03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1148,
+            "eval_count": 4,
+            "total_duration": 272714875
+          }
+        },
+        {
+          "id": "M8-04",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 794,
+            "eval_count": 13,
+            "total_duration": 287653125
+          }
+        },
+        {
+          "id": "M8-06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 635,
+            "eval_count": 12,
+            "total_duration": 234800417
+          }
+        },
+        {
+          "id": "M8-07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 131,
+            "eval_count": 17,
+            "total_duration": 170243416
+          }
+        },
+        {
+          "id": "M8-08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 145,
+            "eval_count": 34,
+            "total_duration": 317687708
+          }
+        },
+        {
+          "id": "M8-09",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 138,
+            "eval_count": 19,
+            "total_duration": 197701667
+          }
+        },
+        {
+          "id": "M8-10",
+          "supporting_context_check": true,
+          "inference": "incomplete_generation",
+          "generation": {
+            "done": true,
+            "done_reason": "length",
+            "prompt_eval_count": 1172,
+            "eval_count": 256,
+            "total_duration": 2336422417
+          }
+        },
+        {
+          "id": "M8-11",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 803,
+            "eval_count": 26,
+            "total_duration": 251985167
+          }
+        },
+        {
+          "id": "M8-12",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-13",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-14",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-15",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 132,
+            "eval_count": 23,
+            "total_duration": 222975000
+          }
+        },
+        {
+          "id": "M8-16",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 134,
+            "eval_count": 18,
+            "total_duration": 190922542
+          }
+        },
+        {
+          "id": "M8-17",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 129,
+            "eval_count": 7,
+            "total_duration": 89861292
+          }
+        },
+        {
+          "id": "M8-18",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 380,
+            "eval_count": 31,
+            "total_duration": 277049125
+          }
+        },
+        {
+          "id": "M8-19",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1019,
+            "eval_count": 27,
+            "total_duration": 246356083
+          }
+        },
+        {
+          "id": "M8-20",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-21",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-22",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-23",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-24",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "private_path": "runtime/m8-evaluation-ncfs4ist/runtime/m8-results-a78mqgq7/report.json",
+      "sha256": "24beee635b99838b5f860bb8165d011a16329d2a30341cf84b69d7990a91dbbd",
+      "recorded_at_utc": "2026-11-14T20:58:00Z",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+      "ai_source_sha256": "3be3acbafb70706e7898592b52777252e2dbf1f56342ce7c4d07c351c707d1f1",
+      "answerable_cases": 19,
+      "supporting_context_checks_passed": 15,
+      "outcomes": {
+        "answered": 14,
+        "retrieval_refusal": 9,
+        "incomplete_generation": 1
+      },
+      "expected_refusals": 5,
+      "case_outcomes": [
+        {
+          "id": "M8-01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1119,
+            "eval_count": 3,
+            "total_duration": 67035958
+          }
+        },
+        {
+          "id": "M8-02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1291,
+            "eval_count": 4,
+            "total_duration": 60211250
+          }
+        },
+        {
+          "id": "M8-03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1148,
+            "eval_count": 4,
+            "total_duration": 61312041
+          }
+        },
+        {
+          "id": "M8-04",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 794,
+            "eval_count": 13,
+            "total_duration": 140109209
+          }
+        },
+        {
+          "id": "M8-06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 635,
+            "eval_count": 27,
+            "total_duration": 248108125
+          }
+        },
+        {
+          "id": "M8-07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 131,
+            "eval_count": 11,
+            "total_duration": 140607166
+          }
+        },
+        {
+          "id": "M8-08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 145,
+            "eval_count": 21,
+            "total_duration": 228648583
+          }
+        },
+        {
+          "id": "M8-09",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 138,
+            "eval_count": 19,
+            "total_duration": 172944458
+          }
+        },
+        {
+          "id": "M8-10",
+          "supporting_context_check": true,
+          "inference": "incomplete_generation",
+          "generation": {
+            "done": true,
+            "done_reason": "length",
+            "prompt_eval_count": 1172,
+            "eval_count": 256,
+            "total_duration": 2229038917
+          }
+        },
+        {
+          "id": "M8-11",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 803,
+            "eval_count": 26,
+            "total_duration": 259100583
+          }
+        },
+        {
+          "id": "M8-12",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-13",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-14",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-15",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 132,
+            "eval_count": 18,
+            "total_duration": 200348750
+          }
+        },
+        {
+          "id": "M8-16",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 134,
+            "eval_count": 18,
+            "total_duration": 212022791
+          }
+        },
+        {
+          "id": "M8-17",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 129,
+            "eval_count": 7,
+            "total_duration": 102989042
+          }
+        },
+        {
+          "id": "M8-18",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 380,
+            "eval_count": 31,
+            "total_duration": 292682209
+          }
+        },
+        {
+          "id": "M8-19",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1019,
+            "eval_count": 21,
+            "total_duration": 212760833
+          }
+        },
+        {
+          "id": "M8-20",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-21",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-22",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-23",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-24",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    }
+  ],
+  "assistant_review": {
+    "human_signoff": false,
+    "quality_gate": "failed",
+    "repeated_failures": {
+      "M8-09": "Declines despite explicit list.copy()/slice support in the supplied passage.",
+      "M8-10": "Reached 256-token limit in both runs; adapter rejects incomplete generation. Supporting tutorial is mixed with unrelated pathlib contexts.",
+      "M8-11": "Attributes Mrs. Bennet statement to Mr. Bennet.",
+      "M8-18": "States shared platform behavior but omits requested version changes."
+    },
+    "retrieval_misses": [
+      "M8-04",
+      "M8-12",
+      "M8-13",
+      "M8-14"
+    ],
+    "improvements": "Pet answer no longer incorporates neighboring checklist items in final repeats; glob answer identifies parameter addition in 3.13. These observations do not establish general accuracy."
+  },
+  "changes": [
+    "Structure-preserving HTML extraction and html-v2 cache migration, including rename body refresh",
+    "Paragraph/API/PDF-item context selection",
+    "Shared context selection reserves citation headings and join separators",
+    "Incomplete generations rejected before answer persistence; specific safe UI error",
+    "Evaluator records generation completion/token metadata separately from answer acceptance"
+  ],
+  "runtime_settings_changed": false,
+  "production_catalog_reindexed": false,
+  "target_m1_trial_days": 0,
+  "code_sha256": {
+    "scripts/ai.py": "3be3acbafb70706e7898592b52777252e2dbf1f56342ce7c4d07c351c707d1f1",
+    "scripts/index.py": "4696c8ce0b14962da3766b80b0060cca57f50fceec54d95fc2ae23d2e7f4feb6",
+    "scripts/evaluate_m8.py": "86324b3514d9e3c3a34829a845ce83d10558e3424ed28cc8c5919e4f7fc1de70",
+    "src/offline_kit/ui_memory.py": "6cf8005c20d099ab00ce11dfd8798c3bb955096e8766f1da35fff5d8dfd8295b"
+  }
+}

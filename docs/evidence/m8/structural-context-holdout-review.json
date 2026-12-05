@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "structural-context-holdout.json",
+  "holdout_sha256": "6d21cd6f4318f38034bf7493adea060106608be274f6d665959522f15bd20802",
+  "decision": "accept_all_12",
+  "review_scope": "Eight answerable Python pathlib, Pride and FEMA targets plus four unsupported-detail controls.",
+  "limitations": [
+    "Approval covers reference fairness only, not retrieval results or generated answers.",
+    "Approval was received before retrieval scoring and answer generation."
+  ]
+}

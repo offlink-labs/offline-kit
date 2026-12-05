@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "acquired_on_local": "2026-11-17",
+  "source_title": "Declaration of Independence: A Transcription",
+  "publisher": "U.S. National Archives and Records Administration",
+  "source_url": "https://www.archives.gov/founding-docs/declaration-transcript",
+  "page_last_reviewed": "2026-02-25",
+  "retrieved_url": "https://www.archives.gov/founding-docs/declaration-transcript",
+  "retrieved_over_https": true,
+  "certificate_verification": "Python TLS validation using installed certifi CA bundle; no verification bypass",
+  "content_type": "text/html",
+  "bytes": 48690,
+  "sha256": "e982877f5f4a3b0a7ab72c0dbe493eaddc6dd5b8b5106b2dbd6f0e0fc1db351b",
+  "local_path_ignored": "runtime/m8-source-staging/nara-declaration/declaration-transcript.html",
+  "maximum_fetch_bytes": 2000000,
+  "extraction": "scripts/index.py DocumentHTMLParser, adapter html-v2; extracted text length 11899 characters",
+  "reuse_basis": "NARA states that works produced by the National Archives and Records Administration are public domain and available for worldwide reuse under CC0 1.0 Universal. This source is NARA's transcription; no images are used. Credit NARA as the original source.",
+  "rights_url": "https://www.archives.gov/global-pages/privacy.html",
+  "attribution": "National Archives and Records Administration",
+  "production_library_changed": false,
+  "source_committed_to_git": false,
+  "evaluation_status": "User accepted the 12-target v9 holdout and authorized two local repeats. Both repeats are complete; see answer-quality-v9-results.json."
+}

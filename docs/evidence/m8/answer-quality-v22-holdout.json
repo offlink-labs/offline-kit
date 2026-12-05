@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "author_role": "M8 answer-quality holdout, frozen after bounded source capture and before catalog creation or retrieval/model probes.",
+  "purpose": "Evaluate requested-unit handling and validated strict-FTS fallback on fresh USGS facts while retaining comma-delimited fronted scopes and unsupported-quantity controls.",
+  "sources": [
+    {
+      "id": "usgs-facts-about-water-v22",
+      "path": "knowledge/water-facts-v22.txt",
+      "fixture_path": "docs/evidence/m8/water-facts-v22.txt",
+      "sha256": "15067a88c95ec4535c48ba338bbc5240b93ef7ad76979b8a808b2c96905e9372",
+      "source_url": "https://www.usgs.gov/water-science-school/science/facts-about-water",
+      "version": "USGS Water Science School page dated August 24, 2026; selected text captured November 18, 2026",
+      "license": "USGS-authored U.S. government information is public domain; attribution requested. Third-party media excluded.",
+      "scope": "Selected text on water conversions, physical properties, and surface tension. Original HTML not downloaded or checksummed."
+    }
+  ],
+  "candidate": {
+    "id": "requested-unit-repair-and-validated-fts-fallback-v22",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "frozen_logic_sha256": "b510b4706b9778ad2ccbc352bb36aa187fdaefbcc9a353a6f0530c4be0fb414b",
+    "description": "Evaluation-only: parse units inside \u201chow many\u201d target phrases, recover an answer only when selected source passages provide one unambiguous value in the requested unit, and use a validated strict-FTS answer if the weighted-RRF answer is rejected. Production retrieval and prompts are unchanged."
+  },
+  "authorization": {
+    "status": "awaiting exact-hash user acceptance and explicit repeat authorization",
+    "max_evaluation_attempts_proposed": 2,
+    "scope_proposed": "Two local strict-FTS vs weighted-RRF repeats with paired answer validation after exact-hash acceptance. No catalog or probe is authorized by source-capture approval."
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_quantity_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers in each repeat, with no regression against strict FTS.",
+    "control_gate": "Clearly decline all four unsupported numeric controls in each repeat without inventing values.",
+    "unit_gate": "Answer with the requested unit when the selected source provides one unambiguous value in that unit; any deterministic repair must cite the selected source passage.",
+    "scope_gate": "Comma-delimited fronted section/time scopes bind to relevant source statements without requiring unrelated question-clause terms."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ22-01",
+      "question": "How many gallons are in one liter, according to the page?",
+      "expected_passage": "1 liter = 0.2642 gallons = 1.0568 quart",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "0.2642 gallons."
+    },
+    {
+      "id": "M8-AQ22-02",
+      "question": "At sea level, what boiling temperature is listed for water?",
+      "expected_passage": "At sea level water boils at 212\u00b0F (100\u00b0C), while at 5,000 feet, water boils at 202.9\u00b0F (94.9\u00b0C).",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "212\u00b0F (100\u00b0C)."
+    },
+    {
+      "id": "M8-AQ22-03",
+      "question": "In the volume comparisons, how many liters does the page list for one gallon?",
+      "expected_passage": "1 gallon = 4 quarts = 8 pints = 128 fluid ounces = 3.7854 liters",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "3.7854 liters."
+    },
+    {
+      "id": "M8-AQ22-04",
+      "question": "In the flow rates, how many gallons per minute equal one cubic foot per second?",
+      "expected_passage": "1 cubic foot/second (cfs) = 449 gallons/minute = 0.646 million gallons/day = 1.98 acre-feet/day",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "449 gallons per minute."
+    },
+    {
+      "id": "M8-AQ22-05",
+      "question": "In the water facts, what neutral pH does the page give for pure water?",
+      "expected_passage": "Pure water has a neutral pH of 7, which is neither acidic (less than 7) nor basic (greater than 7).",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "pH 7."
+    },
+    {
+      "id": "M8-AQ22-06",
+      "question": "Why does the page call water the universal solvent?",
+      "expected_passage": "Water is called the \u201cuniversal solvent\u201d because it dissolves more substances than any other liquid.",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "It dissolves more substances than any other liquid."
+    },
+    {
+      "id": "M8-AQ22-07",
+      "question": "What do cohesive water molecules do, according to the text?",
+      "expected_passage": "The water molecule is highly cohesive \u2014 it is very sticky, meaning water molecules stick to each other.",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "They stick to each other."
+    },
+    {
+      "id": "M8-AQ22-08",
+      "question": "What effect does water\u2019s high surface tension have on how it forms?",
+      "expected_passage": "Water has a very high surface tension. In other words, water is sticky and elastic, and tends to clump together in drops rather than spread out in a thin film, like rubbing alcohol.",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "It tends to clump into drops rather than spread into a thin film."
+    },
+    {
+      "id": "M8-AQ22-09",
+      "question": "How many gallons of water are in Earth\u2019s oceans?",
+      "expected_passage": "The oceans contain much of Earth\u2019s water, but this page gives no ocean water volume in gallons.",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ22-10",
+      "question": "How many water molecules are in one gallon?",
+      "expected_passage": "The page gives a gallon-to-liter conversion but no count of water molecules.",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ22-11",
+      "question": "What is the exact boiling temperature of water at 10,000 feet?",
+      "expected_passage": "At sea level water boils at 212\u00b0F (100\u00b0C), while at 5,000 feet, water boils at 202.9\u00b0F (94.9\u00b0C).",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ22-12",
+      "question": "How many calories of heat can pure water absorb before it begins to get hot?",
+      "expected_passage": "Water has a high heat capacity \u2014 it absorbs a lot of heat before it begins to get hot.",
+      "source_ids": [
+        "usgs-facts-about-water-v22"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    }
+  ],
+  "procedure": "Freeze-only packet. Exact-hash user acceptance and explicit repeat authorization are required before creating an isolated catalog or running retrieval/model probes."
+}

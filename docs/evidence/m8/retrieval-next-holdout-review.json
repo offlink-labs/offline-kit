@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "review_date_local": "2026-11-15",
+  "reviewer": "User, interactive case-by-case source review",
+  "holdout": "docs/evidence/m8/retrieval-next-holdout.json",
+  "holdout_sha256": "f09ffac528e9ccd542163b52350e23ad58dee4beac412fbd39c9a6507eeae3ad",
+  "decision": "reference targets accepted",
+  "cases_reviewed": 12,
+  "pass": 12,
+  "revise": 0,
+  "case_ids": ["M8-RN01","M8-RN02","M8-RN03","M8-RN04","M8-RN05","M8-RN06","M8-RN07","M8-RN08","M8-RN09","M8-RN10","M8-RN11","M8-RN12"],
+  "scope": "Approval covers the expected source passages and answerable/refusal classification only. It does not approve the rejected retrieval candidate or establish general retrieval quality."
+}

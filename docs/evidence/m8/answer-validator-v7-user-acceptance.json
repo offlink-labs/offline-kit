@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "approval_date_local": "2026-11-17",
+  "holdout": "answer-validator-v7-accepted-holdout.json",
+  "accepted_holdout_sha256": "b15809b6d453ec2680e9dfa196b9b69d1a3ced31d966739dbe5d23d8b7227e48",
+  "user_acceptance": {
+    "decision": "accept_all_12_targets",
+    "accepted_by_user": true,
+    "recorded_reply": "sounds good. continue.",
+    "case_ids": [
+      "M8-AV7-01",
+      "M8-AV7-02",
+      "M8-AV7-03",
+      "M8-AV7-04",
+      "M8-AV7-05",
+      "M8-AV7-06",
+      "M8-AV7-07",
+      "M8-AV7-08",
+      "M8-AV7-09",
+      "M8-AV7-10",
+      "M8-AV7-11",
+      "M8-AV7-12"
+    ]
+  },
+  "evaluation_file_sha256": "b15809b6d453ec2680e9dfa196b9b69d1a3ced31d966739dbe5d23d8b7227e48",
+  "post_exposure_revision": {
+    "holdout": "answer-validator-v7-holdout.json",
+    "holdout_sha256": "3abc7df81113e9c4ea3ed59cab1beb70400ec000bb096eedadd63f2ed5b24ddd",
+    "decision": "accept_all_12_targets_after_M8-AV7-07_clarification",
+    "accepted_by_user": true,
+    "recorded_reply": "Otherwise, all records pass; complete these steps.",
+    "case_ids": [
+      "M8-AV7-01",
+      "M8-AV7-02",
+      "M8-AV7-03",
+      "M8-AV7-04",
+      "M8-AV7-05",
+      "M8-AV7-06",
+      "M8-AV7-07",
+      "M8-AV7-08",
+      "M8-AV7-09",
+      "M8-AV7-10",
+      "M8-AV7-11",
+      "M8-AV7-12"
+    ],
+    "supersedes_holdout_sha256": "b15809b6d453ec2680e9dfa196b9b69d1a3ced31d966739dbe5d23d8b7227e48",
+    "evaluation_file_sha256": "3abc7df81113e9c4ea3ed59cab1beb70400ec000bb096eedadd63f2ed5b24ddd",
+    "scope_note": "Clarifies only M8-AV7-07 after the original accepted v7 run. The revised target set is exposed and its supplemental runs are diagnostic only."
+  },
+  "scope_note": "The original accepted bytes b158\u2026 were used in the primary v7 evaluation. The user later accepted a wording clarification for M8-AV7-07; see post_exposure_revision."
+}

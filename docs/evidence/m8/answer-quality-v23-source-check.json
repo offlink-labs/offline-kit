@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "285b7458954067bba6516410f39b053495c351e83360f47fae1efb14821046f5",
+  "source_snapshot_sha256": "8dbe56622c844066b78aa88c93f4f833d4b3bc5e054cc8cd6aa5b9a0797a11e5",
+  "source_url": "https://www.usgs.gov/faqs/how-do-volcanoes-erupt",
+  "audit_status": "Source and target audit frozen before catalog or retrieval/model probes.",
+  "checks": {
+    "official_usgs_source": true,
+    "exact_source_url_absent_from_prior_m8_evidence": true,
+    "selected_text_within_20kb_authorized_cap": true,
+    "source_sha256_recorded": true,
+    "official_reuse_guidance_reviewed": true,
+    "media_captions_and_related_page_text_excluded": true,
+    "all_positive_anchors_present": true,
+    "all_positive_anchors_have_two_query_terms_in_same_chunk": true,
+    "no_normalized_question_duplicates_found": true,
+    "catalog_created": false,
+    "retrieval_or_model_probe_run": false
+  },
+  "snapshot_bytes": 1648,
+  "prior_m8_json_question_records_scanned": 599,
+  "positive_anchor_checks": [
+    {
+      "case_id": "M8-AQ23-01",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "earth",
+        "rock"
+      ],
+      "query_term_count": 2
+    },
+    {
+      "case_id": "M8-AQ23-02",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "call",
+        "erupted",
+        "magma"
+      ],
+      "query_term_count": 3
+    },
+    {
+      "case_id": "M8-AQ23-03",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "depends",
+        "eruption",
+        "explosivity"
+      ],
+      "query_term_count": 3
+    },
+    {
+      "case_id": "M8-AQ23-04",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "gases",
+        "magma",
+        "runny",
+        "thin"
+      ],
+      "query_term_count": 4
+    },
+    {
+      "case_id": "M8-AQ23-05",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "erupts",
+        "magma"
+      ],
+      "query_term_count": 2
+    },
+    {
+      "case_id": "M8-AQ23-06",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "escape",
+        "gas",
+        "magma",
+        "sticky",
+        "thick"
+      ],
+      "query_term_count": 5
+    },
+    {
+      "case_id": "M8-AQ23-07",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "call",
+        "pieces"
+      ],
+      "query_term_count": 2
+    },
+    {
+      "case_id": "M8-AQ23-08",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "hot",
+        "ice",
+        "materials",
+        "melted",
+        "mix",
+        "or",
+        "snow",
+        "stream",
+        "volcanic",
+        "water"
+      ],
+      "query_term_count": 10
+    }
+  ],
+  "control_anchor_checks": [
+    {
+      "case_id": "M8-AQ23-09",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "helens",
+        "mount",
+        "st"
+      ],
+      "query_term_count": 3
+    },
+    {
+      "case_id": "M8-AQ23-10",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "clouds",
+        "fiery"
+      ],
+      "query_term_count": 2
+    },
+    {
+      "case_id": "M8-AQ23-11",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "helens",
+        "mount",
+        "st"
+      ],
+      "query_term_count": 3
+    },
+    {
+      "case_id": "M8-AQ23-12",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "helens",
+        "mount",
+        "st"
+      ],
+      "query_term_count": 3
+    }
+  ]
+}

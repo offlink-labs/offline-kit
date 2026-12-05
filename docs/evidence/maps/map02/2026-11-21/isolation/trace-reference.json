@@ -1,0 +1,7 @@
+{
+  "local_path": "/private/tmp/map02-isolation-2026-11-21-run3/trace.zip",
+  "bytes": 7932211,
+  "sha256": "7218327b9379c715d7570a0e7fafe3381eca5b0c7418055fe025101769c17943",
+  "committed": false,
+  "reason": "Trace embeds candidate archive response bodies; retained locally, outside Git."
+}

@@ -1,0 +1,114 @@
+{
+  "headRefOid": "daee260b82f1e8363e9720656094cdc3c3ea777c",
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-15T00:32:50Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/offlink-studio/offline-kit/actions/runs/43658690202/job/132642910371",
+      "name": "advisories",
+      "startedAt": "2026-11-15T00:32:40Z",
+      "status": "COMPLETED",
+      "workflowName": "Dependency advisories"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-15T00:32:51Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/offlink-studio/offline-kit/actions/runs/43658686462/job/132642899093",
+      "name": "advisories",
+      "startedAt": "2026-11-15T00:32:37Z",
+      "status": "COMPLETED",
+      "workflowName": "Dependency advisories"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-15T00:32:57Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/offlink-studio/offline-kit/actions/runs/43658690187/job/132642910266",
+      "name": "ui",
+      "startedAt": "2026-11-15T00:32:40Z",
+      "status": "COMPLETED",
+      "workflowName": "Frontend build"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-15T00:32:59Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/offlink-studio/offline-kit/actions/runs/43658686401/job/132642898621",
+      "name": "ui",
+      "startedAt": "2026-11-15T00:32:38Z",
+      "status": "COMPLETED",
+      "workflowName": "Frontend build"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-15T00:33:05Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/offlink-studio/offline-kit/actions/runs/43658690184/job/132642910112",
+      "name": "tests (ubuntu-24.04)",
+      "startedAt": "2026-11-15T00:32:40Z",
+      "status": "COMPLETED",
+      "workflowName": "Offline checks"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-15T00:33:00Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/offlink-studio/offline-kit/actions/runs/43658686385/job/132642898677",
+      "name": "tests (ubuntu-24.04)",
+      "startedAt": "2026-11-15T00:32:37Z",
+      "status": "COMPLETED",
+      "workflowName": "Offline checks"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-15T00:33:04Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/offlink-studio/offline-kit/actions/runs/43658690184/job/132642910464",
+      "name": "tests (macos-15)",
+      "startedAt": "2026-11-15T00:32:40Z",
+      "status": "COMPLETED",
+      "workflowName": "Offline checks"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-11-15T00:33:02Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/offlink-studio/offline-kit/actions/runs/43658686385/job/132642898826",
+      "name": "tests (macos-15)",
+      "startedAt": "2026-11-15T00:32:37Z",
+      "status": "COMPLETED",
+      "workflowName": "Offline checks"
+    }
+  ],
+  "url": "https://github.com/offlink-studio/offline-kit/pull/29",
+  "scope": "Hosted checks for the exact implementation/evidence head; later documentation-only commits have separate GitHub checks.",
+  "latest_branch_validation": {
+    "observed_at_local": "2026-11-14",
+    "head_sha": "bb40630864d20c8623bae34d802ed6240d4572da",
+    "branch": "codex/m8-content-quality",
+    "repository_visibility": "private",
+    "runs": [
+      {
+        "workflow": "Frontend build",
+        "conclusion": "success",
+        "run_id": 43674999352,
+        "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43674999352"
+      },
+      {
+        "workflow": "Dependency advisories",
+        "conclusion": "success",
+        "run_id": 43674999398,
+        "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43674999398"
+      },
+      {
+        "workflow": "Offline checks",
+        "conclusion": "success",
+        "run_id": 43674999353,
+        "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43674999353"
+      }
+    ],
+    "interpretation": "All three hosted workflows passed for the pushed branch head. This does not close broad retrieval, human answer review, seven-day M1 trial or M8 release acceptance."
+  }
+}

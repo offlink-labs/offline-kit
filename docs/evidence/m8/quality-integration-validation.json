@@ -1,0 +1,60 @@
+{
+  "copied_files_match_isolated": [
+    "scripts/ai.py",
+    "tests/test_m8_retrieval_followup.py",
+    "tests/test_m8_scope_safety.py",
+    "docs/M8_QUALITY_FOLLOWUP.md",
+    "docs/evidence/m8/quality-synthesis-pilot.json",
+    "docs/evidence/m8/quality-followup.json"
+  ],
+  "preserved_input_hashes": {
+    "config/ai.json": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+    "index/catalog.sqlite": "4a9ab91398909d9f93a470c72dde4da858046936d2c401c1e19117dbedc4621f",
+    "docs/evidence/m8/cases.json": "16e0ad8e79d5583a40d3a3c8102f4606003332cec8e693caebf5e5abfabadda1",
+    "docs/evidence/m8/retrieval-holdout.json": "f236ecad96abc1cc68ed7960bbbd2372617abbeba772694646ed2ca0f9e0f6e0",
+    "docs/evidence/m8/candidate-holdout.json": "6bc0d7e90b8a8d365dac17a492d20323064bd5c33f78e90c0d01773bc027ec2e"
+  },
+  "production_ask_and_prompt_unchanged": true,
+  "ai_sha256": "1ca60994fb5926695ab6a8833c27f15304609f8f75aeeb2502e70b6e9a026aaa",
+  "source_head": "efd6fe07a7d3b798c58896626ccc8ec103665a86",
+  "state": "uncommitted follow-up; no new hosted CI or milestone acceptance",
+  "integrated_checks": [
+    {
+      "command": [
+        "bash",
+        "-n",
+        "bootstrap.sh"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "make",
+        "plan"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "make",
+        "content-plan",
+        "PROFILE=starter"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/private/tmp/offline-kit-release-ci/venv/bin/python",
+        "-B",
+        "scripts/check_release.py",
+        "--root",
+        "."
+      ],
+      "exit_code": 0
+    }
+  ],
+  "integrated_check_network": "macOS sandbox deny network*",
+  "full_suite": "398 tests passed in the byte-identical isolated implementation; not repeated after copying",
+  "source_report": "docs/evidence/m8/quality-followup.json",
+  "scope": "Independent final integration verification; no inference, commit, push or M1 measurements"
+}

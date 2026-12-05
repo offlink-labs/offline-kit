@@ -1,0 +1,16 @@
+
+Each row read from the csv file is returned as a list of strings. No automatic data type conversion is performed unless the `QUOTE_NONNUMERIC` format option is specified (in which case unquoted fields are transformed into floats). If csvfile is a file object, it should be opened with `newline=''`.
+
+If `fieldnames` is omitted, the values in the first row of file f will be used as the fieldnames and will be omitted from the results. If `fieldnames` is provided, they will be used and the first row will be included in the results.
+
+The `Dialect` class is a container class whose attributes contain information for how to handle doublequotes, whitespace, delimiters, etc. Due to the lack of a strict CSV specification, different applications produce subtly different CSV data. `Dialect` instances define how `reader` and `writer` instances behave.
+
+`Dialect.delimiter`: A one-character string used to separate fields. It defaults to `','`.
+
+`Dialect.doublequote`: When `True`, the character is doubled. When `False`, the escapechar is used as a prefix to the quotechar. It defaults to `True`. On output, if doublequote is `False` and no escapechar is set, `Error` is raised if a quotechar is found in a field.
+
+`Dialect.lineterminator`: The string used to terminate lines produced by the `writer`. It defaults to `'\r\n'`. The `reader` is hard-coded to recognise either `'\r'` or `'\n'` as end-of-line, and ignores lineterminator.
+
+`csvreader.line_num`: The number of lines read from the source iterator. This is not the same as the number of records returned, as records can span multiple lines.
+
+If `newline=''` is not specified, newlines embedded inside quoted fields will not be interpreted correctly, and on platforms that use `\r\n` line endings on write an extra `\r` will be added. It should always be safe to specify `newline=''`, since the csv module does its own (universal) newline handling.

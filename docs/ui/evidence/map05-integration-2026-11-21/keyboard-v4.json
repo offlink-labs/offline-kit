@@ -1,0 +1,267 @@
+{
+  "date": "2026-11-21T23:17:49.375Z",
+  "host": "arm64",
+  "platform": "25.4.0",
+  "networkPolicy": "Block requests outside the owned loopback origin and block service workers",
+  "confirmations": "Playwright accepts native confirmation dialogs after checking their text",
+  "targetEdition": "m4-2026-11-11-v4",
+  "sourceHash": "bef0780dad31ad3ed04f5fc6e9932d60632633d04262d6278b3495e1a43b21ca",
+  "phases": [
+    {
+      "action": "update",
+      "serverPid": 90680,
+      "focus": [
+        {
+          "tabs": 12,
+          "control": "Explore maps"
+        },
+        {
+          "tabs": 25,
+          "control": "Review and update to m4-2026-11-11-v3"
+        },
+        {
+          "tabs": 0,
+          "control": "map-search-scope",
+          "after": "update"
+        },
+        {
+          "tabs": 4,
+          "control": "Review and update to m4-2026-11-11-v4"
+        },
+        {
+          "tabs": 0,
+          "control": "map-search-scope",
+          "after": "update"
+        },
+        {
+          "tabs": 5,
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Largo da Boa Hora 15, address, Lisbon addresses and places"
+        },
+        {
+          "tabs": 2,
+          "direction": "backward",
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Seixal, city, Lisbon addresses and places"
+        },
+        {
+          "tabs": 0,
+          "control": "Seixal, city, Lisbon addresses and places"
+        },
+        {
+          "tabs": 1,
+          "control": "Seixal, neighbourhood, Lisbon addresses and places"
+        },
+        {
+          "tabs": 3,
+          "direction": "backward",
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Praça Dom Pedro IV, attraction, Lisbon addresses and places"
+        },
+        {
+          "tabs": 2,
+          "direction": "backward",
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Lisboa - Oriente, named point, Lisbon addresses and places"
+        },
+        {
+          "tabs": 2,
+          "direction": "backward",
+          "control": "map-place-query"
+        }
+      ],
+      "before": "m4-2026-11-11-v2",
+      "transitions": [
+        "m4-2026-11-11-v2",
+        "m4-2026-11-11-v3",
+        "m4-2026-11-11-v4"
+      ],
+      "after": "m4-2026-11-11-v4",
+      "selections": [
+        {
+          "query": "Largo da Boa Hora 15",
+          "id": "pt-lisbon-addresses:relation:1384328:address",
+          "name": "Largo da Boa Hora 15",
+          "match": "exact",
+          "status": "Map centered on Largo da Boa Hora 15. Coordinates 38.709, -9.139. Search does not provide complete addresses or directions."
+        },
+        {
+          "query": "Seixal",
+          "id": "pt-lisbon-addresses:point:25619071",
+          "name": "Seixal",
+          "match": "exact",
+          "status": "Map centered on Seixal. Coordinates 38.642, -9.107. Search does not provide complete addresses or directions."
+        },
+        {
+          "query": "Rossio",
+          "id": "pt-lisbon-addresses:way:1317749306:poi",
+          "name": "Praça Dom Pedro IV",
+          "match": "alias",
+          "status": "Map centered on Praça Dom Pedro IV. Coordinates 38.714, -9.139. Search does not provide complete addresses or directions."
+        },
+        {
+          "query": "Oriente",
+          "id": "pt-lisbon-addresses:point:6297158592",
+          "name": "Lisboa - Oriente",
+          "match": "partial",
+          "status": "Map centered on Lisboa - Oriente. Coordinates 38.768, -9.099. Search does not provide complete addresses or directions."
+        }
+      ],
+      "seixalChoices": [
+        {
+          "id": "pt-lisbon-addresses:point:25619071",
+          "accessibleName": "Seixal, city, Lisbon addresses and places",
+          "status": "Map centered on Seixal. Coordinates 38.642, -9.107. Search does not provide complete addresses or directions."
+        },
+        {
+          "id": "pt-lisbon-addresses:point:1113256115",
+          "accessibleName": "Seixal, neighbourhood, Lisbon addresses and places",
+          "status": "Map centered on Seixal. Coordinates 38.962, -9.396. Search does not provide complete addresses or directions."
+        }
+      ],
+      "noResult": {
+        "query": "Rua Augusta 10",
+        "status": "No results in Lisbon addresses and places (edition m4-2026-11-11-v4)."
+      }
+    },
+    {
+      "action": "rollback",
+      "serverPid": 90694,
+      "focus": [
+        {
+          "tabs": 12,
+          "control": "Explore maps"
+        },
+        {
+          "tabs": 21,
+          "control": "map-search-scope"
+        },
+        {
+          "tabs": 5,
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Largo da Boa Hora 15, address, Lisbon addresses and places"
+        },
+        {
+          "tabs": 2,
+          "direction": "backward",
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Seixal, city, Lisbon addresses and places"
+        },
+        {
+          "tabs": 0,
+          "control": "Seixal, city, Lisbon addresses and places"
+        },
+        {
+          "tabs": 1,
+          "control": "Seixal, neighbourhood, Lisbon addresses and places"
+        },
+        {
+          "tabs": 3,
+          "direction": "backward",
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Praça Dom Pedro IV, attraction, Lisbon addresses and places"
+        },
+        {
+          "tabs": 2,
+          "direction": "backward",
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Lisboa - Oriente, named point, Lisbon addresses and places"
+        },
+        {
+          "tabs": 2,
+          "direction": "backward",
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 40,
+          "control": "Roll back to m4-2026-11-11-v2"
+        },
+        {
+          "tabs": 0,
+          "control": "map-search-scope",
+          "after": "rollback"
+        }
+      ],
+      "before": "m4-2026-11-11-v4",
+      "transitions": [
+        "m4-2026-11-11-v4",
+        "m4-2026-11-11-v2"
+      ],
+      "selections": [
+        {
+          "query": "Largo da Boa Hora 15",
+          "id": "pt-lisbon-addresses:relation:1384328:address",
+          "name": "Largo da Boa Hora 15",
+          "match": "exact",
+          "status": "Map centered on Largo da Boa Hora 15. Coordinates 38.709, -9.139. Search does not provide complete addresses or directions."
+        },
+        {
+          "query": "Seixal",
+          "id": "pt-lisbon-addresses:point:25619071",
+          "name": "Seixal",
+          "match": "exact",
+          "status": "Map centered on Seixal. Coordinates 38.642, -9.107. Search does not provide complete addresses or directions."
+        },
+        {
+          "query": "Rossio",
+          "id": "pt-lisbon-addresses:way:1317749306:poi",
+          "name": "Praça Dom Pedro IV",
+          "match": "alias",
+          "status": "Map centered on Praça Dom Pedro IV. Coordinates 38.714, -9.139. Search does not provide complete addresses or directions."
+        },
+        {
+          "query": "Oriente",
+          "id": "pt-lisbon-addresses:point:6297158592",
+          "name": "Lisboa - Oriente",
+          "match": "partial",
+          "status": "Map centered on Lisboa - Oriente. Coordinates 38.768, -9.099. Search does not provide complete addresses or directions."
+        }
+      ],
+      "seixalChoices": [
+        {
+          "id": "pt-lisbon-addresses:point:25619071",
+          "accessibleName": "Seixal, city, Lisbon addresses and places",
+          "status": "Map centered on Seixal. Coordinates 38.642, -9.107. Search does not provide complete addresses or directions."
+        },
+        {
+          "id": "pt-lisbon-addresses:point:1113256115",
+          "accessibleName": "Seixal, neighbourhood, Lisbon addresses and places",
+          "status": "Map centered on Seixal. Coordinates 38.962, -9.396. Search does not provide complete addresses or directions."
+        }
+      ],
+      "noResult": {
+        "query": "Rua Augusta 10",
+        "status": "No results in Lisbon addresses and places (edition m4-2026-11-11-v4)."
+      },
+      "after": "m4-2026-11-11-v2"
+    }
+  ],
+  "externalAttempts": [],
+  "pageErrors": [],
+  "browser": "157.0.8103.79",
+  "passed": true
+}

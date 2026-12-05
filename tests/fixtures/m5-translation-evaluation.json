@@ -1,0 +1,79 @@
+{
+  "fixture_id": "m5-translation-en-es-v1",
+  "created": "2026-11-15",
+  "description": "Small fixed, non-sensitive semantic preservation set for local English-Spanish translation evaluation.",
+  "directions": ["en-es", "es-en"],
+  "items": [
+    {
+      "id": "instruction-negation",
+      "category": "instruction and negation",
+      "english": "Do not unplug the router until the backup has finished.",
+      "spanish": "No desconectes el router hasta que termine la copia de seguridad.",
+      "meaning": "Keep the router connected until the backup completes.",
+      "must_preserve": ["negation", "router", "backup completion", "until relationship"]
+    },
+    {
+      "id": "date-and-time",
+      "category": "date and time",
+      "english": "The museum opens at 9:30 a.m. on Tuesday, but the café opens at 10.",
+      "spanish": "El museo abre a las 9:30 el martes, pero la cafetería abre a las 10.",
+      "meaning": "On Tuesday, the museum opens at 9:30 a.m. and the café at 10:00.",
+      "must_preserve": ["Tuesday", "9:30", "10:00", "museum versus café distinction"]
+    },
+    {
+      "id": "named-entity-and-number",
+      "category": "names and quantities",
+      "english": "Marta reserved 2 rooms for 3 nights at Hotel Alameda.",
+      "spanish": "Marta reservó 2 habitaciones por 3 noches en el Hotel Alameda.",
+      "meaning": "Marta booked two rooms for three nights at Hotel Alameda.",
+      "must_preserve": ["Marta", "2 rooms", "3 nights", "Hotel Alameda"]
+    },
+    {
+      "id": "conditional-safety",
+      "category": "conditional and safety",
+      "english": "If the road is flooded, take the train instead of driving.",
+      "spanish": "Si la carretera está inundada, toma el tren en lugar de conducir.",
+      "meaning": "When flooding occurs, use the train, not a car.",
+      "must_preserve": ["flood condition", "train", "do not drive"]
+    },
+    {
+      "id": "ambiguous-word",
+      "category": "contextual ambiguity",
+      "english": "Please leave the package by the bank across from the park.",
+      "spanish": "Por favor, deja el paquete junto al banco que está frente al parque.",
+      "meaning": "Place the package beside the financial institution opposite the park.",
+      "must_preserve": ["package location", "bank as financial institution", "opposite the park"]
+    },
+    {
+      "id": "polite-request",
+      "category": "tone and everyday wording",
+      "english": "Could you tell me whether this bus stops near the central library?",
+      "spanish": "¿Podría decirme si este autobús para cerca de la biblioteca central?",
+      "meaning": "A polite question asking whether the bus stops near the central library.",
+      "must_preserve": ["polite question", "bus stop", "near central library"]
+    },
+    {
+      "id": "quantity-and-exception",
+      "category": "quantity and exception",
+      "english": "All guests received a key except Daniel, whose key is at reception.",
+      "spanish": "Todos los huéspedes recibieron una llave excepto Daniel, cuya llave está en recepción.",
+      "meaning": "Everyone but Daniel received a key; Daniel's key is at reception.",
+      "must_preserve": ["everyone except Daniel", "Daniel's key", "reception"]
+    },
+    {
+      "id": "measurement-and-negation",
+      "category": "measurement and negation",
+      "english": "The bottle contains 750 milliliters; it is not a 1-liter bottle.",
+      "spanish": "La botella contiene 750 mililitros; no es una botella de 1 litro.",
+      "meaning": "The bottle holds 750 mL and does not hold 1 L.",
+      "must_preserve": ["750 mL", "1 liter", "negation"]
+    }
+  ],
+  "review_rubric": {
+    "meaning_preservation": "0=wrong, 1=major distortion, 2=minor distortion, 3=meaning preserved",
+    "omissions_or_additions": "record any content omitted or invented",
+    "names_and_numbers": "pass/fail against must_preserve entities, quantities, and times",
+    "readability": "0=unreadable, 1=awkward, 2=clear, 3=natural",
+    "blinding": "Hide engine identity during human review and randomize output order."
+  }
+}

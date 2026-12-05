@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-21T22:51:41.244Z",
+  "host": "arm64",
+  "platform": "25.4.0",
+  "networkPolicy": "Block requests outside the owned loopback origin and block service workers",
+  "confirmations": "Playwright accepts native confirmation dialogs after checking their text",
+  "sourceHash": "404e10503869826b17677805fbbd4be8494218183b381cde0d385b00c6f03839",
+  "phases": [
+    {
+      "action": "update",
+      "serverPid": 47927,
+      "focus": [
+        {
+          "tabs": 12,
+          "control": "Explore maps"
+        },
+        {
+          "tabs": 24,
+          "control": "Review and update to m4-2026-11-11-v3"
+        },
+        {
+          "tabs": 0,
+          "control": "map-search-scope",
+          "after": "update"
+        },
+        {
+          "tabs": 4,
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Largo da Boa Hora 15, Lisbon addresses and places"
+        }
+      ],
+      "before": "m4-2026-11-11-v2",
+      "after": "m4-2026-11-11-v3",
+      "selection": {
+        "id": "pt-lisbon-addresses:relation:1384328:address",
+        "status": "Map centered on Largo da Boa Hora 15. Coordinates 38.709, -9.139. Search does not provide complete addresses or directions."
+      }
+    },
+    {
+      "action": "rollback",
+      "serverPid": 48086,
+      "focus": [
+        {
+          "tabs": 12,
+          "control": "Explore maps"
+        },
+        {
+          "tabs": 21,
+          "control": "map-search-scope"
+        },
+        {
+          "tabs": 4,
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Largo da Boa Hora 15, Lisbon addresses and places"
+        },
+        {
+          "tabs": 38,
+          "control": "Roll back to m4-2026-11-11-v2"
+        },
+        {
+          "tabs": 0,
+          "control": "map-search-scope",
+          "after": "rollback"
+        }
+      ],
+      "before": "m4-2026-11-11-v3",
+      "selection": {
+        "id": "pt-lisbon-addresses:relation:1384328:address",
+        "status": "Map centered on Largo da Boa Hora 15. Coordinates 38.709, -9.139. Search does not provide complete addresses or directions."
+      },
+      "after": "m4-2026-11-11-v2"
+    }
+  ],
+  "externalAttempts": [],
+  "pageErrors": [],
+  "browser": "157.0.8103.79",
+  "passed": true
+}

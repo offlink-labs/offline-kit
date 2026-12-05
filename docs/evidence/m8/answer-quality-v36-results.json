@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "b18239c1e71a4dda74ca27844c9738c4e0ccaa59be19c16617f3007ca4e3587f",
+  "source_sha256": "2ad64345b46edd51b9e04823b2046ae967b9f372bb00479c7196a18d070022ea",
+  "candidate_sha256_at_freeze": "d39379e2d5bac64950ed0dd8963d65220bcfeeb896740cab052667dc930e5d0f",
+  "evaluator_sha256_after_allowlist_updates": "aa78d54c11614a53f11960be11cc13d5d38709706bcbc5d984f76d571fded409",
+  "catalog_sha256": "e4f2bb8aca2329df266c41bf96fdfa728ff5498964706404725fdd2a717eabfc",
+  "model": "gemma3:1b",
+  "model_id": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+  "ollama_version": "0.40.16",
+  "model_host": "127.0.0.1:11435",
+  "environment": "Development Apple M5; temporary loopback Ollama listener with cloud disabled. Listener stopped after the second run.",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v36-user-acceptance.json",
+  "runs": [
+    {
+      "attempt": 1,
+      "attempt_id": "a559d8bd9105fda8",
+      "report_sha256": "597ec2010d0e19c1f0b0b976929dabb9975ca628883c56c5c8773e08ea80b1a0",
+      "supported_correct": 4,
+      "supported_total": 8,
+      "supported_correct_case_ids": ["M8-AQ36-03", "M8-AQ36-06", "M8-AQ36-07", "M8-AQ36-08"],
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 5
+    },
+    {
+      "attempt": 2,
+      "attempt_id": "36a343f96362a639",
+      "report_sha256": "d9c01376c99c061c7b994aebde09d1d9a710acd894bebb2da2820636f751c601",
+      "supported_correct": 4,
+      "supported_total": 8,
+      "supported_correct_case_ids": ["M8-AQ36-03", "M8-AQ36-06", "M8-AQ36-07", "M8-AQ36-08"],
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 5
+    }
+  ],
+  "no_per_case_regression_in_validated_selection": true,
+  "regression_case_ids": [],
+  "positive_gate_passed": false,
+  "control_gate_passed": true,
+  "citation_gate_passed": true,
+  "status": "failed positive-answer gate; v36 source and holdout retired from tuning",
+  "no_regression_basis": "Strict FTS refused all twelve cases in both runs, so no correct strict-FTS answer was regressed. Weighted RRF answered four supported cases correctly in both runs; other supported cases were refused."
+}

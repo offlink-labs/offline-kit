@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "browser": "151.0.7922.34",
+  "checks": [
+    "import generated PCM WAV",
+    "scan",
+    "global search-to-play",
+    "actual media time advancement",
+    "seek",
+    "navigation preserves same audio node",
+    "duplicate queue entries",
+    "narrow layout",
+    "pause",
+    "reload without autoplay"
+  ],
+  "external_requests": [],
+  "page_errors": []
+}

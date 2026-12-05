@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "audited_on": "2026-11-16",
+  "holdout_sha256": "28a31b515b422933b1d3194da6d163ce339276f3a48fb7150c91dc3418a7514f",
+  "retrieval_probes_already_occurred": true,
+  "audit_method": "For each positive, locate the exact expected anchor in source-derived 200-character chunks, then intersect that chunk's tokens with ai.query_terms(question).",
+  "minimum_query_terms_in_anchor_chunk": 2,
+  "case_query_term_overlap_counts": {
+    "M8-VF2-01": 3,
+    "M8-VF2-02": 4,
+    "M8-VF2-03": 5,
+    "M8-VF2-04": 1,
+    "M8-VF2-05": 5,
+    "M8-VF2-06": 2,
+    "M8-VF2-07": 3,
+    "M8-VF2-08": 6
+  },
+  "invalid_case_ids": ["M8-VF2-04"],
+  "revised_interpretation": "Seven answerable cases are scoreable. Both repeats have 7/7 fused support on those seven, but the holdout's planned 8/8 gate is invalid and candidate outcome is inconclusive.",
+  "no_retrieval_or_model_probe_in_audit": true
+}

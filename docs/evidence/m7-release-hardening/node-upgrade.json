@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-13",
+  "environment": "Development M5 / macOS26.4.1 arm64; disposable directories; no host installation",
+  "node": {
+    "previous_version": "22.12.0",
+    "selected_version": "22.23.5",
+    "archive": "installers/staged/node-v22.23.5-darwin-arm64.tar.gz",
+    "bytes": 50004868,
+    "sha256": "e7131995759b61a0170b646010d2ad35a5d37b4cb0d471f3e8317eac6f742f3d",
+    "verified_against": "https://nodejs.org/dist/v22.23.5/SHASUMS256.txt",
+    "saved_checksums": "installers/staged/node-v22.23.5-SHASUMS256.txt",
+    "binary_version": "v22.23.5",
+    "binary_minimum_macos": "11.0",
+    "manifest_minimum_macos": "14.0",
+    "reason": "Publisher October and November 2026 security releases affect Node22.12.0; latest Node22 security release selected. Build tool only; UI runtime is Python.",
+    "advisory_sources": [
+      "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
+      "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases",
+      "https://nodejs.org/en/blog/release/v22.23.5"
+    ],
+    "license": "MIT with bundled third-party license notices"
+  },
+  "npm": {
+    "previous_version": "11.6.2",
+    "selected_version": "11.21.2",
+    "archive": "installers/staged/npm-11.21.2.tgz",
+    "bytes": 3020365,
+    "sha256": "8ad8563b81e71b90ef405b140bccf3ba9b5e7884ab210bd49ee4e2f4bc6f61f5",
+    "publisher_integrity": "sha512-7HPApk+AflMUavSseL1Pm6CnYqMIHk53x+KmuhqmTDqPkjPMgxIpTPcTqsE91EKNw4gFBJV9fnXiSdGm1DXq9A==",
+    "publisher_reference": "https://registry.npmjs.org/npm/11.21.2",
+    "node_engines": "^20.17.0 || >=22.9.0",
+    "bundled_unique_package_versions": 144,
+    "raw_advisory_matches": 2,
+    "advisory_status": "Two moderate tool-only matches retained and reviewed under config/dependency-advisory-review.json; not a claim of zero known vulnerabilities.",
+    "alternatives": {
+      "npm10.9.10": {
+        "packages": 185,
+        "affected_package_versions": 10
+      },
+      "node_bundled_npm10.9.9": {
+        "packages": 185,
+        "affected_package_versions": 10
+      }
+    },
+    "license": "Artistic-2.0 with bundled dependency licenses"
+  },
+  "validation": {
+    "network": "macOS sandbox-exec (version 1)(allow default)(deny network*)",
+    "install_command": "node <npm11.21.2>/bin/npm-cli.js ci --offline --ignore-scripts --no-audit --no-fund",
+    "installed_packages": 23,
+    "build_command": "node <npm11.21.2>/bin/npm-cli.js run build",
+    "typescript_check": "passed",
+    "vite_build": "passed",
+    "rebuild_file_count": 10,
+    "all_rebuilt_files_match_staged_ui": true,
+    "files": [
+      {
+        "path": "assets/JetBrainsMono-variable--VKQJH3W.ttf",
+        "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+        "matches": true
+      },
+      {
+        "path": "assets/Lexend-variable-C2zszbBe.ttf",
+        "sha256": "3add53e641fbc81da64da4bb254285e2831b52b029527bc0714e2b9610832ee6",
+        "matches": true
+      },
+      {
+        "path": "assets/Poppins-Medium-1iPSBYoM.ttf",
+        "sha256": "90373e7d838d32468438fc3e152dca0bdb12edcab99ea639f158790b1ba1fd05",
+        "matches": true
+      },
+      {
+        "path": "assets/Poppins-SemiBold-DVCj-rhG.ttf",
+        "sha256": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+        "matches": true
+      },
+      {
+        "path": "assets/index-BXPm9IeI.js",
+        "sha256": "4b76039baef29d30c3b3059e4d4150122c695fe53d79c098701cc39eedbd0441",
+        "matches": true
+      },
+      {
+        "path": "assets/index-CXkIV_tZ.css",
+        "sha256": "ce2b48c21d047f514e79a7b8148316378022a2a095c622e80b71f4defa32fdb8",
+        "matches": true
+      },
+      {
+        "path": "assets/licenses/JetBrainsMono-OFL.txt",
+        "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+        "matches": true
+      },
+      {
+        "path": "assets/licenses/Lexend-OFL.txt",
+        "sha256": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd",
+        "matches": true
+      },
+      {
+        "path": "assets/licenses/Poppins-OFL.txt",
+        "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
+        "matches": true
+      },
+      {
+        "path": "index.html",
+        "sha256": "90ee90b0858fdc48b3c5fb3086b772a3d10a27883a98f3b9474c2bff6cd4ac51",
+        "matches": true
+      }
+    ],
+    "ui_archive_replaced": false,
+    "cache_archive_replaced": false,
+    "cache_provenance": "Original npm11.6.2 content-addressed cache archive reused without changing the archive; npm11.21.2 accepted it offline.",
+    "ci_bootstrap": {
+      "helper": "scripts/prepare_npm_ci.py",
+      "method": "Verified HTTPS direct tarball download with manifest SHA-256, bounded safe extraction, no bundled npm bootstrap execution",
+      "validation": "Exact helper downloaded and verified official npm11.21.2 into a new disposable directory; five targeted fixture tests passed.",
+      "local_trust_store": "certifi CA bundle through SSL_CERT_FILE; verification remained enabled."
+    }
+  },
+  "preserved_previous_archives": [
+    "installers/staged/node-v22.12.0-darwin-arm64.tar.gz",
+    "installers/staged/npm-11.6.2.tgz"
+  ],
+  "limits": [
+    "This is a development-M5 build rehearsal, not new M1 execution.",
+    "Hosted GitHub Actions execution remains pending; no push or dispatch performed.",
+    "Old tool archives are retained only for rollback; selected manifest pins use updated tools."
+  ]
+}

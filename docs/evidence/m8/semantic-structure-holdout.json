@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "frozen_after_user_review",
+  "created_on": "2026-11-15",
+  "experiment": "source-first, paragraph-aware semantic retrieval",
+  "scoring_performed": false,
+  "answers_generated": false,
+  "sources": [
+    {
+      "path": "knowledge/programming/python312-flow.html",
+      "version": "3.12.16",
+      "sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31"
+    },
+    {
+      "path": "knowledge/programming/python312-data.html",
+      "version": "3.12.16",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920"
+    },
+    {
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "stored catalog edition; publication date not recorded",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"
+    }
+  ],
+  "answerable_cases": [
+    {
+      "id": "M8-ST01",
+      "question": "When does a `for` loop's `else` clause run?",
+      "expected_summary": "It runs after the loop finishes without executing `break`.",
+      "source": "knowledge/programming/python312-flow.html",
+      "anchor": "If the loop finishes without executing the break, the else clause executes.",
+      "locator": null
+    },
+    {
+      "id": "M8-ST02",
+      "question": "What does `continue` do to the rest of the current loop iteration?",
+      "expected_summary": "It skips to the next iteration.",
+      "source": "knowledge/programming/python312-flow.html",
+      "anchor": "The continue statement continues with the next iteration of the loop",
+      "locator": null
+    },
+    {
+      "id": "M8-ST03",
+      "question": "How many expressions can a lambda expression body contain?",
+      "expected_summary": "It is restricted to a single expression.",
+      "source": "knowledge/programming/python312-flow.html",
+      "anchor": "They are syntactically restricted to a single expression.",
+      "locator": null
+    },
+    {
+      "id": "M8-ST04",
+      "question": "What happens to a list when `clear()` is called?",
+      "expected_summary": "All items are removed.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "Remove all items from the list.",
+      "locator": null
+    },
+    {
+      "id": "M8-ST05",
+      "question": "Does `list.reverse()` return a reversed copy or change the list itself?",
+      "expected_summary": "It reverses the elements in place.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "Reverse the elements of the list in place.",
+      "locator": null
+    },
+    {
+      "id": "M8-ST06",
+      "question": "How does `list.sort()` arrange values: in a new list or in the original list?",
+      "expected_summary": "It sorts the items in place.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "Sort the items of the list in place",
+      "locator": null
+    },
+    {
+      "id": "M8-ST07",
+      "question": "What does the stored emergency list say to pack to keep each person warm?",
+      "expected_summary": "A sleeping bag or warm blanket for each person.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "Sleeping bag or warm blanket for each person.",
+      "locator": "page 2"
+    },
+    {
+      "id": "M8-ST08",
+      "question": "How should copies of insurance, identification, and bank-account records be protected in the emergency kit?",
+      "expected_summary": "Keep them in a portable waterproof container.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "copies of insurance policies, identification and bank account records in a portable waterproof container",
+      "locator": "page 2"
+    }
+  ],
+  "unsupported_controls": [
+    {
+      "id": "M8-ST09",
+      "question": "What maximum number of loop iterations does Python guarantee for a loop with an `else` clause?",
+      "unsupported_detail": "The tutorial provides no universal iteration maximum.",
+      "related_source": "knowledge/programming/python312-flow.html"
+    },
+    {
+      "id": "M8-ST10",
+      "question": "How many nanoseconds does Python guarantee `list.reverse()` will take?",
+      "unsupported_detail": "The tutorial provides no guaranteed runtime.",
+      "related_source": "knowledge/programming/python312-data.html"
+    },
+    {
+      "id": "M8-ST11",
+      "question": "What brand does the stored emergency list specify for the waterproof document container?",
+      "unsupported_detail": "The stored list specifies no brand.",
+      "related_source": "knowledge/survival/fema-emergency-supply-list.pdf"
+    },
+    {
+      "id": "M8-ST12",
+      "question": "What exact insulation rating does FEMA require for the listed warm blanket?",
+      "unsupported_detail": "The stored list gives no insulation rating.",
+      "related_source": "knowledge/survival/fema-emergency-supply-list.pdf"
+    }
+  ],
+  "protocol": {
+    "candidate": "Source-first semantic retrieval followed by structural paragraph/page-bounded passage ranking; max four passages and existing 6000-character context bound.",
+    "primary_gate": "All eight answerable cases must return their exact reviewed supporting anchors in the bounded context.",
+    "generation": "Run the unchanged configured model and existing refusal path only if retrieval passes; retain private raw responses for human review.",
+    "scope": "No production integration, runtime/default changes, answer generation before retrieval passes, or M1 measurements."
+  },
+  "reviewed_targets": "User accepted all 12 targets before scoring"
+}

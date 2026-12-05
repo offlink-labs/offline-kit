@@ -1,0 +1,100 @@
+{
+  "environment": "Disposable copy of tracked files and MAP-01 additions; no physical SSD content used",
+  "commands": [
+    {
+      "name": "tests",
+      "command": [
+        "/tmp/map01-venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "summary": "rn self.router.on_event(event_type)  # ty: ignore[deprecated]\n/private/var/folders/dy/21yx7l617szf2cvrtyp09p6w0000gn/T/map01-final-6yezuyrh/src/offline_kit/web.py:398: DeprecationWarning: \n        on_event is deprecated, use lifespan event handlers instead.\n\n        Read more about it in the\n        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\n        \n  @app.on_event('startup')\n/private/tmp/map01-venv/lib/python3.15/site-packages/fastapi/applications.py:4598: DeprecationWarning: \n        on_event is deprecated, use lifespan event handlers instead.\n\n        Read more about it in the\n        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\n        \n  return self.router.on_event(event_type)  # ty: ignore[deprecated]\nok\n\n----------------------------------------------------------------------\nRan 411 tests in 27.708s\n\nOK\n"
+    },
+    {
+      "name": "shell",
+      "command": [
+        "bash",
+        "-n",
+        "bootstrap.sh"
+      ],
+      "exit_code": 0,
+      "summary": ""
+    },
+    {
+      "name": "plan",
+      "command": [
+        "make",
+        "plan"
+      ],
+      "exit_code": 0,
+      "summary": "t yet downloaded\n\nsetup-online will:\n  0. Require working Apple Command Line Tools before networking or installation.\n  1. Create folders under /private/var/folders/dy/21yx7l617szf2cvrtyp09p6w0000gn/T/map01-final-6yezuyrh (no erase or deletion).\n  2. Install missing Homebrew after confirmation; install missing git, uv, ollama.\n  3. Install VS Code only if neither VS Code nor Cursor is present.\n  4. Install Python 3.12 onto the SSD and create a sample FastAPI/DuckDB env.\n  5. Start localhost-only Ollama with models on the SSD.\n  6. Download gemma3:1b (~0.8 GB) and qwen2.5-coder:3b (~1.9 GB).\n\nIt will NOT auto-download the large Wikipedia/maps/medical archives.\nRun make library-list and make library-plan PACK=programming when ready.\nstart/setup-offline offer a confirmed, verified staged Ollama installation if missing.\nNo other apps or models are installed or downloaded by offline startup.\n"
+    },
+    {
+      "name": "content_plan",
+      "command": [
+        "make",
+        "content-plan",
+        "PROFILE=starter"
+      ],
+      "exit_code": 0,
+      "summary": "elected: programming, medical, survival, books-classics\nApprox. first-run transfer: 60 MB (maximum configured: 90 MB)\n  MISSING programming/python-docs-html -> knowledge/programming/python-3.12-docs-html.zip\n  MISSING medical/who-basic-emergency-care -> knowledge/medical/who-icrc-basic-emergency-care.pdf edition 2018\n    WARNING: The WHO publication page dates this title to 30 October 2018. Check the local PDF edition and current guidance before use. Medical reference only; not a substitute for emergency care.\n  MISSING survival/fema-emergency-supply-list -> knowledge/survival/fema-emergency-supply-list.pdf\n    WARNING: The selected URL is in a 2021-02 path. Its exact edition and reuse terms have not been independently checked; review the current Ready.gov kit guidance before relying on it.\n  MISSING books-classics/gutenberg-pride-and-prejudice -> knowledge/books/pride-and-prejudice.txt\n"
+    },
+    {
+      "name": "contracts",
+      "command": [
+        "python3",
+        "scripts/check_product_contracts.py"
+      ],
+      "exit_code": 0,
+      "summary": "Product contract bundle and schema/data/fixture pins: current\nPASS: 72 shared Python/TypeScript conformance vectors; golden results and snapshot tokens agree\n",
+      "environment": "Worktree with installed locked frontend dependencies; checks create their own temporary outputs",
+      "initial_attempt": "Temporary-copy attempt lacked node_modules; rerun with installed dependencies"
+    },
+    {
+      "name": "ui_foundations",
+      "command": [
+        "python3",
+        "scripts/check_ui_foundations.py"
+      ],
+      "exit_code": 0,
+      "summary": "PASS: 47 shared UI preference, state and token contrast assertions\n",
+      "environment": "Worktree with installed locked frontend dependencies; checks create their own temporary outputs",
+      "initial_attempt": "Temporary-copy attempt lacked node_modules; rerun with installed dependencies"
+    },
+    {
+      "name": "map_regression_after_preparation_guard",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*map*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "summary": "17 tests passed after adding root/directory identity checks during preparation; includes legacy M4 fixtures."
+    },
+    {
+      "name": "verified_preparation_repeat",
+      "command": [
+        "python",
+        "scripts/prepare_map_overview.py",
+        "--root",
+        "<disposable verified root>",
+        "--pmtiles-tool",
+        "<reviewed tool>",
+        "--confirm"
+      ],
+      "exit_code": 0,
+      "summary": "Pinned overview already verified; nothing downloaded."
+    }
+  ]
+}

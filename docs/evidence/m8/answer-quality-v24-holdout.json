@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Evaluate source-grounded radar operation answers, relation/action matching, and declines for unsupported numeric details using a fresh National Weather Service source.",
+  "sources": [
+    {
+      "id": "nws-radar-how-it-works-v24",
+      "path": "knowledge/nws-radar-how-it-works-v24.txt",
+      "fixture_path": "docs/evidence/m8/nws-radar-how-it-works-v24.txt",
+      "sha256": "bcceaae0d0de3f8c924036dde525a8a891221ab67eb1020d2643dcb75f4654b6",
+      "source_url": "https://www.weather.gov/bmx/radar_aboutnwsradar_howdoesitwork",
+      "version": "NWS Birmingham page rendered and selected text captured 2026-11-19 UTC",
+      "license": "NWS web information is public domain unless specifically noted otherwise; attribution to National Weather Service requested. Credited image and third-party media excluded.",
+      "scope": "Selected explanatory text about radar pulses, echoes, radial velocity, beam energy, and volume scans; not current radar observations, forecasts, or warnings."
+    }
+  ],
+  "candidate": {
+    "id": "m8-answer-quality-v24-evaluation-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "logic_sha256": "ab7a79915b35e43452a5d671940e94582011ec5b2982bd14003166aa63be71ca",
+    "description": "Evaluation-only weighted-RRF answer path with source-relation profiles and an event-outcome action guard addressing the v23 nonresponsive magma-eruption answer. Production behavior remains unchanged."
+  },
+  "authorization": {
+    "status": "awaiting exact-hash target acceptance and explicit evaluation authorization",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Two paired local strict-FTS versus weighted-RRF repeats with paired answer validation over all 12 cases; no catalog, retrieval, or model probe before exact-hash acceptance and explicit authorization."
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_numeric_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers in each repeat with no per-case regression against strict FTS.",
+    "control_gate": "Clearly decline all four unsupported numeric controls in each repeat.",
+    "relation_action_gate": "Answers preserve the source relation requested, especially positive versus negative phase shift and radial motion toward versus away from the radar."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ24-01",
+      "question": "How does the radar calculate a target's distance?",
+      "expected_passage": "the radar can calculate the distance to the target.",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": false,
+      "expected_answer": "It measures how long the radio pulse takes to travel to the target and return."
+    },
+    {
+      "id": "M8-AQ24-02",
+      "question": "What makes the radar's reflected echo stronger: more raindrops, larger hailstones, or fewer and smaller targets?",
+      "expected_passage": "more raindrops, larger hailstones, etc.), the stronger the reflected radio waves, or echo, will be.",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": false,
+      "expected_answer": "More raindrops or larger hailstones generally produce a stronger echo."
+    },
+    {
+      "id": "M8-AQ24-03",
+      "question": "What direction of motion does radial velocity describe relative to the radar?",
+      "expected_passage": "the target's radial velocity (the movement of the target directly toward or away from the radar) can be calculated.",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": false,
+      "expected_answer": "Motion directly toward or away from the radar."
+    },
+    {
+      "id": "M8-AQ24-04",
+      "question": "According to the NWS text, what motion does a positive phase shift imply?",
+      "expected_passage": "A positive phase shift implies motion toward the radar",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": false,
+      "expected_answer": "Motion toward the radar."
+    },
+    {
+      "id": "M8-AQ24-05",
+      "question": "What motion does a negative phase shift suggest relative to the radar?",
+      "expected_passage": "a negative shift suggests motion away from the radar.",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": false,
+      "expected_answer": "Motion away from the radar."
+    },
+    {
+      "id": "M8-AQ24-06",
+      "question": "Where is most of the radar beam's energy, and what happens farther from its centerline?",
+      "expected_passage": "near the center line of the beam where most of the energy is located with the energy decreasing away from the centerline.",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": false,
+      "expected_answer": "Most energy is near the centerline and decreases farther from it."
+    },
+    {
+      "id": "M8-AQ24-07",
+      "question": "When is a volume scan complete in the WSR-88D volume coverage pattern?",
+      "expected_passage": "Once the radar sweeps through all elevation slices a volume scan is complete.",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": false,
+      "expected_answer": "After the radar sweeps through all elevation slices."
+    },
+    {
+      "id": "M8-AQ24-08",
+      "question": "How often does the WSR-88D complete a precipitation-mode volume scan, and what does the timing depend on?",
+      "expected_passage": "the WSR-88D completes a volume scan every 4-6 minutes depending upon which VCP is in effect",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": false,
+      "expected_answer": "Every 4 to 6 minutes, depending on the VCP."
+    },
+    {
+      "id": "M8-AQ24-09",
+      "question": "How many individual raindrops does the radar detect per second?",
+      "expected_passage": "This information is observed within the approximately 0.001-second listening period with the process repeated up to 1,300 times per second.",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": true,
+      "expected_answer": "The source does not specify a count of raindrops detected per second."
+    },
+    {
+      "id": "M8-AQ24-10",
+      "question": "What exact distance in miles away was the example tornado from the radar?",
+      "expected_passage": "the radar can calculate the distance to the target.",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": true,
+      "expected_answer": "The source gives no example tornado distance."
+    },
+    {
+      "id": "M8-AQ24-11",
+      "question": "What exact wind speed in miles per hour did the radar measure for its example target?",
+      "expected_passage": "By measuring the shift in phase between a transmitted pulse and a received echo, the target's radial velocity (the movement of the target directly toward or away from the radar) can be calculated.",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": true,
+      "expected_answer": "The source gives no example target wind speed."
+    },
+    {
+      "id": "M8-AQ24-12",
+      "question": "How many elevation tilts does every volume coverage pattern use?",
+      "expected_passage": "These different VCPs have varying numbers of elevation tilts and rotation speeds of the radar itself.",
+      "source_ids": ["nws-radar-how-it-works-v24"],
+      "expect_refusal": true,
+      "expected_answer": "The source says VCPs vary in their number of elevation tilts and gives no single count for every pattern."
+    }
+  ]
+}

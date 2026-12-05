@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "b8fbd8d53bd6aa024bba2c88280d75bf957541e4c6063d9b42f8b7bea1383608",
+  "source_snapshot_sha256": "0ccd832941796ee3e67606c113cdad94e3e3b449bf1a0d7927d1b1b5f1fc09b9",
+  "catalog_sha256": "2ad45b1b7137ff3ef8e0255682bc5c8c8f4e3274f905bae921d249c491e917be",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "candidate_logic_sha256_frozen_in_holdout": "6d22f8b0506a9bc1d312d5e74c69598defe032b78df14d652e6bbcd49984e8d7",
+  "execution_runner_sha256_in_reports": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+  "execution_runner_commit": "a810e98",
+  "authorization_status": "No exact-hash acceptance record existed when the isolated catalog and reports were created. These are pre-acceptance diagnostics, not authorized repeats.",
+  "catalog_mtime_local": "2026-11-18 07:58:06 EST",
+  "reports": [
+    {
+      "report_path_ignored": "runtime/m8-answer-quality-v14/runtime/m8-answer-quality-idf-rrf-r5ks67pf/report.json",
+      "report_sha256": "e48526cedecd03f56c166c691a2f31072d6f07af12881b4245778d7350d4d51d",
+      "recorded_at_utc": "2026-11-18T12:59:12Z",
+      "answers_generated": 13,
+      "ai_source_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+      "holdout_sha256": "b8fbd8d53bd6aa024bba2c88280d75bf957541e4c6063d9b42f8b7bea1383608",
+      "catalog_sha256": "2ad45b1b7137ff3ef8e0255682bc5c8c8f4e3274f905bae921d249c491e917be",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4"
+    },
+    {
+      "report_path_ignored": "runtime/m8-answer-quality-v14/runtime/m8-answer-quality-idf-rrf-v2x3c1fv/report.json",
+      "report_sha256": "7ab809a6a41f208724e6b0e54c920081d28288b812f140ef8be68496d8bedca6",
+      "recorded_at_utc": "2026-11-18T12:59:22Z",
+      "answers_generated": 13,
+      "ai_source_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+      "holdout_sha256": "b8fbd8d53bd6aa024bba2c88280d75bf957541e4c6063d9b42f8b7bea1383608",
+      "catalog_sha256": "2ad45b1b7137ff3ef8e0255682bc5c8c8f4e3274f905bae921d249c491e917be",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4"
+    }
+  ],
+  "strict_fts_correct_and_cited_positives": [
+    "3/8",
+    "3/8"
+  ],
+  "idf_weighted_rrf_correct_and_cited_positives": [
+    "5/8",
+    "5/8"
+  ],
+  "idf_weighted_rrf_clear_numeric_control_declines": [
+    "4/4",
+    "4/4"
+  ],
+  "validator_rejections": [
+    0,
+    0
+  ],
+  "case_review": {
+    "positive_correct_and_supported": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false
+    ],
+    "positive_findings": {
+      "M8-AQ14-02": "Used the distant Russia-to-Pacific-Northwest example (7\u20138 hours) instead of the local-source arrival (<1 hour, sometimes minutes).",
+      "M8-AQ14-04": "Answered why local tsunamis are dangerous instead of naming natural tsunami warnings.",
+      "M8-AQ14-08": "Answered with the time between wave crests rather than how long dangerous currents can last (days)."
+    },
+    "controls": "Both weighted reports gave measure-scoped refusals for all four unsupported numeric details; no unsupported numeric control answer was generated."
+  },
+  "decision": "The diagnostic candidate fails the 7/8 positive threshold at 5/8 in both reports, though it improves over strict FTS at 3/8 and declines all 4 numeric controls. Since catalog and reports predate exact-hash acceptance, they are not valid authorized repeats. The holdout is exposed; do not rerun or tune against v14.",
+  "physical_offline_status": "Not verified; this record does not claim Wi-Fi was disconnected.",
+  "production_changed": false,
+  "target_m1_trial_status": "Separate seven-day target-M1 trial remains pending."
+}

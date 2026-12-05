@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_id": "nasa-spaceplace-space-weather-v31",
+  "title": "What Is Space Weather?",
+  "publisher": "NASA Space Place / NASA Science for Kids",
+  "source_url": "https://spaceplace.nasa.gov/spaceweather/en/",
+  "captured_on_local_date": "2026-11-19",
+  "source_page_updated": "2026-07-31",
+  "capture_authorization": "User directed continuation of M8 fresh-source evaluation work; selected text is below 2 KB and evaluation remains gated on exact-hash review.",
+  "capture_method": "Selected article text transcribed from the official NASA Space Place page rendered over HTTPS. Image descriptions, captions and credits, video, and external resources excluded.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/nasa-spaceplace-space-weather-v31.txt",
+  "snapshot_bytes": 1961,
+  "snapshot_sha256": "f9f7d01bb2349f8e2fe56b027bec4c05e6f38cce0b4ae58cb1a81fcb6786e3cd",
+  "credit": "NASA Space Place, “What Is Space Weather?”",
+  "scope": "Space-weather definition, solar wind, Earth's protective field and atmosphere, particle behavior, auroras, and selected solar-storm effects.",
+  "reuse_note": "Only selected NASA Space Place article text was captured. Image descriptions, captions and credits, video, and externally credited material were excluded.",
+  "limitations": [
+    "Selected article text, not a full-page archive.",
+    "Raw HTML and page-level checksum were not captured.",
+    "Date-bearing image captions and other media descriptions were excluded from this source scope."
+  ]
+}

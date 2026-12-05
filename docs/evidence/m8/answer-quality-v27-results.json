@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "failed_no_regression_gate_candidate_retired",
+  "holdout_sha256": "dc61439a184414466790243803be004842428a2953c8900aba66c3721954d679",
+  "source_sha256": "fc6231d66e0a1d835aea66aab32cc615f13cc096f8dc73c48a2cc3ea87466156",
+  "candidate_sha256_at_freeze": "3862ed0bf1a5e4b5ebcb5bed0561c49759fece106cd5e74d7139c4b98ff77486",
+  "evaluator_sha256_at_run": "240dce83924b344e8c4b1b0e15db464db82bb8830e7eb165b0fa61d4be63677d",
+  "catalog_sha256": "5b830a7b8df06cff327b6ba550cf167d9123617853d8ca56e9862861a2286f73",
+  "completed_paired_runs": 2,
+  "answerable_cases": 8,
+  "weighted_rrf_correct_supported_answers_each_run": 7,
+  "unsupported_numeric_controls": 4,
+  "controls_refused_each_run": 4,
+  "answers_generated_each_run": 11,
+  "no_per_case_regression": false,
+  "regression_case": "M8-AQ27-03",
+  "regression_detail": "Strict FTS answered with a source-supported duration; the weighted lane refused because the evaluator treated 'how long does ... take' as a distance/depth request.",
+  "private_report_sha256s": [
+    "01ca6a7e213bd85dc4c6a26550f1456144ed9a2e946e023aef36930992ba8bbb",
+    "8d0b92df6753cc4b5ca283b30620fa650a0ae4b237221be06be3c942270492ca"
+  ],
+  "private_reports_retained_in_ignored_runtime": true,
+  "cloud_features_disabled": true,
+  "production_behavior_changed": false,
+  "duration_classifier_fix_commit": "b4983dc",
+  "full_test_suite_after_fix": {
+    "tests": 521,
+    "result": "passed"
+  }
+}

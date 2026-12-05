@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-15",
+  "holdout": "answer-quality-idf-rrf-v4-holdout.json",
+  "holdout_sha256": "b6c827b8f2a785aea9d92da3f7bb5ddfedfad61a2eaf94b825ba5861551bd6fc",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "sources": [
+    {
+      "id": "python312-flow",
+      "path": "knowledge/programming/python312-flow.html",
+      "version": "Python 3.12.16 tutorial, match statements",
+      "source_sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31",
+      "catalog_sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31",
+      "working_set_match": true
+    }
+  ],
+  "answerable": 8,
+  "unsupported_controls": 4,
+  "positive_anchor_duplicates": 0,
+  "anchor_checks": "8/8 exact source substrings <=200 characters; all occur in a 200-character evaluator chunk with >=2 query terms",
+  "cross_holdout_positive_anchor_duplicates": 0,
+  "checked_against": [
+    "v1",
+    "v2",
+    "v3 answer-quality holdouts"
+  ],
+  "retrieval_or_model_probes_before_freeze": 0,
+  "decision": "Frozen before context-selection change and answer-quality evaluation."
+}

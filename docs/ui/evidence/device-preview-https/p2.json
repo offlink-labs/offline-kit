@@ -1,0 +1,111 @@
+{
+  "environment": "Chromium mobile/touch emulation over authenticated HTTPS; not physical iOS Safari",
+  "checks": [
+    {
+      "width": 320,
+      "height": 740,
+      "textScale": 100,
+      "compactDownloads": true,
+      "passed": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "textScale": 200,
+      "compactDownloads": true,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "textScale": 100,
+      "compactDownloads": true,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "textScale": 200,
+      "compactDownloads": true,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "textScale": 100,
+      "compactDownloads": true,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "textScale": 200,
+      "compactDownloads": true,
+      "passed": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "textScale": 100,
+      "compactDownloads": false,
+      "passed": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "textScale": 200,
+      "compactDownloads": true,
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "textScale": 100,
+      "compactDownloads": true,
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "textScale": 200,
+      "compactDownloads": true,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "textScale": 100,
+      "compactDownloads": false,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "textScale": 200,
+      "compactDownloads": false,
+      "passed": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "textScale": 100,
+      "compactDownloads": false,
+      "passed": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "textScale": 200,
+      "compactDownloads": false,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "detailRecovery": true,
+  "downloadHandoff": true,
+  "resizePreservation": true,
+  "cancelledConfirmationNoTransfer": true,
+  "emptyAndUnavailable": true,
+  "passed": true
+}

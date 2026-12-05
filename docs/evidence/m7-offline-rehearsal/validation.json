@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-13",
+  "host": "development M5 macOS26.4.1 arm64",
+  "regression": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "exit_code": 0,
+    "tests_passed": 190,
+    "seconds": 27.083
+  },
+  "required_checks": {
+    "bash -n bootstrap.sh": "passed",
+    "make plan": "passed",
+    "make content-plan PROFILE=starter": "passed",
+    "git diff --check": "passed"
+  },
+  "m1_inventory": {
+    "requested_macos": "27.2",
+    "ready": 13,
+    "total": 13
+  },
+  "scope": "disposable offline reconstruction and API/static/model smoke; target M1 host installation/hardware acceptance pending"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "approval_date_local": "2026-11-17",
+  "holdout": "answer-quality-v10-holdout.json",
+  "accepted_holdout_sha256": "1c71ed4eedfa4f12e80dc412dc5bfeb572a46310a368985a5ec77858c6efe877",
+  "user_acceptance": {
+    "decision": "accept_all_12_targets_and_authorize_two_local_evaluation_repeats",
+    "accepted_by_user": true,
+    "recorded_reply": "Accept all 12 and authorize two local evaluation repeats",
+    "case_ids": [
+      "M8-AQ10-01", "M8-AQ10-02", "M8-AQ10-03", "M8-AQ10-04",
+      "M8-AQ10-05", "M8-AQ10-06", "M8-AQ10-07", "M8-AQ10-08",
+      "M8-AQ10-09", "M8-AQ10-10", "M8-AQ10-11", "M8-AQ10-12"
+    ]
+  },
+  "evaluation_file_sha256": "1c71ed4eedfa4f12e80dc412dc5bfeb572a46310a368985a5ec77858c6efe877",
+  "scope_note": "This approval authorizes creation of the isolated v10 catalog and two local strict-FTS versus IDF-weighted RRF repeats, with paired output validation applied to the same weighted-RRF generations without extra model calls. It does not authorize production integration or claim target-M1 acceptance."
+}

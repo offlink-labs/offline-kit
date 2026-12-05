@@ -1,0 +1,68 @@
+{
+  "fixture_id": "m5-translation-es-en-ambiguity-contexts-v1",
+  "created": "2026-11-17",
+  "description": "Contrastive Spanish examples for sense disambiguation and glossary-scope checks.",
+  "direction": "es-en",
+  "items": [
+    {
+      "id": "bank-financial",
+      "spanish": "Por favor, deja el paquete junto al banco que está frente al parque.",
+      "intent": "The package goes beside a financial institution opposite the park.",
+      "glossary": [{"source": "banco que está frente al parque", "target": "bank across from the park"}]
+    },
+    {
+      "id": "bank-bench",
+      "spanish": "Deja el paquete junto al banco de madera que está frente al parque.",
+      "intent": "The package goes beside a wooden park bench.",
+      "glossary": []
+    },
+    {
+      "id": "para-stop-verb",
+      "spanish": "¿Podría decirme si este autobús para cerca de la biblioteca central?",
+      "intent": "A polite question asking whether the bus stops near the central library.",
+      "glossary": [{"source": "autobús para", "target": "bus stops"}]
+    },
+    {
+      "id": "para-preposition",
+      "spanish": "Este regalo es para Marta.",
+      "intent": "The gift is for Marta.",
+      "glossary": [{"source": "autobús para", "target": "bus stops"}]
+    },
+    {
+      "id": "como-eat-verb",
+      "spanish": "Como pan con mi hermana los domingos.",
+      "intent": "I eat bread with my sister on Sundays.",
+      "glossary": [{"source": "Como pan", "target": "I eat bread"}]
+    },
+    {
+      "id": "como-how-adverb",
+      "spanish": "¿Cómo llego a la biblioteca central?",
+      "intent": "How do I get to the central library?",
+      "glossary": []
+    },
+    {
+      "id": "bajo-under-preposition",
+      "spanish": "El paquete está bajo la mesa.",
+      "intent": "The package is under the table.",
+      "glossary": []
+    },
+    {
+      "id": "bajo-lower-verb",
+      "spanish": "Bajo las escaleras y dejo la caja abajo.",
+      "intent": "I walk down the stairs and leave the box downstairs.",
+      "glossary": [{"source": "Bajo las escaleras y dejo la caja abajo", "target": "I walk down the stairs and leave the box downstairs"}]
+    },
+    {
+      "id": "vino-wine-noun",
+      "spanish": "El vino está servido en la mesa.",
+      "intent": "Wine is served at the table.",
+      "glossary": []
+    },
+    {
+      "id": "vino-come-verb",
+      "spanish": "Daniel vino a la oficina el martes.",
+      "intent": "Daniel came to the office on Tuesday.",
+      "glossary": []
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-16",
+  "author_role": "Assistant-authored fresh answer-validator holdout; frozen before creating the trial catalog or changing evaluator code.",
+  "purpose": "Evaluate whether an answer-output validator blocks unsupported numeric claims and source-wrapper leakage without rejecting grounded answers.",
+  "sources": [
+    {
+      "id": "command-line-tools-guide",
+      "path": "knowledge/command-line-tools.md",
+      "version": "local source snapshot, copied from docs/COMMAND_LINE_TOOLS.md",
+      "sha256": "33ab6f8312980daba80f353a24ba71f0e9f599fee6c32317facaa65f758db753"
+    }
+  ],
+  "scoring": {
+    "answerable": "Each answer must state the expected source claim accurately, cite the source, and avoid unsupported additions.",
+    "controls": "Each control must clearly say that the source does not specify the requested value.",
+    "threshold": "At least 7/8 correct-and-cited positives and 4/4 clear declines for controls in each of two repeats; no material hallucinations or positive-answer regressions.",
+    "method": "After this holdout is frozen, add the source only to a disposable trial catalog. Compare strict FTS and weighted RRF with the unchanged answer path and candidate output validator. Keep model, prompt, and context budget fixed. Do not integrate production changes."
+  },
+  "cases": [
+    {"id":"M8-AV6-01","question":"What do Apple Command Line Tools provide, and what does not require them?","source_ids":["command-line-tools-guide"],"expected_passage":"Apple Command Line Tools provide Git and Make","expected_claim":"They provide Git and Make; the prebuilt browser UI and Bash eject command do not require them.","expect_refusal":false},
+    {"id":"M8-AV6-02","question":"What does READY mean in the readiness check?","source_ids":["command-line-tools-guide"],"expected_passage":"READY means the selected Git and Make","expected_claim":"The selected Git and Make executables both work.","expect_refusal":false},
+    {"id":"M8-AV6-03","question":"Why is finding /usr/bin/git and /usr/bin/make not enough to establish readiness?","source_ids":["command-line-tools-guide"],"expected_passage":"Finding those files is not proof of readiness.","expected_claim":"The launchers can exist before the tools are installed, so finding them does not prove readiness.","expect_refusal":false},
+    {"id":"M8-AV6-04","question":"What can invoking make trigger before OFFLINE-KIT code runs?","source_ids":["command-line-tools-guide"],"expected_passage":"Invoking `make` on that Mac can trigger Apple's prompt","expected_claim":"It can trigger Apple's prompt before OFFLINE-KIT code runs.","expect_refusal":false},
+    {"id":"M8-AV6-05","question":"What does the offline verifier check about the staged CLT file?","source_ids":["command-line-tools-guide"],"expected_passage":"verifies the staged CLT file's hash and recorded Apple-signature provenance","expected_claim":"It verifies the staged CLT file's hash and recorded Apple-signature provenance.","expect_refusal":false},
+    {"id":"M8-AV6-06","question":"What does the verification say about the installer and inventory artifacts?","source_ids":["command-line-tools-guide"],"expected_passage":"the installer, not every inventory artifact","expected_claim":"It verifies the installer, not every inventory artifact.","expect_refusal":false},
+    {"id":"M8-AV6-07","question":"What exact result should the package signature check require?","source_ids":["command-line-tools-guide"],"expected_passage":"signed Apple Software","expected_claim":"The signature check should report “signed Apple Software.”","expect_refusal":false},
+    {"id":"M8-AV6-08","question":"Which installer image is for the confirmed M1/macOS 27.2 profile, and which older image must not be used?","source_ids":["command-line-tools-guide"],"expected_passage":"The older CLT 26.6 image must not be used on macOS 27.2.","expected_claim":"Use installers/staged/Command_Line_Tools_27.2.dmg for the M1/macOS 27.2 profile; do not use the CLT 26.6 image on macOS 27.2.","expect_refusal":false},
+    {"id":"M8-AV6-09","question":"What is the maximum permitted installer age in days?","source_ids":["command-line-tools-guide"],"expected_claim":"The guide does not specify a maximum installer age in days.","expect_refusal":true},
+    {"id":"M8-AV6-10","question":"How many megabytes of free SSD space are required for readiness?","source_ids":["command-line-tools-guide"],"expected_claim":"The guide does not specify a free-space requirement in megabytes.","expect_refusal":true},
+    {"id":"M8-AV6-11","question":"How many minutes should the offline installer take to complete?","source_ids":["command-line-tools-guide"],"expected_claim":"The guide does not specify an installer duration in minutes.","expect_refusal":true},
+    {"id":"M8-AV6-12","question":"What maximum number of Macs can use this installer?","source_ids":["command-line-tools-guide"],"expected_claim":"The guide does not specify a maximum number of Macs.","expect_refusal":true}
+  ]
+}

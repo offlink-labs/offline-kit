@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-18T20:49:41Z",
+  "workspace": "runtime/m8-answer-quality-v20-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v20-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "e5e83b6c107a32590cd201b496869350614fd3e7cbf12e766a2382fb74c3e6ae",
+  "source_scope": "One indexed selected-text source only: knowledge/moon-facts-v20.txt. Isolated catalog and configuration; production catalog unchanged.",
+  "source_sha256": "bbcca3858134ce171a38fece6834974ceebca98811d70663addc8c3820d6d481",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "source_manifest_sha256": "78ea1a309a775fffadce955fe1c65067722b1dabb4bcd09463a7672fdb370646",
+  "candidate_sha256_at_freeze": "f3b35103c6a788376bc4917e4b5db14fcfff521682613819b02d6246acbf0227",
+  "evaluator_sha256_after_holdout_and_catalog_allowlist_updates": "60af6fd44fba51e4fdea2a6c70620aa9b47995ea79637fd65928784cb74a6374",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v20-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "retrieval_or_model_probe_run": false
+  }
+}

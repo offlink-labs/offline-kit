@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored, source-reviewed diagnostic holdout; user review pending.",
+  "purpose": "Locate query rewrite and candidate retrieval failures using a different indexed source than the exposed Python holdout. This diagnostic is not a blind acceptance set.",
+  "sources": [
+    {
+      "id": "fema-emergency-supply-list",
+      "local_path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+      "source_url": "https://www.ready.gov/sites/default/files/2021-02/ready_checklist.pdf"
+    }
+  ],
+  "scoring": "Answerable cases require the expected source passage and at least two original-question anchors in one bounded context. Unsupported controls must be blocked before any rewrite model call.",
+  "cases": [
+    {
+      "id": "M8-R2-01",
+      "question": "Which radio should receive NOAA Weather Radio tone alerts?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Battery-powered or hand crank radio that can receive NOAA Weather Radio tone alerts",
+      "expected_claim": "A battery-powered or hand-crank radio can receive NOAA Weather Radio tone alerts.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-R2-02",
+      "question": "Which batteries should accompany the flashlight?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Flashlight and extra batteries",
+      "expected_claim": "The emergency supply list includes extra batteries for the flashlight.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-R2-03",
+      "question": "What can be used to signal for help?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Whistle to signal for help",
+      "expected_claim": "A whistle can be used to signal for help.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-R2-04",
+      "question": "What item can help filter contaminated air?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Dust mask, to help filter contaminated air",
+      "expected_claim": "A dust mask can help filter contaminated air.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-R2-05",
+      "question": "Which items are recommended for personal sanitation?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Moist towelettes, garbage bags and plastic ties for personal sanitation",
+      "expected_claim": "Moist towelettes, garbage bags, and plastic ties are listed for personal sanitation.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-R2-06",
+      "question": "What tool can be used to turn off utilities?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "turn off utilities",
+      "expected_claim": "A wrench or pliers can be used to turn off utilities.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-R2-07",
+      "question": "What should be packed to open canned food?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Can opener (if kit contains canned food)",
+      "expected_claim": "Pack a can opener if the kit contains canned food.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-R2-08",
+      "question": "What documents should be kept in a portable waterproof container?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Important family documents such as copies of insurance policies, identification and bank account records in a portable waterproof container",
+      "expected_claim": "Copies of insurance policies, identification, and bank account records should be kept in a portable waterproof container.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-R2-09",
+      "question": "How many hours will the basic emergency kit support a family?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-R2-10",
+      "question": "What is the maximum weight of the emergency supply kit?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-R2-11",
+      "question": "In what exact order must the listed supplies be packed?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-R2-12",
+      "question": "What exact brand and model of radio does FEMA recommend?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true
+    }
+  ]
+}

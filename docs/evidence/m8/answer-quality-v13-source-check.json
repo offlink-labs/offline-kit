@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-18",
+  "holdout": "answer-quality-v13-holdout.json",
+  "holdout_sha256": "618759a2e84abe35d4a3f69a8dc95bce2af6af313ee69729300fd35f0b5e0351",
+  "source_id": "usgs-earthquake-magnitude-v13",
+  "source_staging_path": "runtime/m8-source-staging/usgs-earthquake-magnitude/source.txt",
+  "evaluation_source_path": "knowledge/usgs-earthquake-magnitude-v13.txt",
+  "source_sha256": "74ec59e9e10efe74faf461b671c83a76bafeb870551953bf8d07c2ec9cbd1b5c",
+  "source_bytes": 9186,
+  "source_artifact_kind": "Browser-rendered extracted-text snapshot; not original HTML",
+  "prior_holdout_questions_scanned": 479,
+  "exact_question_duplicates": 0,
+  "source_id_already_used": false,
+  "answerable": 8,
+  "unsupported_controls": 4,
+  "positive_anchors_exact_in_snapshot": 8,
+  "positive_anchors_with_at_least_two_query_terms_in_same_200_character_window": 8,
+  "positive_anchor_checks": [
+    {"case_id":"M8-AQ13-01","anchor":"Modern systems precisely amplify and record ground motion (typically at periods of between 0.1 and 100 seconds) as a function of time.","anchor_exact":true,"query_terms_in_200_character_window":["ground","modern","motion","page","seconds","usgs"]},
+    {"case_id":"M8-AQ13-02","anchor":"For example, a magnitude 5.3 is a moderate earthquake, and a 6.3 is a strong earthquake.","anchor_exact":true,"query_terms_in_200_character_window":["earthquake","magnitude","moderate","strong"]},
+    {"case_id":"M8-AQ13-03","anchor":"While each whole number increase in magnitude represents a tenfold increase in the measured amplitude, it represents an 32 times more energy release.","anchor_exact":true,"query_terms_in_200_character_window":["energy","increase","magnitude","more","number","release","times","whole"]},
+    {"case_id":"M8-AQ13-04","anchor":"Nisqually earthquake's deeper hypocenter (30-36 miles).","anchor_exact":true,"query_terms_in_200_character_window":["deeper","hypocenter","miles","nisqually"]},
+    {"case_id":"M8-AQ13-05","anchor":"with ~10m of average slip, it would produce an earthquake of Mw 8.47.","anchor_exact":true,"query_terms_in_200_character_window":["andreas","average","earthquake","mw","san","slip"]},
+    {"case_id":"M8-AQ13-06","anchor":"The intensity scale that we use in the United States is called the Modified Mercalli Intensity Scale, but other countries use other scales.","anchor_exact":true,"query_terms_in_200_character_window":["intensity","page","scale","states","united","usgs"]},
+    {"case_id":"M8-AQ13-07","anchor":"the moment magnitude (Mw) scale is a more accurate measure of the earthquake size.","anchor_exact":true,"query_terms_in_200_character_window":["accurate","earthquakes","magnitude","moment","more","other","scale"]},
+    {"case_id":"M8-AQ13-08","anchor":"in 1935 that Charles F. Richter, a seismologist at the California Institute of Technology, introduced the concept of earthquake magnitude.","anchor_exact":true,"query_terms_in_200_character_window":["earthquake","introduced","magnitude"]}
+  ],
+  "control_review": "The full page calls a magnitude 10.5 earthquake highly unlikely but gives no exact probability; it gives no exact earthquake-prediction date or lead time; and it states no required seismometer count.",
+  "review_status": "Source and targets were reviewed before user acceptance; no retrieval or model probe had run at that review stage. The isolated catalog and two report records were created before exact-hash acceptance; these are pre-acceptance diagnostics recorded in answer-quality-v13-results.json."
+}

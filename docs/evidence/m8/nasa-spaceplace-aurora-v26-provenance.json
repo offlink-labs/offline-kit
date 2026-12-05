@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_id": "nasa-spaceplace-aurora-v26",
+  "title": "What Is an Aurora?",
+  "publisher": "NASA Space Place / NASA Science for Kids",
+  "source_url": "https://spaceplace.nasa.gov/aurora/en/",
+  "captured_on_local_date": "2026-11-18",
+  "source_page_updated": "2026-07-31",
+  "capture_authorization": "User approved a text capture under 2 KB, excluding third-party media descriptions.",
+  "capture_method": "Selected main-article text transcribed from the official NASA Space Place page rendered over HTTPS. Article wording and paragraph sequence retained. Video, images, captions, external educator resources, and third-party credits were excluded; raw HTML was not saved.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/nasa-spaceplace-aurora-v26.txt",
+  "snapshot_bytes": 1677,
+  "snapshot_sha256": "d60501b8b064b1597f7e594fbe3e1fd78943b1abb4a1b2e1cc20cb2121f7e83c",
+  "credit": "NASA Space Place, “What Is an Aurora?”",
+  "scope": "Static explanatory text about aurora names, solar activity, magnetic fields, atmospheric gases/colors, and examples on Jupiter and Saturn. Excludes current space-weather conditions or forecasts.",
+  "reuse_note": "Only NASA-authored article text was selected. Media and externally credited material were excluded. See the page Image Use link for NASA image-specific terms; this capture includes no images.",
+  "limitations": [
+    "Selected article text, not a full-page archive.",
+    "Raw HTML and page-level checksum were not captured.",
+    "NASA article updated 2026-07-31; this is explanatory material, not a real-time forecast."
+  ]
+}

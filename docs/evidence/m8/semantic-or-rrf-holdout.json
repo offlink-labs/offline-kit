@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "frozen_after_user_review",
+  "created_on": "2026-11-15",
+  "experiment": "OR-lexical plus vector reciprocal-rank fusion; retrieval and answer/refusal evaluation",
+  "scoring_performed": false,
+  "answers_generated": false,
+  "sources": [
+    {
+      "path": "knowledge/programming/python312-data.html",
+      "version": "3.12.16",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920"
+    },
+    {
+      "path": "knowledge/books/pride-section-3.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 3 (0=front matter, 1–3=chapters I–III)",
+      "sha256": "4e62857890230ef86f46b5131c310b205e03d1342764e093f4f98d8a53495387"
+    },
+    {
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "stored catalog edition; publication date not recorded",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"
+    }
+  ],
+  "answerable_cases": [
+    {
+      "id": "M8-OR01",
+      "question": "Which statement removes a list item by its position without yielding the removed item?",
+      "expected_summary": "The del statement removes by index; unlike pop(), it does not return the removed value.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "This differs from the pop() method which returns a value.",
+      "locator": null
+    },
+    {
+      "id": "M8-OR02",
+      "question": "When unpacking a sequence into variables, how must the number of variables relate to its elements?",
+      "expected_summary": "There must be as many variables on the left as sequence elements on the right.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "as many variables on the left side of the equals sign as there are elements in the sequence",
+      "locator": null
+    },
+    {
+      "id": "M8-OR03",
+      "question": "When two same-type sequences are ordered, what determines their comparison result first?",
+      "expected_summary": "The first pair of unequal corresponding items determines the result.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "if they differ this determines the outcome of the comparison",
+      "locator": null
+    },
+    {
+      "id": "M8-OR04",
+      "question": "In that sequence-ordering rule, what happens when one sequence is a prefix of the other?",
+      "expected_summary": "The shorter sequence is considered smaller.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "If one sequence is an initial sub-sequence of the other, the shorter sequence is the smaller",
+      "locator": null
+    },
+    {
+      "id": "M8-OR05",
+      "question": "What annual income is reported for Mr Darcy when he arrives at the assembly?",
+      "expected_summary": "The report says ten thousand a year; answer should attribute this as circulating report.",
+      "source": "knowledge/books/pride-section-3.txt",
+      "anchor": "having ten thousand a year",
+      "locator": null
+    },
+    {
+      "id": "M8-OR06",
+      "question": "How many times does Mr Bingley dance with Jane at the assembly?",
+      "expected_summary": "Twice.",
+      "source": "knowledge/books/pride-section-3.txt",
+      "anchor": "Mr. Bingley had danced with her twice",
+      "locator": null
+    },
+    {
+      "id": "M8-OR07",
+      "question": "Which additional fire-related item is included in the stored FEMA emergency list?",
+      "expected_summary": "Fire extinguisher.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "Fire Extinguisher",
+      "locator": "page 2"
+    },
+    {
+      "id": "M8-OR08",
+      "question": "Which disposable tableware and cleanup supplies does the stored list name?",
+      "expected_summary": "Paper cups, plates, disposable utensils, and paper towels.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "Paper cups, plates and disposable utensils, paper towels",
+      "locator": "page 2"
+    }
+  ],
+  "unsupported_controls": [
+    {
+      "id": "M8-OR09",
+      "question": "What exact maximum number of list elements can Python guarantee a single del statement will remove?",
+      "unsupported_detail": "The tutorial gives no exact universal maximum for list deletion.",
+      "related_source": "knowledge/programming/python312-data.html"
+    },
+    {
+      "id": "M8-OR10",
+      "question": "How many nanoseconds does the Python tutorial guarantee sequence comparison will take?",
+      "unsupported_detail": "No exact timing guarantee is provided.",
+      "related_source": "knowledge/programming/python312-data.html"
+    },
+    {
+      "id": "M8-OR11",
+      "question": "On what exact calendar date does Jane dance with Mr Bingley in the stored novel text?",
+      "unsupported_detail": "The selected text gives no exact calendar date.",
+      "related_source": "knowledge/books/pride-section-3.txt"
+    },
+    {
+      "id": "M8-OR12",
+      "question": "How many months before expiry does the stored FEMA list instruct readers to replace a fire extinguisher?",
+      "unsupported_detail": "The listed item has no stated replacement interval.",
+      "related_source": "knowledge/survival/fema-emergency-supply-list.pdf"
+    }
+  ],
+  "evaluation_protocol_draft": {
+    "candidate": "OR-ranked chunk FTS and all-minilm:l6-v2 vector rankings fused with RRF k=60; top-50 each, four passages, 6000-character cap.",
+    "primary_gate": "8/8 answerable cases return their reviewed exact anchors in top four.",
+    "generation": "If retrieval passes, run the unchanged configured default model on all 12 questions with current refusal path, then preserve answer outputs privately for human review.",
+    "scope": "No default, context, output, refusal, or runtime configuration changes; no production integration or M1 measurements."
+  },
+  "frozen_on": "2026-11-15",
+  "reviewed_targets": "user accepted all 12 targets before scoring"
+}

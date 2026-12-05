@@ -1,0 +1,277 @@
+{
+  "base": "39d365420a8e0727b2998ac56ebe1fb58c434a13",
+  "incoming": "8dc783b5885095ad627d2632ab73c82c0642ea8f",
+  "files": [
+    {
+      "path": "README.md",
+      "status": "incoming",
+      "existed": true,
+      "before_sha256": "d565e2ad315a31812523d2810c70ec16728b32e32f4416780ce3011637b98e88"
+    },
+    {
+      "path": "config/map-places.json",
+      "status": "CONFLICT",
+      "existed": true,
+      "before_sha256": "55a5f893035b33d286b265e99be434b1a51f58a40a5fc8c93476089158526773"
+    },
+    {
+      "path": "docs/evidence/maps/map05/accuracy-candidate.json",
+      "status": "CONFLICT",
+      "existed": true,
+      "before_sha256": "7de19c33a36fd71a5db070e7be9cfaf3bd36a4a2201caa518482813b28f7be3c"
+    },
+    {
+      "path": "docs/evidence/maps/map05/accuracy-v3.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/accuracy-v4.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/browser-development-2026-11-21.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/development-evaluation-2026-11-21.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/development-evaluation.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/fixture-v4-review.md",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/keyboard-v3-development.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/keyboard-v3-focus.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/keyboard-v4-development.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/keyboard-v4-disambiguation.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/lisbon-next-edition.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/lisbon-v3-results.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/scope-rehearsal.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/source-review-2026-11-21.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/source-review-expanded.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/v3-full-evaluation.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/v3-initial-evaluation.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/v3-ranked-evaluation.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/v4-recovery-development.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/maps/map05/v4-search-evaluation.json",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/maps/DATA_PACKAGES.md",
+      "status": "incoming",
+      "existed": true,
+      "before_sha256": "e86555af48247fdccff62c41d73b700eb48c8b1a33b1e4bb11a1e765fd9fbbda"
+    },
+    {
+      "path": "docs/maps/MAP_05.md",
+      "status": "CONFLICT",
+      "existed": true,
+      "before_sha256": "7caf564f1037dadb0f40121c15e14f5c36035e8c6a0417a6409754d4cf15cc53"
+    },
+    {
+      "path": "docs/maps/MILESTONES.md",
+      "status": "CONFLICT",
+      "existed": true,
+      "before_sha256": "cd64309ea58cd03375088b64617b79ee69ee8e83dfc130d897e589914220f801"
+    },
+    {
+      "path": "frontend/src/Maps.tsx",
+      "status": "CONFLICT",
+      "existed": true,
+      "before_sha256": "ad47b5ce0e5e15b3332a857be7c795fb4afad1cb919ad83ead721cd79529f4e8"
+    },
+    {
+      "path": "scripts/build_places_index.py",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scripts/check_lisbon_polygon_edition.py",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scripts/check_map05_keyboard_v3.mjs",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scripts/check_map05_v4_recovery.mjs",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scripts/collect_map05_browser.mjs",
+      "status": "CONFLICT",
+      "existed": true,
+      "before_sha256": "049e8924103ab79c3ff6c46af3e667bc561c752e6d139371fe44440e048aefb4"
+    },
+    {
+      "path": "scripts/collect_map05_m1.py",
+      "status": "CONFLICT",
+      "existed": true,
+      "before_sha256": "e000143837f630643c5e133e4da7f6071b259c7a5a39f2677ad362286a58ee71"
+    },
+    {
+      "path": "scripts/evaluate_map05.py",
+      "status": "CONFLICT",
+      "existed": true,
+      "before_sha256": "67396e5c97915a879b42778e06514930d1097f037b2c12f266135bc1d9566663"
+    },
+    {
+      "path": "scripts/map05_browser_server.mjs",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scripts/review_map05_fixture.py",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/offline_kit/map_index_lifecycle.py",
+      "status": "CONFLICT",
+      "existed": true,
+      "before_sha256": "c8d50e44c87c76ab30028dc1f13d5e46b28c9364d8e50d9e0ecfa2e37f29ece0"
+    },
+    {
+      "path": "src/offline_kit/map_packages.py",
+      "status": "identical",
+      "existed": true,
+      "before_sha256": "d64f6b37cdd1c4fe8996d8d24a8dec1d3ce1e9a93820316a83092f2dee00d793"
+    },
+    {
+      "path": "src/offline_kit/map_registry.py",
+      "status": "identical",
+      "existed": true,
+      "before_sha256": "3c8369a4e3d1da5df7fd27050aee3b76315fd7db1e0f71a589d3eeea8dd30157"
+    },
+    {
+      "path": "src/offline_kit/map_search.py",
+      "status": "CONFLICT",
+      "existed": true,
+      "before_sha256": "e7306fbed1064cb33112473baa63c4764fae41be146679e6f88201c8875ac7b5"
+    },
+    {
+      "path": "tests/test_build_places_index.py",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/test_collect_map05_m1.py",
+      "status": "incoming",
+      "existed": false,
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/test_map_index_lifecycle.py",
+      "status": "identical",
+      "existed": true,
+      "before_sha256": "7ff2f378079745bf8cd5d7ff8f6b3e842f5a69af68d9884e254c938f452917a9"
+    },
+    {
+      "path": "tests/test_map_search_cache.py",
+      "status": "identical",
+      "existed": true,
+      "before_sha256": "b8700bfd24738ec2bc9594a50fdbf1cf221a7e4247ddcaec5819a71b7186cb7c"
+    },
+    {
+      "path": "tests/test_map_update_api.py",
+      "status": "identical",
+      "existed": true,
+      "before_sha256": "ee6ae10d83c6f1043cb1f935508464ca510591bd9525b151a22a30c9985a3e93"
+    }
+  ],
+  "latest_incoming": "76bbc0058b8684e974c5045be69a568768203a80"
+}

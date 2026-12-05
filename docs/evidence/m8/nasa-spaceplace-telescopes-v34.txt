@@ -1,0 +1,20 @@
+The first telescopes focused light by using pieces of curved, clear glass, called lenses. So why do we use mirrors today? Because mirrors are lighter, and they are easier than lenses to make perfectly smooth.
+
+The mirrors or lenses in a telescope are called the “optics.” Really powerful telescopes can see very dim things and things that are really far away. To do that, the optics—be they mirrors or lenses—have to be really big.
+
+The bigger the mirrors or lenses, the more light the telescope can gather. Light is then concentrated by the shape of the optics. That light is what we see when we look into the telescope.
+
+The optics of a telescope must be almost perfect. That means the mirrors and lenses have to be just the right shape to concentrate the light. They can’t have any spots, scratches or other flaws. If they do have such problems, the image gets warped or blurry and is difficult to see. It’s hard to make a perfect mirror, but it’s even harder to make a perfect lens.
+
+A telescope made with lenses is called a refracting telescope.
+
+A lens, just like in eyeglasses, bends light passing through it. In a telescope, it makes faraway things seem closer.
+
+Heavy lenses are hard to make and difficult to hold in the right place. Also, as they get thicker the glass stops more of the light passing through them.
+
+Unlike a lens, a mirror can be very thin. A bigger mirror does not also have to be thicker. Light is concentrated by bouncing off of the mirror. So the mirror just has to have the right curved shape.
+
+It is much easier to make a large, near-perfect mirror than to make a large, near-perfect lens. Also, since mirrors are one-sided, they are easier than lenses to clean and polish.
+
+But mirrors have their own problems. Have you ever looked into a spoon and noticed your reflection is upside down? The curved mirror in a telescope is like a spoon: It flips the image. Luckily, the solution is simple. We just use other mirrors to flip it back.
+

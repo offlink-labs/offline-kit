@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "baseline_commit": "c142608bff2075ac9cd7c38c78dfa0ee272c924a",
+  "candidate_base_commit": "c273a35190c3500cfb982e433c8ce73f6c8f8d50",
+  "candidate_source_digest": "824193d42039060156aa81d211825d6aeda9901db6fa247b7c871146b85426ee",
+  "source_snapshot_files": {
+    "baseline": 21,
+    "candidate": 23
+  },
+  "source_manifests": {
+    "baseline": {
+      "Makefile": "5f4b6f85b1730ccb52937978a979015cf9b380de1777dccdebef4020d8df797f",
+      "bootstrap.sh": "3cbb812b732b543b4705498a04cd75aaa74805839c637723869cda9bf440f99b",
+      "scripts/ai.py": "7b18589cabcb592f5fb67260bfc237e135de6d8784d6c55a2698e8dae68238a7",
+      "scripts/content.py": "2243e7c553b0e51de2ba1f9a8e3ca99e285e89b631580e79e2f039203bc71d88",
+      "scripts/eject_offline.sh": "86deaeeb564187dbe002085365f15f76642aadde268a6d459355119e8f64c759",
+      "scripts/index.py": "39200e8991cfc14e88ecd9be83da42c241cc9ff8e240f70c447eff19ff987f6b",
+      "scripts/install_ollama_offline.py": "ada640b930397299da4a1cbfca9545298c14bb65ce201007f040cb1df5a60ec7",
+      "scripts/kiwix.py": "e96e44222bb3148cdbc8661494fb26184309c118249185ac2700c02881c77dea",
+      "scripts/library.py": "ec6137896c30fb68cf10543d2c3d4021b758595d594cd52aa7a63d73db7c34b3",
+      "scripts/manifest.py": "4059b915446a9521532e281e3589fac79d6054e19d54ce462a752d2bce8afd87",
+      "scripts/maps.py": "d1fbf8acd3aab7bfbbeb1b03f5f3e81252ac11c2f8fc2c4aeed613a3a0125ce9",
+      "scripts/package_python_runtime.py": "529c8322a436f1ee368dd6fb336a05879b45cc206a3c4e41163828263e096cb9",
+      "scripts/package_ui_bundle.py": "080f9a827697403e9a4254850d280b12e0dd216ea2ae3d9248bc1f4d03b98e50",
+      "scripts/provision.py": "7c0fa19abea32806b635a30f472219e80966da6538852a8bb611e5c219c422ae",
+      "scripts/recovery.py": "2241ffce0edcde6419eb4520dad5b8c8642eba894e64ac527eb089ceabc9abbf",
+      "scripts/repos.py": "2c0a0d5d8a65f876d56415cd53b0fff58cd9d2f99b3cf0a644c8164a8351dba3",
+      "scripts/serve_ui_offline.sh": "af0d2b62e50b2d2bef7446c942e5fc10ba519a5cc67baa6725585b6bb5615a48",
+      "scripts/travel.py": "4a001e92d53de1fd67b5d18613ac08b8b5e44aab3e194be7df3e59216ed56c47",
+      "src/offline_kit/__init__.py": "4f5ef7ac71775ee3201d64c9d5a12141b1de1b59d27e4b6f854305e310888b20",
+      "src/offline_kit/ui_memory.py": "2d63b0236416dca673bac9165ca5980bb37aa750d82656f1809e4e642e570636",
+      "src/offline_kit/web.py": "550bc394911c161692166d73d884735e8f4d6fee76fb4dabec16ae1f0f619a73"
+    },
+    "candidate": {
+      "Makefile": "35792f8e5d8335a486dc0c6aa46251675342f8f308810a4df64b77a792b2c0c3",
+      "bootstrap.sh": "1ac759c02b6643f415ba9d2456dba1380d501e9f739c836b25da96d4ebb8c043",
+      "scripts/ai.py": "7b18589cabcb592f5fb67260bfc237e135de6d8784d6c55a2698e8dae68238a7",
+      "scripts/content.py": "2243e7c553b0e51de2ba1f9a8e3ca99e285e89b631580e79e2f039203bc71d88",
+      "scripts/eject_offline.sh": "dbc08aa1b6c14c90bf8590f9cfa3b82bf6053f0f1b4cb7c384086e5dbd688279",
+      "scripts/index.py": "efb3def74f6a8cbee837c1d3e19da3215b65597fd9678d4b563f9fb309fe3757",
+      "scripts/install_ollama_offline.py": "08481a094da7c25034adbadf223114bd17fae325d651805790b8c6dc30d2b690",
+      "scripts/kiwix.py": "ea9a312dc35ace69cfd3b64ffe3355aa831a0e4909566f54b1586d1b68523b6b",
+      "scripts/library.py": "28db3c748af5081b1bf6e174127cc786ad1fbe0f8f9a0843cacae1ff398350bc",
+      "scripts/manifest.py": "4059b915446a9521532e281e3589fac79d6054e19d54ce462a752d2bce8afd87",
+      "scripts/maps.py": "d1fbf8acd3aab7bfbbeb1b03f5f3e81252ac11c2f8fc2c4aeed613a3a0125ce9",
+      "scripts/package_python_runtime.py": "529c8322a436f1ee368dd6fb336a05879b45cc206a3c4e41163828263e096cb9",
+      "scripts/package_ui_bundle.py": "350059eb8f552f2ce8d2b80183dd6293ecc1634c790113a05b7bc3ca8336e187",
+      "scripts/provision.py": "e531a41d914932a642d021518af7e994c922fd8a35847157eedf0ef5cc1c2ff5",
+      "scripts/recovery.py": "93a2974c6399b956f72d10cfbd0a469e7a3abf9663b0b39d579228dfa670efdc",
+      "scripts/repos.py": "2c0a0d5d8a65f876d56415cd53b0fff58cd9d2f99b3cf0a644c8164a8351dba3",
+      "scripts/serve_ui_offline.sh": "af0d2b62e50b2d2bef7446c942e5fc10ba519a5cc67baa6725585b6bb5615a48",
+      "scripts/ssd_mount.sh": "d8f253f57575c855ca081d64e584d4fbbfc9c02fb5f7e17ec772f3b53d3713ed",
+      "scripts/storage.py": "7bee8254c1a95bb77832d7e1e701e16631017a944aa420f585c854f5fae761aa",
+      "scripts/travel.py": "4a001e92d53de1fd67b5d18613ac08b8b5e44aab3e194be7df3e59216ed56c47",
+      "src/offline_kit/__init__.py": "4f5ef7ac71775ee3201d64c9d5a12141b1de1b59d27e4b6f854305e310888b20",
+      "src/offline_kit/ui_memory.py": "2d63b0236416dca673bac9165ca5980bb37aa750d82656f1809e4e642e570636",
+      "src/offline_kit/web.py": "bc354328a3306f25d143e26e86ec9f99529efb9d4a3b15e48374295b08e08863"
+    }
+  },
+  "phases": [
+    {
+      "phase": "baseline",
+      "catalog_sources": 2,
+      "messages_after": 2,
+      "chat_and_history_no_store": true,
+      "catalog_hash_verification": "passed",
+      "prior_conversation_and_settings_readable": true
+    },
+    {
+      "phase": "candidate",
+      "catalog_sources": 2,
+      "messages_after": 4,
+      "chat_and_history_no_store": true,
+      "catalog_hash_verification": "passed",
+      "prior_conversation_and_settings_readable": true
+    },
+    {
+      "phase": "rollback",
+      "catalog_sources": 2,
+      "messages_after": 6,
+      "chat_and_history_no_store": true,
+      "catalog_hash_verification": "passed",
+      "prior_conversation_and_settings_readable": true
+    }
+  ],
+  "original_source_config_and_metadata_unchanged": true,
+  "corrupt_source_snapshot_rejected": true,
+  "candidate_catalog_retained_separately_before_rebuild": true,
+  "private_ui_history_preserved_across_code_rollback": true,
+  "network": "Python connection calls denied; in-process ASGI only",
+  "limitations": [
+    "Synthetic workspace; no production deployment or physical disk recovery",
+    "One provided Python environment for both code revisions; no host-tool or dependency downgrade",
+    "Baseline must be reviewed before use: rollback can reintroduce older security defects",
+    "Compatibility established only for the exact recorded baseline/candidate source snapshots"
+  ]
+}

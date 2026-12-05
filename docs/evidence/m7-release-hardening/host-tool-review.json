@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-13",
+  "scope": "Official publisher security/version records for selected host/build tools; package advisory scan is recorded separately.",
+  "tools": [
+    {
+      "name": "Node.js",
+      "previous_version": "22.12.0",
+      "selected_version": "22.23.5",
+      "outcome": "Known security releases applied; see node-upgrade.json.",
+      "sources": [
+        "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
+        "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases"
+      ]
+    },
+    {
+      "name": "npm",
+      "previous_version": "11.6.2",
+      "selected_version": "11.21.2",
+      "outcome": "Updated to remove older tar extraction and other bundled advisories; two moderate matches retained with exact-build applicability review. npm10.9.10 and Node-bundled10.9.9 have more affected bundled versions.",
+      "sources": [
+        "https://github.com/npm/cli/releases/tag/v11.21.2",
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-34x7-hfp2-rc4v",
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-83g3-92jg-28cx",
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-r292-9mhp-454m",
+        "https://github.com/isaacs/minimatch/security/advisories/GHSA-g3hv-75wg-m249",
+        "https://github.com/isaacs/node-glob/security/advisories/GHSA-3g3m-2fjr-6pw4"
+      ]
+    },
+    {
+      "name": "uv",
+      "selected_version": "0.13.7",
+      "outcome": "Outside affected ranges in all eight currently published publisher advisories. Latest applicable fix reviewed was 0.13.4 for emSign root compromise.",
+      "sources": [
+        "https://github.com/astral-sh/uv/security/advisories",
+        "https://github.com/astral-sh/uv/security/advisories/GHSA-hq85-5cpj-mr62"
+      ],
+      "limits": "Publisher advisory review only; not an exhaustive native dependency audit."
+    },
+    {
+      "name": "Ollama",
+      "selected_version": "0.40.16",
+      "outcome": "Current stable publisher release checked. Publisher repository security page has no published advisories. No version-specific blocker established from this source.",
+      "sources": [
+        "https://github.com/ollama/ollama/releases/tag/v0.40.16",
+        "https://github.com/ollama/ollama/security/advisories"
+      ],
+      "limits": "An empty advisory page is not evidence of vulnerability absence. Bundled Go, llama.cpp, MLX and native dependencies were not comprehensively audited."
+    },
+    {
+      "name": "Python",
+      "selected_version": "3.12.16",
+      "outcome": "Official October 25 security release is staged; includes contemporary CPython security fixes.",
+      "sources": [
+        "https://www.python.org/downloads/release/python-31216/"
+      ],
+      "observed_runtime_libraries": {
+        "OpenSSL": "3.5.9 29 Sep 2026",
+        "Expat": "2.9.0",
+        "SQLite": "3.51.0",
+        "zlib": "1.2.12"
+      },
+      "limits": "Source-release security review does not establish full binary or OS-library security. Apple/vendor backports cannot be inferred solely from library version strings."
+    }
+  ],
+  "limits": [
+    "No host software installed or updated.",
+    "No claim of comprehensive security certification or vulnerability absence.",
+    "Recheck publisher advisories before a future release; this record is date-bound."
+  ]
+}

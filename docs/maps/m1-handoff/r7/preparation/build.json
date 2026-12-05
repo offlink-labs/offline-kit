@@ -1,0 +1,19 @@
+{
+  "revision": 7,
+  "source_commit": "408e21df6dc8cdc4927aed1937306eda845aea0a",
+  "tracked_checkout_clean": true,
+  "build_mode": "verified offline",
+  "bundle_manifest_sha256": "4306990cdeec26ee9526df3b3c03711db584858344c757b30263a5020aca464f",
+  "bundle_files": 1363,
+  "candidate_sha256_file_digest": "08196dda95e11600d8a4009788fa8d65285fdaf89d880636112f769e1e2d64a3",
+  "compiled_ui_files_identical_to_checkout": true,
+  "wheel_count": 20,
+  "packaging_adjustments": [
+    "MAP-02 launcher and README address the revision 7 checkout",
+    "Private two-document synthetic catalog copied from verified revision 6",
+    "MAP-02 seam test uses the verified revision 6 harness to distinguish inside from outside coverage",
+    "run_map03_r7.py is a copy of the tracked runner with just the allowed checkout path replaced"
+  ],
+  "target_m1_acceptance": "unrun",
+  "map02_browser_rehearsal": "passed"
+}

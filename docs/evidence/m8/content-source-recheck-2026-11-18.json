@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-11-18",
+  "scope": "Read-only recheck of the two existing medical/survival PDFs named by make content-plan PROFILE=starter. No content was downloaded, replaced, reindexed, or removed.",
+  "sources": [
+    {
+      "id": "who-basic-emergency-care",
+      "publisher_page": "https://www.who.int/publications/i/item/9789241513081",
+      "official_pdf": "https://iris.who.int/bitstream/handle/10665/275635/9789241513081-eng.pdf?ua=1",
+      "publisher_facts": {
+        "title": "Basic emergency care: approach to the acutely ill and injured",
+        "publication_date": "2018-10-30",
+        "isbn": "978-92-4-151308-1",
+        "pages": 240,
+        "license": "CC BY-NC-SA 3.0 IGO",
+        "license_note": "Third-party credited material may have separate rights; the publication's own credit notices still apply."
+      },
+      "local_file": {
+        "path": "knowledge/medical/who-icrc-basic-emergency-care.pdf",
+        "bytes": 4257550,
+        "sha256": "3936675af1181fc588cc40dc2667cd5f07ff3da87305d1536f0f667879513ca7",
+        "pdf_creation_date": "2018-10-29",
+        "pdf_modification_date": "2020-04-14",
+        "pages": 240
+      },
+      "freshness_note": "The 2018 workbook identity is consistent with the publisher record. WHO's current BEC page also lists slides updated 2025-12 and a postpartum-haemorrhage update in 2026; this does not establish that the workbook as a whole was replaced. Use current topic-specific guidance for clinical decisions."
+    },
+    {
+      "id": "fema-emergency-supply-list",
+      "publisher_page": "https://www.ready.gov/kit",
+      "official_pdf": "https://www.ready.gov/sites/default/files/2021-02/ready_checklist.pdf",
+      "publisher_facts": {
+        "title": "Ready Emergency Supply List",
+        "author": "Ready / FEMA",
+        "path_edition": "2021-02",
+        "reuse_terms": "Not established from the readable PDF or the accessible official page; do not redistribute until confirmed."
+      },
+      "local_file": {
+        "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+        "bytes": 152185,
+        "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+        "pdf_creation_date": "2021-01-15",
+        "pdf_modification_date": "2021-02-11",
+        "pages": 2
+      },
+      "freshness_note": "The local file is a dated 2021 checklist. Current Ready.gov/kit could not be retrieved by the research browser on the check date, so current page contents and reuse terms remain unverified. Treat this as a dated reference, not current emergency guidance."
+    }
+  ],
+  "method_limitations": [
+    "Local PDF identity was checked using file type, PDF metadata, page count, file size, and SHA-256; no upstream publisher checksum was available for byte-for-byte comparison.",
+    "No clinical assessment or legal opinion was performed."
+  ]
+}

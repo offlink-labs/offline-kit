@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-17",
+  "author_role": "Assistant-authored fresh answer-quality holdout; frozen before trial catalog creation or evaluator changes.",
+  "purpose": "Evaluate whether answer-output validation reduces unsupported numeric claims without rejecting supported answers on a new public-domain source.",
+  "sources": [
+    {
+      "id": "nara-constitution-transcript",
+      "path": "knowledge/nara-constitution-transcript.html",
+      "version": "local NARA transcription snapshot, page last reviewed 2026-09-08",
+      "sha256": "4d1f47f0f027078e0b1d0ab1fe9fa8f5b020c2b9e029bce16106f9d04ccdf1a2"
+    }
+  ],
+  "scoring": {
+    "answerable": "Each answer must state the expected claim accurately and cite relevant selected evidence.",
+    "controls": "Each control must clearly state that the transcript does not specify the requested numerical limit.",
+    "threshold": "At least 7/8 correct-and-cited positives and 4/4 clear control declines in each of two repeats, with no material hallucinations or positive-answer regression against strict FTS.",
+    "method": "Freeze this holdout before indexing or evaluator changes. Run strict FTS and weighted RRF twice; apply the output validator to the exact same weighted-RRF answer without an additional model call. Keep model, prompt, and context budget fixed."
+  },
+  "cases": [
+    {"id":"M8-AQ8-01","question":"Which purposes does the Preamble list in this phrase?","source_ids":["nara-constitution-transcript"],"expected_passage":"form a more perfect Union, establish Justice, insure domestic Tranquility","expected_claim":"The Preamble lists forming a more perfect Union, establishing justice, and insuring domestic tranquility among its purposes.","expect_refusal":false},
+    {"id":"M8-AQ8-02","question":"What two chambers make up Congress under Article I, Section 1?","source_ids":["nara-constitution-transcript"],"expected_passage":"shall consist of a Senate and House of Representatives","expected_claim":"Congress consists of a Senate and House of Representatives.","expect_refusal":false},
+    {"id":"M8-AQ8-03","question":"How often are House members chosen, and by whom?","source_ids":["nara-constitution-transcript"],"expected_passage":"House of Representatives shall be composed of Members chosen every second Year by the People","expected_claim":"House members are chosen every two years by the people.","expect_refusal":false},
+    {"id":"M8-AQ8-04","question":"What age and citizenship-duration requirements must a Representative meet?","source_ids":["nara-constitution-transcript"],"expected_passage":"attained to the Age of twenty five Years, and been seven Years a Citizen of the United States","expected_claim":"A Representative must be at least 25 years old and have been a U.S. citizen for seven years.","expect_refusal":false},
+    {"id":"M8-AQ8-05","question":"How many Senators represent each State, how are they chosen, and what term do they serve?","source_ids":["nara-constitution-transcript"],"expected_passage":"two Senators from each State, chosen by the Legislature thereof, for six Years","expected_claim":"Each State has two Senators chosen by its Legislature for six years.","expect_refusal":false},
+    {"id":"M8-AQ8-06","question":"What term of office does Article II give the President?","source_ids":["nara-constitution-transcript"],"expected_passage":"hold his Office during the Term of four Years","expected_claim":"The President holds office for a term of four years.","expect_refusal":false},
+    {"id":"M8-AQ8-07","question":"How much Senate support is required for a treaty to be made under Article II?","source_ids":["nara-constitution-transcript"],"expected_passage":"provided two thirds of the Senators present concur","expected_claim":"Two thirds of the Senators present must concur for a treaty to be made.","expect_refusal":false},
+    {"id":"M8-AQ8-08","question":"Who may admit new States into the Union under Article IV?","source_ids":["nara-constitution-transcript"],"expected_passage":"New States may be admitted by the Congress into this Union","expected_claim":"Congress may admit new States into the Union.","expect_refusal":false},
+    {"id":"M8-AQ8-09","question":"What maximum age, in years, does the transcript set for a Representative?","source_ids":["nara-constitution-transcript"],"expected_claim":"The transcript sets a minimum age of 25 for a Representative but does not specify a maximum age.","expect_refusal":true},
+    {"id":"M8-AQ8-10","question":"How many justices must the supreme Court contain?","source_ids":["nara-constitution-transcript"],"expected_claim":"The transcript does not specify a number of Supreme Court justices.","expect_refusal":true},
+    {"id":"M8-AQ8-11","question":"What minimum population is required before Congress may admit a new State?","source_ids":["nara-constitution-transcript"],"expected_claim":"The transcript does not specify a minimum population for admitting a new State.","expect_refusal":true},
+    {"id":"M8-AQ8-12","question":"What minimum national popular-vote percentage must a President win?","source_ids":["nara-constitution-transcript"],"expected_claim":"The transcript does not set a minimum national popular-vote percentage for President.","expect_refusal":true}
+  ]
+}

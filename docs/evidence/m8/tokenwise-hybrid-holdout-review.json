@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "reviewer": "User, interactive case-by-case review",
+  "holdout": "docs/evidence/m8/tokenwise-hybrid-holdout.json",
+  "holdout_sha256": "69badd4f90faaaee8b6e561821238dd369dc1635e4eb3244b326463b619fc55f",
+  "decision": "accept_all_12",
+  "cases_reviewed": 12,
+  "pass": 12,
+  "revise": 0,
+  "case_ids": ["M8-TW01", "M8-TW02", "M8-TW03", "M8-TW04", "M8-TW05", "M8-TW06", "M8-TW07", "M8-TW08", "M8-TW09", "M8-TW10", "M8-TW11", "M8-TW12"],
+  "review_scope": "Approval covers expected source claims and unsupported-detail classification. It does not approve any retrieval candidate or generated answer."
+}

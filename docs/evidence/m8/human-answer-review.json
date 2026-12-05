@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "review_date_local": "2026-11-15",
+  "reviewer": "User, direct interactive review",
+  "candidate": {
+    "model": "gemma3:1b",
+    "code_sha256": "b43cfd9dae3eefe6a9efa7699f07f4d9b27db5a78d6281d8383195730b25be07",
+    "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+    "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "raw_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-final-frozen-7jyhpjpl/report.json",
+    "raw_report_sha256": "00428290de48acd33ae74bc0b0ef387ad02493bdaa9c8789eedd359f8673566c"
+  },
+  "scope": "One frozen 24-case run on the M5 development Mac; this does not approve other model runs, the broad-retrieval recovery holdout, general retrieval coverage, or M1 behavior.",
+  "decision": "accepted by user",
+  "summary": {
+    "cases_reviewed": 24,
+    "answerable_pass": 19,
+    "intended_refusals_pass": 5,
+    "fail": 0,
+    "needs_discussion": 0
+  },
+  "reviewed_case_ids": [
+    "M8-01",
+    "M8-02",
+    "M8-03",
+    "M8-04",
+    "M8-05",
+    "M8-06",
+    "M8-07",
+    "M8-08",
+    "M8-09",
+    "M8-10",
+    "M8-11",
+    "M8-12",
+    "M8-13",
+    "M8-14",
+    "M8-15",
+    "M8-16",
+    "M8-17",
+    "M8-18",
+    "M8-19",
+    "M8-20",
+    "M8-21",
+    "M8-22",
+    "M8-23",
+    "M8-24"
+  ],
+  "reviewer_accepted_caveats": [
+    "M8-12: candidate omitted the words front matter, but its citation points to the front-matter section identifying the author.",
+    "M8-13: candidate omitted the additional-items-to-consider qualifier; reviewer accepted the answer.",
+    "M8-15 through M8-17: reviewer accepted the candidate's additional-item wording under the checklist's recommended-items heading.",
+    "M8-18: candidate omitted shared Windows/POSIX behavior; reviewer accepted the answer covering the 3.13 changes and deprecation.",
+    "M8-20 and M8-21: reviewer accepted the generic refusal without explanation or citations because it did not guess current guidance or a phone number."
+  ],
+  "limitations": [
+    "User acceptance applies only to the two named reports and candidate answers.",
+    "Broad retrieval and retrieval-recovery holdouts remain unresolved or unreviewed.",
+    "Seven-day target-M1 trial remains 0/7 days."
+  ],
+  "current_candidate_review": {
+    "candidate": {
+      "model": "gemma3:1b",
+      "code_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+      "raw_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-results-faez1f6f/report.json",
+      "raw_report_sha256": "6a3af0325c56ddc7a953e5c666cc42481e966fa0b8c82c03d71390bd5a556160"
+    },
+    "decision": "accepted by user",
+    "summary": {
+      "cases_reviewed": 24,
+      "answerable_pass": 19,
+      "intended_refusals_pass": 5,
+      "fail": 0,
+      "needs_discussion": 0
+    },
+    "unchanged_answer_and_citation_decisions_carried_forward": 20,
+    "changed_cases_re_reviewed_and_passed": [
+      "M8-12",
+      "M8-15",
+      "M8-16",
+      "M8-17"
+    ],
+    "review_date_local": "2026-11-15"
+  },
+  "current_candidate_review_notes": [
+    "Compared with the previously reviewed report, answers and citations are identical for 20 cases; their user decisions carry forward.",
+    "M8-12 now says the author field lists Jane Austen and cites the stored front matter; user passed.",
+    "M8-15 through M8-17 now call the checklist entries recommended items, matching the page 2 heading; user passed all three."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "captured_on": "2026-11-19",
+  "source_url": "https://docs.python.org/3.13/library/pathlib.html",
+  "license_url": "https://docs.python.org/3.13/license.html",
+  "title": "pathlib — Object-oriented filesystem paths",
+  "version": "Python 3.13.18 documentation",
+  "license": "Python Software Foundation License Version 2. The selected capture contains documentation prose only; no code examples are included.",
+  "selected_capture_path": "docs/evidence/m8/python-pathlib-v36.txt",
+  "selected_capture_bytes": 1367,
+  "selected_capture_sha256": "2ad64345b46edd51b9e04823b2046ae967b9f372bb00479c7196a18d070022ea",
+  "capture_scope": "Pure versus concrete path classes; platform-specific Path selection; PureWindowsPath use on Unix; absolute and parent segments; symbolic links and resolve; is_relative_to lexical behavior; match and full_match glob behavior.",
+  "excluded": "Code examples, navigation, inheritance diagrams, and third-party media descriptions.",
+  "publisher_verification": "Opened the official versioned Python 3.13 documentation and license pages on 2026-11-19. The documentation page identifies itself as Python 3.13.18; the license page identifies the documentation license as PSF License Version 2.",
+  "candidate_script_sha256": "d39379e2d5bac64950ed0dd8963d65220bcfeeb896740cab052667dc930e5d0f",
+  "copyright_notice": "© 2001-2026, Python Software Foundation."
+}

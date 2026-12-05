@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-18T15:41:34Z",
+  "workspace": "runtime/m8-answer-quality-v18-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v18-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "f112998132cc42ddc7a812bb39004470ad50ecd67c3319cd6d63f93f63a92fb2",
+  "source_scope": "One indexed source only: knowledge/usgs-groundwater-relations-v18.txt. Production catalog and configuration unchanged.",
+  "source_sha256": "ca9e6de8cd3f5d430428fce71e2abfd0ee0a3d1cae5b579cfc5fa72fbe059ed8",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "evaluator_sha256_before_catalog_allowlist_update": "3ece9231865c939d11da1cce64df1396bf2ede3f7781cd21259160a98a9ffcdf",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v18-user-acceptance.json"
+}

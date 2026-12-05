@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "captured_on": "2026-11-20",
+  "source_url": "https://docs.python.org/3.13/library/tempfile.html",
+  "license_url": "https://docs.python.org/3.13/license.html",
+  "title": "tempfile — Generate temporary files and directories",
+  "version": "Python 3.13.18 documentation; page last updated 2026-10-26 13:10 UTC",
+  "license": "Python Software Foundation License Version 2. The selected capture contains documentation prose only; no code examples are included.",
+  "selected_capture_path": "docs/evidence/m8/python-tempfile-v38.txt",
+  "selected_capture_bytes": 1856,
+  "selected_capture_sha256": "85b58db099378984062c7aa0380be0deb099c2e5bd456020e66557378ff4373b",
+  "capture_scope": "High-level automatic cleanup versus lower-level manual cleanup; TemporaryFile close/context behavior and name portability; NamedTemporaryFile visible name and deletion settings; SpooledTemporaryFile rollover; TemporaryDirectory cleanup; mkstemp and mkdtemp security and caller cleanup duties.",
+  "excluded": "Code examples, navigation, and third-party media descriptions.",
+  "publisher_verification": "Opened the official versioned Python 3.13 documentation and license pages on 2026-11-20. The documentation page identifies itself as Python 3.13.18; its footer states the update timestamp. The license page identifies the documentation license as PSF License Version 2.",
+  "candidate_script_sha256": "f4748fdfebbb8ffb1a41f6e012012df11c1ea404108baad09950869bb5fee66b",
+  "copyright_notice": "© 2001-2026, Python Software Foundation."
+}

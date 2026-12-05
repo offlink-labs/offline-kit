@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "network": "OS sandbox denies non-loopback",
+  "checks": {
+    "non_loopback_denied": "EPERM",
+    "ports_initially_free": [
+      11434,
+      18017
+    ],
+    "ollama_code_signature": "passed",
+    "catalog_rebuilt_and_verified": true,
+    "model_store": [
+      "gemma3:1b"
+    ],
+    "rebuilt_static_files_served": 10,
+    "search_and_preview": "passed",
+    "runtime_ready": true,
+    "cited_chat": {
+      "passed": true,
+      "seconds": 0.596,
+      "expected_synthetic_fact": "amber",
+      "citation_count": 1
+    },
+    "conversation_persistence_and_no_store": true,
+    "unsupported_question_refusal": true
+  },
+  "owned_processes_reaped": true,
+  "ports_closed_after_run": [
+    11434,
+    18017
+  ],
+  "port_check": "ECONNREFUSED outside inherited sandbox",
+  "source_fixture_sha256": "45548c6d505e078a8a6246240568059525ad68e52be80514e7e89b418042cb33",
+  "model_components_unchanged": true,
+  "final_run_started_with_empty_catalog_and_ui_state": true
+}

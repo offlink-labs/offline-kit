@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-25",
+  "environment": {
+    "chip": "Apple M5",
+    "system": "macOS 26.4.1",
+    "architecture": "arm64",
+    "browser": "Headless Chromium 151.0.7922.34",
+    "python": "3.13.7",
+    "playwright": "1.62.0",
+    "storage": "Temporary fake SSD on host filesystem"
+  },
+  "commands": [
+    "MUSIC_DIST=<production-build> python3 tests/ui/check_music_views_browser.py",
+    "MUSIC_DIST=<production-build> python3 tests/ui/measure_music_browse.py"
+  ],
+  "functional": {
+    "generated_tracks": 52,
+    "collection_queue_entries": 51,
+    "search": "artist and album metadata",
+    "album_order": "first tagged disc/track item preserved across paginated album playback",
+    "personal_library": [
+      "favorite",
+      "playlist create/add duplicate/move/rename/play/remove/confirmed delete",
+      "actual listening event and Clear history",
+      "reload paused"
+    ],
+    "stable_track_actions": "VLC and Finder test adapters received the correct unindexed song from the UI",
+    "external_requests": 0,
+    "page_errors": 0
+  },
+  "accessibility": {
+    "desktop_viewport": [
+      1440,
+      1000
+    ],
+    "narrow_viewport": [
+      390,
+      844
+    ],
+    "reflow": "No horizontal overflow at narrow width, 200% CSS zoom and 200% root text size at 1280\u00d71000",
+    "keyboard": [
+      "Space activates view",
+      "Enter opens song actions",
+      "Space opens playlist dialog",
+      "Escape dismisses and restores focus to Add to playlist",
+      "detail heading receives focus",
+      "Back restores the originating favorite song button"
+    ],
+    "minimum_contrast_ratio": {
+      "light": 7.24,
+      "dark": 9.97,
+      "high_contrast": 12.63
+    },
+    "contrast_samples": [
+      "song title",
+      "duration",
+      "artist and album credit",
+      "selected view tab"
+    ],
+    "reduced_motion": "Effective song Play transition duration 0s and animation none",
+    "screen_reader": "No assistive-technology session included"
+  },
+  "browse_performance": {
+    "browser": "151.0.7922.34",
+    "os": "26.4.1",
+    "architecture": "arm64",
+    "records": 10000,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "storage": "Temporary generated catalog on host filesystem",
+    "method": "Input event through matched DOM row and following animation frame, authenticated loopback UI on localhost",
+    "page_size": 24,
+    "peak_rendered_song_rows": 24,
+    "actions": {
+      "open": 1,
+      "paginate": 8,
+      "search": 20
+    },
+    "open_songs_ms": 48.2,
+    "pagination_p95_ms": 49.1,
+    "search_p95_ms": 30.3,
+    "music_api_requests_per_action": {
+      "1": 29
+    },
+    "external_requests": 0,
+    "page_errors": 0,
+    "unsupported_browser_mime": "Row showed the decoder reason and Play was disabled"
+  }
+}

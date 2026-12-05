@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "library_id": "example-library",
+  "revision": "1",
+  "generated_at": "2026-11-14T00:00:00Z",
+  "items": [
+    {
+      "id": "sample-notes",
+      "revision": "1",
+      "title": "Sample travel notes",
+      "path": "documents/sample-notes.txt",
+      "mime_type": "text/plain",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tags": [
+        "travel"
+      ],
+      "license": "CC0-1.0",
+      "description": "Synthetic empty-file fixture. No user content.",
+      "source_kind": "personal",
+      "integrity_verified_at": "2026-11-14T00:00:00Z",
+      "publisher_sha256_verified": false
+    },
+    {
+      "id": "registered-reference",
+      "revision": "1",
+      "title": "Synthetic registered reference",
+      "path": "documents/registered-reference.txt",
+      "mime_type": "text/plain",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_kind": "registered",
+      "source_id": "synthetic-reference",
+      "source_url": "https://example.invalid/reference",
+      "license": "CC0-1.0",
+      "edition": "Synthetic edition 1",
+      "published_at": "2026-01-01T00:00:00Z",
+      "verified_at": "2026-11-01T00:00:00Z",
+      "integrity_verified_at": "2026-11-14T00:00:00Z",
+      "publisher_sha256_verified": false,
+      "description": "Synthetic empty-file fixture. Dates and source URL are illustrative; no live source or publisher authentication is claimed."
+    }
+  ],
+  "packs": [
+    {
+      "id": "sample-pack",
+      "title": "Sample pack",
+      "item_ids": [
+        "sample-notes",
+        "registered-reference"
+      ]
+    }
+  ]
+}

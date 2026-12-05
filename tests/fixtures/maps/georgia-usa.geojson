@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Atlanta fixture","source_url":"https://example.invalid/fixture","verified_at":"2026-11-11T00:00:00Z","fixture":true},"geometry":{"type":"Point","coordinates":[-84.3900,33.7490]}}]}

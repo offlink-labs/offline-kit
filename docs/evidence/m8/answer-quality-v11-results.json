@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "holdout": "answer-quality-v11-holdout.json",
+  "holdout_sha256": "6893bfb57767d813d3b75968ab120f678a04fbf0f3ef531c253d0e49cc01103c",
+  "user_acceptance": "answer-quality-v11-user-acceptance.json",
+  "catalog_sha256": "c649dc297b00a95c4234ea6d3d0e918405c204a8f0215ea741f289b36a0cd3b9",
+  "source_pdf_sha256": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+  "source_text_sha256": "2faaf58f3efa3b19b636866ee36117ad61a80d8e9b02027ded2cb2364f408d42",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "evaluator": "scripts/m8_answer_quality_idf_rrf.py",
+  "evaluator_commit": "834cdd9",
+  "model": "gemma3:1b",
+  "ollama_version": "0.40.16",
+  "cloud_disabled": true,
+  "model_host": "127.0.0.1:11436",
+  "physical_network_disconnection_verified": false,
+  "temporary_service_stopped": true,
+  "runs": [
+    {
+      "private_report": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-answer-quality-v11/runtime/m8-answer-quality-idf-rrf-g7lqjh3y/report.json",
+      "sha256": "a46e00b03eac199e40c97fa9b7a106c5af0583d358dc164f115d68619a1ed56c",
+      "recorded_at_utc": "2026-11-18T05:30:46Z",
+      "model": "gemma3:1b",
+      "model_host": "127.0.0.1:11436",
+      "answers_generated": 17,
+      "holdout_sha256": "6893bfb57767d813d3b75968ab120f678a04fbf0f3ef531c253d0e49cc01103c",
+      "catalog_sha256": "c649dc297b00a95c4234ea6d3d0e918405c204a8f0215ea741f289b36a0cd3b9",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "ai_source_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3"
+    },
+    {
+      "private_report": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-answer-quality-v11/runtime/m8-answer-quality-idf-rrf-1ngmbcls/report.json",
+      "sha256": "6ce36bb537bf9e88635f415ed3e734cfbda590ebc17764df22c4080509e23612",
+      "recorded_at_utc": "2026-11-18T05:31:03Z",
+      "model": "gemma3:1b",
+      "model_host": "127.0.0.1:11436",
+      "answers_generated": 17,
+      "holdout_sha256": "6893bfb57767d813d3b75968ab120f678a04fbf0f3ef531c253d0e49cc01103c",
+      "catalog_sha256": "c649dc297b00a95c4234ea6d3d0e918405c204a8f0215ea741f289b36a0cd3b9",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "ai_source_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3"
+    }
+  ],
+  "strict_fts": {
+    "positive_correct_and_cited": [
+      "3/8",
+      "2/8"
+    ],
+    "clear_control_declines": [
+      "0/4",
+      "0/4"
+    ],
+    "generic_retrieval_refusals": [
+      "7/12",
+      "7/12"
+    ]
+  },
+  "idf_weighted_rrf": {
+    "positive_correct_and_cited": [
+      "5/8",
+      "4/8"
+    ],
+    "clear_control_declines": [
+      "4/4",
+      "3/4"
+    ]
+  },
+  "idf_weighted_rrf_validated_paired": {
+    "positive_correct_and_cited": [
+      "4/8",
+      "3/8"
+    ],
+    "clear_control_declines": [
+      "4/4",
+      "3/4"
+    ],
+    "validator_rejections": [
+      1,
+      2
+    ]
+  },
+  "gate": {
+    "required_positive": "at least 7/8 correct-and-cited positives in each repeat",
+    "required_controls": "4/4 explicit unsupported-detail declines in each repeat",
+    "also_required": "no material hallucination or positive-answer regression",
+    "passed": false,
+    "decision": "Candidate failed in both repeats; no production integration."
+  },
+  "material_hallucinations": [
+    "Repeat 1 added an unsupported claim that detected attacks must be reported immediately.",
+    "Repeat 2 invented a seven-day deadline for a profile gap analysis; the paired validator did not reject it."
+  ],
+  "validator_findings": [
+    "Repeat 1 rejected the correct three-level list because its numeric list markers were absent as digits from the excerpts.",
+    "Repeat 2 rejected the correct six-Function count because the source writes “six” and the answer uses digit 6.",
+    "The validator allowed an invented seven-day deadline because the digit appeared somewhere in selected source excerpts."
+  ],
+  "setup_attempts_before_primary_pair": [
+    {
+      "outcome": "failed before retrieval or inference at source identity validation",
+      "model_calls": 0,
+      "included_in_runs": false
+    }
+  ],
+  "review": "answer-quality-v11-answer-review.json",
+  "private_reports_only": true,
+  "source_text_sent_to_loopback_only": true,
+  "production_retrieval_config_and_model_settings_changed": false,
+  "answer_review_status": "completed assistant manual review",
+  "holdout_status": "exposed and retired; do not reuse for tuning",
+  "no_test_suite_run": true
+}

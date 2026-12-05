@@ -1,0 +1,11 @@
+This module offers classes representing filesystem paths. Pure paths provide purely computational operations without I/O, while concrete paths inherit from pure paths and also provide I/O operations. `Path` is most likely what you need; it instantiates a concrete path for the platform the code is running on.
+
+Pure paths are useful for manipulating Windows paths on a Unix machine: you cannot instantiate `WindowsPath` on Unix, but you can instantiate `PureWindowsPath`. They are also useful when code should manipulate paths without accessing the operating system.
+
+If a segment is an absolute path, all previous segments are ignored. Spurious slashes and single dots are collapsed, but double dots (`..`) are not, since this would change the meaning of a path when, for example, a directory is a symbolic link.
+
+`PurePath.is_relative_to()` is string-based; it neither accesses the filesystem nor treats `..` segments specially.
+
+`PurePath.match()` is non-recursive: `**` acts like `*`, and a relative pattern is matched from the right. `PurePath.full_match()` supports glob-style matching, including recursive `**` patterns.
+
+`PurePath.parents` is an immutable sequence of logical ancestors. You cannot go past an anchor or an empty path. To walk an arbitrary filesystem path upwards, first call `Path.resolve()` to resolve symlinks and eliminate `..` components.

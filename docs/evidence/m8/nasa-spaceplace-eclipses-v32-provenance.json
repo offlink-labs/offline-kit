@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source_id": "nasa-spaceplace-eclipses-v32",
+  "title": "Lunar Eclipses and Solar Eclipses",
+  "publisher": "NASA Space Place / NASA Science for Kids",
+  "source_url": "https://spaceplace.nasa.gov/eclipses/en/",
+  "captured_on_local_date": "2026-11-19",
+  "article_updated": "2024-03-29",
+  "page_footer_updated": "2026-07-31",
+  "capture_authorization": "User asked to complete the M8 fresh-source holdout step after the v31 failure; selected NASA-authored article text is under 2 KB. Evaluation remains gated on exact-hash review.",
+  "capture_method": "Selected main article text transcribed from the official NASA Space Place page rendered over HTTPS.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/nasa-spaceplace-eclipses-v32.txt",
+  "snapshot_bytes": 1278,
+  "snapshot_sha256": "f42633ddf6e51ddd47724d967a3c007d3e5c11d95d46dc6f8b996b4e79a676ea",
+  "credit": "NASA Space Place, “Lunar Eclipses and Solar Eclipses”",
+  "scope": "General eclipse definition, solar eclipse conditions and viewing position, lunar eclipse effect, and orbital tilt explanation.",
+  "reuse_note": "Only selected NASA-authored article text is included. Visualization, image descriptions, captions and credits, video, dates, numeric side facts, and external resources are excluded.",
+  "limitations": [
+    "Selected article text, not a full-page archive.",
+    "Page-level checksum and raw HTML were not captured.",
+    "The article is an educational explanation and not an observational ephemeris."
+  ]
+}

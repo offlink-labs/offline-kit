@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-14T20:32:43Z",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "catalog_sha256": "5a090902665bce4e20a8570dd728ed6ff2d942d401ec79c1954aa26b10041ab9",
+  "ai_source_sha256": "7b18589cabcb592f5fb67260bfc237e135de6d8784d6c55a2698e8dae68238a7",
+  "scope": "Real selected source text; CLI adapter, not browser or M1 acceptance",
+  "network_scope": "Only the configured loopback inference endpoint is used; physical disconnection not verified",
+  "answerable_cases": 19,
+  "supporting_context_checks_passed": 4,
+  "answer_quality_status": "unaccepted; human review required",
+  "revision": "v1.3.0",
+  "same_frozen_cases": true,
+  "note": "Compatibility adapter reproduces original ask() citation-heading truncation; no model inference."
+}

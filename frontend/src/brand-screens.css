@@ -1,0 +1,103 @@
+/* BR-02 only: shell, Home and Library/detail. Other bodies retain legacy tokens. */
+.sidebar[data-brand="offlink"] {background:var(--ui-surface);}
+[data-brand="offlink"] .brand {font-size:1.4rem;letter-spacing:-.055em;white-space:normal;}
+[data-brand="offlink"] .side-nav button {border-radius:var(--ui-button-radius);}
+[data-brand="offlink"] .side-nav button[aria-current="page"] {color:var(--ui-selected-text);border:1px solid var(--ui-control-border);}
+[data-brand="offlink"] .side-nav button[aria-current="page"]::before {display:none;}
+[data-brand="offlink"] .sidebar-storage-meter span {background:var(--ui-action-text);}
+.shell[data-brand="offlink"] h1 {font-weight:500;line-height:1.2;letter-spacing:-.04em;}
+.shell[data-brand="offlink"] h2 {font-weight:500;line-height:1.35;}
+.shell[data-brand="offlink"] .home-intro {margin-bottom:2rem;padding:clamp(1.25rem,3vw,2.5rem);background:var(--ui-tint);color:var(--ui-on-tint);}
+[data-brand="offlink"] .home-intro .page-header p {color:inherit;}
+[data-brand="offlink"] .home-intro .eyebrow {font-size:.75rem;letter-spacing:.14em;margin:0 0 1rem;}
+[data-brand="offlink"] .home-intro .home-search {margin-bottom:0;}
+[data-brand="offlink"] .search-input {border-radius:var(--ui-input-radius);}
+[data-brand="offlink"] .home-search>.ui-button--signature {align-self:center;min-width:8rem;}
+[data-brand="offlink"] :is(.home-card,.library-card) {border-radius:var(--ui-card-radius);padding:1.25rem;}
+[data-brand="offlink"] .activity-button {border-radius:var(--ui-button-radius);white-space:normal;}
+[data-brand="offlink"] :is(.home-empty,.home-summary,.catalog-detail,.zim-import) {border-radius:var(--ui-panel-radius);}
+[data-brand="offlink"] :is(.home-card,.library-card):hover {border-color:var(--ui-control-border);}
+[data-brand="offlink"] .library-card[aria-current="true"] {border-color:var(--ui-control-border);box-shadow:inset 0 0 0 2px var(--ui-selected);}
+[data-brand="offlink"] .library-card[aria-current="true"] .library-cover {background:var(--ui-selected);color:var(--ui-selected-text);}
+[data-brand="offlink"] .library-cover {border-radius:var(--ui-radius-md);}
+[data-brand="offlink"] .category-chips .ui-filter {flex:0 1 auto;}
+[data-brand="offlink"] .category-chips .ui-filter[aria-pressed="true"] {background:var(--ui-selected);color:var(--ui-selected-text);border-color:var(--ui-control-border);}
+[data-brand="offlink"] :is(.catalog-filters select,.zim-import-button) {border-radius:var(--ui-input-radius);}
+[data-brand="offlink"] .catalog-actions {gap:.75rem;}
+[data-brand="offlink"] .catalog-actions .ui-button--signature {justify-content:space-between;padding:.375rem .375rem .375rem 1rem;}
+[data-brand="offlink"] .catalog-actions .primary-button {background:var(--ui-accent-fill);color:var(--ui-on-accent);border-color:var(--ui-on-accent);}
+[data-brand="offlink"] :is(.secondary-button,.delete-button) {min-height:48px;border-radius:var(--ui-button-radius);font-weight:550;}
+[data-brand="offlink"] .catalog-notice {color:var(--ui-warning);}
+[data-brand="offlink"] .zim-import-button:focus-within {outline:3px solid var(--ui-focus);outline-offset:3px;}
+[data-brand="offlink"] .ui-provenance {margin-top:1.5rem;font-size:.8125rem;}
+[data-brand="offlink"] .ui-provenance :is(dt,dd) {padding:.5rem 0;border-top:1px solid var(--ui-border);}
+[data-brand="offlink"] .home-cards {grid-auto-flow:unset;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));overflow:visible;}
+[data-brand="offlink"] .home-card {min-height:10rem;}
+[data-brand="offlink"] .home-summary {gap:1rem;}
+@media(max-width:760px) {
+ .shell[data-brand="offlink"] {padding-top:1.25rem;}
+ [data-brand="offlink"] .home-intro {padding:1.25rem;}
+ [data-brand="offlink"] .section-heading {flex-wrap:wrap;}
+ [data-brand="offlink"] .library-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));}
+ [data-brand="offlink"] .home-search>.ui-button--signature {align-self:stretch;}
+ [data-brand="offlink"] .home-empty {flex-wrap:wrap;}
+}
+@container catalog (max-width:500px) {
+ [data-brand="offlink"] .library-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));}
+ [data-brand="offlink"] .catalog-detail {padding:1.25rem;}
+}
+@media(forced-colors:active) {
+ [data-brand="offlink"] .library-card[aria-current="true"] {outline:2px solid Highlight;}
+}
+:root {--br-shell-canvas:#ffffff;}
+:root[data-theme="dark"] {--br-shell-canvas:#17191c;}
+:root[data-theme="contrast"] {--br-shell-canvas:#ffffff;}
+.app-shell {background:var(--br-shell-canvas);}
+.shell:not([data-brand]) {background:var(--ui-canvas);color:var(--ui-text);}
+@media(forced-colors:active) {:root:is([data-theme],:not([data-theme])) {--br-shell-canvas:Canvas;}}
+
+/* Remaining screen bodies, approved continuation of the BR-02 migration. */
+.shell[data-brand="offlink"] :is(.panel,.chat-history,.chat-room,.download-pack,.download-plan,.download-job,.download-completed article,.web-search-panel,.search-results-panel,.search-result,.pack,.download-card,.maps-panel) {border-radius:var(--ui-card-radius);box-shadow:none;}
+.shell[data-brand="offlink"] :is(.settings-card input:not([type=checkbox]),.settings-card select,.catalog-filters select,.chat-composer textarea) {border-radius:var(--ui-input-radius);}
+.shell[data-brand="offlink"] :is(.chat-conversation[aria-current="true"],.tabs button[aria-current="page"],.result[aria-current="true"]) {background:var(--ui-selected);color:var(--ui-selected-text);border-color:var(--ui-control-border);}
+.shell[data-brand="offlink"] .category-chips button[aria-pressed="true"] {background:var(--ui-selected);color:var(--ui-selected-text);}
+.shell[data-brand="offlink"] :is(.primary-button,.controls button,.detail-actions button) {background:var(--ui-accent-fill);color:var(--ui-on-accent);border-color:var(--ui-on-accent);}
+.shell[data-brand="offlink"] :is(.primary-button,.secondary-button,.delete-button,.settings-danger,.chat-suggestions button) {border-radius:var(--ui-button-radius);min-height:48px;}
+.shell[data-brand="offlink"] .catalog-actions > button {border-radius:50px;}
+.shell[data-brand="offlink"] .settings-switch input:checked+.settings-switch-track {background:var(--ui-action-text);}
+.shell[data-brand="offlink"] :is(.download-steps li:first-child span,.settings-meter span) {background:var(--ui-action-text);color:var(--ui-surface);}
+.shell[data-brand="offlink"] :is(.download-job progress,.job progress) {accent-color:var(--ui-action-text);}
+.shell[data-brand="offlink"] :is(.chat-conversation[aria-current="true"],.settings-readiness.is-ready) {color:var(--ui-selected-text);}
+.shell[data-brand="offlink"] .settings-readiness.is-ready {color:var(--ui-success);}
+.shell[data-brand="offlink"] .maps-panel {background:var(--ui-surface);border-color:var(--ui-border);}
+.shell[data-brand="offlink"] .map-canvas canvas:focus-visible {outline-color:var(--ui-focus);}
+@media(forced-colors:active) {.shell[data-brand="offlink"] :is(.chat-conversation[aria-current="true"],.tabs button[aria-current="page"]) {outline:2px solid Highlight;}}
+
+.brand-lockup {display:flex;align-items:center;gap:.625rem;min-width:0}.brand-lockup .brand {padding:0}.brand-icon {width:2rem;height:2rem;flex:0 0 2rem}
+
+:root .shell[data-brand="offlink"] .catalog-view :is(.catalog-open, .result-actions .primary-button) {
+  background-color: var(--ui-signature-background);
+  color: var(--ui-signature-text);
+  border-color: var(--ui-signature-border);
+  border-radius: 50px;
+}
+.catalog-open::picker-icon { color: var(--ui-signature-accent); }
+.catalog-open option { background-color: var(--ui-surface); color: var(--ui-text); }
+:root .shell[data-brand="offlink"] .catalog-view :is(.catalog-open, .result-actions .primary-button):hover:enabled {
+  background-color: var(--ui-signature-hover);
+}
+
+.google-copy .google-disconnect {
+  background: transparent;
+  border: 0;
+  padding: .25rem 0;
+  color: var(--ui-action-text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+/* RWD reflow: signature search must fit its padded card at enlarged text. */
+@media(max-width:500px) {
+ [data-brand="offlink"] .home-search>.ui-button--signature {min-width:0;width:100%;flex-wrap:wrap;}
+}

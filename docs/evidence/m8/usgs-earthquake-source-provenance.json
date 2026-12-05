@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_id": "usgs-earthquake-magnitude-v13",
+  "title": "Earthquake Magnitude, Energy Release, and Shaking Intensity",
+  "publisher": "U.S. Geological Survey (USGS)",
+  "source_url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+  "retrieved_at_local": "2026-11-18",
+  "retrieval_method": "Official USGS page opened through the browser search service over HTTPS; selected page text lines were saved as a local extracted-text snapshot.",
+  "original_html_acquired": false,
+  "original_html_sha256": null,
+  "original_response_size_bytes": "Not exposed by the browser search service. A direct shell fetch failed TLS verification and returned HTTP 403; certificate checks were not bypassed.",
+  "local_snapshot_path_ignored": "runtime/m8-source-staging/usgs-earthquake-magnitude/source.txt",
+  "local_snapshot_bytes": 9186,
+  "local_snapshot_sha256": "74ec59e9e10efe74faf461b671c83a76bafeb870551953bf8d07c2ec9cbd1b5c",
+  "snapshot_scope": "Selected text from the official page only. Linked pages and media are excluded. This is an extracted-text snapshot, not original HTML and not a validation of HTML ingestion.",
+  "rights_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "rights_basis": "USGS states that USGS-authored or produced information is in the U.S. public domain and asks for source credit. The page labels some embedded media as third-party or potentially restricted; all linked media and captions are excluded from this text snapshot.",
+  "attribution": "U.S. Geological Survey",
+  "source_review": "Selected anchors were checked against the USGS page's browser-rendered text. A full-page text search confirmed the four requested numeric details are not stated. No linked content was used.",
+  "production_library_changed": false,
+  "source_committed_to_git": false,
+  "evaluation_status": "Two pre-acceptance diagnostic reports exist for the v13 holdout; candidate failed. Exact-hash user acceptance arrived after catalog/report creation. Holdout is exposed and must not be reused. See docs/M8_ANSWER_QUALITY_V13_RESULTS.md. Source snapshot remains local and ignored."
+}

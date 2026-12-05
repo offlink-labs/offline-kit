@@ -1,0 +1,67 @@
+{
+  "edition": "m4-2026-11-11-v3",
+  "sha256": "404e10503869826b17677805fbbd4be8494218183b381cde0d385b00c6f03839",
+  "cases": [
+    {
+      "query": "Largo da Boa Hora 15",
+      "rank": 1,
+      "result": {
+        "id": "pt-lisbon-addresses:relation:1384328:address",
+        "kind": "address",
+        "name": "Largo da Boa Hora 15",
+        "country": "",
+        "admin1": "Lisbon addresses and places",
+        "lon": -9.1394496735822,
+        "lat": 38.70946095,
+        "match": "exact"
+      },
+      "on_source_polygon": true
+    },
+    {
+      "query": "Convento da Boa Hora",
+      "rank": 1,
+      "result": {
+        "id": "pt-lisbon-addresses:relation:1384328:poi",
+        "kind": "place_of_worship",
+        "name": "Convento da Boa Hora",
+        "country": "",
+        "admin1": "Lisbon addresses and places",
+        "lon": -9.1394496735822,
+        "lat": 38.70946095,
+        "match": "exact"
+      },
+      "on_source_polygon": true
+    },
+    {
+      "query": "MUDE - Museu do Design",
+      "rank": 1,
+      "result": {
+        "id": "pt-lisbon-addresses:relation:1396217:poi",
+        "kind": "museum",
+        "name": "MUDE - Museu do Design",
+        "country": "",
+        "admin1": "Lisbon addresses and places",
+        "lon": -9.1364966669404,
+        "lat": 38.70914145,
+        "match": "exact"
+      },
+      "on_source_polygon": true
+    },
+    {
+      "query": "LoureShopping",
+      "rank": 1,
+      "result": {
+        "id": "pt-lisbon-addresses:relation:2915561:poi",
+        "kind": "mall",
+        "name": "LoureShopping",
+        "country": "",
+        "admin1": "Lisbon addresses and places",
+        "lon": -9.15629720804687,
+        "lat": 38.83448655,
+        "match": "exact"
+      },
+      "on_source_polygon": true
+    }
+  ],
+  "restored_edition": "m4-2026-11-11-v2"
+}

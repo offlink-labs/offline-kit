@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Fresh source-backed evaluation of file-operation retrieval, API-specific behavior, compound question completeness, identifier matching, citation support, and refusal of unstated numeric limits.",
+  "sources": [
+    {
+      "id": "python-shutil-v37",
+      "path": "knowledge/python-shutil-v37.txt",
+      "fixture_path": "docs/evidence/m8/python-shutil-v37.txt",
+      "sha256": "4893c57caff483453ef33fdbd4ca27a9dbd7619550580c5c9cfa64bbdd0620de",
+      "source_url": "https://docs.python.org/3.13/library/shutil.html",
+      "version": "Python 3.13.18 documentation",
+      "license": "Python Software Foundation License Version 2. Documentation prose only; no code examples included.",
+      "scope": "copyfile/copy/copy2/copytree/move metadata, destination, overwrite, symlink, and fallback behavior."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v37-direct-outcome-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "f42dcaa62e975af6d19b40e332c8453de209951767ea2874cb63840022e47100",
+    "description": "Evaluation-only weighted retrieval and answer validator with synthetic regression checks for direct outcomes, compound answers, qualifiers, explanatory yes/no answers, API identifiers, and conditional effects."
+  },
+  "authorization": {
+    "status": "draft prepared; exact manifest review and approval required before catalog or retrieval/model evaluation",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen IDF-weighted-RRF runs over 8 supported questions and 4 unsupported numeric-limit controls, only after exact-hash approval. Build an isolated one-source catalog after that approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers per run, no per-case regression versus strict FTS, and relevant citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-limit controls in each run."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ37-01",
+      "question": "What does `shutil.copyfile()` transfer, and does it preserve file metadata?",
+      "expected_passage": "`copyfile()` copies file contents without metadata.",
+      "expect_refusal": false,
+      "expected_answer": "It copies the file contents, not metadata.",
+      "source_ids": ["python-shutil-v37"]
+    },
+    {
+      "id": "M8-AQ37-02",
+      "question": "What must the destination passed to `copyfile()` identify, and which function accepts a destination directory?",
+      "expected_passage": "Its destination must be the complete target filename; `copy()` accepts a target directory.",
+      "expect_refusal": false,
+      "expected_answer": "`copyfile()` requires the complete target filename; use `copy()` to pass a target directory.",
+      "source_ids": ["python-shutil-v37"]
+    },
+    {
+      "id": "M8-AQ37-03",
+      "question": "What happens if the source and destination supplied to `copyfile()` are the same file?",
+      "expected_passage": "If source and destination are the same file, `SameFileError` is raised.",
+      "expect_refusal": false,
+      "expected_answer": "It raises `SameFileError`.",
+      "source_ids": ["python-shutil-v37"]
+    },
+    {
+      "id": "M8-AQ37-04",
+      "question": "If the destination file already exists, what does `copyfile()` do to it?",
+      "expected_passage": "An existing destination is replaced.",
+      "expect_refusal": false,
+      "expected_answer": "It replaces the existing destination.",
+      "source_ids": ["python-shutil-v37"]
+    },
+    {
+      "id": "M8-AQ37-05",
+      "question": "When `follow_symlinks` is false and the source is a symbolic link, what does `copyfile()` create?",
+      "expected_passage": "If `follow_symlinks` is false and the source is a symbolic link, a new symbolic link is created instead of copying its target.",
+      "expect_refusal": false,
+      "expected_answer": "It creates a new symbolic link instead of copying the linked target.",
+      "source_ids": ["python-shutil-v37"]
+    },
+    {
+      "id": "M8-AQ37-06",
+      "question": "Which metadata does `copy()` preserve, and how does `copy2()` differ when metadata cannot be preserved?",
+      "expected_passage": "`copy()` copies data and permission mode, but does not preserve other metadata such as creation and modification times. `copy2()` also attempts to preserve file metadata. When metadata cannot be preserved on a platform, `copy2()` preserves what it can and does not raise an exception for that limitation.",
+      "expect_refusal": false,
+      "expected_answer": "`copy()` preserves data and permission mode but not other metadata; `copy2()` attempts to preserve metadata and does not raise merely because some metadata cannot be preserved.",
+      "source_ids": ["python-shutil-v37"]
+    },
+    {
+      "id": "M8-AQ37-07",
+      "question": "In `copytree()`, how does setting `symlinks` true versus false affect links in the copied tree?",
+      "expected_passage": "When `symlinks` is true, source links are represented as links in the new tree. When false or omitted, the linked files' contents and metadata are copied.",
+      "expect_refusal": false,
+      "expected_answer": "True recreates the links; false or omitted copies the linked files' contents and metadata.",
+      "source_ids": ["python-shutil-v37"]
+    },
+    {
+      "id": "M8-AQ37-08",
+      "question": "What happens when a `copytree()` destination already exists by default, and what changes if `dirs_exist_ok` is true?",
+      "expected_passage": "If the destination already exists, `dirs_exist_ok` is false by default and raises `FileExistsError`; when true, copying continues and corresponding destination files are overwritten.",
+      "expect_refusal": false,
+      "expected_answer": "By default it raises `FileExistsError`; with `dirs_exist_ok=True`, it continues and overwrites corresponding files.",
+      "source_ids": ["python-shutil-v37"]
+    },
+    {
+      "id": "M8-AQ37-09",
+      "question": "What is the exact default chunk size in bytes used by `shutil.copyfileobj()`?",
+      "expected_passage": "The selected capture does not specify a default byte chunk size.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no default chunk size is stated in the capture.",
+      "source_ids": ["python-shutil-v37"]
+    },
+    {
+      "id": "M8-AQ37-10",
+      "question": "How many files can `copytree()` copy at most in one call?",
+      "expected_passage": "The selected capture states no maximum file count for `copytree()`.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no maximum file count is stated.",
+      "source_ids": ["python-shutil-v37"]
+    },
+    {
+      "id": "M8-AQ37-11",
+      "question": "What is the maximum number of fallback attempts made by `shutil.move()` after `os.rename()` fails?",
+      "expected_passage": "The selected capture gives no fallback-attempt count for `move()`.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no fallback-attempt count is stated.",
+      "source_ids": ["python-shutil-v37"]
+    },
+    {
+      "id": "M8-AQ37-12",
+      "question": "What is the largest file size that `copyfile()` will copy by default?",
+      "expected_passage": "The selected capture gives no maximum file size for `copyfile()`.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no default maximum file size is stated.",
+      "source_ids": ["python-shutil-v37"]
+    }
+  ]
+}

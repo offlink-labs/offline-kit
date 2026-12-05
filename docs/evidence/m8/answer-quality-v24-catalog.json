@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-19T03:06:13Z",
+  "workspace": "runtime/m8-answer-quality-v24-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v24-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "c358e249f69979a975b050165e4f3b31caf4f3414cb2011f1e8e0219717fa39e",
+  "source_scope": "One indexed selected-text source only: knowledge/nws-radar-how-it-works-v24.txt. Isolated catalog and config; production catalog and config untouched.",
+  "source_id": "nws-radar-how-it-works-v24",
+  "source_sha256": "bcceaae0d0de3f8c924036dde525a8a891221ab67eb1020d2643dcb75f4654b6",
+  "source_manifest_sha256": "8b1b2ac609973565a1b084560f67294a30ed8058fbca3b454a28e4d764f122cc",
+  "config_sha256": "3bb7a26ee1f92e8841c0ab4922959fa64cfbcebaa8358618c1e9252922dffb7c",
+  "candidate_sha256_at_holdout_freeze": "ab7a79915b35e43452a5d671940e94582011ec5b2982bd14003166aa63be71ca",
+  "evaluator_sha256_after_v24_allowlist_updates": "42e13ceb6d44166f5ffee5df8107112d9e433ce694ffd8b6165d52a0c7bd23d7",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v24-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run": false,
+    "catalog_byte_identical_refresh_after_acceptance_record_finalized": true
+  },
+  "evaluation": {
+    "authorized_attempts": 2,
+    "completed_attempts": 2,
+    "all_attempts_completed": true,
+    "ledger_path": "/Volumes/OFFLINE-KIT/.offline-kit-m8-evaluation-ledger/8563a64f3c3e0d523f41895cd594a999b5900c4028ff56d2140b59d9fc0cbb9f.json",
+    "ledger_sha256": "48fcb8032967f58caaecb5c1c4e7354973bd576047eb0e65e9699eca7b5e307a",
+    "reports_private": true,
+    "report_evidence": "docs/evidence/m8/answer-quality-v24-results.json"
+  }
+}

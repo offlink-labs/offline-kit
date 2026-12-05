@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/answer-quality-idf-rrf-v2-holdout.json",
+  "holdout_sha256": "3918cad162a077cd8e6b3738d84fbc2682a9986e880977ae04f64e9cd01d9cc6",
+  "reviewer": "assistant at user's prior request",
+  "assistant_reviewed_cases": [
+    "M8-AQ2-01",
+    "M8-AQ2-02",
+    "M8-AQ2-03",
+    "M8-AQ2-04",
+    "M8-AQ2-05",
+    "M8-AQ2-06",
+    "M8-AQ2-07",
+    "M8-AQ2-08",
+    "M8-AQ2-09",
+    "M8-AQ2-10",
+    "M8-AQ2-11",
+    "M8-AQ2-12"
+  ],
+  "answerable_claims_checked": "8/8 supported by the scoped source passages",
+  "unsupported_controls_checked": "4/4 ask unstated exact or universal details",
+  "decision": "The eight answerable facts are directly supported by their stored documentation/checklist excerpts. The four controls ask for limits or specifics absent from those sources. No positive target is reused from earlier answerable holdouts.",
+  "retrieval_or_model_probes_before_review": false,
+  "limitations": [
+    "Assistant source review is not independent human review.",
+    "This source review does not assess generated responses."
+  ]
+}

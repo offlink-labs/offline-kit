@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-19T21:06:52Z",
+  "workspace": "runtime/m8-answer-quality-v33-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v33-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "977a9253bcda3cbb7d17ec4e184f599deb7bbc0fb76cd367591ed025b24d545b",
+  "source_scope": "One selected NASA Space Place article text source only; isolated catalog and configuration; production catalog and settings untouched.",
+  "source_id": "nasa-spaceplace-dsn-v33",
+  "source_sha256": "0fcf668f7c6fee6ccd96ceedc8402754dde4be344587c7452b83d42e128610da",
+  "source_manifest_sha256": "8d88ac11d2b8b299548bc5fae6b018b1b713869f5d0e2b1257eac7c2d33d0e79",
+  "config_sha256": "3bb7a26ee1f92e8841c0ab4922959fa64cfbcebaa8358618c1e9252922dffb7c",
+  "candidate_sha256_at_freeze": "bd492caa7bec51f075e51c74436fa779539e91c56f824da50b4a399547c0dd30",
+  "evaluator_sha256_after_v33_holdout_and_catalog_allowlist_updates": "32c1f86bad09c60d0b821b9dd0b6359cc6db790a24c970443d4803746371fa30",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v33-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run_before_acceptance": false
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source_id": "noaa-climate-ocean-heat-v15",
+  "title": "Climate Change: Ocean Heat Content",
+  "publisher": "NOAA Climate.gov",
+  "source_url": "https://prod-01-asg-www-climate.woc.noaa.gov/news-features/understanding-climate/climate-change-ocean-heat-content",
+  "rights_reference": "https://prod-01-asg-www-climate.woc.noaa.gov/faqs",
+  "rights_summary": "The archived NOAA Climate.gov FAQ says content credited to NOAA Climate.gov may be freely reused with proper attribution; reuse must not imply NOAA endorsement. Article-specific third-party credited images, figures, and linked assets are excluded.",
+  "acquired_on_local": "2026-11-18",
+  "acquisition_method": "Selected article text captured from the official NOAA Climate.gov page as rendered by the browser search service. No raw HTML download was made.",
+  "local_snapshot_path": "runtime/m8-source-staging/noaa-ocean-heat-content/source.txt",
+  "local_snapshot_sha256": "f648bc29082d734020c195ead5b23dd6b8bb2e51da682378ef40a2d32df90566",
+  "local_snapshot_bytes": 6215,
+  "upstream_byte_count": null,
+  "upstream_sha256": null,
+  "scope": "Selected textual article content only; excludes navigation, linked pages, image captions, figures, and video.",
+  "archive_notice": "The captured page says it is an archived version as of June 25, 2025 and is not being updated or maintained.",
+  "limitations": [
+    "The checksum verifies only the staged browser-rendered text snapshot, not the upstream HTML.",
+    "This evaluation will not validate HTML ingestion.",
+    "The article is not current guidance or a live data source.",
+    "No upstream response byte count or checksum was available."
+  ]
+}

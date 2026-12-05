@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "experiment": "generic structural heading/page context enrichment for hybrid passage retrieval",
+  "decision": "rejected_below_exact_anchor_gate",
+  "baseline_commit": "5cb9c8e906ddba06575b5ab754be20c8a29a3540",
+  "candidate": {
+    "repository_path": "prototypes/structural_context_retrieval.py",
+    "sha256": "9837e0d89329681dac91d4ffa65e7f1f42ff44d398b062e1775d27c326816ecc",
+    "method": "Attach verbatim page, chapter, numbered-section, and API-heading text to source paragraphs for lexical and semantic ranking. Independently shortlist sources using semantic and IDF lexical ranks; fuse passage ranks with RRF k=60; four passages and 6,000 characters maximum. No per-question aliases, domain-specific query rules, or generated evidence.",
+    "synthetic_test_path": "prototypes/test_structural_context_retrieval.py",
+    "synthetic_test_sha256": "81ffda82faec4b0622e77452734b5a09370de928a736e6ab34f55450048adf46",
+    "synthetic_checks": "passed: API/chapter/page heading attachment, verbatim evidence preservation, heading-aware lexical ranking, empty-match fail-closed behavior"
+  },
+  "references": {
+    "holdout": "structural-context-holdout.json",
+    "holdout_sha256": "6d21cd6f4318f38034bf7493adea060106608be274f6d665959522f15bd20802",
+    "review": "structural-context-holdout-review.json",
+    "review_sha256": "2d3e1b900148e3514f80ddce43492e010fa5c29af9f034f5ef8aa5816af306fd",
+    "review_decision": "accept_all_12 before scoring"
+  },
+  "environment": {
+    "host": "development M5; not M1 evidence",
+    "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "catalog_passages": 1720,
+    "ollama_version": "0.40.15",
+    "listener": "127.0.0.1:11435",
+    "cloud_disabled": true,
+    "embedding_model": "all-minilm:l6-v2",
+    "model_manifest_digest": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef",
+    "model_blob_sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+    "embedding_seconds_m5": 8.7,
+    "algorithm": {
+      "structure": "verbatim page/chapter/numbered/API headings attached to the following paragraph; ranking includes labels; context emits original labels and passage",
+      "source_union": "independent semantic and IDF lexical source ranks",
+      "passage_fusion": "RRF k=60",
+      "source_limit": 8,
+      "passage_candidate_limit": 50,
+      "context_passages": 4,
+      "max_context_chars": 6000
+    }
+  },
+  "production_baseline": {
+    "commit": "5cb9c8e906ddba06575b5ab754be20c8a29a3540",
+    "scripts_ai_py_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+    "config_ai_json_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4"
+  },
+  "aggregate": {
+    "answerable_cases": 8,
+    "target_source_in_context": 8,
+    "exact_anchor_in_context": 6,
+    "unsupported_controls": 4,
+    "related_source_in_context": 4,
+    "answers_generated": 0
+  },
+  "case_results": [
+    {
+      "id": "M8-SC01",
+      "source_in_context": true,
+      "exact_anchor_in_context": true
+    },
+    {
+      "id": "M8-SC02",
+      "source_in_context": true,
+      "exact_anchor_in_context": false
+    },
+    {
+      "id": "M8-SC03",
+      "source_in_context": true,
+      "exact_anchor_in_context": true
+    },
+    {
+      "id": "M8-SC04",
+      "source_in_context": true,
+      "exact_anchor_in_context": true
+    },
+    {
+      "id": "M8-SC05",
+      "source_in_context": true,
+      "exact_anchor_in_context": true
+    },
+    {
+      "id": "M8-SC06",
+      "source_in_context": true,
+      "exact_anchor_in_context": false
+    },
+    {
+      "id": "M8-SC07",
+      "source_in_context": true,
+      "exact_anchor_in_context": true
+    },
+    {
+      "id": "M8-SC08",
+      "source_in_context": true,
+      "exact_anchor_in_context": true
+    },
+    {
+      "id": "M8-SC09",
+      "source_in_context": true,
+      "exact_anchor_in_context": false
+    },
+    {
+      "id": "M8-SC10",
+      "source_in_context": true,
+      "exact_anchor_in_context": false
+    },
+    {
+      "id": "M8-SC11",
+      "source_in_context": true,
+      "exact_anchor_in_context": false
+    },
+    {
+      "id": "M8-SC12",
+      "source_in_context": true,
+      "exact_anchor_in_context": false
+    }
+  ],
+  "side_effects": {
+    "production_code_changed": false,
+    "runtime_settings_changed": false,
+    "default_model_changed": false,
+    "refusal_path_changed": false,
+    "answers_generated": false,
+    "refusal_behavior_evaluated": false,
+    "downloads": false,
+    "external_network_requests": false,
+    "source_catalog_modified": false,
+    "temporary_listener_stopped": true
+  },
+  "interpretation": "The candidate put all 8/8 expected sources in context but exact reviewed anchors appeared for 6/8 answerable cases, below the 8/8 gate. All 4 unsupported controls also had related source material; this does not establish correct refusals. The exposed holdout is closed to tuning; any new candidate needs another user-reviewed holdout."
+}

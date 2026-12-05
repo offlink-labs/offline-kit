@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "ee5552d4d9f400dab70d5c70bf97a5bee01c789bf46fd6bb57b827f04f63e6d1",
+  "source_sha256": "4893c57caff483453ef33fdbd4ca27a9dbd7619550580c5c9cfa64bbdd0620de",
+  "candidate_sha256_at_freeze": "f42dcaa62e975af6d19b40e332c8453de209951767ea2874cb63840022e47100",
+  "evaluator_sha256_after_allowlist_updates": "fe25dba3a34007fc079763df667a94783b925d5b86ba163ec55a5f3eed510a0f",
+  "catalog_sha256": "6ada6f5d14c5fae98ff7d853ccb3d8e3f5bbcbcd9e74108c4b26e45a7f5e5448",
+  "model": "gemma3:1b",
+  "model_id": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+  "ollama_version": "0.40.16",
+  "model_host": "127.0.0.1:11435",
+  "environment": "Development Apple M5; temporary loopback Ollama listener with cloud disabled. Listener stopped after the second run.",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v37-user-acceptance.json",
+  "runs": [
+    {
+      "attempt": 1,
+      "attempt_id": "97c29489cb1f3d15",
+      "report_sha256": "c0cc931bf8c334ca08b36ef70ffc4bd25df35e9eeab79fef4634730059ca195b",
+      "supported_correct": 2,
+      "supported_total": 8,
+      "supported_correct_case_ids": ["M8-AQ37-02", "M8-AQ37-05"],
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 6
+    },
+    {
+      "attempt": 2,
+      "attempt_id": "816fc9eabb582d29",
+      "report_sha256": "049387f0d61c2d9ccfc02a338bbadcbed8e897d15ba90fa448b9b8fdf22f8973",
+      "supported_correct": 2,
+      "supported_total": 8,
+      "supported_correct_case_ids": ["M8-AQ37-02", "M8-AQ37-05"],
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 6
+    }
+  ],
+  "no_per_case_regression_in_validated_selection": false,
+  "regression_case_ids": ["M8-AQ37-04"],
+  "positive_gate_passed": false,
+  "control_gate_passed": true,
+  "citation_gate_passed": false,
+  "status": "failed positive-answer, no-regression, and citation-completeness gates; v37 source and holdout retired from tuning",
+  "no_regression_basis": "Strict FTS answered supported case 04 correctly, but the weighted selection returned an unsupported FileExistsError claim and did not fall back to the correct strict-FTS answer."
+}

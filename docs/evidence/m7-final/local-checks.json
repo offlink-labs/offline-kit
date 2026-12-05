@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-14",
+  "source_head": "f87fc2d426f252dd63ae2401e922fc12466a112a",
+  "follow_up_changes": "Documentation and sanitized evidence only; application source unchanged",
+  "host": {
+    "chip": "Apple M5",
+    "memory_gib": 24,
+    "macos": "26.4.1"
+  },
+  "tests": {
+    "command": "sandbox-exec -p '(version 1) (allow default) (deny network*)' /private/tmp/offline-kit-release-ci/venv/bin/python -B scripts/run_ci_tests.py",
+    "passed": 287,
+    "skipped": 0,
+    "seconds": 39.194,
+    "exit_code": 0
+  },
+  "rollback": {
+    "command": "sandbox-exec -p '(version 1) (allow default) (deny network*)' /private/tmp/offline-kit-release-ci/venv/bin/python -B scripts/validate_release_rollback.py --baseline c142608 --report /private/tmp/offline-kit-m7-final/rollback.json",
+    "exit_code": 0,
+    "report": "rollback.json"
+  },
+  "provisioning": {
+    "command": "python3 -B scripts/provision.py verify --root . --manifest config/provisioning-m1.json --macos-version 27.2",
+    "ready": 13,
+    "total": 13,
+    "exit_code": 0,
+    "scope": "Staged integrity check on development Mac; target installation is user-reported separately"
+  },
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/private/tmp/offline-kit-release-ci/venv/bin/python",
+        "-B",
+        "scripts/check_release.py",
+        "--root",
+        ".",
+        "--installed-frontend"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "bash",
+        "-n",
+        "bootstrap.sh",
+        "scripts/eject_offline.sh",
+        "scripts/serve_ui_offline.sh",
+        "scripts/ssd_mount.sh"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "make",
+        "plan"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "make",
+        "content-plan",
+        "PROFILE=starter"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "No quantitative M1 latency, peak memory or swap evidence available",
+    "Hosted CI results for final evidence commit are retained in PR #25",
+    "Two npm tool advisories remain reviewed unreachable for exact inputs until 2026-12-13; no patched or vulnerability-free claim"
+  ]
+}

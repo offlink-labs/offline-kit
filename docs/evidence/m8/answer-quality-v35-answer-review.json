@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "d3ba15cd782ec17354028cdb583a7582cec06e022c2095aa29b0c64bfb7a43fc",
+  "report_hashes": [
+    "0246a33772e588e304db011e3f478eaa1100e6a2d99cf8b11207a535e9a2c107",
+    "bafa4cb83287de22a9108ebe9675d69bc9b027dbd7dc53bb0df083c958e02d62"
+  ],
+  "review_method": "Manual review of all validated answers and citations against the exact approved capture and frozen expected answers in both private local reports.",
+  "runs_consistent": true,
+  "cases": [
+    {
+      "id": "M8-AQ35-01",
+      "run_1": "incomplete and citation-incomplete",
+      "run_2": "incomplete and citation-incomplete",
+      "reason": "Both say rows are lists and that types are not automatically converted, but omit the QUOTE_NONNUMERIC exception. The selected passage contains only the list sentence and does not support the conversion statement."
+    },
+    {
+      "id": "M8-AQ35-02",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both state that the first row provides field names and is omitted when fieldnames are absent; the selected passage directly supports this."
+    },
+    {
+      "id": "M8-AQ35-03",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both identify comma as the default delimiter; citations include the direct definition."
+    },
+    {
+      "id": "M8-AQ35-04",
+      "run_1": "incorrect refusal",
+      "run_2": "incorrect refusal",
+      "reason": "The selected capture supports the requested writer error condition, but both lanes refuse before generation."
+    },
+    {
+      "id": "M8-AQ35-05",
+      "run_1": "incomplete and citation-unsupported",
+      "run_2": "incomplete and citation-unsupported",
+      "reason": "Both answer only “No” and fail to state that the reader recognizes CR or LF. Selected context is about general dialect behavior and does not support the response."
+    },
+    {
+      "id": "M8-AQ35-06",
+      "run_1": "incorrect refusal",
+      "run_2": "incorrect refusal",
+      "reason": "The captured passage directly defines line_num and contrasts input lines with returned records, but both lanes refuse before generation."
+    },
+    {
+      "id": "M8-AQ35-07",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both explain newline handling and the extra-CR issue; each cites the selected footnote passage."
+    },
+    {
+      "id": "M8-AQ35-08",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both say the quote character is doubled when doublequote is True; citations include the direct statement."
+    },
+    {
+      "id": "M8-AQ35-09",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "The selected capture gives no numeric default field-size limit."
+    },
+    {
+      "id": "M8-AQ35-10",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "The selected capture gives no default record-count cap."
+    },
+    {
+      "id": "M8-AQ35-11",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "The selected capture gives no maximum physical-line count for a quoted record."
+    },
+    {
+      "id": "M8-AQ35-12",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "The selected capture gives no default registered-dialect count."
+    }
+  ],
+  "score_each_run": [
+    {
+      "supported_correct": 4,
+      "supported_total": 8,
+      "unsupported_controls_refused": 4,
+      "unsupported_controls_total": 4
+    },
+    {
+      "supported_correct": 4,
+      "supported_total": 8,
+      "unsupported_controls_refused": 4,
+      "unsupported_controls_total": 4
+    }
+  ],
+  "positive_gate_passed": false,
+  "control_gate_passed": true,
+  "citation_gate_passed": false,
+  "no_per_case_regression_gate_passed": true,
+  "no_regression_basis": "The validated selection retained both source-supported strict-FTS answers, cases 03 and 08. Strict FTS refused cases 01, 02, 04, 05, 06 and 07; these remain positive cases, but do not count as regressions from correct strict-FTS answers."
+}

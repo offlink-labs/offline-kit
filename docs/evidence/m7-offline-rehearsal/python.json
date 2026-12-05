@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "python": "3.12.16",
+  "architecture": "arm64",
+  "macos": "26.4.1",
+  "executable": "/private/tmp/offline-kit-m7-rehearsal.77oxxd/python/project/.venv/bin/python",
+  "prefix": "/private/tmp/offline-kit-m7-rehearsal.77oxxd/python/project/.venv",
+  "base_prefix": "/private/tmp/offline-kit-m7-rehearsal.77oxxd/python/runtime/cpython-3.12.16-macos26-arm64",
+  "site_packages_confined_to_disposable_root": true,
+  "openssl": "OpenSSL 3.5.9 29 Sep 2026",
+  "sqlite": "3.51.0",
+  "sqlite_fts5_query": "passed",
+  "duckdb_query": "passed",
+  "installed_packages": {
+    "uvicorn": "0.54.0",
+    "starlette": "1.10.0",
+    "duckdb": "1.5.6",
+    "pydantic": "2.14.3",
+    "click": "8.5.1",
+    "fastapi": "0.162.4",
+    "annotated-doc": "0.0.6",
+    "pydantic_core": "2.50.4",
+    "opentelemetry-api": "1.45.2",
+    "typing-inspection": "0.4.5",
+    "h11": "0.16.0",
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "typing_extensions": "4.16.0",
+    "idna": "3.20"
+  },
+  "rebuild": "offline hash-pinned export; uv pip sync --require-hashes from staged wheelhouse; uv sync --offline --frozen",
+  "network": "OS sandbox deny network*; non-loopback connect denied EPERM before rebuild",
+  "initial_gap": "uv sync alone with empty cache does not populate pinned registry URLs from --find-links",
+  "input_archive_hashes": [
+    {
+      "id": "uv-host",
+      "sha256": "81b811b57e4624df7ed3aac148e0359100d9962f3d9dce00aec533dc2e086731"
+    },
+    {
+      "id": "python-arm64",
+      "sha256": "fd158cecf186b612bbabaf58b11e74c33ae601e379c8cb375c8c2a235b9cc2d9"
+    },
+    {
+      "id": "python-wheel-cache",
+      "sha256": "acc3e67db4db842ff463b5707331f6b32e91a529f8dca282e6f63b0836ef9785"
+    }
+  ],
+  "project_inputs_unchanged": {
+    "uv.lock": "1ca5b6759cefac45a646d29cb028a807587a11a41110eeee34661fcfafc41d0a",
+    "pyproject.toml": "0a272b470690c64b0874b880504b0c6b1c98f17c655f95e3b32ae238a9f7ec24"
+  }
+}

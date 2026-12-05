@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-15T00:15:43.373787+00:00",
+  "release": "M8 in progress; not accepted",
+  "host": "development M5; not a new M1 measurement",
+  "backup": "~/OfflineKitBackups/offline-kit-m8-progress-2026-11-14-191543",
+  "restore": "/Volumes/OFFLINE-KIT/offline-kit-m8-restore-2026-11-14-191543",
+  "files": 16,
+  "bytes": 142665,
+  "manifest_sha256": "10dc2f4919e3e3547975b5d902ab242aa485f757e2277ec8db1c4e2e7df48e3e",
+  "source_unchanged": true,
+  "production_catalog_unchanged": true,
+  "all_source_backup_restore_hashes_match": true,
+  "restored_file_modes_match": true,
+  "backup_file_modes": "0600",
+  "backup_and_restore_root_modes": "0700",
+  "backup_verified_after_restore": true,
+  "network": "macOS sandbox deny network*",
+  "encryption": "FileVault true on internal APFS Data and external OFFLINE-KIT; backup parent on internal Data, separate filesystem",
+  "scope": [
+    "config/",
+    "projects/ except generated environments/caches",
+    "index/library-state.json"
+  ],
+  "excludes": [
+    "downloaded content",
+    "model weights",
+    "toolkit source",
+    "derived catalog",
+    "UI conversations",
+    "top-level runtime/logs"
+  ],
+  "recovery_script_sha256": "93a2974c6399b956f72d10cfbd0a469e7a3abf9663b0b39d579228dfa670efdc",
+  "private_manifest_entries_exported": false
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "advisory_id": "GHSA-fc5q-39xc-vjpf",
+  "reviewed_at": "2026-12-04",
+  "expires_at": "2026-12-13",
+  "purpose": "Enforced exact-artifact build-only restriction, not a version waiver. Raw findings remain. Both current builds and executable controls are mandatory.",
+  "bound_inputs_sha256": {
+    "frontend/reader/build.mjs": "3dab09aa067442946b03a69e387e0aa6ba6129646e31b8f62211758d3eeab5e4",
+    "frontend/reader/engine.js": "7c4aafc6d1684a8627caeed2a6ef885ba1b80e72742cb8c4902b3660f6457ea1",
+    "frontend/vendor/foliate-js/PROVENANCE.json": "0edf2b801eb76ae6d5c0368f68e09894868e0ce946ba2374d2ef1d33623b8e2f",
+    "frontend/package.json": "1f0b1acb4612b472c3d16f96f517eb8a4c5105d52324eb1aa6b1e400743aa071",
+    "frontend/package-lock.json": "602fcbb761f9ceefd91404ca71eb3436c891c532767fd0d4fc3f2512ef2facd0",
+    "frontend/.node-version": "b2afc67902c3f2fda89443fd46f58866d10ae3313e6b23257ecf6d4b322cfc90",
+    "frontend/vite.config.ts": "249c3ef5f8fc5c8f2c628ba143984657b9b8220c30c33f23aceff6b1c8f41079",
+    "Makefile": "f27ae5341b4ac3588f1ed915974730230617452ce27fb22bbab543861b6002f2",
+    ".github/workflows/ui-tests.yml": "bb5832e3cb5c557dcf5a4e0e2d5cc0df522f2b944560638188ab3244bb37b370",
+    ".github/workflows/dependency-audit.yml": "2b3564af3b88555f7809a7e28ac8f79926533e77c3b3527bb3682a5a8ddf4c58",
+    "scripts/build_ui.py": "4ce9ff5751fae33a35a1db2e1b3758a3cae4408f0a9a14259923825f247a2c65",
+    "scripts/picomatch_guard.py": "07f520be34674942ce7b3c3417038f0e5cfa81fe250e1ce03a620fd4128c2036",
+    "scripts/prepare_npm_ci.py": "d00507d90d7fc7cf32cbf226fc394b065c8fa14397489044616beedafcb52d22",
+    "scripts/qualify_npm.py": "5fde7f3ec49943024f6cf35dbfa96da99f889485a25585211cdd55f1c3f64a0e",
+    "config/npm-toolchain-components.json": "f5352a0fc0a1094c78e232b324381a7ed4744cb7ec41a8118cae656be590cc4e",
+    "scripts/npm-toolchain/pacote-extract.js": "0181c398f5b6fec0df71dbcb7934cd934928b773f55a19c353eadf259ed587f4",
+    "scripts/audit_dependencies.py": "db54180647508c0d19a039402c959fd97cff8b889846066ce4a5cfe008510278",
+    "scripts/verify_picomatch_build.py": "b15e4499dc14e32a1cadfc70602aaf91254379e116c9069c0241db9e6cdf5531",
+    "config/picomatch-mitigation.json": "d23ec39dacec5c31d46f70d29f5e444d471ba8f8d804bb7eecfd4d9c5f11c2f3",
+    "tests/ui/check_picomatch_guard.cjs": "bad1b5e2d43957d7c941f468f1a7e06c8b7b99f461ebac88140f5b4b1bbebcbd",
+    "tests/test_picomatch_guard.py": "77c577b992226e19bb435361ac06cfcc09801de07cbad64867fd1b677a56dad3",
+    "docs/evidence/maps/map01/npm-reachability-hook.cjs": "3f9abad1a7874f37f9a951aebbafb1856652d270e418c3ba1bd846c1e5806060"
+  }
+}

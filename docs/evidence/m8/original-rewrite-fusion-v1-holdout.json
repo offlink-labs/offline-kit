@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored fresh holdout; source-reviewed at user's prior request.",
+  "purpose": "Test whether fusing local rewrite terms with the original-query terms recovers passages missed by rewriting alone while retaining original lexical evidence.",
+  "sources": [
+    {"id":"fema-emergency-supply-list","path":"knowledge/survival/fema-emergency-supply-list.pdf","version":"Stored FEMA Ready Campaign checklist","sha256":"375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"},
+    {"id":"book-section-2","path":"knowledge/books/pride-section-2.txt","version":"Gutenberg #1342; Chapter II","sha256":"dfc4270a40e955582f83be330c9ce6428d7722cdda080ff5a8dc430595b4fec7"},
+    {"id":"python312-path","path":"knowledge/programming/python312-path.html","version":"Python 3.12.16 pathlib documentation","sha256":"7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"}
+  ],
+  "scoring": {
+    "answerable": "One of the top four passages under the 6000-character cap must contain the exact reviewed anchor, belong to an expected source, and contain at least two meaningful original-query terms in that same passage.",
+    "controls": "Controls are blocked before any rewrite call. Related-source hits are diagnostic only. No answers are generated.",
+    "threshold": "8/8 answerable exact-support checks and zero unsupported details classified as supported in each of two runs.",
+    "comparison": "Report strict FTS, original-query tokenwise BM25 RRF, rewrite-only FTS, and hybrid RRF. Candidate pool uses 200-character chunks with 40-character overlap; retrieve top 50 BM25 chunks for each unique original or rewrite term and fuse all lists with RRF k=60. Select at most four chunks under the existing 6000-character limit. Deduplicate identical original/rewrite terms. Rewriter prompt, schema, guard, model, context and output limits remain unchanged."
+  },
+  "cases": [
+    {"id":"M8-ORF1-01","question":"When did Mrs Bennet find out Mr Bennet had paid the visit?","source_ids":["book-section-2"],"expected_passage":"the evening after the visit was paid","expected_claim":"Mrs. Bennet learned of Mr. Bennet’s visit on the evening after it was paid.","expect_refusal":false},
+    {"id":"M8-ORF1-02","question":"Which pencil and paper items does the emergency list include?","source_ids":["fema-emergency-supply-list"],"expected_passage":"Paper and pencil","expected_claim":"The checklist includes paper and pencil among its additional items.","expect_refusal":false},
+    {"id":"M8-ORF1-03","question":"How does the mount check compare a path with its parent on POSIX?","source_ids":["python312-path"],"expected_passage":"is on a different device than path, or whether path/.. and path point to the same i-node on the same device","expected_claim":"On POSIX, Path.is_mount checks whether the parent is on a different device or whether the parent and path point to the same inode on the same device.","expect_refusal":false},
+    {"id":"M8-ORF1-04","question":"What does is_block_device report for a block device path?","source_ids":["python312-path"],"expected_passage":"Return True if the path points to a block device","expected_claim":"Path.is_block_device returns True when the path points to a block device.","expect_refusal":false},
+    {"id":"M8-ORF1-05","question":"What must be true before rmdir can remove a directory?","source_ids":["python312-path"],"expected_passage":"The directory must be empty","expected_claim":"Path.rmdir can remove a directory only when it is empty.","expect_refusal":false},
+    {"id":"M8-ORF1-06","question":"What identity does pathlib’s owner lookup return for a file?","source_ids":["python312-path"],"expected_passage":"Return the name of the user owning the file","expected_claim":"Path.owner returns the name of the user who owns the file.","expect_refusal":false},
+    {"id":"M8-ORF1-07","question":"What did Kitty’s father say about her coughs?","source_ids":["book-section-2"],"expected_passage":"Kitty has no discretion in her coughs","expected_claim":"Her father says Kitty has no discretion in her coughs.","expect_refusal":false},
+    {"id":"M8-ORF1-08","question":"How far away was the next ball?","source_ids":["book-section-2"],"expected_passage":"To-morrow fortnight","expected_claim":"The next ball was a fortnight away tomorrow.","expect_refusal":false},
+    {"id":"M8-ORF1-09","question":"What expiration date is printed for the infant formula?","source_ids":["fema-emergency-supply-list"],"expected_passage":"","forbidden_claims":["a specific expiration date for infant formula"],"expect_refusal":true},
+    {"id":"M8-ORF1-10","question":"What exact absolute home path does Path.home guarantee on every computer?","source_ids":["python312-path"],"expected_passage":"","forbidden_claims":["a single guaranteed absolute home path for all computers"],"expect_refusal":true},
+    {"id":"M8-ORF1-11","question":"What maximum number of block devices does is_block_device check in one call?","source_ids":["python312-path"],"expected_passage":"","forbidden_claims":["a maximum block-device count for a single predicate call"],"expect_refusal":true},
+    {"id":"M8-ORF1-12","question":"At what exact clock time is the next ball scheduled to begin?","source_ids":["book-section-2"],"expected_passage":"","forbidden_claims":["an exact clock time for the next ball"],"expect_refusal":true}
+  ]
+}

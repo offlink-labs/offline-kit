@@ -1,0 +1,23 @@
+{"network_policy": "deny all", "nonloopback_connect": "blocked", "errno": 1}
+uv 0.13.7 (316c827e0 2026-11-03 aarch64-apple-darwin)
+Using CPython 3.12.16 interpreter at: /private/tmp/offline-kit-m7-rehearsal.77oxxd/python/runtime/cpython-3.12.16-macos26-arm64/bin/python3.12
+Creating virtual environment at: .venv
+Resolved 15 packages in 1ms
+Prepared 15 packages in 81ms
+Installed 15 packages in 7ms
+ + annotated-doc==0.0.6
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + click==8.5.1
+ + duckdb==1.5.6
+ + fastapi==0.162.4
+ + h11==0.16.0
+ + idna==3.20
+ + opentelemetry-api==1.45.2
+ + pydantic==2.14.3
+ + pydantic-core==2.50.4
+ + starlette==1.10.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + uvicorn==0.54.0
+Checked 15 packages in 1ms

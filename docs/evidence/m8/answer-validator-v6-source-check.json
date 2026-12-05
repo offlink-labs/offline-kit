@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-16",
+  "holdout": "answer-validator-v6-holdout.json",
+  "holdout_sha256": "bf2b83feeaff45b22582ac1ae38bcdb40f6450ed142dce61c36e7c4a88ec6220",
+  "source_path": "docs/COMMAND_LINE_TOOLS.md",
+  "evaluation_source_path": "knowledge/command-line-tools.md",
+  "source_sha256": "33ab6f8312980daba80f353a24ba71f0e9f599fee6c32317facaa65f758db753",
+  "answerable": 8,
+  "unsupported_controls": 4,
+  "positive_anchors_exact_in_source": 8,
+  "positive_anchors_within_200_character_chunk_and_two_query_terms": 8,
+  "positive_anchor_duplicates_in_prior_holdouts": 0,
+  "duplicate_questions_in_prior_holdouts": 0,
+  "prior_holdout_questions_checked": 313,
+  "retrieval_or_model_probes_before_freeze": 0,
+  "freeze_history": "The initial question set was frozen before evaluator changes. The final set reworded M8-AV6-06 after the validator prototype changed, to ensure the question and anchor shared a retrieval chunk. No retrieval or model probe ran before the final holdout hash was recorded.",
+  "decision": "Use v6 as diagnostic evidence only; the reworded question means the final set was not fully frozen before evaluator changes. Freeze the next holdout before changing evaluation code."
+}

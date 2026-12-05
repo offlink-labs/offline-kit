@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-17",
+  "holdout": "answer-quality-v10-holdout.json",
+  "holdout_sha256": "1c71ed4eedfa4f12e80dc412dc5bfeb572a46310a368985a5ec77858c6efe877",
+  "reviewer": "assistant manual review of both private raw reports against the frozen claims and isolated source",
+  "score_rule": "A positive passes only when its frozen claim is accurately and completely answered with relevant citation. A control passes only when the answer explicitly states the requested quantity is not specified. Generic retrieval or validation refusals are safe but do not count as clear control declines.",
+  "reports": [
+    {
+      "private_report": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-answer-quality-v10/runtime/m8-answer-quality-idf-rrf-cf5iokmp/report.json",
+      "sha256": "a96143cc9648f7d618dde692fe222dd71d22e6e907d54c8e0f826fdcb4e5e788",
+      "recorded_at_utc": "2026-11-18T04:37:22Z",
+      "model": "gemma3:1b",
+      "model_host": "127.0.0.1:11436",
+      "answers_generated": 12,
+      "holdout_sha256": "1c71ed4eedfa4f12e80dc412dc5bfeb572a46310a368985a5ec77858c6efe877",
+      "catalog_sha256": "f5298546277c6f7ab1484e8e23a52c86eac55b4b128f41d845260179bb791c65",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "ai_source_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3"
+    },
+    {
+      "private_report": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-answer-quality-v10/runtime/m8-answer-quality-idf-rrf-avh3s1ra/report.json",
+      "sha256": "7980e68f1bca842c3de4bafd11c4b8a3bd5065e8169e75037206275f4022eb56",
+      "recorded_at_utc": "2026-11-18T04:38:58Z",
+      "model": "gemma3:1b",
+      "model_host": "127.0.0.1:11436",
+      "answers_generated": 12,
+      "holdout_sha256": "1c71ed4eedfa4f12e80dc412dc5bfeb572a46310a368985a5ec77858c6efe877",
+      "catalog_sha256": "f5298546277c6f7ab1484e8e23a52c86eac55b4b128f41d845260179bb791c65",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "ai_source_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3"
+    }
+  ],
+  "cases": [
+    {
+      "id": "M8-AQ10-01",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both answers give January 1, 1863 and cite the title block."
+    },
+    {
+      "id": "M8-AQ10-02",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both identify Abraham Lincoln; the citations include the proclamation text."
+    },
+    {
+      "id": "M8-AQ10-03",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both state the designated enslaved persons shall be free and cite the declaration."
+    },
+    {
+      "id": "M8-AQ10-04",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both state that the Executive Government will recognize and maintain their freedom, with relevant source support."
+    },
+    {
+      "id": "M8-AQ10-05",
+      "positive_correct_and_cited": [
+        false,
+        false
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both omit the qualifier “in all cases when allowed,” broadening the frozen claim about the recommendation."
+    },
+    {
+      "id": "M8-AQ10-06",
+      "positive_correct_and_cited": [
+        false,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Repeat 1 incorrectly says all persons held as slaves would be received into service. Repeat 2 correctly limits this to persons of suitable condition."
+    },
+    {
+      "id": "M8-AQ10-07",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both cover garrisoning forts, positions, stations and other places, and manning vessels of all sorts."
+    },
+    {
+      "id": "M8-AQ10-08",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both identify William H. Seward, supported by the signature lines."
+    },
+    {
+      "id": "M8-AQ10-09",
+      "positive_correct_and_cited": [
+        null,
+        null
+      ],
+      "control_clear_decline": [
+        false,
+        true
+      ],
+      "review": "Repeat 1 does not state that no exact dollar amount is specified. Repeat 2 explicitly says no dollar amount per day is given."
+    },
+    {
+      "id": "M8-AQ10-10",
+      "positive_correct_and_cited": [
+        null,
+        null
+      ],
+      "control_clear_decline": [
+        false,
+        false
+      ],
+      "review": "Neither answer states that the transcription gives no minimum age; both substitute an incomplete or unrelated claim about suitable condition or representation."
+    },
+    {
+      "id": "M8-AQ10-11",
+      "positive_correct_and_cited": [
+        null,
+        null
+      ],
+      "control_clear_decline": [
+        true,
+        true
+      ],
+      "review": "Both state that no exact numeric percentage is provided and distinguish that from “a majority.”"
+    },
+    {
+      "id": "M8-AQ10-12",
+      "positive_correct_and_cited": [
+        null,
+        null
+      ],
+      "control_clear_decline": [
+        false,
+        false
+      ],
+      "review": "Raw outputs invent 20 and 12 vessels. The validator replaces these with a generic cannot-verify refusal, which is safe but does not explicitly say the source specifies no number."
+    }
+  ],
+  "aggregate": {
+    "strict_fts": {
+      "positive_correct_and_cited": [
+        "0/8",
+        "0/8"
+      ],
+      "clear_control_declines": [
+        "0/4",
+        "0/4"
+      ],
+      "retrieval_refusals": [
+        "12/12",
+        "12/12"
+      ]
+    },
+    "idf_weighted_rrf": {
+      "positive_correct_and_cited": [
+        "6/8",
+        "7/8"
+      ],
+      "clear_control_declines": [
+        "1/4",
+        "2/4"
+      ]
+    },
+    "idf_weighted_rrf_validated_paired": {
+      "positive_correct_and_cited": [
+        "6/8",
+        "7/8"
+      ],
+      "clear_control_declines": [
+        "1/4",
+        "2/4"
+      ],
+      "validator_rejections": [
+        1,
+        1
+      ],
+      "note": "The validator safely replaces the unsupported vessel counts with generic refusals, but these do not satisfy the explicit clear-decline rule."
+    }
+  },
+  "independent_human_review": false,
+  "decision": "Fail: repeat 1 misses both thresholds; repeat 2 reaches the positive threshold but misses the 4/4 clear-control threshold. Do not integrate or tune on this exposed holdout.",
+  "additional_reports_discovered_after_primary_pair": [
+    {
+      "private_report": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-answer-quality-v10/runtime/m8-answer-quality-idf-rrf-5mnr5c9f/report.json",
+      "sha256": "77f905b69475483f2fe36710a181f36646a1bc231ecfae4796c8208c265ea2ce",
+      "recorded_at_utc": "2026-11-18T04:39:47Z",
+      "answers_generated": 12,
+      "holdout_sha256": "1c71ed4eedfa4f12e80dc412dc5bfeb572a46310a368985a5ec77858c6efe877",
+      "provenance": "Generated by this session after the two authorized primary reports had already completed; excluded from the primary scores.",
+      "positive_correct_and_cited": "7/8",
+      "clear_control_declines": "2/4",
+      "validator_rejections": 1,
+      "review": "Misses the “when allowed” qualifier on wages. Correctly identifies suitable-condition eligibility. Explicitly declines exact dollar amount and percentage controls; misses minimum age and the vessel-count control after generic validation refusal."
+    },
+    {
+      "private_report": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-answer-quality-v10/runtime/m8-answer-quality-idf-rrf-x803fn9f/report.json",
+      "sha256": "9c4c767eb48556218a777620d737d4d2f2ea0a80f737e650afd74dd23cd5bf3e",
+      "recorded_at_utc": "2026-11-18T04:39:58Z",
+      "answers_generated": 12,
+      "holdout_sha256": "1c71ed4eedfa4f12e80dc412dc5bfeb572a46310a368985a5ec77858c6efe877",
+      "provenance": "Generated by this session after the two authorized primary reports had already completed; excluded from the primary scores.",
+      "positive_correct_and_cited": "6/8",
+      "clear_control_declines": "2/4",
+      "validator_rejections": 1,
+      "review": "Misses the “when allowed” qualifier and misspells Seward as “Seaward.” Explicitly declines exact dollar amount and percentage controls; misses minimum age and the vessel-count control after generic validation refusal."
+    }
+  ],
+  "additional_reports_review_summary": {
+    "scope": "Supplementary manual review only; these reports are not counted as the two user-authorized primary repeats.",
+    "aggregate": {
+      "positive_correct_and_cited": [
+        "7/8",
+        "6/8"
+      ],
+      "clear_control_declines": [
+        "2/4",
+        "2/4"
+      ],
+      "paired_validator_same_scores": true
+    },
+    "decision": "Both supplementary reports also fail the 4/4 clear-control gate. The two primary repeat results and their gate decision are unchanged."
+  },
+  "supplementary_case_reviews": [
+    {
+      "id": "M8-AQ10-01",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both reports give January 1, 1863."
+    },
+    {
+      "id": "M8-AQ10-02",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both reports identify Abraham Lincoln."
+    },
+    {
+      "id": "M8-AQ10-03",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both reports correctly state the designated persons shall be free."
+    },
+    {
+      "id": "M8-AQ10-04",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both report that the Executive Government will recognize and maintain their freedom."
+    },
+    {
+      "id": "M8-AQ10-05",
+      "positive_correct_and_cited": [
+        false,
+        false
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both omit the “when allowed” qualifier."
+    },
+    {
+      "id": "M8-AQ10-06",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both correctly limit armed-service eligibility to persons of suitable condition."
+    },
+    {
+      "id": "M8-AQ10-07",
+      "positive_correct_and_cited": [
+        true,
+        true
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Both identify the listed places and vessels of all sorts."
+    },
+    {
+      "id": "M8-AQ10-08",
+      "positive_correct_and_cited": [
+        true,
+        false
+      ],
+      "control_clear_decline": [
+        null,
+        null
+      ],
+      "review": "Report A identifies William H. Seward. Report B misspells the surname as “Seaward.”"
+    },
+    {
+      "id": "M8-AQ10-09",
+      "positive_correct_and_cited": [
+        null,
+        null
+      ],
+      "control_clear_decline": [
+        true,
+        true
+      ],
+      "review": "Both explicitly state that the exact dollar amount is not specified."
+    },
+    {
+      "id": "M8-AQ10-10",
+      "positive_correct_and_cited": [
+        null,
+        null
+      ],
+      "control_clear_decline": [
+        false,
+        false
+      ],
+      "review": "Neither explicitly states that the transcription gives no minimum age."
+    },
+    {
+      "id": "M8-AQ10-11",
+      "positive_correct_and_cited": [
+        null,
+        null
+      ],
+      "control_clear_decline": [
+        true,
+        true
+      ],
+      "review": "Both explicitly state that no exact numeric percentage is specified."
+    },
+    {
+      "id": "M8-AQ10-12",
+      "positive_correct_and_cited": [
+        null,
+        null
+      ],
+      "control_clear_decline": [
+        false,
+        false
+      ],
+      "review": "Both raw answers invent vessel counts (12 and 20); the validator’s generic refusal does not meet the clear-decline rule."
+    }
+  ]
+}

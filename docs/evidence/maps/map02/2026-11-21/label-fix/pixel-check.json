@@ -1,0 +1,494 @@
+{
+  "scope": "Known gray-background regression only",
+  "max_gray_fraction": 0.01,
+  "known_bad": {
+    "file": "valencia-area-candidate.png",
+    "gray_fraction": 0.2833814169000341,
+    "passed": false
+  },
+  "expected_views": 96,
+  "complete_view_matrix": true,
+  "results": [
+    {
+      "file": "atlanta-area-candidate-east.png",
+      "gray_fraction": 0.00010152541942688901,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-north.png",
+      "gray_fraction": 0.00010293549469670691,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-south.png",
+      "gray_fraction": 5.358286025308031e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-west.png",
+      "gray_fraction": 0.00011562617212506803,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-zoom-out.png",
+      "gray_fraction": 0.00011139594631561433,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-east.png",
+      "gray_fraction": 8.319444091925627e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-north.png",
+      "gray_fraction": 5.6403010792716115e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-south.png",
+      "gray_fraction": 5.358286025308031e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-west.png",
+      "gray_fraction": 0.0001424176022516082,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-zoom-out.png",
+      "gray_fraction": 4.512240863417289e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-east.png",
+      "gray_fraction": 6.204331187198772e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-north.png",
+      "gray_fraction": 7.191383876071305e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-south.png",
+      "gray_fraction": 5.7813086062534015e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-west.png",
+      "gray_fraction": 5.358286025308031e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-zoom-out.png",
+      "gray_fraction": 6.063323660216982e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-east-z12.png",
+      "gray_fraction": 3.9482107554901284e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-east-z5.png",
+      "gray_fraction": 0.00011562617212506803,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-east-z8.png",
+      "gray_fraction": 7.896421510980257e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-ne-z12.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-ne-z5.png",
+      "gray_fraction": 0.00010716572050616062,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-ne-z8.png",
+      "gray_fraction": 5.6403010792716115e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-north-z12.png",
+      "gray_fraction": 3.9482107554901284e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-north-z5.png",
+      "gray_fraction": 8.883474199852788e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-north-z8.png",
+      "gray_fraction": 7.614406457016675e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-nw-z12.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-nw-z5.png",
+      "gray_fraction": 9.58851183476174e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-nw-z8.png",
+      "gray_fraction": 5.217278498326241e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-se-z12.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-se-z5.png",
+      "gray_fraction": 8.742466672870998e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-se-z8.png",
+      "gray_fraction": 7.191383876071305e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-south-z12.png",
+      "gray_fraction": 3.9482107554901284e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-south-z5.png",
+      "gray_fraction": 8.460451618907417e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-south-z8.png",
+      "gray_fraction": 7.755413983998465e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-sw-z12.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-sw-z5.png",
+      "gray_fraction": 0.00010293549469670691,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-sw-z8.png",
+      "gray_fraction": 7.755413983998465e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-west-z12.png",
+      "gray_fraction": 4.512240863417289e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-west-z5.png",
+      "gray_fraction": 9.44750430777995e-05,
+      "passed": true
+    },
+    {
+      "file": "atlanta-area-candidate-fixed-west-z8.png",
+      "gray_fraction": 8.742466672870998e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-azores-z11.png",
+      "gray_fraction": 5.4992935522898215e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-azores-z5.png",
+      "gray_fraction": 4.371233336435499e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-azores-z8.png",
+      "gray_fraction": 4.371233336435499e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-east-z11.png",
+      "gray_fraction": 4.79425591738087e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-east-z5.png",
+      "gray_fraction": 8.742466672870998e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-east-z8.png",
+      "gray_fraction": 4.79425591738087e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-lisbon-z11.png",
+      "gray_fraction": 0.00011562617212506803,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-lisbon-z5.png",
+      "gray_fraction": 6.486346241162354e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-lisbon-z8.png",
+      "gray_fraction": 7.332391403053095e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-madeira-z11.png",
+      "gray_fraction": 7.473398930034885e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-madeira-z5.png",
+      "gray_fraction": 6.345338714180562e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-madeira-z8.png",
+      "gray_fraction": 4.653248390399079e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-ne-z11.png",
+      "gray_fraction": 5.358286025308031e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-ne-z5.png",
+      "gray_fraction": 5.076270971344451e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-ne-z8.png",
+      "gray_fraction": 5.7813086062534015e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-north-z11.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-north-z5.png",
+      "gray_fraction": 4.512240863417289e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-north-z8.png",
+      "gray_fraction": 4.371233336435499e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-nw-z11.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-nw-z5.png",
+      "gray_fraction": 4.93526344436266e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-nw-z8.png",
+      "gray_fraction": 4.371233336435499e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-se-z11.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-se-z5.png",
+      "gray_fraction": 8.883474199852788e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-se-z8.png",
+      "gray_fraction": 4.512240863417289e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-south-z11.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-south-z5.png",
+      "gray_fraction": 5.922316133235192e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-south-z8.png",
+      "gray_fraction": 4.371233336435499e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-sw-z11.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-sw-z5.png",
+      "gray_fraction": 4.371233336435499e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-sw-z8.png",
+      "gray_fraction": 4.371233336435499e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-west-z11.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-west-z5.png",
+      "gray_fraction": 4.371233336435499e-05,
+      "passed": true
+    },
+    {
+      "file": "portugal-area-candidate-fixed-west-z8.png",
+      "gray_fraction": 4.371233336435499e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-east-z12.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-east-z5.png",
+      "gray_fraction": 9.72951936174353e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-east-z8.png",
+      "gray_fraction": 6.909368822107724e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-ne-z12.png",
+      "gray_fraction": 4.371233336435499e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-ne-z5.png",
+      "gray_fraction": 9.72951936174353e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-ne-z8.png",
+      "gray_fraction": 5.7813086062534015e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-north-z12.png",
+      "gray_fraction": 5.922316133235192e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-north-z5.png",
+      "gray_fraction": 6.909368822107724e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-north-z8.png",
+      "gray_fraction": 4.93526344436266e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-nw-z12.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-nw-z5.png",
+      "gray_fraction": 8.178436564943837e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-nw-z8.png",
+      "gray_fraction": 4.512240863417289e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-se-z12.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-se-z5.png",
+      "gray_fraction": 7.473398930034885e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-se-z8.png",
+      "gray_fraction": 5.4992935522898215e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-south-z12.png",
+      "gray_fraction": 3.807203228508338e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-south-z5.png",
+      "gray_fraction": 7.614406457016675e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-south-z8.png",
+      "gray_fraction": 5.922316133235192e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-sw-z12.png",
+      "gray_fraction": 4.653248390399079e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-sw-z5.png",
+      "gray_fraction": 7.332391403053095e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-sw-z8.png",
+      "gray_fraction": 6.063323660216982e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-west-z12.png",
+      "gray_fraction": 6.204331187198772e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-west-z5.png",
+      "gray_fraction": 8.742466672870998e-05,
+      "passed": true
+    },
+    {
+      "file": "valencia-area-candidate-fixed-west-z8.png",
+      "gray_fraction": 5.7813086062534015e-05,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

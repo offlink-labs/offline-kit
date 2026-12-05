@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-15T01:04:00.661356+00:00",
+  "approval_local_date": "2026-11-14",
+  "timezone": "America/New_York",
+  "reviewer": "User via conversation",
+  "question_verbatim": "Please review the 12 new source-based targets in [the independent review packet](/Volumes/OFFLINE-KIT/offline-kit/docs/M8_QUALITY_ROUND_HOLDOUT.md). Do you approve them for evaluation? This approves the reference answers, not model output.",
+  "answer_verbatim": "Approve reference targets",
+  "decision": "approved",
+  "scope": "Source-based reference targets M8-QR01 through M8-QR12 approved for evaluation; eight answerable and four unsupported-detail negatives.",
+  "candidate_output_approval": "not granted; pending separate review",
+  "not_approved": [
+    "model or runtime changes",
+    "M1 hardware acceptance",
+    "seven-day trial completion",
+    "final M8 completion"
+  ],
+  "fixture_path": "docs/evidence/m8/quality-round-holdout.json",
+  "fixture_sha256": "fc389438a26c5b6c54096799f1a4ad53dcead02f2fec1128d9275453cfaf18db",
+  "fixture_changed": false,
+  "review_packet_path": "docs/M8_QUALITY_ROUND_HOLDOUT.md",
+  "review_packet_sha256_before_status_update": "8b67c473124578cda539e0bf892ecbd6c47a103adf8dee8f4b6b8741034c5eab",
+  "historical_fixture_human_reference_review_field": "Retained as the preparation-time pending status; this separate record supersedes that status without changing frozen bytes."
+}

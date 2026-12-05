@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "holdout_sha256": "7cf8c356ef969405607010226b3eab306dc9ee750830cba669878bef69ecf5bb",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "model": "all-minilm:l6-v2",
+  "model_manifest_sha256": "692629b6278dbb5874038a004782bf661d23d1fae05c1c551a3d70dc2e2fe092",
+  "model_blob_sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+  "endpoint": "127.0.0.1:11435",
+  "cloud_disabled": true,
+  "default_11434_listener_touched": false,
+  "server_stopped_after_runs": true,
+  "catalog_chunks_per_run": 1720,
+  "model_calls_per_run": 39,
+  "answers_generated": 0,
+  "runs": [
+    {"run":1,"report_sha256":"584e241ed2703406ccbc2fade443744982d3c850269b3e710e28745603a635ff","strict_fts_support":"4/8","lexical_support":"8/8","phrase_support":"8/8","vector_support":"4/8","fused_support":"8/8","control_related_source_hits":"4/4","control_false_supports":"0/4"},
+    {"run":2,"report_sha256":"600efdca2a58be1e490b61cccb60887909555b5557fd0678ed8807dd5dfb9869","strict_fts_support":"4/8","lexical_support":"8/8","phrase_support":"8/8","vector_support":"4/8","fused_support":"8/8","control_related_source_hits":"4/4","control_false_supports":"0/4"}
+  ],
+  "user_approved_repeats": [
+    {"report":"runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-phrase-fusion-95ej0tl6/report.json","report_sha256":"27369540c565a360bab906ade34409bca874f0d924f7ad91c6595c5e0dc69059","recorded_at_utc":"2026-11-16T02:13:59Z","strict_fts_support":"4/8","lexical_support":"8/8","phrase_support":"8/8","vector_support":"4/8","fused_support":"8/8","control_related_source_hits":"4/4","control_false_supports":0},
+    {"report":"runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-phrase-fusion-rgj9vx67/report.json","report_sha256":"af6eb5e382612c9b139bb3516fa3826f2400f55da2a15a430971e96de56b0836","recorded_at_utc":"2026-11-16T02:14:08Z","strict_fts_support":"4/8","lexical_support":"8/8","phrase_support":"8/8","vector_support":"4/8","fused_support":"8/8","control_related_source_hits":"4/4","control_false_supports":0}
+  ],
+  "gate": "passed on this frozen holdout",
+  "incremental_benefit_demonstrated": false,
+  "production_integration": "not justified by this result",
+  "limitations": ["The holdout is exposed and cannot be reused for tuning.", "No answers were generated or scored.", "This is not M1 trial evidence."]
+}

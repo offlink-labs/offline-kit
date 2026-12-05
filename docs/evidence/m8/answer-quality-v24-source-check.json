@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "8563a64f3c3e0d523f41895cd594a999b5900c4028ff56d2140b59d9fc0cbb9f",
+  "source_snapshot_sha256": "bcceaae0d0de3f8c924036dde525a8a891221ab67eb1020d2643dcb75f4654b6",
+  "source_url": "https://www.weather.gov/bmx/radar_aboutnwsradar_howdoesitwork",
+  "audit_status": "Source and target audit frozen before catalog creation or retrieval/model probes.",
+  "checks": {
+    "official_nws_source": true,
+    "exact_source_url_absent_from_prior_m8_evidence": true,
+    "selected_text_within_20kb_authorized_cap": true,
+    "source_sha256_recorded": true,
+    "official_reuse_guidance_reviewed": true,
+    "credited_image_and_linked_page_text_excluded": true,
+    "all_positive_anchors_present": true,
+    "all_positive_anchors_have_two_query_terms_in_same_chunk": true,
+    "no_normalized_question_duplicates_found": true,
+    "catalog_created": false,
+    "retrieval_or_model_probe_run": false,
+    "positive_anchor_checks": [
+      {
+        "case_id": "M8-AQ24-01",
+        "anchor_present": true,
+        "same_chunk": true,
+        "matched_query_terms": [
+          "calculate",
+          "distance",
+          "radar",
+          "target"
+        ],
+        "query_term_count": 4
+      },
+      {
+        "case_id": "M8-AQ24-02",
+        "anchor_present": true,
+        "same_chunk": true,
+        "matched_query_terms": [
+          "echo",
+          "hailstones",
+          "larger",
+          "more",
+          "or",
+          "radar",
+          "raindrops",
+          "reflected",
+          "stronger"
+        ],
+        "query_term_count": 9
+      },
+      {
+        "case_id": "M8-AQ24-03",
+        "anchor_present": true,
+        "same_chunk": true,
+        "matched_query_terms": [
+          "motion",
+          "radar",
+          "radial",
+          "velocity"
+        ],
+        "query_term_count": 4
+      },
+      {
+        "case_id": "M8-AQ24-04",
+        "anchor_present": true,
+        "same_chunk": true,
+        "matched_query_terms": [
+          "motion",
+          "phase",
+          "positive",
+          "shift"
+        ],
+        "query_term_count": 4
+      },
+      {
+        "case_id": "M8-AQ24-05",
+        "anchor_present": true,
+        "same_chunk": true,
+        "matched_query_terms": [
+          "motion",
+          "negative",
+          "phase",
+          "radar",
+          "shift"
+        ],
+        "query_term_count": 5
+      },
+      {
+        "case_id": "M8-AQ24-06",
+        "anchor_present": true,
+        "same_chunk": true,
+        "matched_query_terms": [
+          "beam",
+          "centerline",
+          "energy",
+          "most",
+          "radar"
+        ],
+        "query_term_count": 5
+      },
+      {
+        "case_id": "M8-AQ24-07",
+        "anchor_present": true,
+        "same_chunk": true,
+        "matched_query_terms": [
+          "88d",
+          "complete",
+          "coverage",
+          "pattern",
+          "scan",
+          "volume",
+          "wsr"
+        ],
+        "query_term_count": 7
+      },
+      {
+        "case_id": "M8-AQ24-08",
+        "anchor_present": true,
+        "same_chunk": true,
+        "matched_query_terms": [
+          "88d",
+          "complete",
+          "mode",
+          "precipitation",
+          "scan",
+          "volume",
+          "wsr"
+        ],
+        "query_term_count": 7
+      }
+    ]
+  },
+  "snapshot_bytes": 5176,
+  "positive_anchor_checks": [
+    {
+      "case_id": "M8-AQ24-01",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "calculate",
+        "distance",
+        "radar",
+        "target"
+      ],
+      "query_term_count": 4
+    },
+    {
+      "case_id": "M8-AQ24-02",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "echo",
+        "hailstones",
+        "larger",
+        "more",
+        "or",
+        "radar",
+        "raindrops",
+        "reflected",
+        "stronger"
+      ],
+      "query_term_count": 9
+    },
+    {
+      "case_id": "M8-AQ24-03",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "motion",
+        "radar",
+        "radial",
+        "velocity"
+      ],
+      "query_term_count": 4
+    },
+    {
+      "case_id": "M8-AQ24-04",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "motion",
+        "phase",
+        "positive",
+        "shift"
+      ],
+      "query_term_count": 4
+    },
+    {
+      "case_id": "M8-AQ24-05",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "motion",
+        "negative",
+        "phase",
+        "radar",
+        "shift"
+      ],
+      "query_term_count": 5
+    },
+    {
+      "case_id": "M8-AQ24-06",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "beam",
+        "centerline",
+        "energy",
+        "most",
+        "radar"
+      ],
+      "query_term_count": 5
+    },
+    {
+      "case_id": "M8-AQ24-07",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "88d",
+        "complete",
+        "coverage",
+        "pattern",
+        "scan",
+        "volume",
+        "wsr"
+      ],
+      "query_term_count": 7
+    },
+    {
+      "case_id": "M8-AQ24-08",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "88d",
+        "complete",
+        "mode",
+        "precipitation",
+        "scan",
+        "volume",
+        "wsr"
+      ],
+      "query_term_count": 7
+    }
+  ],
+  "control_anchor_checks": [
+    {
+      "case_id": "M8-AQ24-09",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "per",
+        "radar",
+        "raindrops",
+        "second"
+      ],
+      "query_term_count": 4
+    },
+    {
+      "case_id": "M8-AQ24-10",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "distance",
+        "radar"
+      ],
+      "query_term_count": 2
+    },
+    {
+      "case_id": "M8-AQ24-11",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "radar",
+        "target"
+      ],
+      "query_term_count": 2
+    },
+    {
+      "case_id": "M8-AQ24-12",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "coverage",
+        "elevation",
+        "tilts",
+        "volume"
+      ],
+      "query_term_count": 4
+    }
+  ],
+  "prior_m8_json_question_records_scanned": 611
+}

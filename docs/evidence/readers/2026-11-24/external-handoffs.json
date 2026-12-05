@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-24",
+  "calibre_version": "9.19.0",
+  "installer_source": "https://download.calibre-ebook.com/9.19.0/calibre-9.19.0.dmg",
+  "installer_sha256": "207c80d80ace59cb21a4c52fa1c40843a8e860de100304e590da664db3abfb3f",
+  "gatekeeper": "accepted: Notarized Developer ID",
+  "viewer_bundle_id": "com.calibre-ebook.ebook-viewer",
+  "signing_team": "NTY7FVCEKP",
+  "handoffs": [
+    {
+      "category": "Docs",
+      "format": "EPUB",
+      "path": "knowledge/docs/OFFLINK-Docs-EPUB-verification.epub",
+      "result": {
+        "status": "opened",
+        "app": "calibre",
+        "item_id": 1084
+      }
+    },
+    {
+      "category": "Docs",
+      "format": "MOBI",
+      "path": "knowledge/docs/OFFLINK-Docs-MOBI-verification.mobi",
+      "result": {
+        "status": "opened",
+        "app": "calibre",
+        "item_id": 1086
+      }
+    },
+    {
+      "category": "Docs",
+      "format": "PDF",
+      "path": "knowledge/docs/OFFLINK-Docs-PDF-verification.pdf",
+      "result": {
+        "status": "opened",
+        "app": "preview",
+        "item_id": 1085
+      }
+    },
+    {
+      "category": "Read",
+      "format": "EPUB",
+      "path": "knowledge/read/OFFLINK-Read-EPUB-verification.epub",
+      "result": {
+        "status": "opened",
+        "app": "calibre",
+        "item_id": 1083
+      }
+    },
+    {
+      "category": "Read",
+      "format": "MOBI",
+      "path": "knowledge/read/OFFLINK-Read-MOBI-verification.mobi",
+      "result": {
+        "status": "opened",
+        "app": "calibre",
+        "item_id": 1081
+      }
+    },
+    {
+      "category": "Read",
+      "format": "PDF",
+      "path": "knowledge/read/OFFLINK-Read-PDF-verification.pdf",
+      "result": {
+        "status": "opened",
+        "app": "preview",
+        "item_id": 1082
+      }
+    }
+  ],
+  "calibre_processing": [
+    {
+      "path": "/Volumes/OFFLINE-KIT/offline-kit/knowledge/docs/OFFLINK-Docs-MOBI-verification.mobi",
+      "status": "finished"
+    },
+    {
+      "path": "/Volumes/OFFLINE-KIT/offline-kit/knowledge/docs/OFFLINK-Docs-EPUB-verification.epub",
+      "status": "finished"
+    },
+    {
+      "path": "/Volumes/OFFLINE-KIT/offline-kit/knowledge/read/OFFLINK-Read-EPUB-verification.epub",
+      "status": "finished"
+    },
+    {
+      "path": "/Volumes/OFFLINE-KIT/offline-kit/knowledge/read/OFFLINK-Read-MOBI-verification.mobi",
+      "status": "finished"
+    }
+  ],
+  "preview_open_files": [
+    "knowledge/docs/OFFLINK-Docs-PDF-verification.pdf",
+    "knowledge/read/OFFLINK-Read-PDF-verification.pdf"
+  ],
+  "preview_evidence": "Both paths observed in Preview open file descriptors",
+  "visual_inspection": "Not completed: desktop/browser control stalled and became unavailable",
+  "test_data": "Six synthetic test files retained in Docs and Read for review; no existing user documents opened or changed."
+}

@@ -1,0 +1,18 @@
+Groundwater Flow and the Water Cycle
+By Water Science School; September 17, 2026
+U.S. Geological Survey
+https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle
+
+Yes, water below your feet is moving all the time, but not like rivers flowing below ground. It's more like water in a sponge. Gravity and pressure move water downward and sideways underground through spaces between rocks. Eventually it emerges back to the land surface, into rivers, and into the oceans to keep the water cycle going.
+
+Have you ever heard that there are rivers of water flowing underground? Let's debunk this - it is pretty much a myth. Even though there are some caverns, lava and ice tubes, and horizontal springs that can carry water, the vast majority of underground water occupies the spaces between rocks and subsurface material. Generally, water underground is more like water in a sponge. It occupies the spaces between soil and rock particles.
+
+At a certain depth below the land surface, the spaces between the soil and rock particles are totally filled with water. If the water flows through the rocks easily enough to be pumped and used by people then the formation is called an aquifer.
+
+Artesian well water is not really different from non-artesian well water - but it comes to the surface in a different manner. In the diagram above, you can see that there are unconfined and confined aquifers in the ground. The confinement of water in an aquifer, which can result in pressure, determines if water coming from it is artesian or not. Wells drilled into confined aquifers can yield artesian water.
+
+Unconfined aquifers: In unconfined aquifers, water has simply infiltrated from the surface and saturated the subsurface material. If people drill a well into an unconfined aquifer, they must install a pump to push water to the surface.
+
+Confined aquifers: Confined aquifers have layers of rock above and below them that are not very permeable to water. Natural pressure in the aquifer can exist; pressure which can sometimes be enough to push water in a well above the land surface. No, not all confined aquifers produce artesian water, but, as this picture of an artesian well in Missouri, USA shows, artesian pressure can force water to the surface.
+
+Groundwater, like any other part of the water cycle, is never totally static, staying where it is. As the diagram shows, the direction and speed of groundwater movement is determined by the various characteristics of aquifers and confining layers of subsurface rocks (which water has a difficult time penetrating) in the ground.

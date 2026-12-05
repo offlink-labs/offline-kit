@@ -1,0 +1,504 @@
+import {ContentDiscovery} from './ContentDiscovery';
+import {InstalledPacks} from './InstalledPacks';
+import {Music} from './music/Music';
+import {BrowseControls} from './music/BrowseControls';
+import {SearchTrackRow,SearchTrackActions} from './music/SearchTrack';
+import type {Track} from './music/api';
+import {Repositories} from './Repositories';
+import {useItemLayout} from './useItemLayout';
+import {useNetworkStatus} from './useNetworkStatus';
+import {bytes, sourceLabel} from './catalogMetadata';
+import {groupMapItems, mapFormat, type MapCatalogItem} from './mapCatalog';
+import mapRegions from '../../config/map-regions.json';
+import {Dropdown} from '../../packages/ui/src/Dropdown';
+import {ScrollableTable} from './ScrollableTable';
+import './search.css';
+import {lazy, Suspense} from 'react';
+const Reader = lazy(()=>import('./Reader'));
+const Maps = lazy(()=>import('./Maps'));
+import React, {useEffect, useRef, useState} from 'react';
+import {FormatBadge, Icon, ViewToggle, ReadinessStatus, type Health, type IconName} from './Home';
+import {GoogleCopy} from './GoogleCopy';
+import {IndexControl} from './Workspace';
+import {AppsManager} from './AppsManager';
+import {Badge as ProductBadge,ProvenanceDetails,StatePanel} from '../../packages/ui/src/components';
+import {Button,FilterChip} from '../../packages/ui/src/primitives';
+import {categories,categoryFormats} from '../../packages/ui/src/presentation';
+
+const importFormats:Record<string,string[]> = Object.fromEntries(Object.entries(categoryFormats.categories).map(([name,rule])=>[name,rule.extensions]));
+const readinessOptions = ['Ready offline','App needed','Limited support','Unavailable','Download needed'];
+type CatalogItem = {
+  track?:Track;
+  id:number|string; name:string; path:string|null; kind:string; entry_type:'file'|'app'|'installer';
+  categories:string[]; readiness:string; ready_action:string; app_state?:string|null;
+  website_url?:string|null; download_url?:string|null; download_app_url?:string|null; license_url?:string|null;
+  source_id:string|null; source_url:string|null; source_version:string|null; license:string|null;
+  source_verified_at:number|null; last_verified:number|null; size:number|null; duration_seconds?:number|null; parse_status:string; download_pack?:string|null;
+  reader_available?:boolean; excerpt?:string; preview_available:boolean; locate_available:boolean; delete_available?:boolean;
+  handoffs:{app:string;label:string;available:boolean}[];
+};
+type CatalogPage = {items:CatalogItem[];registered_items:CatalogItem[];next_offset:number|null;sources:string[];warnings:string[]};
+type LocalJob = {id:string;state:string;error?:string};
+type Intent = {musicTrack?:string;query?:string;category?:string;kind?:string;item?:number;note?:string};
+export type CatalogIntent = Intent;
+function playbackTime(duration?:number|null) {
+  if (duration == null || !Number.isFinite(duration)) return '—';
+  const seconds = Math.round(duration);
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  const tail = String(seconds % 60).padStart(2, '0');
+  return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${tail}` : `${minutes}:${tail}`;
+}
+const iconFor = (item:CatalogItem):IconName => ({Repos:'code',Maps:'map',Apps:'downloads',Kiwix:'library',Read:'read',Music:'music',Movies:'watch',Games:'play'}[item.categories[0]]||'read') as IconName;
+const typeLabel = (item:CatalogItem) => item.kind==='projects'?'Personal project':item.kind==='repositories'?'Reference repository':item.categories[0];
+const date = (value:number|null) => value==null?'Not recorded':new Date(value*1000).toLocaleDateString();
+const apiPath = (item:CatalogItem) => typeof item.id==='number'?`/api/items/${item.id}`:`/api/registered/${encodeURIComponent(item.id)}`;
+async function read<T>(url:string,signal?:AbortSignal):Promise<T> {
+  const response=await fetch(url,{cache:'no-store',signal});
+  if(!response.ok)throw new Error(response.status===503?'The drive or catalog is unavailable. Reconnect the SSD or refresh the catalog, then retry.':response.status===404?'This item is no longer available. Refresh the results.':'The local request could not be completed. Please retry.');
+  return response.json();
+}
+async function write<T>(url:string,body?:unknown):Promise<T> {
+  const session=await read<{csrf_token:string}>('/api/session');
+  const response=await fetch(url,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token},body:JSON.stringify(body||{})});
+  if(!response.ok)throw new Error(response.status===503?'The drive, file, or local app is unavailable.':response.status===404?'The file is unavailable or unsafe to open.':'The action could not be completed. Refresh the item and retry.');
+  return response.json();
+}
+async function openHandoff<T>(item:CatalogItem, app:string):Promise<T> {
+  const session=await read<{csrf_token:string}>('/api/session');
+  const response=await fetch(`${apiPath(item)}/open`,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token},body:JSON.stringify({app})});
+  if(!response.ok){
+    let detail='';
+    try{detail=(await response.json()).detail||'';}catch{/* response has no JSON detail */}
+    const name=({vlc:'VLC',calibre:'Calibre',preview:'Preview'} as Record<string,string>)[app]||'the selected app';
+    const guidance:Record<string,string>={
+      'Requested app is not installed':`${name} isn't available. Install it or check its app path in Library → Apps.`,
+      'App handoff failed':`OFFLINE-KIT couldn't open this file in ${name}. Check that the app opens normally and its path is correct in Library → Apps, then retry.`,
+      'Catalog file unavailable or unsafe':'This file is no longer available. Refresh the catalog and try again.',
+      'Catalog file is not a regular SSD file':'This item is not a regular file on the SSD and cannot be opened.',
+      'Catalog file changed before handoff':'This file changed before it opened. Refresh the catalog and try again.',
+      'App is not allowed for this item':`This file type cannot be opened in ${name}.`,
+    };
+    throw new Error(guidance[detail]||(response.status===503?`The SSD or ${name} is unavailable. Reconnect the SSD or check Library → Apps.`:`Could not open this item in ${name}. Refresh it and try again.`));
+  }
+  return response.json();
+}
+function OpenWith({item, disabled, onSelect, onGoogle, onOfflineKit}: {onGoogle?:()=>void; onOfflineKit?:()=>void; item:CatalogItem; disabled:boolean; onSelect:(app:string)=>void}) {
+  return <Dropdown className="catalog-open" aria-label={`Open ${item.name} with`} value="" disabled={disabled}
+    onChange={event=>event.target.value==='offline-kit' ? onOfflineKit?.() : event.target.value==='google' ? onGoogle?.() : onSelect(event.target.value)}>
+    <option value="" disabled hidden>Open</option>
+    {onOfflineKit&&<option value="offline-kit">Offline Kit</option>}
+    {item.handoffs.filter(handoff=>handoff.available).map(handoff=>
+      <option key={handoff.app} value={handoff.app}>{handoff.label.replace(/^Open in /,'')}</option>
+    )}
+    {onGoogle&&<option value="google">Google</option>}
+  </Dropdown>;
+}
+
+function Badge({item,stale=false,withIcon=true}:{item:CatalogItem;stale?:boolean;withIcon?:boolean}) {
+  return <ProductBadge icon={withIcon?<Icon name={!stale&&item.readiness==='Ready offline'?'check':'drive'}/>:undefined} label={stale?'Readiness needs recheck':item.app_state==='Installed app'?'App installed':item.app_state||item.readiness} tone={!stale&&item.readiness==='Ready offline'?'ready':'warning'}/>;
+}
+
+export function Catalog({view,health=null,intent={},onDownload,onMusic,recentSearches=[],onRemember,onForget}:{onMusic?:(track:string)=>void;health?:Health|null;recentSearches?:string[];onRemember?:(term:string)=>void;onForget?:(term:string)=>void;view:'search'|'library';intent?:Intent;onDownload:(pack:string,title:string)=>void}) {
+  const [reading,setReading]=useState<CatalogItem|null>(null);
+  const [resume,setResume]=useState(false);
+  const readingScroll=useRef(0);
+  function startReading(item:CatalogItem){readingScroll.current=window.scrollY;setReading(item);}
+  function finishReading(){setReading(null);if(selected?.id===reading?.id)setResume(true);requestAnimationFrame(()=>window.scrollTo(0,readingScroll.current));}
+  const online=useNetworkStatus();
+  const [resultLayout,setResultLayout]=useItemLayout(view);
+  const [sourceFilesOpen,setSourceFilesOpen]=useState(false);
+  const [showMusicFiles,setShowMusicFiles]=useState(false);
+  const [showMapFiles,setShowMapFiles]=useState(false);
+  const [showMoreCategoryFiles,setShowMoreCategoryFiles]=useState(false);
+  const [viewedRegion,setViewedRegion]=useState<string|undefined>();
+  const [query,setQuery]=useState(intent.query||'');
+  const [submitted,setSubmitted]=useState(intent.query||'');
+  const [category,setCategory]=useState(intent.category||'');
+  const [kind,setKind]=useState(intent.kind||'');
+  const [readiness,setReadiness]=useState('');
+  const [source,setSource]=useState('');
+  const [sort,setSort]=useState('relevance');
+  const [items,setItems]=useState<CatalogItem[]>([]);
+  const [sources,setSources]=useState<string[]>([]);
+  const [nextOffset,setNextOffset]=useState<number|null>(null);
+  const [warnings,setWarnings]=useState<string[]>([]);
+  const [state,setState]=useState<'loading'|'ready'|'error'>('loading');
+  const [error,setError]=useState('');
+  const [retry,setRetry]=useState(0);
+  const [appSetup,setAppSetup]=useState(false);
+  const [editingApp,setEditingApp]=useState<string|null>(null);
+  const [categoryAvailability,setCategoryAvailability]=useState<Record<string,boolean>>({});
+  const [categoryError,setCategoryError]=useState('');
+  const [categoryNotice,setCategoryNotice]=useState('');
+  const visibleCategories=categories.filter(name=>{
+    const rule=categoryFormats.categories[name];
+    return !('hide_when_empty' in rule && rule.hide_when_empty) || categoryAvailability[name]===true;
+  });
+  useEffect(()=>{
+    const controller=new AbortController();
+    void read<{categories:{name:string;count:number;visible:boolean}[]}>('/api/categories',controller.signal).then(data=>{
+      if(controller.signal.aborted)return;
+      setCategoryAvailability(Object.fromEntries(data.categories.map(value=>[value.name,value.visible])));
+      setCategoryError('');
+
+    }).catch(reason=>{
+      if(!controller.signal.aborted)setCategoryError(reason instanceof Error?reason.message:'Category availability could not be refreshed.');
+    });
+    return()=>controller.abort();
+  },[retry]);
+  useEffect(()=>{
+    if(categoryAvailability[category]===false){
+      setCategoryNotice(`${category} has no indexed content. Showing all categories.`);
+      setCategory('');setShowMoreCategoryFiles(false);
+    }
+  },[categoryAvailability,category]);
+  const [selected,setSelected]=useState<CatalogItem|null>(null);
+  const [detailLoading,setDetailLoading]=useState(false);
+  const [detailStale,setDetailStale]=useState(false);
+  const [detailError,setDetailError]=useState('');
+  const [preview,setPreview]=useState<{text:string;truncated:boolean}|null>(null);
+  const [actionMessage,setActionMessage]=useState('');
+  const [actionError,setActionError]=useState(false);
+  const [busy,setBusy]=useState(false);
+  const [zimBusy,setZimBusy]=useState(false);
+  const [zimNotice,setZimNotice]=useState('');
+  const [zimError,setZimError]=useState(false);
+  const request=useRef<AbortController|null>(null);
+  const detailRequest=useRef<AbortController|null>(null);
+  const actionVersion=useRef(0);
+  const selectedId=useRef<number|string|null>(null);
+  const detailHeading=useRef<HTMLHeadingElement>(null);
+  const initialItem=useRef(intent.item);
+  const focusDetail=useRef(false);
+  const previousScope=useRef('');
+
+  async function load(offset=0,signal?:AbortSignal) {
+    setState('loading');setError('');
+    if(offset===0)setDetailStale(true);
+    try {
+      const params=new URLSearchParams({q:submitted,category,readiness,source,kind,scope:view==='library'&&category&&!showMoreCategoryFiles?'folder':'all',offset:String(offset),unified:String(view==='search'),sort});
+      const data=await read<CatalogPage>(`/api/catalog?${params}`,signal);
+      if(signal?.aborted)return;
+      setItems(previous=>offset?[...previous,...data.items,...data.registered_items]:[...data.items,...data.registered_items]);
+      setNextOffset(data.next_offset);setSources(data.sources);setWarnings(data.warnings);setState('ready');
+    } catch(error){if(!signal?.aborted){setError(error instanceof Error?error.message:'Catalog unavailable.');setState('error');}}
+  }
+  useEffect(()=>{
+    request.current?.abort();const controller=new AbortController();request.current=controller;
+    const scope=JSON.stringify([submitted,category,kind,readiness,source,showMoreCategoryFiles,sort]);
+    if(scope!==previousScope.current){
+      previousScope.current=scope;detailRequest.current?.abort();selectedId.current=null;actionVersion.current++;setBusy(false);
+      setSelected(null);setPreview(null);setDetailError('');setDetailLoading(false);setActionMessage('');setItems([]);setNextOffset(null);
+    }
+    void load(0,controller.signal);
+    if(initialItem.current!=null){const id=initialItem.current;initialItem.current=undefined;void choose({id} as CatalogItem);}
+    return()=>{controller.abort();};
+  },[submitted,category,kind,readiness,source,showMoreCategoryFiles,sort,retry]);
+  useEffect(()=>{
+    setResume(false);if(!selected?.reader_available)return;
+    const abort=new AbortController();
+    void read<{location:string}>(`${apiPath(selected)}/reading-state`,abort.signal).then(value=>setResume(!!value.location)).catch(()=>{});
+    return()=>abort.abort();
+  },[selected?.id]);
+  useEffect(()=>()=>{detailRequest.current?.abort();actionVersion.current++;},[]);
+  useEffect(()=>{if(selected&&focusDetail.current){detailHeading.current?.focus();focusDetail.current=false;}},[selected]);
+
+  async function choose(candidate:CatalogItem,action?:'open'|'locate',app?:string,preserveSource=false) {
+    if(!preserveSource)setSourceFilesOpen(false);
+    detailRequest.current?.abort();const controller=new AbortController();detailRequest.current=controller;
+    selectedId.current=candidate.id;actionVersion.current++;setBusy(false);setDetailLoading(true);setDetailError('');
+    setSelected(null);setPreview(null);setActionMessage('');setActionError(false);focusDetail.current=true;
+    try {
+      const item=await read<CatalogItem>(apiPath(candidate),controller.signal);
+      if(controller.signal.aborted)return;
+      setSelected(item);setDetailLoading(false);setDetailStale(false);
+      if(typeof item.id==='number'&&item.locate_available){
+        void write(`${apiPath(item)}/recent`).catch(()=>{if(selectedId.current===item.id){setActionMessage('Details are available, but recent history could not be saved.');setActionError(true);}});
+      }
+      if(action)void perform(item,action,app);
+    } catch(error){if(!controller.signal.aborted){setDetailLoading(false);setDetailError(error instanceof Error?error.message:'Item unavailable.');}}
+  }
+  async function perform(item:CatalogItem,action:'open'|'locate',app?:string) {
+    if(action==='locate'&&!window.confirm(`Reveal “${item.name}” in Finder? This opens Finder without running the file.`))return;
+    const usePreview=action==='open'&&!app&&item.preview_available;
+    if(action==='open'&&!usePreview&&!item.handoffs.some(handoff=>handoff.app===app&&handoff.available)){
+      setActionMessage('This opening option is unavailable. Refresh item details and choose again.');
+      setActionError(true);
+      return;
+    }
+    const version=++actionVersion.current;setBusy(true);setActionMessage('');setActionError(false);
+    try {
+      if(action==='locate'){
+        await write(`${apiPath(item)}/locate`,{confirm:true});
+        if(version===actionVersion.current)setActionMessage('Revealed in Finder.');
+      } else if(usePreview){
+        const value=await read<{text:string;truncated:boolean}>(`${apiPath(item)}/preview`);
+        if(version===actionVersion.current)setPreview(value);
+      } else {
+        await openHandoff(item,app!);
+        if(version===actionVersion.current)setActionMessage('Sent to the installed local app.');
+      }
+    } catch(error){if(version===actionVersion.current){setActionMessage(error instanceof Error?error.message:'Action failed.');setActionError(true);}}
+    finally{if(version===actionVersion.current)setBusy(false);}
+  }
+  async function deleteFromSsd(item:CatalogItem){
+    if(typeof item.id!=='number'||!item.path||!item.delete_available)return;
+    if(!window.confirm(`Delete “${item.name}” from the SSD?\n\n${item.path}\n\nThis permanently removes the file. Product code, projects, and registered library pack files are protected.`))return;
+    const version=++actionVersion.current;setBusy(true);setActionMessage('');setActionError(false);
+    try{
+      const session=await read<{csrf_token:string}>('/api/session');
+      const response=await fetch(`${apiPath(item)}`,{method:'DELETE',cache:'no-store',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token},body:JSON.stringify({confirm:true})});
+      if(!response.ok){let message=`Delete failed (${response.status}).`;try{message=(await response.json()).detail||message;}catch{/* response has no JSON detail */}throw new Error(message);}
+      setActionMessage('File deleted from the SSD. Updating the library…');
+      const job=await write<LocalJob>('/api/jobs/index',{confirm:true});
+      let current=job;
+      for(let attempt=0;attempt<600&&!['completed','failed','cancelled'].includes(current.state.toLowerCase());attempt++){
+        await new Promise(resolve=>window.setTimeout(resolve,1000));
+        current=await read<LocalJob>(`/api/jobs/${encodeURIComponent(job.id)}`);
+      }
+      if(current.state.toLowerCase()!=='completed')throw new Error(current.error||`Reindex ${current.state}.`);
+      if(version===actionVersion.current){setSelected(null);selectedId.current=null;setRetry(value=>value+1);}
+    }catch(reason){if(version===actionVersion.current){setActionMessage(reason instanceof Error?reason.message:'Delete or library refresh failed.');setActionError(true);}}
+    finally{if(version===actionVersion.current)setBusy(false);}
+  }
+  function resetFilters(){setViewedRegion(undefined);setCategory('');setKind('');setReadiness('');setSource('');setShowMoreCategoryFiles(false);}
+  async function importFiles(selection?:FileList|null){
+    const files=Array.from(selection||[]);
+    if(!files.length)return;
+    const allowed=importFormats[category]||Object.values(importFormats).flat();
+    const supported=(file:File)=>allowed.some(extension=>file.name.toLowerCase().endsWith(extension));
+    const invalid=files.filter(file=>!supported(file));
+    const zimFiles=files.filter(supported);
+    setZimBusy(true);setZimError(false);
+    const copied:string[]=[],alreadyPresent:string[]=[],failed:string[]=[];
+    try{
+      const session=await read<{csrf_token:string}>('/api/session');
+      for(let index=0;index<zimFiles.length;index++){
+        const file=zimFiles[index];
+        setZimNotice(`Copying ${index+1} of ${zimFiles.length}: ${file.name}…`);
+        try{
+          const response=await fetch('/api/library/files',{method:'PUT',cache:'no-store',headers:{'Content-Type':'application/octet-stream','X-CSRF-Token':session.csrf_token,'X-File-Name':encodeURIComponent(file.name),'X-Library-Category':category||'All'},body:file});
+          if(!response.ok){let message=`Copy failed (${response.status}).`;try{message=(await response.json()).detail||message;}catch{/* response has no JSON detail */}throw Object.assign(new Error(message),{status:response.status});}
+          const result=await response.json() as {path:string;bytes:number;sha256:string};
+          copied.push(`${result.path} (${bytes(result.bytes)}, SHA-256 ${result.sha256.slice(0,12)})`);
+        }catch(reason){
+          if((reason as {status?:number}).status===409)alreadyPresent.push(file.name);
+          else failed.push(`${file.name}: ${reason instanceof Error?reason.message:'copy failed'}`);
+        }
+      }
+      if(copied.length){
+        setZimNotice(`Copied ${copied.length} file${copied.length===1?'':'s'}. Reindexing library…`);
+        try{
+          const job=await write<LocalJob>('/api/jobs/index',{confirm:true});
+          let current=job;
+          for(let attempt=0;attempt<600&&!['completed','failed','cancelled'].includes(current.state.toLowerCase());attempt++){
+            await new Promise(resolve=>window.setTimeout(resolve,1000));
+            current=await read<LocalJob>(`/api/jobs/${encodeURIComponent(job.id)}`);
+          }
+          if(current.state.toLowerCase()!=='completed')throw new Error(current.error||`Reindex ${current.state}.`);
+          setZimNotice(`Added ${copied.length} file${copied.length===1?'':'s'}; library updated.${alreadyPresent.length?` Not added (filename already exists): ${alreadyPresent.join(', ')}.`:''}${failed.length?` Could not add: ${failed.join('; ')}.`:''}`);
+          setRetry(value=>value+1);
+        }catch(reason){
+          setZimNotice(`Added ${copied.length} file${copied.length===1?'':'s'}, but the library could not be refreshed: ${reason instanceof Error?reason.message:'retry from Catalog maintenance.'}${alreadyPresent.length?` Not added (filename already exists): ${alreadyPresent.join(', ')}.`:''}${failed.length?` Could not add: ${failed.join('; ')}.`:''}`);
+          setZimError(true);setRetry(value=>value+1);
+        }
+      }else{
+        setZimNotice(`${alreadyPresent.length?'No new files added.':'No files added.'}${alreadyPresent.length?` Not added (filename already exists): ${alreadyPresent.join(', ')}.`:''}${invalid.length?` Choose files supported by this category (${invalid.map(file=>file.name).join(', ')}).`:''}${failed.length?` Could not add: ${failed.join('; ')}.`:''}`);
+        setZimError(true);
+      }
+      if(invalid.length&&copied.length){setZimNotice(value=>`${value} · Skipped unsupported files: ${invalid.map(file=>file.name).join(', ')}.`);}
+    }catch(reason){
+      setZimNotice(reason instanceof Error?reason.message:'Copy failed.');setZimError(true);
+    }finally{setZimBusy(false);}
+  }
+  function changeCategory(value:string){setCategoryNotice('');setShowMusicFiles(false);setShowMapFiles(false);setViewedRegion(undefined);setEditingApp(null);setCategory(value);setKind('');setShowMoreCategoryFiles(false);}
+  function loadMore(){request.current?.abort();const controller=new AbortController();request.current=controller;void load(nextOffset||0,controller.signal);}
+  const displayItems:MapCatalogItem<CatalogItem>[] = view==='search'?items:groupMapItems(items, mapRegions.regions);
+  const searchTracks=items.flatMap(item=>item.track?[item.track]:[]);
+  const ResultControls=view==='search'?BrowseControls:React.Fragment;
+  const selectedGroup = displayItems.find(item=>item.mapFiles?.some(file=>file.id===selected?.id));
+  const selectedRegion = mapRegions.regions.find(region=>selected?.path===region.raw_path||selected?.path===region.derived_path);
+  const isSelected = (item:MapCatalogItem<CatalogItem>) => item.id===selected?.id || !!item.mapFiles?.some(file=>file.id===selected?.id);
+  const formats = (item:MapCatalogItem<CatalogItem>) => `${item.mapFiles?.length||0} source file${item.mapFiles?.length===1?'':'s'} · ${bytes(item.size)}`;
+  const FileDetails = selectedRegion ? 'details' : 'div';
+  function closeDetails() {
+    const id=selectedGroup?.id ?? selectedId.current;
+    detailRequest.current?.abort();
+    actionVersion.current++;
+    selectedId.current=null;
+    setBusy(false);setDetailLoading(false);setDetailError('');setSelected(null);
+    if(id!=null)document.getElementById(`catalog-item-${id}`)?.focus();
+  }
+  const showDuration = view === 'library' && (category === 'Music' || category === 'Movies');
+  const showAppActions = view === 'library' && category === 'Apps';
+  const detail=<section className="catalog-detail" aria-label="Item details" aria-busy={detailLoading}>
+    {view==='library'&&<button className="secondary-button catalog-back" onClick={closeDetails}>← Back to library</button>}
+    {detailLoading?<p role="status">Loading item details…</p>:detailError?<div role="alert"><p>{detailError}</p><button className="secondary-button" onClick={()=>selectedId.current!=null&&void choose({id:selectedId.current} as CatalogItem)}>Retry details</button></div>:selected?<>
+      <div className="detail-heading"><h2 ref={detailHeading} tabIndex={-1}>{selectedGroup?.name || selected.name}</h2><button className="close-detail" aria-label="Close item details" onClick={closeDetails}>×</button></div>
+      {selectedRegion&&<button className="secondary-button view-map-button" onClick={()=>{
+        setViewedRegion(selectedRegion.id);
+        if(view==='search')closeDetails();
+        window.setTimeout(()=>document.getElementById('offline-map-viewer')?.scrollIntoView({behavior:'smooth',block:'start'}),100);
+      }}>View map</button>}
+      <FileDetails className={selectedRegion?'map-source-files':undefined} {...(selectedRegion?{
+        open:sourceFilesOpen,onToggle:(event:React.SyntheticEvent<HTMLElement>)=>{if(event.currentTarget instanceof HTMLDetailsElement)setSourceFilesOpen(event.currentTarget.open);}
+      }:{})}>
+      {selectedRegion&&<><summary>Source files · {selectedGroup?.mapFiles?.length||1} file{(selectedGroup?.mapFiles?.length||1)===1?'':'s'} · {bytes(selectedGroup?.size??selected.size)}</summary>
+        <p className="section-note">These labels distinguish file representations of the same map data, not different levels of geographic detail. View map uses the High resolution file.</p>
+        <fieldset className="map-format-picker"><legend>Source file details</legend>
+          {(selectedGroup?.mapFiles||[selected]).map(file=><button type="button" className="secondary-button" key={file.id}
+            aria-pressed={selected.id===file.id} disabled={busy} onClick={()=>void choose(file,undefined,undefined,true)}>
+            {mapFormat(file.path)} · {bytes(file.size)}
+          </button>)}
+          <p className="section-note">Selected source: {selected.name}</p>
+        </fieldset>
+      </>}
+      <div className="catalog-detail-badges">
+        <ProductBadge icon={<Icon name={iconFor(selected)}/>} label={`${typeLabel(selected)}${selected.entry_type==='file'&&selected.path?` · ${selectedRegion?mapFormat(selected.path):selected.path.split('.').pop()?.toUpperCase()}`:''}`}/>
+        <Badge item={selected} stale={detailStale||state!=='ready'} withIcon/>
+      </div>
+      {detailStale&&<button className="secondary-button" disabled={busy} onClick={()=>void choose(selected)}>Refresh item details</button>}
+      <GoogleCopy key={selected.id} id={selected.id} name={selected.name} kind={selected.kind} available={selected.locate_available}>
+      {(openGoogle,googleBusy)=><><div className="catalog-actions">
+        {selected.reader_available&&!resume&&<button className="primary-button reader-read-action" disabled={busy||detailStale} onClick={()=>startReading(selected)}>Read book</button>}
+        {selected.preview_available&&<Button variant={view==='library'?'secondary':'signature'} className={view==='library'?'secondary-button library-preview-action':undefined} busy={busy} busyLabel="Working…" onClick={()=>void perform(selected,'open')}>{view==='library'?'Preview':'Open preview'}</Button>}
+        {(selected.reader_available||openGoogle||selected.handoffs.some(handoff=>handoff.available))&&<OpenWith item={selected} onGoogle={openGoogle} onOfflineKit={selected.reader_available?()=>startReading(selected):undefined} disabled={busy||googleBusy} onSelect={app=>void perform(selected,'open',app)}/>}
+        {selected.locate_available&&<button className="secondary-button" disabled={busy} onClick={()=>void perform(selected,'locate')}><Icon name="drive"/>Locate</button>}
+        {selected.delete_available&&<button className="delete-button" disabled={busy} onClick={()=>void deleteFromSsd(selected)}>Delete from SSD</button>}
+      </div>
+      <p className="support-note">{selectedRegion?(selected.path===selectedRegion.derived_path?'Used by View map. File details and actions below apply to this converted source.':'Original source data retained for conversion and provenance. View map uses the related High resolution file.'):selected.ready_action}</p>
+      </>}
+      </GoogleCopy>
+      {selected.locate_available&&selected.handoffs.some(handoff=>handoff.app==='calibre'&&!handoff.available)&&<details className="support-note"><summary>Set up Calibre</summary><p>Install Calibre in Applications, then refresh this item. Calibre opens your ebook in its separate E-book Viewer.</p><p><a href="https://calibre-ebook.com/download_osx" target="_blank" rel="noopener noreferrer">Get Calibre for Mac (online)</a></p><p>For a custom installation, set the Calibre E-book Viewer path in Library → Apps to calibre.app/Contents/ebook-viewer.app.</p><button className="secondary-button" disabled={busy} onClick={()=>void choose(selected)}>Check again</button></details>}
+      {selected.download_pack&&<button className="secondary-button" onClick={()=>onDownload(selected.download_pack!,selected.name)}>Review {selected.download_pack} downloads</button>}
+      {selected.readiness==='Download needed'&&selected.entry_type==='installer'&&<p className="support-note">Installer setup is user-directed. Review the OFFLINE-KIT offline setup guide; content packs do not install apps.</p>}
+      {actionMessage&&<div className="catalog-notice catalog-action-notice">
+        <span role={actionError?'alert':'status'}>{actionMessage}</span>
+        <button type="button" aria-label="Dismiss notice" title="Dismiss notice"
+          onClick={()=>{setActionMessage('');detailHeading.current?.focus();}}><Icon name="close"/></button>
+      </div>}
+      {busy&&<p role="status">Opening local item…</p>}
+      <ProvenanceDetails value={{source:selected.source_url,license:selected.license,edition:selected.source_version,
+        application:selected.entry_type!=='file'||selected.categories.includes('Apps'),website:selected.website_url,download:selected.download_url,licenseUrl:selected.license_url,
+        reviewed:selected.source_verified_at==null?null:date(selected.source_verified_at),integrity:selected.last_verified==null?null:date(selected.last_verified),path:selected.path}}/>
+      <p className="support-note">{showDuration ? `Time: ${playbackTime(selected.duration_seconds)}` : `Size: ${bytes(selected.size)}`}</p>
+      {selected.entry_type==='file'&&<p className="section-note">{selected.parse_status==='indexed'?'Indexed text and metadata':'Metadata only — full text is not indexed'}{selected.kind==='repositories'?' · Reference repository':selected.kind==='projects'?' · Personal project':''}</p>}
+      {preview&&<section className="preview" aria-label="Text preview"><h3>Text preview</h3><pre>{preview.text}</pre>{preview.truncated&&<p>Preview limited to the first 64 KB.</p>}</section>}
+      </FileDetails>
+    </>:<div className="detail-placeholder"><Icon name="read"/><h2>Take a closer look</h2><p>Select an item for its source, local availability, and supported actions.</p></div>}
+  </section>;
+  const resultStatus=state==='loading'?'Searching your local catalog…':state==='error'?'Catalog request failed.':`${displayItems.length} ${displayItems.length===1?'item':'items'} shown${nextOffset!=null?' · More results available':''}`;
+  const status=<>
+    {view==='search'&&<p className="catalog-result-status" role="status">{resultStatus}</p>}
+    {error&&<StatePanel code="unknown" title="Catalog request failed" detail={error} actionLabel="Retry search" onAction={()=>setRetry(value=>value+1)}/>}
+    {warnings.map(warning=><p className="catalog-notice" key={warning} role="status">{warning}</p>)}
+
+  </>;
+  function submitSearch(value:string) {
+    const text=value.trim();
+    setQuery(text);
+    if(view==='search')onRemember?.(text);
+    if(text===submitted)setRetry(count=>count+1);
+    else setSubmitted(text);
+  }
+  const categoryRule=categoryFormats.categories[category as keyof typeof categoryFormats.categories];
+  const categoryDirectories=categoryRule ? ('directories' in categoryRule ? categoryRule.directories as string[] : [categoryRule.directory]) : [];
+  const categoryStatus=<>{categoryError&&<p className="catalog-notice" role="alert">{categoryError} <button type="button" onClick={()=>setRetry(value=>value+1)}>Retry categories</button></p>}{categoryNotice&&<p className="catalog-notice" role="status">{categoryNotice}</p>}</>;
+  const searchForm=<>{categoryStatus}<header className="page-header"><h1 id="view-title" tabIndex={-1}>{view==='search'?'Search your kit':'Your offline library'}</h1><p>{intent.note||(view==='search'?'Find music, files, maps, and references on your drive.':category==='Repos'?'Browse personal projects. Choose Reference repositories in the ownership filter for reference code. Opening a file never runs its code.':'Browse your indexed content and registered apps.')}</p></header>
+    <form className="home-search catalog-search" onSubmit={event=>{event.preventDefault();submitSearch(query);}}>
+      <label className="sr-only" htmlFor="catalog-query">{view==='search'?'Search your local catalog':'Search this library'}</label>
+      <div className="search-input"><Icon name="search"/><input id="catalog-query" value={query} onChange={event=>setQuery(event.target.value)} placeholder={view==='search'?'Search your local catalog':'Search this library'} maxLength={200}/>{query&&<button className="clear-query" type="button" onClick={()=>{setQuery('');setSubmitted('');document.getElementById('catalog-query')?.focus();}}>Clear</button>}</div>
+      <Button variant="signature" type="submit">Search</Button>
+    </form></>;
+  if(view==='library'&&category==='Maps'&&!showMapFiles&&!viewedRegion)return <div className="catalog-view maps-destination">
+    {categoryStatus}
+    <Suspense fallback={<p role="status">Loading map viewer…</p>}><Maps onFiles={()=>setShowMapFiles(true)}/></Suspense>
+  </div>;
+  if(view==='library'&&category==='Music'&&!showMusicFiles)return <Music onFiles={()=>setShowMusicFiles(true)} onBack={()=>changeCategory('')} trackId={intent.musicTrack}/>;
+  if(view==='library'&&category==='Repos')return <div className="catalog-view library-view repos-view">
+    <header className="page-header"><h1 id="view-title" tabIndex={-1}>Your repositories</h1><p>Keep code on your SSD, find local repositories, and browse source files offline.</p></header>
+    <div className="category-chips" role="group" aria-label="Library categories"><h2>Browse by category</h2><div className="category-buttons">{['All',...visibleCategories].map(value=><FilterChip data-category={value} key={value} selected={value==='Repos'} onClick={()=>changeCategory(value==='All'?'':value)}>{value}</FilterChip>)}</div></div>
+    {categoryStatus}
+    <Repositories/>
+    <details className="catalog-maintenance"><summary>Catalog maintenance</summary><IndexControl onComplete={()=>setRetry(value=>value+1)}/></details>
+  </div>;
+  return <div className={`catalog-view ${view}-view ${view==='library'&&(selected||detailLoading||detailError)?'is-detail-open':''}`} >
+    {reading&&<Suspense fallback={<p role="status">Loading reader…</p>}><Reader item={reading} onClose={finishReading} onFallback={()=>openHandoff<void>(reading,'calibre')} onLocate={()=>write<void>(`${apiPath(reading)}/locate`,{confirm:true})}/></Suspense>}
+    {view==='search'?<>
+      <div className="search-hero">
+        <section className="search-intro">{searchForm}</section>
+        <aside className="search-activity" aria-label="Search activity">
+          <ReadinessStatus health={health} online={online}/>
+          <h2>Recent searches</h2>
+          <ul>{recentSearches.map(term=><li key={term}><button type="button" onClick={()=>submitSearch(term)}><Icon name="search"/>{term}</button><button type="button" aria-label={`Remove ${term} from recent searches`} onClick={()=>onForget?.(term)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></li>)}</ul>
+          {!recentSearches.length&&<p>Your searches will appear here.</p>}
+          {online&&<div className="search-online"><Button variant="pill" disabled={!query.trim()} onClick={()=>window.open(`https://www.google.com/search?q=${encodeURIComponent(query.trim())}`,'_blank','noopener,noreferrer')}>Search the web <span aria-hidden="true">↗</span></Button><small>Opens Google in a new tab</small></div>}
+        </aside>
+      </div>
+      <h2 className="results-title">Search results</h2>
+    </>:searchForm}
+    {view==='search'&&<ContentDiscovery query={submitted}/>}
+    {view==='library'&&category!=='Apps'&&<InstalledPacks refreshKey={retry} onOpen={id=>void choose({id} as CatalogItem)} onComplete={()=>setRetry(value=>value+1)}/>}
+    {view==='library'&&<div className="category-chips" role="group" aria-label="Library categories"><h2>Browse by category</h2><div className="category-buttons">{['All',...visibleCategories].map(value=><FilterChip data-category={value} key={value} selected={category===(value==='All'?'':value)} onClick={()=>changeCategory(value==='All'?'':value)}>{value}</FilterChip>)}</div></div>}
+
+    {view==='library'&&category==='Maps'&&showMapFiles&&<Button onClick={()=>{setShowMapFiles(false);setViewedRegion(undefined);}}>Back to Maps</Button>}
+    {viewedRegion&&<Suspense fallback={<p role="status">Loading map viewer…</p>}><Maps regionId={viewedRegion} onClose={()=>setViewedRegion(undefined)}/></Suspense>}
+    {view==='library'&&category==='Music'&&showMusicFiles&&<Button onClick={()=>setShowMusicFiles(false)}>Music player</Button>}
+    {showAppActions&&actionMessage&&<p role={actionError?'alert':'status'}>{actionMessage}</p>}
+    <div className="catalog-filters">
+      {view==='search'&&<label><span className="sr-only">Content type</span><Dropdown aria-label="Content type" value={category} onChange={event=>changeCategory(event.target.value)}><option value="">All types</option>{visibleCategories.map(value=><option key={value}>{value}</option>)}</Dropdown></label>}
+      <label><span className="sr-only">Readiness</span><Dropdown aria-label="Readiness" value={readiness} onChange={event=>setReadiness(event.target.value)}><option value="">Any readiness</option>{readinessOptions.map(value=><option key={value}>{value}</option>)}</Dropdown></label>
+      <label><span className="sr-only">Source</span><Dropdown aria-label="Source" value={source} onChange={event=>setSource(event.target.value)}><option value="">All sources</option>{sources.map(value=><option key={value} value={value}>{sourceLabel(value)}</option>)}</Dropdown></label>
+      {view==='search'&&<label><span className="sr-only">Sort results</span><Dropdown aria-label="Sort results" value={sort} onChange={event=>setSort(event.target.value)}><option value="relevance">Relevance</option><option value="title">Title A–Z</option></Dropdown></label>}
+      {!showAppActions&&<ViewToggle label={view==='search'?'Search layout':'Library layout'} value={resultLayout} onChange={setResultLayout}/>}
+      {view==='library'&&<label className="secondary-button zim-import-button">{zimBusy?'Adding…':'Add files'}<input type="file" aria-label="Add files" accept={(importFormats[category]||[...new Set(Object.values(importFormats).flat())]).join(',')} multiple disabled={zimBusy} onChange={event=>{void importFiles(event.currentTarget.files);event.currentTarget.value='';}}/></label>}
+      {(category==='Repos'||kind==='projects'||kind==='repositories')&&<label><span className="sr-only">Repository ownership</span><Dropdown aria-label="Repository ownership" value={kind} onChange={event=>setKind(event.target.value)}><option value="">All repositories</option><option value="projects">Personal projects</option><option value="repositories">Reference repositories</option></Dropdown></label>}
+      {view!=='library'&&(category||readiness||source||kind)&&<button className="text-button" onClick={resetFilters}>Reset filters</button>}
+    </div>
+    {view==='library'&&<div className={category?'category-scope':'category-scope library-results-summary'}>
+      {category ? <small className="category-formats" tabIndex={0}>{category==='Apps'?'Showing installed app configuration and staged installer files in /installers/staged/.':showMoreCategoryFiles?`Showing ${category.toLowerCase()} files across all indexed locations.`:`Showing files in ${categoryDirectories.map(directory=>`/${directory}/`).join(', ')}.`} Allowed formats: {categoryFormats.categories[category as keyof typeof categoryFormats.categories]?.extensions.join(', ')}.</small>
+        : <small>Showing files in all indexed locations.</small>}
+      <div className="category-scope-actions">
+        {showAppActions&&<button type="button" className="text-button" disabled={state==='loading'} onClick={()=>setRetry(value=>value+1)}>Refresh installed app status</button>}
+        <button type="button" className="text-button" onClick={resetFilters}>Reset filters</button>
+        {category ? <button type="button" className="text-button" aria-expanded={showMoreCategoryFiles} onClick={()=>setShowMoreCategoryFiles(value=>!value)}>{showMoreCategoryFiles?'Show category folder only':'See more'}</button>
+          : nextOffset!=null&&<button type="button" className="text-button" disabled={state==='loading'} onClick={loadMore}>See more</button>}
+      </div>
+
+    </div>}
+    {view==='library'&&displayItems.some(item=>item.mapFiles)&&<p className="section-note">Select a region to view its map. Source files and their details are available in the expandable section. Files shown reflect your filters and loaded results.</p>}
+    {view==='library'&&zimNotice&&<p className="catalog-notice" role={zimError?'alert':'status'} aria-live="polite">{zimNotice}</p>}
+    {view==='library'&&status}
+    <ResultControls><div className={view==='search'?'search-columns':'library-columns'}>
+      <section className={view==='search'?'search-results-panel':showAppActions?'library-results-panel apps-results-panel':'library-results-panel'} aria-label={view==='search'?'Search results':'Library items'} aria-busy={state==='loading'}>
+        {view==='search'&&status}
+        {(showAppActions||resultLayout==='table'||(state==='ready'&&!displayItems.length)) ? (displayItems.length>0||state==='ready')&&(
+          <ScrollableTable regionLabel={view==='search'?'Search result details':'Library item details'} tableLabel={view==='search'?'Search results':'Library items'}>
+              <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">{showDuration&&displayItems.length>0?'Time':'Size'}</th><th scope="col">Format</th><th scope="col">Source</th><th scope="col">Readiness</th>{(view==='search'||showAppActions)&&<th scope="col">Actions</th>}</tr></thead>
+              <tbody>{state==='ready'&&!displayItems.length&&<tr className="catalog-empty-row"><td colSpan={view==='search'||showAppActions?7:6}><StatePanel code="no_results" title={nextOffset!=null?'Keep looking':undefined} detail={nextOffset!=null?'No matches in this batch. Continue to check more local files.':'Try another term or clear your filters. Newly added files may need indexing.'}/></td></tr>}{displayItems.map(item=><React.Fragment key={item.id}><tr className="catalog-item-row" onClick={()=>item.track?onMusic?.(item.track.track_id):void choose(item)}>
+                <td><button type="button" id={`catalog-item-${item.id}`} aria-current={isSelected(item)?'true':undefined}>{item.name}</button></td>
+                <td>{typeLabel(item)}</td><td>{showDuration?playbackTime(item.duration_seconds):bytes(item.size)}</td>
+                <td>{item.mapFiles?formats(item):<FormatBadge name={item.path?.split('/').pop()||item.name}/>}</td>
+                <td>{item.mapFiles?'See source files':sourceLabel(item.source_id||'local')}</td><td>{!item.mapFiles&&<Badge item={item} stale={state!=='ready'}/>}</td>{view==='search'&&<td>{item.track?<SearchTrackActions track={item.track} tracks={searchTracks} onInspect={()=>onMusic?.(item.track!.track_id)} disabled={state!=='ready'}/>:<button onClick={event=>{event.stopPropagation();void choose(item);}}>Details</button>}</td>}{showAppActions&&<td>{item.entry_type==='app'&&typeof item.id==='string'&&item.id.startsWith('app:')&&<button type="button" className="secondary-button configure-app-path" disabled={state!=='ready'||busy} aria-expanded={item.app_state==='App needed'?editingApp===item.id:undefined} aria-label={`${item.app_state==='App needed'?'Install':'View in Finder:'} ${item.name}`} onClick={event=>{event.stopPropagation();if(item.app_state==='App needed'){setAppSetup(true);setEditingApp(editingApp===item.id?null:item.id as string);}else{void perform(item,'locate');}}}>{item.app_state==='App needed'?'Install app':'View in Finder'}</button>}</td>}
+              </tr>{showAppActions&&editingApp===item.id&&typeof item.id==='string'&&<tr className="app-path-row"><td colSpan={7}><AppsManager setup={appSetup} key={`${item.id}-${appSetup}`} appId={item.id.slice(4)} onClose={()=>setEditingApp(null)} onSaved={()=>setRetry(value=>value+1)}/></td></tr>}</React.Fragment>)}</tbody>
+          </ScrollableTable>
+        ) : <div className={view==='search'?'search-result-list':'library-grid'}>{displayItems.map(item=>view==='library'?<button id={`catalog-item-${item.id}`} className="library-card" key={item.id} aria-current={isSelected(item)?'true':undefined} onClick={()=>void choose(item)}>
+          <span className="library-cover"><Icon name={iconFor(item)}/><span>{item.categories[0]}</span></span><strong>{item.name}</strong><ProductBadge icon={<Icon name={iconFor(item)}/>} label={(item.mapFiles?formats(item):typeLabel(item))||'Unknown type'}/>{!item.mapFiles&&<Badge item={item} stale={state!=='ready'}/>}{!item.mapFiles&&item.entry_type==='file'&&item.readiness==='Ready offline'&&<span className="library-card-type">{item.reader_available?'Read in OFFLINK':item.preview_available?'Text preview available':'Local app available'}</span>}
+        </button>:item.track?<SearchTrackRow key={item.id} track={item.track} tracks={searchTracks} onInspect={()=>onMusic?.(item.track!.track_id)} disabled={state!=='ready'}/>:<article className={`search-result ${isSelected(item)?'is-selected':''}`} key={item.id}>
+          <span className="result-cover"><Icon name={iconFor(item)}/></span><div className="result-copy"><h2><button id={`catalog-item-${item.id}`} onClick={()=>void choose(item)}>{item.name}</button></h2><p className="result-summary">{item.excerpt||`${item.path?.split('.').pop()?.toUpperCase()||typeLabel(item)} · ${item.readiness} · ${sourceLabel(item.source_id||'local')}`}</p></div><span className="search-type">{typeLabel(item)}</span>
+          <div className="result-actions">{item.mapFiles?null:item.reader_available?<button className="primary-button reader-read-action" onClick={()=>startReading(item)}>Read book</button>:item.handoffs.some(handoff=>handoff.available)?<OpenWith item={item} disabled={busy||detailLoading} onSelect={app=>void choose(item,'open',app)}/>:item.preview_available?<button className="primary-button" onClick={()=>void choose(item,'open')}>Preview</button>:item.readiness==='App needed'?<button className="secondary-button" onClick={()=>void choose(item)}>{item.handoffs.some(handoff=>handoff.app==='calibre')?'Set up Calibre':'Setup guidance'}</button>:item.locate_available?<button className="secondary-button" onClick={()=>void choose(item,'locate')}>Locate</button>:null}<button className="secondary-button" onClick={()=>void choose(item)}>Details</button></div>
+        </article>)}</div>}
+        {view==='search'&&nextOffset!=null&&<button className="secondary-button load-more" disabled={state==='loading'} onClick={loadMore}>Show more results</button>}
+      </section>
+      {view==='library'?(selected||detailLoading||detailError)&&<aside className="catalog-side" aria-label="Selected item">{detail}</aside>:
+        (selected||detailLoading||detailError)&&<dialog className="search-details" aria-label="Catalog item" ref={node=>{if(node&&!node.open)node.showModal();}} onCancel={closeDetails}>
+          {!selected&&<button className="text-button" onClick={closeDetails}>Close details</button>}
+          {detail}
+        </dialog>}
+    </div>
+    </ResultControls>{view==='library'&&<div className="library-results-footer"><p className="catalog-result-status" role="status">{resultStatus}</p>{nextOffset!=null&&<button type="button" className="library-more-link" disabled={state==='loading'} onClick={loadMore}>Show more results</button>}</div>}<p className="catalog-scope">Search covers indexed text and metadata. Unsupported formats are metadata-only. Music supports in-app playback for compatible formats. Other actions depend on the file type and available apps.</p>
+
+    {view==='library'&&<details className="catalog-maintenance"><summary>Catalog maintenance</summary><IndexControl onComplete={()=>setRetry(value=>value+1)}/></details>}
+  </div>;
+}

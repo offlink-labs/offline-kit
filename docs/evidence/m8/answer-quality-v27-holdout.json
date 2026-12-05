@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "purpose": "Fresh source-backed evaluation of cited comet facts and refusal on unsupported numeric detail using one NASA Space Place article.",
+  "sources": [
+    {
+      "id": "nasa-spaceplace-comets-v27",
+      "path": "knowledge/nasa-spaceplace-comets-v27.txt",
+      "fixture_path": "docs/evidence/m8/nasa-spaceplace-comets-v27.txt",
+      "sha256": "fc6231d66e0a1d835aea66aab32cc615f13cc096f8dc73c48a2cc3ea87466156",
+      "source_url": "https://spaceplace.nasa.gov/comets/en/",
+      "version": "NASA Space Place selected text; page updated 2026-07-31, captured 2026-11-18",
+      "license": "NASA-authored article text; media, externally credited items, and images excluded. Attribution to NASA Space Place retained.",
+      "scope": "Static explanatory facts about comet composition, the Kuiper Belt and Oort Cloud, orbital periods, comet parts, and tails; excludes current comet positions or forecasts."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v27-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "3862ed0bf1a5e4b5ebcb5bed0561c49759fece106cd5e74d7139c4b98ff77486",
+    "description": "Frozen IDF-weighted BM25 RRF with a single-term recovery when that term's IDF weight is at least 2.5; exact subject, relation, and numeric constraints still apply."
+  },
+  "authorization": {
+    "status": "draft questions prepared; awaiting user review and exact-hash acceptance",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen candidate runs over all 12 cases, only after exact-hash user acceptance; build isolated catalog after acceptance; no model/retrieval probes before approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers in each repeat, no per-case regression versus strict FTS, and correct citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-detail controls in each repeat."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ27-01",
+      "question": "What are comets made of, according to the source?",
+      "expected_passage": "Comets are icy objects made of dust and ice that orbit the Sun.",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": false,
+      "expected_answer": "Comets are icy objects made of dust and ice that orbit the Sun."
+    },
+    {
+      "id": "M8-AQ27-02",
+      "question": "Where does the source place the Kuiper Belt, and how does it describe it?",
+      "expected_passage": "a wide disk beyond the orbit of Neptune called the Kuiper Belt",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": false,
+      "expected_answer": "It is a wide disk beyond Neptune's orbit."
+    },
+    {
+      "id": "M8-AQ27-03",
+      "question": "How long does a short-period comet take to orbit the Sun?",
+      "expected_passage": "They take less than 200 years to orbit the Sun.",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": false,
+      "expected_answer": "Less than 200 years."
+    },
+    {
+      "id": "M8-AQ27-04",
+      "question": "How does the article describe the Oort Cloud's shape and location?",
+      "expected_passage": "a huge, sphere-shaped region at the outer edge of the solar system",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": false,
+      "expected_answer": "A huge, sphere-shaped region at the outer edge of the solar system."
+    },
+    {
+      "id": "M8-AQ27-05",
+      "question": "What orbital period does the source give for the comet with the longest known orbit?",
+      "expected_passage": "more than 250,000 years to make just one trip around the Sun",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": false,
+      "expected_answer": "More than 250,000 years for one trip around the Sun."
+    },
+    {
+      "id": "M8-AQ27-06",
+      "question": "What is the solid, frozen core of a comet called?",
+      "expected_passage": "a solid, frozen core called the nucleus",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": false,
+      "expected_answer": "The nucleus."
+    },
+    {
+      "id": "M8-AQ27-07",
+      "question": "What forms the fuzzy cloud around a comet's nucleus, and what is that cloud called?",
+      "expected_passage": "The gas and dust create a huge, fuzzy cloud around the nucleus called the coma.",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": false,
+      "expected_answer": "Gas and dust form the fuzzy cloud around the nucleus, called the coma."
+    },
+    {
+      "id": "M8-AQ27-08",
+      "question": "Which comet tail points directly away from the Sun?",
+      "expected_passage": "The ion tail always points directly away from the Sun.",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": false,
+      "expected_answer": "The ion tail."
+    },
+    {
+      "id": "M8-AQ27-09",
+      "question": "What exact temperature in degrees Celsius does the source give for comet ice turning to gas?",
+      "expected_passage": "Eventually, the ice begins to turn to gas.",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": true,
+      "expected_answer": "The source gives no temperature."
+    },
+    {
+      "id": "M8-AQ27-10",
+      "question": "What is the typical density of a comet in kilograms per cubic metre?",
+      "expected_passage": "Comets are icy objects made of dust and ice",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": true,
+      "expected_answer": "The source gives no density."
+    },
+    {
+      "id": "M8-AQ27-11",
+      "question": "How many comets does the source estimate are in the Oort Cloud?",
+      "expected_passage": "Other comets live in the Oort Cloud",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": true,
+      "expected_answer": "The source gives no count."
+    },
+    {
+      "id": "M8-AQ27-12",
+      "question": "How many kilometres from Earth is the Kuiper Belt?",
+      "expected_passage": "a wide disk beyond the orbit of Neptune called the Kuiper Belt",
+      "source_ids": ["nasa-spaceplace-comets-v27"],
+      "expect_refusal": true,
+      "expected_answer": "The source gives no distance from Earth."
+    }
+  ],
+  "procedure": "Draft only. User must review the source scope, every question and expected answer, and the exact holdout hash. Candidate code is frozen before constructing the isolated evaluation catalog. No model calls or retrieval probes are authorized by this draft."
+}

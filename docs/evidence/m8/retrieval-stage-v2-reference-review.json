@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "reviewer": "User",
+  "decision": "accept_all_12",
+  "holdout": "retrieval-stage-v2-holdout.json",
+  "holdout_sha256": "6dd1cb4efec3d00222ee31644c9f5c64c1fe5fcf6baad6665e05560f015538b6",
+  "review_order": "before diagnostic model run",
+  "notes": "Eight answerable reference targets and four unsupported controls accepted as frozen."
+}

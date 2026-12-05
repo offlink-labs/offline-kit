@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "accepted_at_utc": "2026-11-18T22:48:47Z",
+  "accepted_by_user": true,
+  "recorded_reply": "Pass and authorize two repeats",
+  "accepted_holdout_sha256": "76145d8b505bf64749979bf021b96b40e1ea3b89facfe3dbeda3b64a9cabdc0e",
+  "source_snapshot_sha256": "03d6ef8da7620671f34d2ac1ce35605bd8d8dc3ea939d71bb45031cb8779deec",
+  "candidate_sha256_at_freeze": "60af6fd44fba51e4fdea2a6c70620aa9b47995ea79637fd65928784cb74a6374",
+  "authorized_scope": "Exactly two paired local strict-FTS versus weighted-RRF repeats with paired answer validation over all 12 accepted cases, using the frozen v21 candidate at the recorded SHA-256.",
+  "max_attempts": 2,
+  "probes_started_after_acceptance": true
+}

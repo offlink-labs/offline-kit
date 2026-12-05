@@ -1,0 +1,189 @@
+{
+  "browser": "151.0.7922.34",
+  "date": "2026-11-15",
+  "scope": "Standalone synthetic BR-00 prototype only; no production or hardware evidence",
+  "checks": [
+    "Home search filters Library",
+    "Missing source disables open and provides recovery feedback",
+    "Progress cancel; native dialog initial focus and Escape"
+  ],
+  "layoutCases": 48,
+  "overflows": [],
+  "contrast": [
+    {
+      "theme": "light",
+      "pairs": [
+        {
+          "a": "--text",
+          "b": "--canvas",
+          "ratio": 19.673841542285896,
+          "min": 4.5
+        },
+        {
+          "a": "--muted",
+          "b": "--surface",
+          "ratio": 7.236707937082944,
+          "min": 4.5
+        },
+        {
+          "a": "--on-yellow",
+          "b": "--yellow",
+          "ratio": 15.074116161744836,
+          "min": 4.5
+        },
+        {
+          "a": "--good",
+          "b": "--good-bg",
+          "ratio": 7.221907355866968,
+          "min": 4.5
+        },
+        {
+          "a": "--warn",
+          "b": "--warn-bg",
+          "ratio": 6.556913355819763,
+          "min": 4.5
+        },
+        {
+          "a": "--danger",
+          "b": "--danger-bg",
+          "ratio": 7.044449404246757,
+          "min": 4.5
+        },
+        {
+          "a": "--control",
+          "b": "--surface",
+          "ratio": 4.959506714647497,
+          "min": 3
+        },
+        {
+          "a": "--focus",
+          "b": "--surface",
+          "ratio": 7.1052564371563225,
+          "min": 3
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "pairs": [
+        {
+          "a": "--text",
+          "b": "--canvas",
+          "ratio": 17.613725296648717,
+          "min": 4.5
+        },
+        {
+          "a": "--muted",
+          "b": "--surface",
+          "ratio": 8.918543393905939,
+          "min": 4.5
+        },
+        {
+          "a": "--on-yellow",
+          "b": "--yellow",
+          "ratio": 15.074116161744836,
+          "min": 4.5
+        },
+        {
+          "a": "--good",
+          "b": "--good-bg",
+          "ratio": 8.183423187282187,
+          "min": 4.5
+        },
+        {
+          "a": "--warn",
+          "b": "--warn-bg",
+          "ratio": 9.050181731363223,
+          "min": 4.5
+        },
+        {
+          "a": "--danger",
+          "b": "--danger-bg",
+          "ratio": 7.947113384196194,
+          "min": 4.5
+        },
+        {
+          "a": "--control",
+          "b": "--surface",
+          "ratio": 5.427004064610717,
+          "min": 3
+        },
+        {
+          "a": "--focus",
+          "b": "--surface",
+          "ratio": 9.854881702303146,
+          "min": 3
+        }
+      ]
+    },
+    {
+      "theme": "contrast",
+      "pairs": [
+        {
+          "a": "--text",
+          "b": "--canvas",
+          "ratio": 21,
+          "min": 4.5
+        },
+        {
+          "a": "--muted",
+          "b": "--surface",
+          "ratio": 12.63465434445799,
+          "min": 4.5
+        },
+        {
+          "a": "--on-yellow",
+          "b": "--yellow",
+          "ratio": 15.074116161744836,
+          "min": 4.5
+        },
+        {
+          "a": "--good",
+          "b": "--good-bg",
+          "ratio": 10.401932173869449,
+          "min": 4.5
+        },
+        {
+          "a": "--warn",
+          "b": "--warn-bg",
+          "ratio": 9.843016220583566,
+          "min": 4.5
+        },
+        {
+          "a": "--danger",
+          "b": "--danger-bg",
+          "ratio": 9.561505327342724,
+          "min": 4.5
+        },
+        {
+          "a": "--control",
+          "b": "--surface",
+          "ratio": 12.63465434445799,
+          "min": 3
+        },
+        {
+          "a": "--focus",
+          "b": "--surface",
+          "ratio": 10.21793269722367,
+          "min": 3
+        }
+      ]
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Poppins",
+      "loaded": true
+    },
+    {
+      "family": "Lexend",
+      "loaded": true
+    },
+    {
+      "family": "Mono",
+      "loaded": true
+    }
+  ],
+  "errors": [],
+  "external": []
+}

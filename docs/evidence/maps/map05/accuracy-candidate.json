@@ -1,0 +1,238 @@
+{
+  "status": "candidate; independent review pending",
+  "global": [
+    {
+      "q": "Portugal",
+      "ids": [
+        "country:PRT"
+      ]
+    },
+    {
+      "q": "España",
+      "ids": [
+        "country:ESP"
+      ]
+    },
+    {
+      "q": "Deutschland",
+      "ids": [
+        "country:DEU"
+      ]
+    },
+    {
+      "q": "França",
+      "ids": [
+        "country:FRA"
+      ]
+    },
+    {
+      "q": "日本",
+      "ids": [
+        "country:JPN"
+      ]
+    },
+    {
+      "q": "Italia",
+      "ids": [
+        "country:ITA"
+      ]
+    },
+    {
+      "q": "Nederland",
+      "ids": [
+        "country:NLD"
+      ]
+    },
+    {
+      "q": "Lisbon",
+      "ids": [
+        "city:1159151273"
+      ]
+    },
+    {
+      "q": "London",
+      "ids": [
+        "city:1159151577",
+        "city:1159125229"
+      ]
+    },
+    {
+      "q": "Madrid",
+      "ids": [
+        "city:1159151503"
+      ]
+    },
+    {
+      "q": "United States",
+      "ids": [
+        "country:USA"
+      ]
+    },
+    {
+      "q": "Brazil",
+      "ids": [
+        "country:BRA"
+      ]
+    },
+    {
+      "q": "India",
+      "ids": [
+        "country:IND"
+      ]
+    },
+    {
+      "q": "Sydney",
+      "ids": [
+        "city:1159150267"
+      ]
+    },
+    {
+      "q": "Valencia",
+      "ids": [
+        "city:1159150507",
+        "city:1159150791"
+      ]
+    },
+    {
+      "q": "Atlanta",
+      "ids": [
+        "city:1159151489"
+      ]
+    },
+    {
+      "q": "New York",
+      "ids": [
+        "city:1159151575"
+      ]
+    },
+    {
+      "q": "Tokyo",
+      "ids": [
+        "city:1159151609"
+      ]
+    },
+    {
+      "q": "Atlantis",
+      "ids": []
+    },
+    {
+      "q": "NoSuchPlace12345",
+      "ids": []
+    }
+  ],
+  "regional": [
+    {
+      "q": "12 Example Lane",
+      "ids": [
+        "atlanta-demo:a1",
+        "atlanta-demo:a2"
+      ]
+    },
+    {
+      "q": "North District 12",
+      "ids": [
+        "atlanta-demo:a1"
+      ]
+    },
+    {
+      "q": "South District 12",
+      "ids": [
+        "atlanta-demo:a2"
+      ]
+    },
+    {
+      "q": "12 Example Ln",
+      "ids": [
+        "atlanta-demo:a1",
+        "atlanta-demo:a2"
+      ]
+    },
+    {
+      "q": "Example Library",
+      "ids": [
+        "atlanta-demo:p1"
+      ]
+    },
+    {
+      "q": "Biblioteca Ejemplo",
+      "ids": [
+        "atlanta-demo:p1"
+      ]
+    },
+    {
+      "q": "Example Garden",
+      "ids": [
+        "atlanta-demo:p2"
+      ]
+    },
+    {
+      "q": "Jardin Exemple",
+      "ids": [
+        "atlanta-demo:p2"
+      ]
+    },
+    {
+      "q": "East Garden",
+      "ids": [
+        "atlanta-demo:p2"
+      ]
+    },
+    {
+      "q": "North Library",
+      "ids": [
+        "atlanta-demo:p1"
+      ]
+    },
+    {
+      "q": "12",
+      "ids": [
+        "atlanta-demo:a1",
+        "atlanta-demo:a2"
+      ]
+    },
+    {
+      "q": "Library",
+      "ids": [
+        "atlanta-demo:p1"
+      ]
+    },
+    {
+      "q": "Garden",
+      "ids": [
+        "atlanta-demo:p2"
+      ]
+    },
+    {
+      "q": "Jard",
+      "ids": [
+        "atlanta-demo:p2"
+      ]
+    },
+    {
+      "q": "Bibliot",
+      "ids": [
+        "atlanta-demo:p1"
+      ]
+    },
+    {
+      "q": "1 Example Lane",
+      "ids": []
+    },
+    {
+      "q": "13 Example Lane",
+      "ids": []
+    },
+    {
+      "q": "Lisbon",
+      "ids": []
+    },
+    {
+      "q": "West District",
+      "ids": []
+    },
+    {
+      "q": "South Library",
+      "ids": []
+    }
+  ]
+}

@@ -1,0 +1,1460 @@
+{
+  "startedAt": "2026-11-21T13:34:43.366Z",
+  "origin": "http://127.0.0.1:8778",
+  "isolation": "Browser context denies every HTTP(S) origin except the exact disposable loopback origin; service workers blocked; WebSockets blocked. Host remains online.",
+  "blocked": [
+    {
+      "phase": "control",
+      "url": "https://map02-network-control.invalid/",
+      "kind": "http"
+    }
+  ],
+  "requests": [
+    {
+      "phase": "control",
+      "url": "https://map02-network-control.invalid/",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/index-ksCH1k4x.js",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/index-MmmokX9-.css",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/Lexend-variable-C2zszbBe.ttf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/Poppins-SemiBold-DVCj-rhG.ttf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/Poppins-Medium-1iPSBYoM.ttf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/home",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/health",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/Maps-DR4ESxKf.js",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/Maps-D2dms7iY.css",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/catalog?q=&category=Maps&readiness=&source=&kind=&offset=0",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/health",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/search/status",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=0-16383"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=202738-280109"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=71107-144392"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=172444-202737"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=144393-172443"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1024-1279.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/atlanta-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=0-16383"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=7499204-7557496"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=7499204-7557496"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=7499204-7557496"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=7499204-7557496"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/atlanta-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=490988-563091"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/atlanta-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=794392-875056"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/atlanta-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=563092-698023"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/atlanta-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=698024-794391"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/4864-5119.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=202738-280109"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=71107-144392"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=172444-202737"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=144393-172443"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1024-1279.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/valencia-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=0-16383"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=7204364-7259844"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=12691714-12727217"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=7149832-7198261"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=13379468-13479809"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/valencia-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=622270-677749"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/valencia-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=677750-713255"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/11520-11775.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/65024-65279.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1536-1791.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=202738-280109"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=71107-144392"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=172444-202737"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=144393-172443"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1024-1279.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/portugal-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=0-16383"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=2931239-2964279"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=2929850-2931238"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=2894399-2929624"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=2929625-2929849"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/11520-11775.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/65024-65279.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1536-1791.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/portugal-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=321957-354997"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/portugal-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=320547-321956"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/portugal-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=285096-320321"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/portugal-area-candidate/region.pmtiles",
+      "method": "GET",
+      "range": "bytes=320322-320546"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=202738-280109"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=71107-144392"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=172444-202737"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "method": "GET",
+      "range": "bytes=144393-172443"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1024-1279.pbf",
+      "method": "GET",
+      "range": null
+    }
+  ],
+  "responses": [
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/index-MmmokX9-.css",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/index-ksCH1k4x.js",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/Lexend-variable-C2zszbBe.ttf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/Poppins-SemiBold-DVCj-rhG.ttf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/Poppins-Medium-1iPSBYoM.ttf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/home",
+      "status": 503,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/health",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/Maps-D2dms7iY.css",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/catalog?q=&category=Maps&readiness=&source=&kind=&offset=0",
+      "status": 503,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/health",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/Maps-DR4ESxKf.js",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/search/status",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 0-16383/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 202738-280109/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 71107-144392/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 144393-172443/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 172444-202737/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1024-1279.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/atlanta-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 0-16383/18118312"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 7499204-7557496/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 7499204-7557496/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 7499204-7557496/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 7499204-7557496/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/atlanta-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 490988-563091/18118312"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/atlanta-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 794392-875056/18118312"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/atlanta-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 698024-794391/18118312"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/atlanta-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 563092-698023/18118312"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/4864-5119.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 202738-280109/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 144393-172443/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 172444-202737/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 71107-144392/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1024-1279.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/valencia-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 0-16383/32246222"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 7204364-7259844/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 12691714-12727217/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 7149832-7198261/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 13379468-13479809/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/valencia-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 622270-677749/32246222"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/valencia-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 677750-713255/32246222"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/65024-65279.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1536-1791.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/11520-11775.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 202738-280109/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 144393-172443/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 172444-202737/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 71107-144392/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1024-1279.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/portugal-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 0-16383/43270835"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 2931239-2964279/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 2929625-2929849/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 2929850-2931238/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 2894399-2929624/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/65024-65279.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1536-1791.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/11520-11775.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/portugal-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 320322-320546/43270835"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/portugal-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 320547-321956/43270835"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/portugal-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 285096-320321/43270835"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/regions/portugal-area-candidate/region.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 321957-354997/43270835"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/assets/maplibre-gl-worker-Dlv-oLtU.js",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.png",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/sprites/v4/light.json",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 71107-144392/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 202738-280109/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 144393-172443/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/world.pmtiles",
+      "status": 206,
+      "contentRange": "bytes 172444-202737/15056563"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Italic/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200,
+      "contentRange": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/assets/fonts/Noto%20Sans%20Regular/1024-1279.pbf",
+      "status": 200,
+      "contentRange": null
+    }
+  ],
+  "failures": [
+    {
+      "phase": "control",
+      "url": "https://map02-network-control.invalid/",
+      "reason": "net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/home",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "reason": "net::ERR_ABORTED"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "phase": "application",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "phase": "application",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "cases": [
+    {
+      "id": "atlanta-area-candidate",
+      "name": "Atlanta area",
+      "readyMs": 315,
+      "map": {
+        "mapIdle": "true",
+        "mapFrame": "3",
+        "mapZoom": "7.4938889380528995",
+        "mapSettleMs": "331.5"
+      },
+      "rangeResponses": 5
+    },
+    {
+      "id": "valencia-area-candidate",
+      "name": "Valencia area",
+      "readyMs": 300,
+      "map": {
+        "mapIdle": "true",
+        "mapFrame": "3",
+        "mapZoom": "5.370891390081607",
+        "mapSettleMs": "327"
+      },
+      "rangeResponses": 3
+    },
+    {
+      "id": "portugal-area-candidate",
+      "name": "Portugal area, including islands",
+      "readyMs": 315,
+      "map": {
+        "mapIdle": "true",
+        "mapFrame": "3",
+        "mapZoom": "4.688739613190201",
+        "mapSettleMs": "329.30000001192093"
+      },
+      "rangeResponses": 5
+    }
+  ],
+  "passed": true,
+  "browser": "157.0.8103.79",
+  "controlError": "Error: page.goto: net::ERR_BLOCKED_BY_CLIENT at https://map02-network-control.invalid/",
+  "blockingControlPassed": true,
+  "overviewRestored": true,
+  "externalApplicationRequests": [],
+  "failedMapRequests": [
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "reason": "net::ERR_ABORTED"
+    }
+  ],
+  "cancelledStatusRequests": [
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/api/maps/status",
+      "reason": "net::ERR_ABORTED"
+    }
+  ],
+  "unexpectedMapFailures": [],
+  "badMapResponses": [],
+  "finishedAt": "2026-11-21T13:34:52.421Z"
+}

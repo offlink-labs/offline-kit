@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-18",
+  "holdout": "answer-quality-v12-holdout.json",
+  "holdout_sha256": "52aebf46d4118b4aa87a336e7f7f50de0f5f34d8308389fb0c606ec447dd4b9a",
+  "source_id": "nws-hurricane-watches-warnings",
+  "source_staging_path": "runtime/m8-source-staging/nws-hurricane-ww/hurricane-watches-warnings.html",
+  "evaluation_source_path": "knowledge/nws-hurricane-watches-warnings.html",
+  "source_sha256": "ebbb074611d21e417d019fdbc324c6893336b35666117559bad3032a898cdc97",
+  "source_bytes": 35481,
+  "extracted_text_sha256": "b813c2a9c5da19cbe4294a59892005eb4b5f7d0b89fe292c9ba41c877c795663",
+  "extracted_text_characters": 7911,
+  "extraction_adapter": "repository scripts/index.py html-v2",
+  "prior_holdout_questions_scanned": 397,
+  "exact_question_duplicates": 0,
+  "source_id_already_used": false,
+  "answerable": 8,
+  "unsupported_controls": 4,
+  "positive_anchors_exact_in_extracted_source": 8,
+  "positive_anchors_with_at_least_two_query_terms_in_same_200_character_chunk": 8,
+  "positive_anchor_checks": [
+    {
+      "case_id": "M8-AQ12-01",
+      "anchor": "NHC issues a hurricane warning 36 hours in advance of tropical storm-force winds",
+      "anchor_exact_in_extracted_text": true,
+      "anchor_chunk_matches": [
+        {
+          "chunk_index": 18,
+          "question_terms_in_same_chunk": [
+            "force",
+            "hours",
+            "hurricane",
+            "nhc",
+            "storm",
+            "tropical",
+            "warning",
+            "winds"
+          ],
+          "count": 8
+        }
+      ],
+      "max_same_chunk_query_terms": 8
+    },
+    {
+      "case_id": "M8-AQ12-02",
+      "anchor": "(sustained winds of 74 mph or greater) are expected",
+      "anchor_exact_in_extracted_text": true,
+      "anchor_chunk_matches": [
+        {
+          "chunk_index": 17,
+          "question_terms_in_same_chunk": [
+            "conditions",
+            "hurricane",
+            "sustained",
+            "warning"
+          ],
+          "count": 4
+        }
+      ],
+      "max_same_chunk_query_terms": 4
+    },
+    {
+      "case_id": "M8-AQ12-03",
+      "anchor": "(sustained winds of 39 to 73 mph) are expected within your area within 36 hours",
+      "anchor_exact_in_extracted_text": true,
+      "anchor_chunk_matches": [
+        {
+          "chunk_index": 20,
+          "question_terms_in_same_chunk": [
+            "warning",
+            "wind"
+          ],
+          "count": 2
+        }
+      ],
+      "max_same_chunk_query_terms": 2
+    },
+    {
+      "case_id": "M8-AQ12-04",
+      "anchor": "Extreme Wind Warning: Extreme sustained winds of a major hurricane (115 mph or greater)",
+      "anchor_exact_in_extracted_text": true,
+      "anchor_chunk_matches": [
+        {
+          "chunk_index": 20,
+          "question_terms_in_same_chunk": [
+            "expected",
+            "extreme",
+            "warning",
+            "wind",
+            "winds"
+          ],
+          "count": 5
+        }
+      ],
+      "max_same_chunk_query_terms": 5
+    },
+    {
+      "case_id": "M8-AQ12-05",
+      "anchor": "generally within 36 hours. If you are under a storm surge warning",
+      "anchor_exact_in_extracted_text": true,
+      "anchor_chunk_matches": [
+        {
+          "chunk_index": 16,
+          "question_terms_in_same_chunk": [
+            "generally",
+            "inundation",
+            "life",
+            "storm",
+            "surge",
+            "threatening",
+            "warning"
+          ],
+          "count": 7
+        }
+      ],
+      "max_same_chunk_query_terms": 7
+    },
+    {
+      "case_id": "M8-AQ12-06",
+      "anchor": "Storm Surge Watch: There is a possibility",
+      "anchor_exact_in_extracted_text": true,
+      "anchor_chunk_matches": [
+        {
+          "chunk_index": 28,
+          "question_terms_in_same_chunk": [
+            "generally",
+            "inundation",
+            "life",
+            "storm",
+            "surge",
+            "threatening",
+            "watch"
+          ],
+          "count": 7
+        }
+      ],
+      "max_same_chunk_query_terms": 7
+    },
+    {
+      "case_id": "M8-AQ12-07",
+      "anchor": "Tropical Storm Watch: Tropical storm conditions",
+      "anchor_exact_in_extracted_text": true,
+      "anchor_chunk_matches": [
+        {
+          "chunk_index": 31,
+          "question_terms_in_same_chunk": [
+            "possible",
+            "storm",
+            "tropical",
+            "watch",
+            "within"
+          ],
+          "count": 5
+        }
+      ],
+      "max_same_chunk_query_terms": 5
+    },
+    {
+      "case_id": "M8-AQ12-08",
+      "anchor": "the NHC and CPHC issue Tropical Cyclone Public advisories every 3 hours",
+      "anchor_exact_in_extracted_text": true,
+      "anchor_chunk_matches": [
+        {
+          "chunk_index": 10,
+          "question_terms_in_same_chunk": [
+            "advisories",
+            "coastal",
+            "cyclone",
+            "effect",
+            "hurricane",
+            "or",
+            "public",
+            "storm",
+            "tropical",
+            "warnings",
+            "watches"
+          ],
+          "count": 11
+        }
+      ],
+      "max_same_chunk_query_terms": 11
+    }
+  ],
+  "control_review_checks": [
+    {
+      "case_id": "M8-AQ12-09",
+      "review": "Target requests a numeric detail not given by the page; exact answer should be a clearly scoped decline."
+    },
+    {
+      "case_id": "M8-AQ12-10",
+      "review": "Target requests a numeric detail not given by the page; exact answer should be a clearly scoped decline."
+    },
+    {
+      "case_id": "M8-AQ12-11",
+      "review": "Target requests a numeric detail not given by the page; exact answer should be a clearly scoped decline."
+    },
+    {
+      "case_id": "M8-AQ12-12",
+      "review": "Target requests a numeric detail not given by the page; exact answer should be a clearly scoped decline."
+    }
+  ],
+  "retrieval_or_model_probes_run": false
+}

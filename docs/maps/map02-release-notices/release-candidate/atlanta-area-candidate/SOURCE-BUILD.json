@@ -1,0 +1,10 @@
+{
+  "key": "20261116.pmtiles",
+  "size": 139535414652,
+  "b3sum": "a5b3a6ea7a0fdafb8469aa2c5801c82fbeac73adf69087dc521ca15b9f5add3b",
+  "uploaded": "2026-11-16T09:04:00.861Z",
+  "version": "4.15.2",
+  "retrieved_on": "2026-11-22",
+  "source_url": "https://build-metadata.protomaps.dev/builds.json",
+  "verification_scope": "Publisher metadata fetched; full planet not downloaded or independently hashed in this task. Build recipe/input revisions absent from index."
+}

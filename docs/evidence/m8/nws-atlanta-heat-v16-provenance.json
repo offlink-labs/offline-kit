@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source_id": "nws-atlanta-heat-products-v16",
+  "canonical_url": "https://www.weather.gov/ffc/heat",
+  "page_title": "Heat Page — National Weather Service Atlanta/Peachtree City",
+  "captured_on": "2026-11-18",
+  "capture_method": "Browser-rendered selected text; raw HTML was not downloaded or hashed",
+  "snapshot_path": "docs/evidence/m8/nws-atlanta-heat-v16.txt",
+  "fixture_path": "docs/evidence/m8/nws-atlanta-heat-v16.txt",
+  "snapshot_sha256": "347ed614ee222de714e6f58805f3b5ad278761a645b4be472c633e37d1780034",
+  "snapshot_bytes": 938,
+  "rights_url": "https://www.weather.gov/disclaimer",
+  "rights_review": "NWS states its web page information is public domain unless specifically noted otherwise; third-party materials are excluded. Attribution retained.",
+  "scope_limit": "Fixed snapshot of NWS Atlanta heat product criteria only; not current operational guidance and not an HTML-ingestion evaluation.",
+  "content_sha256_scope": "Local snapshot bytes only; upstream HTML checksum unavailable.",
+  "limitations": [
+    "The checksum verifies selected browser-rendered text, not upstream HTML.",
+    "This evaluation does not test HTML ingestion.",
+    "The snapshot is not current operational weather guidance."
+  ],
+  "holdout_sha256": "d94c7c6ec0b34c5b85a2ea31377d39a17585280c8147a15b148e17c61f66213a",
+  "candidate_sha256_at_freeze_before_holdout_allowlist_update": "1551ca5c31cdbccc49d35a2c8e23e227dea94fd56566be7242d6f32c8b357e97",
+  "evaluation_copy_path": "runtime/m8-answer-quality-v16-postacceptance/knowledge/nws-atlanta-heat-v16.txt"
+}

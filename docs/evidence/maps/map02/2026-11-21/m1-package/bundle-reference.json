@@ -1,0 +1,8 @@
+{
+  "status": "prepared-not-M1-accepted",
+  "path": "/Volumes/OFFLINE-KIT/map02-m1-acceptance-2026-11-21",
+  "manifest_sha256": "1dbc96a19c611c4c530afcf2794c4131282fc76c91980fa1713d25d819ffcd70",
+  "manifest_files": 1337,
+  "python_and_chrome_included": false,
+  "network_settings_changed": false
+}

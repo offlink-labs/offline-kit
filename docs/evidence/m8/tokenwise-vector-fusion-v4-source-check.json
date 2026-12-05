@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-16",
+  "holdout": "docs/evidence/m8/tokenwise-vector-fusion-v4-holdout.json",
+  "holdout_sha256": "22d8a122bbe37f6efe578db2a2d89bd6daafa0e6de7a8b07f2efc789a2bfe973",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "source_checks": {
+    "python312-data": {"path":"knowledge/programming/python312-data.html","sha256":"3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920"},
+    "book-section-3": {"path":"knowledge/books/pride-section-3.txt","sha256":"4e62857890230ef86f46b5131c310b205e03d1342764e093f4f98d8a53495387"},
+    "fema-emergency-supply-list": {"path":"knowledge/survival/fema-emergency-supply-list.pdf","sha256":"375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"}
+  },
+  "answerable_anchor_source_checks": "8/8",
+  "answerable_anchor_chunk_checks": "8/8",
+  "query_term_overlap_counts_by_case": {
+    "M8-VF4-01":5,
+    "M8-VF4-02":6,
+    "M8-VF4-03":2,
+    "M8-VF4-04":3,
+    "M8-VF4-05":3,
+    "M8-VF4-06":2,
+    "M8-VF4-07":6,
+    "M8-VF4-08":2
+  },
+  "minimum_query_term_overlap": 2,
+  "unsupported_controls": 4,
+  "retrieval_probe": false,
+  "model_call": false
+}

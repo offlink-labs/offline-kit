@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-13",
+  "kind": "Focused local release security review, not an exhaustive penetration test",
+  "reviewed_boundaries": [
+    "bootstrap service ownership and loopback bind",
+    "SSD mount guards and backup/restore descriptor confinement",
+    "staged artifact hash and installer verification",
+    "runtime and static UI packaging",
+    "catalog/source confinement",
+    "web same-origin/CSRF mutations and bounded file reads",
+    "UI memory retention and browser storage",
+    "tracked-data exclusions"
+  ],
+  "confirmed_findings": [
+    {
+      "id": "M7-SEC-01",
+      "issue": "Top-level catalog source symlink admitted outside content",
+      "reproduction": "Disposable knowledge symlink indexed synthetic outside text",
+      "fix": "Reject unsafe source-group directories before opening catalog",
+      "tests": [
+        "test_rejects_symlinked_source_group_without_indexing_outside_content"
+      ],
+      "status": "fixed"
+    },
+    {
+      "id": "M7-SEC-02",
+      "issue": "Catalog/download metadata paths followed symlinked index directory or database",
+      "reproduction": "Disposable index symlink wrote SQLite and library-state outside workspace",
+      "fix": "Validate state/catalog/index and SQLite sidecar file types/device; read-only SQLite for catalog queries",
+      "tests": [
+        "test_rejects_symlinked_catalog_directory_and_database",
+        "test_rejects_symlinked_sqlite_journal_before_modifying_catalog",
+        "test_state_symlinks_cannot_read_or_write_outside_workspace"
+      ],
+      "status": "fixed"
+    },
+    {
+      "id": "M7-SEC-03",
+      "issue": "Static bundle packaging truncated prior artifact before notice validation completed",
+      "reproduction": "Missing runtime license record changed previous synthetic output before failure",
+      "fix": "Collect notices first; private sibling staging, fsync, atomic publication and failure cleanup",
+      "tests": [
+        "test_missing_notice_preserves_existing_artifact",
+        "test_archive_failure_preserves_existing_artifact_and_cleans_staging",
+        "test_success_is_deterministic_and_includes_runtime_notices"
+      ],
+      "status": "fixed"
+    },
+    {
+      "id": "M7-SEC-04",
+      "issue": "Staged FIFO could block inventory or installer before regular-file check",
+      "reproduction": "Synthetic provision FIFO child timed out before rejection; only that fixture child terminated",
+      "fix": "O_NONBLOCK for final staged-file open in provision/installer",
+      "tests": [
+        "test_staged_fifo_is_rejected_without_blocking"
+      ],
+      "status": "fixed"
+    }
+  ],
+  "focused_tests": {
+    "index": 16,
+    "library": 30,
+    "static_ui_packaging": 3,
+    "storage_portability": 10,
+    "provision": 19,
+    "ollama_installer": 14,
+    "dependency_audit": 11
+  },
+  "tracked_private_data_roots": {
+    "checked": 15,
+    "violations": 0
+  },
+  "limits": [
+    "No cloud/source upload or real service signal was used",
+    "No physical disk or real content was modified",
+    "Periodic catalog/state checks do not eliminate every racing same-user filesystem mutation",
+    "Package vulnerability results are separately obtained by parent from live advisory metadata",
+    "New release builder/rollback implementation is reviewed separately"
+  ]
+}

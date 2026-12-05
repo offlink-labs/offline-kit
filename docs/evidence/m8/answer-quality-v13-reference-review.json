@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-18",
+  "reviewer": "Assistant source review before user target acceptance; no retrieval results or generated answers were reviewed.",
+  "holdout": "answer-quality-v13-holdout.json",
+  "holdout_sha256": "618759a2e84abe35d4a3f69a8dc95bce2af6af313ee69729300fd35f0b5e0351",
+  "source": "U.S. Geological Survey, Earthquake Magnitude, Energy Release, and Shaking Intensity; selected text snapshot captured 2026-11-18",
+  "source_sha256": "74ec59e9e10efe74faf461b671c83a76bafeb870551953bf8d07c2ec9cbd1b5c",
+  "source_limit": "The raw HTML response could not be fetched into the shell because TLS verification failed and the server returned HTTP 403. The exact original-page checksum and byte count are unavailable. The local snapshot is explicitly identified as browser-rendered extracted text and is not represented as the original page file.",
+  "scope_review": "Every question and expected claim refers only to the page text snapshot. The snapshot omits linked pages and media and is not a live earthquake warning or safety reference.",
+  "positive_claim_review": "8/8 positive claims are directly supported by the page's browser-rendered text. The source check confirms each short anchor is exact in the local snapshot and has at least two question terms in a 200-character window.",
+  "control_review": "4/4 controls request numeric details absent from the full page: exact probability for magnitude 10.5, a prediction date or lead time, a required seismometer count, and an advance prediction interval in hours.",
+  "review_completed_before_probes": true
+}

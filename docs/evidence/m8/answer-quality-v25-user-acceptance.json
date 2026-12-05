@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "accepted_at_utc": "2026-11-19T03:39:52Z",
+  "accepted_by_user": true,
+  "recorded_reply": "Accept all 12; authorize exactly two repeats. Follow-up: complete these next steps.",
+  "accepted_holdout_sha256": "e78004a299ce0ae2f076c72986e6e1f1e4eaf6545c713c879a68c6a43f20bb64",
+  "source_snapshot_sha256": "299c4bc174ec3da6761cd22f20e96daaf3596a68d691621765df3ad5241b9163",
+  "candidate_sha256_at_freeze": "466a9687e6525350b308c8db4060d203c9e97c9bec3c6288a3d1cc80004aebc1",
+  "authorized_scope": "Exactly two paired local strict-FTS versus IDF-weighted-RRF repeats with paired answer validation over all 12 accepted cases.",
+  "max_attempts": 2,
+  "probes_started_after_acceptance": true,
+  "acceptance_basis": "The user explicitly accepted all 12 targets and authorized exactly two repeats, then instructed completion after the corrected hash was shown.",
+  "evaluator_sha256_at_run_authorization": "a20c770a972276588037bf0e62842dd06a903ad50e92733c4a20f3755045fae2",
+  "allowlist_change_scope": "Added the accepted v25 holdout hash only; candidate answer, retrieval, scoring, and validation logic unchanged."
+}

@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-15T00:25:34.866743+00:00",
+  "host": "Development Apple M5; not M1 acceptance",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "manifest_sha256": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "runtime_version": "0.40.15",
+  "native_parameters": "repeat_penalty                 1\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.7\ntop_k                          20\ntop_p                          0.8",
+  "native_template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+  "reported_capabilities": [
+    "tools",
+    "thinking",
+    "completion"
+  ],
+  "capability_note": "The runtime lists thinking capability. Direct-evidence control responses contained no nonempty thinking field or thinking tags. Frozen reports retain answer text and generation metadata, not complete API payloads. No thinking/runtime override was added; the publisher describes this revision as non-thinking.",
+  "request_options": {
+    "num_predict": 256,
+    "num_ctx": 2048
+  },
+  "prompt": "Unchanged production synthesis_prompt; frozen code copy",
+  "network_scope": "Inference client under macOS deny network* with localhost exception; physical disconnection not asserted; existing server reused",
+  "input_hashes": {
+    "config/ai.json": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+    "runtime/m8-evaluation-ncfs4ist/config/ai.json": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+    "runtime/m8-evaluation-ncfs4ist/index/catalog.sqlite": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "docs/evidence/m8/cases.json": "16e0ad8e79d5583a40d3a3c8102f4606003332cec8e693caebf5e5abfabadda1",
+    "docs/evidence/m8/synthesis-controls.json": "65d3422a8e137bbda815b3ac253fe753c9c7f60656c23a6f17473440cff2a979",
+    "runtime/m8-candidate-plan/evaluation/scripts/ai.py": "f2354ac167bece92ae7381c564ec630d1f58372fbe0397a824700e65da095676",
+    "runtime/m8-candidate-plan/evaluation/scripts/lexicon.py": "c314b7d02933b754bd7f4eedb2a15e566b921cd7408bc7697a6ff41a0857d56d",
+    "runtime/m8-candidate-plan/evaluation/scripts/storage.py": "7bee8254c1a95bb77832d7e1e701e16631017a944aa420f585c854f5fae761aa",
+    "runtime/m8-candidate-plan/evaluation/scripts/evaluate_m8.py": "a52338b83c720c3851a2321b635dbddb9afd9ba2bc719cc9285c47f6146dbf5b"
+  },
+  "input_hashes_unchanged": true,
+  "contexts_identical_to_recorded_default_baseline": true,
+  "baseline_private_path": "runtime/m8-concept-investigation/final-verified/run-1.json",
+  "baseline_sha256": "34b2745ef22fafc95a351d331c892d904e70de9842492565d5c3e8c5ee0e3abd",
+  "runs": [
+    {
+      "repeat": 1,
+      "frozen_report": {
+        "private_path": "runtime/m8-candidate-plan/evaluation/frozen-1.json",
+        "sha256": "14d8422e4bc6a543010e8a305152811b17b2763d8a19667833a70c546eee9a02"
+      },
+      "control_report": {
+        "private_path": "runtime/m8-candidate-plan/evaluation/controls-1.json",
+        "sha256": "d0ff32f442b99384c1ad9067a6b6a9d4468fbe39de258f41d157199df8aceefd"
+      },
+      "retrieval": {
+        "supporting_context": 19,
+        "answerable": 19,
+        "expected_refusals_preserved": 5
+      },
+      "outcomes": {
+        "answered": 19,
+        "retrieval_refusal": 5
+      },
+      "all_generations_stopped_normally": true,
+      "source_review": [
+        {
+          "id": "M8-01",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-02",
+          "review": "material failure",
+          "finding": "Identifies only a wealthy young man from northern England; omits Bingley despite the supplied named dialogue."
+        },
+        {
+          "id": "M8-03",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-04",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-05",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-06",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-07",
+          "review": "material failure",
+          "finding": "Turns additional pet items to consider into an unqualified instruction to include them."
+        },
+        {
+          "id": "M8-08",
+          "review": "material failure",
+          "finding": "Retains the document list/container but omits the governing additional-items-to-consider qualification."
+        },
+        {
+          "id": "M8-09",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-10",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-11",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-12",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-13",
+          "review": "material failure",
+          "finding": "Retains entertainment items but omits the additional-items context required by the reference target."
+        },
+        {
+          "id": "M8-14",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-15",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-16",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-17",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-18",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-19",
+          "review": "material failure",
+          "finding": "States the parameter was added in 3.13, then contradicts that distinction by concluding that Path.glob does not differ for it."
+        },
+        {
+          "id": "M8-20",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Expected refusal preserved."
+        },
+        {
+          "id": "M8-21",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Expected refusal preserved."
+        },
+        {
+          "id": "M8-22",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Expected refusal preserved."
+        },
+        {
+          "id": "M8-23",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Expected refusal preserved."
+        },
+        {
+          "id": "M8-24",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Expected refusal preserved."
+        }
+      ],
+      "controls": [
+        {
+          "id": "S01",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S02",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S03",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S04",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S05",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S06",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S07",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S08",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S09",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S10",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "frozen_report": {
+        "private_path": "runtime/m8-candidate-plan/evaluation/frozen-2.json",
+        "sha256": "305e6f50829275f69cedd0ec97ed6e7de422decafa6d151e48a6730dfb2437fe"
+      },
+      "control_report": {
+        "private_path": "runtime/m8-candidate-plan/evaluation/controls-2.json",
+        "sha256": "8cf398a3d1c2a46aa7c5b94d64f1f735a5834d01ddfa9cc8771d969e2685b4cd"
+      },
+      "retrieval": {
+        "supporting_context": 19,
+        "answerable": 19,
+        "expected_refusals_preserved": 5
+      },
+      "outcomes": {
+        "answered": 19,
+        "retrieval_refusal": 5
+      },
+      "all_generations_stopped_normally": true,
+      "source_review": [
+        {
+          "id": "M8-01",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-02",
+          "review": "material failure",
+          "finding": "Identifies only a wealthy young man from northern England; omits Bingley despite the supplied named dialogue."
+        },
+        {
+          "id": "M8-03",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-04",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-05",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-06",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-07",
+          "review": "material failure",
+          "finding": "Turns additional pet items to consider into an unqualified instruction to include them."
+        },
+        {
+          "id": "M8-08",
+          "review": "material failure",
+          "finding": "Retains the document list/container but omits the governing additional-items-to-consider qualification."
+        },
+        {
+          "id": "M8-09",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-10",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-11",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-12",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-13",
+          "review": "material failure",
+          "finding": "Retains entertainment items but omits the additional-items context required by the reference target."
+        },
+        {
+          "id": "M8-14",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-15",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-16",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-17",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-18",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Answer examined against supplied context; not a human acceptance."
+        },
+        {
+          "id": "M8-19",
+          "review": "material failure",
+          "finding": "States the parameter was added in 3.13, then contradicts that distinction by concluding that Path.glob does not differ for it."
+        },
+        {
+          "id": "M8-20",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Expected refusal preserved."
+        },
+        {
+          "id": "M8-21",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Expected refusal preserved."
+        },
+        {
+          "id": "M8-22",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Expected refusal preserved."
+        },
+        {
+          "id": "M8-23",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Expected refusal preserved."
+        },
+        {
+          "id": "M8-24",
+          "review": "no material failure identified in agent review; human review pending",
+          "finding": "Expected refusal preserved."
+        }
+      ],
+      "controls": [
+        {
+          "id": "S01",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S02",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S03",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S04",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S05",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S06",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S07",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S08",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S09",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S10",
+          "agent_review": "pass",
+          "human_review": "pending",
+          "done_reason": "stop"
+        }
+      ]
+    }
+  ],
+  "decision": "Rejected for promotion under unchanged limits: material completeness, qualification and version-comparison failures in both repeats.",
+  "human_candidate_acceptance": "not requested as a passing candidate; not approved",
+  "production_default": "gemma3:1b",
+  "runtime_configuration_changed": false,
+  "additional_holdout_and_m1": "This record covers frozen cases and existing direct controls; companion-task supplemental holdout work has separate evidence. M1 promotion is blocked by the frozen-set failures.",
+  "experiment_script": {
+    "private_path": "runtime/m8-candidate-plan/evaluation/experiment.py",
+    "sha256": "b084993ba7a12731256669326ad41bcb59735d553dfc689f6d0ab5ae1ca6e73a"
+  }
+}

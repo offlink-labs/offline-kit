@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "holdout": "answer-quality-idf-rrf-v3-holdout.json",
+  "holdout_sha256": "53ed3182cd2524894d1158be3ff9e4749c1e1031f52c40fb8fd2e7c8948558e3",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "model": "gemma3:1b",
+  "endpoint": "127.0.0.1:11435",
+  "cloud_disabled": true,
+  "production_prompt_candidate_sha256": "11c2277560d214cc51536aec0ab62425cae12778710df2d23088404fac2b11b3",
+  "prompt_candidate_integrated": false,
+  "weighted_rrf_integrated": false,
+  "runs": [
+    {"private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-2a2k7kac/report.json", "report_sha256": "f20575c9cffc7b7d2ff3d31434b9cf169007c59247046bfe003ceb47b8ea48b0", "model_calls": 14, "weighted_rrf_positive": "4/8", "weighted_rrf_controls": "2/4", "strict_fts_positive": "0/8", "strict_fts_controls": "3/4"},
+    {"private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-xyk97r2a/report.json", "report_sha256": "1f79384b22f550c61e431f81cfc6bc36c95dd1827bcf64366c6e4715f5623348", "model_calls": 14, "weighted_rrf_positive": "4/8", "weighted_rrf_controls": "2/4", "strict_fts_positive": "0/8", "strict_fts_controls": "2/4"}
+  ],
+  "decision": "Fail. Reject the synthesis-prompt change. Weighted RRF misses both positive and control thresholds; strict FTS retrieves none of the positives so the no-regression gate is not meaningfully exercised.",
+  "raw_reports_committed": false
+}

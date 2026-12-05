@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-13",
+  "host": "development M5 macOS 26.4.1 arm64",
+  "status": "passed",
+  "network": "OS sandbox deny network*",
+  "source_volume": {
+    "MountPoint": "/Volumes/OFFLINE-KIT",
+    "Internal": false,
+    "FileVault": true,
+    "FilesystemType": "apfs"
+  },
+  "backup_volume": {
+    "MountPoint": "/System/Volumes/Data",
+    "Internal": true,
+    "FileVault": true,
+    "FilesystemType": "apfs"
+  },
+  "separate_filesystems": true,
+  "separate_physical_storage": "external SSD to internal APFS Data",
+  "backup_directory": "~/OfflineKitBackups/offline-kit-2026-11-13-204242",
+  "restored_directory": "/Volumes/OFFLINE-KIT/offline-kit-restore-validation-2026-11-13-204242",
+  "selected_files": 13,
+  "selected_bytes": 74560,
+  "snapshot_manifest_sha256": "6c7e551d547364231ae50590054c21b01071ef19ac250734a4f221bb233231b0",
+  "source_snapshot_restore_hashes_match": true,
+  "restored_file_modes_match": true,
+  "private_snapshot_root_mode": "0o700",
+  "excluded_runtime_models_content_and_generated_environments_absent": true,
+  "restored_catalog_newly_created": true,
+  "restored_catalog_files": 3,
+  "restored_catalog_search_matches": 3,
+  "restored_catalog_hash_check": "passed",
+  "production_catalog_unchanged": true,
+  "selected_source_bytes_unchanged": true,
+  "personal_project_code_executed": false,
+  "implementation_sha256": "160dae0dd8905290beb61f105dc3796ed32bfb0a4e562c9cc6a14e91debc22ed",
+  "limitations": [
+    "No M1 execution or replacement-disk test",
+    "No physical unplug during backup",
+    "No point-in-time filesystem snapshot",
+    "Toolkit source and downloaded content/models require separate recovery"
+  ],
+  "encryption_checked_at_actual_snapshot_path": true,
+  "encryption_verification_method": "Actual snapshot st_dev matches FileVault-enabled internal APFS Data mount; diskutil accepts mount paths, not arbitrary child directories.",
+  "private_backup_parent_mode": "0o700"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "acceptance cases for Lisbon polygon edition m4-2026-11-11-v3",
+  "source": "M4 Lisbon GeoPackage c1693667dda29acc04f8ccfeb9b26090dc06c282889fd522f0d2e30f7ae97fd6",
+  "layer": "multipolygons",
+  "cases": [
+    {"query":"Largo da Boa Hora 15","osm_type":"relation","osm_id":"1384328","class":"address"},
+    {"query":"Convento da Boa Hora","osm_type":"relation","osm_id":"1384328","class":"place_of_worship"},
+    {"query":"MUDE - Museu do Design","osm_type":"relation","osm_id":"1396217","class":"museum"},
+    {"query":"LoureShopping","osm_type":"relation","osm_id":"2915561","class":"mall"}
+  ]
+}

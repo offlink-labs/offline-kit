@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/term-coverage-rerank-v1-holdout.json",
+  "holdout_sha256": "74cc6e58c42e4709d0fef99d53c1b8fc6e192a1c3563734d187d730e85d71bcd",
+  "reviewer": "assistant at user's prior request",
+  "assistant_reviewed_cases": ["M8-TC1-01","M8-TC1-02","M8-TC1-03","M8-TC1-04","M8-TC1-05","M8-TC1-06","M8-TC1-07","M8-TC1-08","M8-TC1-09","M8-TC1-10","M8-TC1-11","M8-TC1-12"],
+  "answerable_anchors_found": "8/8",
+  "answerable_same_chunk_query_overlap": "8/8, at least two meaningful original-query terms",
+  "unsupported_controls_checked": "4/4",
+  "decision": "Positive claims and source scopes match the listed source documents. Each unsupported control requests a detail absent from its scoped source. No positive target anchor is reused from earlier answerable M8 cases.",
+  "retrieval_or_model_probes_before_review": false,
+  "limitations": ["This is an assistant source review requested by the user, not an independent human review.", "It does not validate retrieval behavior or generated answers."]
+}

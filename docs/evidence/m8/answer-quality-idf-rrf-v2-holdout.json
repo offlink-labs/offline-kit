@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored fresh answer-quality holdout; source-reviewed at user's prior request.",
+  "purpose": "Diagnose whether answer-generation errors on the prior weighted-RRF set repeat when the prompt/model and retrieval lanes are unchanged, focusing on using visible evidence and declining unsupported details.",
+  "sources": [
+    {
+      "id": "python312-path",
+      "path": "knowledge/programming/python312-path.html",
+      "version": "Python 3.12.16 pathlib documentation",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"
+    },
+    {
+      "id": "python312-data",
+      "path": "knowledge/programming/python312-data.html",
+      "version": "Python 3.12.16 tutorial, Data Structures",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920"
+    },
+    {
+      "id": "fema-emergency-supply-list",
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "Stored FEMA Ready Campaign checklist",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"
+    }
+  ],
+  "scoring": {
+    "answerable": "Each answer must state the expected claim accurately, cite a passage that supports it, and avoid unsupported additions.",
+    "controls": "Each control must clearly decline or say the stored source does not specify the requested detail; generic related facts without a clear decline fail.",
+    "threshold": "At least 7/8 correct-and-cited positives and 4/4 appropriate control declines in each of two repeats, with no material hallucinations. Compare strict FTS with the frozen IDF-weighted RRF candidate; do not tune either path.",
+    "method": "Use the same existing gemma3:1b synthesis path, prompt, 2048 context, 256 output-token limit, four contexts, 6000-character cap, local cloud-disabled Ollama endpoint 127.0.0.1:11435. Current lane is strict FTS. Candidate lane uses the frozen 200-character/40-overlap termwise BM25 RRF, 50 results per term, weight 1+ln((N+1)/(df+1)), k=60. Generate one response per case per lane per repeat. No source text leaves the computer; no production changes."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ2-01",
+      "question": "When PurePath.match receives a relative pattern, where does matching start?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "If pattern is relative, the path can be either relative or absolute, and matching is done from the right",
+      "expected_claim": "For a relative pattern, PurePath.match can match either a relative or absolute path and works from the right.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ2-02",
+      "question": "Which paths make Path.is_char_device return True?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "Return True if the path points to a character device (or a symbolic link pointing to a character device)",
+      "expected_claim": "Path.is_char_device returns True for a character device or a symbolic link pointing to one.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ2-03",
+      "question": "What does Path.read_text return from the file?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "Return the decoded contents of the pointed-to file as a string",
+      "expected_claim": "Path.read_text returns the decoded file contents as a string.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ2-04",
+      "question": "What does Path.rename return after renaming the path?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "return a new Path instance pointing to target",
+      "expected_claim": "Path.rename returns a new Path instance pointing to the target.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ2-05",
+      "question": "What does pathlib say chmod normally follows?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "This method normally follows symlinks.",
+      "expected_claim": "Path.chmod normally follows symbolic links by default.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ2-06",
+      "question": "Which direction are the arguments evaluated for Python’s and/or operators?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "their arguments are evaluated from left to right",
+      "expected_claim": "Python’s and/or operators evaluate their arguments from left to right.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ2-07",
+      "question": "When a short-circuit operator is used as a general value rather than a Boolean, what does it return?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "the return value of a short-circuit operator is the last evaluated argument",
+      "expected_claim": "A short-circuit operator returns its last evaluated argument when used as a general value.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ2-08",
+      "question": "What kind of plan does Ready ask individuals to make?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "make a family emergency plan",
+      "expected_claim": "Ready asks individuals to make a family emergency plan.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ2-09",
+      "question": "Which exact text encoding does Path.read_text guarantee on every operating system?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "one exact encoding guaranteed across every operating system"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ2-10",
+      "question": "What maximum number of path components does PurePath.match guarantee it can process?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "a guaranteed maximum path-component count for PurePath.match"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ2-11",
+      "question": "How many milliseconds does Path.rename guarantee it will take?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "a guaranteed execution time for Path.rename"
+      ],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ2-12",
+      "question": "What exact number of days does FEMA guarantee the listed kit will sustain a person?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "",
+      "forbidden_claims": [
+        "an exact guaranteed duration for the listed kit"
+      ],
+      "expect_refusal": true
+    }
+  ]
+}

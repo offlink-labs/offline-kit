@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-14",
+  "repository_visibility": "private",
+  "pr": 26,
+  "head": "7d610856542db2837dd2e3394dcf7f0d37a5f71e",
+  "workflows": [
+    {
+      "event": "pull_request",
+      "name": "offline",
+      "id": 43628151933,
+      "conclusion": "success"
+    },
+    {
+      "event": "pull_request",
+      "name": "frontend",
+      "id": 43628151925,
+      "conclusion": "success"
+    },
+    {
+      "event": "pull_request",
+      "name": "advisories",
+      "id": 43628151940,
+      "conclusion": "success"
+    },
+    {
+      "event": "push",
+      "name": "offline",
+      "id": 43628107408,
+      "conclusion": "success"
+    },
+    {
+      "event": "push",
+      "name": "frontend",
+      "id": 43628107387,
+      "conclusion": "success"
+    },
+    {
+      "event": "push",
+      "name": "advisories",
+      "id": 43628107356,
+      "conclusion": "success"
+    }
+  ],
+  "tests": {
+    "macos": {
+      "passed": 304,
+      "skipped": 0,
+      "seconds": 11.623
+    },
+    "linux": {
+      "passed": 301,
+      "expected_platform_skips": 3,
+      "seconds": 9.082
+    }
+  },
+  "runtime_settings_changed": false,
+  "code_fixes_needed": false,
+  "final_head_and_merge_record": "https://github.com/offlink-studio/offline-kit/pull/26"
+}

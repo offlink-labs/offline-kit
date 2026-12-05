@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OFFLINE-KIT mobile catalog v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "library_id",
+    "revision",
+    "generated_at",
+    "items",
+    "packs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "library_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "packs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pack"
+      }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "title",
+        "path",
+        "mime_type",
+        "size_bytes",
+        "sha256",
+        "source_kind",
+        "integrity_verified_at",
+        "publisher_sha256_verified"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*\\\\)(?!.*:)(?!.*(?:^|/)\\.{1,2}(?:/|$)).+$"
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "description": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last documented source review; omit if unknown. Not local integrity verification."
+        },
+        "source_kind": {
+          "type": "string",
+          "enum": [
+            "registered",
+            "personal"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Known source publication time; omit if unknown. Never use export or copy time."
+        },
+        "integrity_verified_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time the exporter last checked the exact local file bytes against sha256; not a source review."
+        },
+        "publisher_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "publisher_sha256_verified": {
+          "type": "boolean",
+          "description": "True only with recorded trusted publisher checksum evidence and a match to these exact bytes. False does not mean the local checksum failed."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_kind": {
+                "const": "registered"
+              }
+            },
+            "required": [
+              "source_kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "source_id",
+              "source_url",
+              "license"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "publisher_sha256_verified": {
+                "const": true
+              }
+            },
+            "required": [
+              "publisher_sha256_verified"
+            ]
+          },
+          "then": {
+            "required": [
+              "publisher_sha256"
+            ]
+          }
+        }
+      ]
+    },
+    "pack": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "item_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "item_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

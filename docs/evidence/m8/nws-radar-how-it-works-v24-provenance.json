@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "source_id": "nws-radar-how-it-works-v24",
+  "title": "NWS Radar: How Does the Radar Work?",
+  "publisher": "National Weather Service, Birmingham, Alabama",
+  "source_url": "https://www.weather.gov/bmx/radar_aboutnwsradar_howdoesitwork",
+  "captured_on_utc_date": "2026-11-19",
+  "capture_authorization": "User approved finding and capturing one fresh official public-domain source capped at 20 KB, with HTTPS, checksum, attribution, and license provenance.",
+  "capture_method": "Selected explanatory text transcribed from the official NWS page rendered over HTTPS. Heading and paragraph boundaries were normalized; the text wording was retained. Raw HTML was not downloaded or checksummed. The image, its NWS SRH Jetstream courtesy credit, navigation, and linked-page content were excluded.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/nws-radar-how-it-works-v24.txt",
+  "snapshot_bytes": 5176,
+  "approved_capture_limit_bytes": 20480,
+  "snapshot_sha256": "bcceaae0d0de3f8c924036dde525a8a891221ab67eb1020d2643dcb75f4654b6",
+  "source_reuse_review": {
+    "status": "NWS selected text is public domain unless specifically noted otherwise; attribution retained.",
+    "basis": "The official weather.gov Disclaimer states NWS web-page information is public domain unless specifically noted, may be used for lawful purposes, and must not be presented as NWS official content after modification. The capture is labeled as selected text from NWS and does not imply endorsement. The page's credited image was excluded.",
+    "official_policy_url": "https://www.weather.gov/disclaimer",
+    "credit": "National Weather Service, NWS Birmingham, “How Does the Radar Work?”"
+  },
+  "scope": "Explanatory text about radar pulses, echoes, distance, radial velocity, beam energy, and volume scan patterns; not current observations, forecasts, or warnings.",
+  "limitations": [
+    "Selected rendered text, not a full-page archive.",
+    "Raw HTML and page-level checksum were not captured.",
+    "No publication or revision date was visible in the selected section.",
+    "The source page contains a credited image, which was excluded along with its caption and courtesy credit."
+  ]
+}

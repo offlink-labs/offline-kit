@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-15",
+  "reviewer": "User (approval)",
+  "decision": "accept_all_11_targets",
+  "approval_scope": "Accepted the 8 source-backed reference targets and 3 unsupported-detail control targets in the frozen broad-retrieval holdout before the local query-rewrite diagnostic.",
+  "holdout_file": "broad-retrieval-holdout.json",
+  "holdout_sha256": "740966d2ac90acd8007ef7b956d0c52cb6efa0beed2d757a0c6867a79ac95b6e",
+  "case_ids": [
+    "M8-BR01",
+    "M8-BR02",
+    "M8-BR03",
+    "M8-BR04",
+    "M8-BR05",
+    "M8-BR06",
+    "M8-BR07",
+    "M8-BR08",
+    "M8-BR09",
+    "M8-BR10",
+    "M8-BR11"
+  ],
+  "source_text_sent_to_model": false,
+  "notes": "Holdout wording and rubrics were not changed. This acceptance does not imply retrieval or M8 acceptance."
+}

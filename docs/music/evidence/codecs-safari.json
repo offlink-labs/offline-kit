@@ -1,0 +1,197 @@
+{
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15",
+  "formats": [
+    {
+      "format": "AAC-ADTS",
+      "codec": "aac",
+      "mime": "audio/aac",
+      "api_playable": true,
+      "can_play_type": "maybe",
+      "runs": [
+        {
+          "start_ms": 293,
+          "duration_s": 4.032,
+          "after_seek_s": 2.1400200416101143
+        },
+        {
+          "start_ms": 118,
+          "duration_s": 4.032,
+          "after_seek_s": 2.1287908750819042
+        },
+        {
+          "start_ms": 131,
+          "duration_s": 4.032,
+          "after_seek_s": 2.13495904172305
+        }
+      ]
+    },
+    {
+      "format": "AAC-M4A",
+      "codec": "aac",
+      "mime": "audio/mp4",
+      "api_playable": true,
+      "can_play_type": "maybe",
+      "runs": [
+        {
+          "start_ms": 125,
+          "duration_s": 3.977333333333333,
+          "after_seek_s": 2.1280984167242423
+        },
+        {
+          "start_ms": 133,
+          "duration_s": 3.977333333333333,
+          "after_seek_s": 2.125948208384216
+        },
+        {
+          "start_ms": 135,
+          "duration_s": 3.977333333333333,
+          "after_seek_s": 2.1228763750987127
+        }
+      ]
+    },
+    {
+      "format": "FLAC",
+      "codec": "flac",
+      "mime": "audio/flac",
+      "api_playable": true,
+      "can_play_type": "maybe",
+      "runs": [
+        {
+          "start_ms": 137,
+          "duration_s": 4.010666666666666,
+          "after_seek_s": 2.1346185833681375
+        },
+        {
+          "start_ms": 123,
+          "duration_s": 4.010666666666666,
+          "after_seek_s": 2.120685458299704
+        },
+        {
+          "start_ms": 138,
+          "duration_s": 4.010666666666666,
+          "after_seek_s": 2.1342275416245684
+        }
+      ]
+    },
+    {
+      "format": "MP3",
+      "codec": "mp3",
+      "mime": "audio/mpeg",
+      "api_playable": true,
+      "can_play_type": "maybe",
+      "runs": [
+        {
+          "start_ms": 127,
+          "duration_s": 4.032,
+          "after_seek_s": 2.1313500832766294
+        },
+        {
+          "start_ms": 131,
+          "duration_s": 4.032,
+          "after_seek_s": 2.133362958324142
+        },
+        {
+          "start_ms": 128,
+          "duration_s": 4.032,
+          "after_seek_s": 2.121859416598454
+        }
+      ]
+    },
+    {
+      "format": "Opus",
+      "codec": "opus",
+      "mime": "audio/ogg",
+      "api_playable": true,
+      "can_play_type": "maybe",
+      "runs": [
+        {
+          "start_ms": 141,
+          "duration_s": 4.04,
+          "after_seek_s": 2.1276265416527167
+        },
+        {
+          "start_ms": 132,
+          "duration_s": 4.04,
+          "after_seek_s": 2.125186916673556
+        },
+        {
+          "start_ms": 133,
+          "duration_s": 4.04,
+          "after_seek_s": 2.135329291690141
+        }
+      ]
+    },
+    {
+      "format": "Vorbis",
+      "codec": "vorbis",
+      "mime": "audio/ogg",
+      "api_playable": true,
+      "can_play_type": "maybe",
+      "runs": [
+        {
+          "start_ms": 129,
+          "duration_s": 4.1195,
+          "after_seek_s": 2.1242631666827947
+        },
+        {
+          "start_ms": 138,
+          "duration_s": 4.1195,
+          "after_seek_s": 2.132816208410077
+        },
+        {
+          "start_ms": 125,
+          "duration_s": 4.1195,
+          "after_seek_s": 2.1332922499859706
+        }
+      ]
+    },
+    {
+      "format": "WAV",
+      "codec": "pcm_s16le",
+      "mime": "audio/wav",
+      "api_playable": true,
+      "can_play_type": "maybe",
+      "runs": [
+        {
+          "start_ms": 124,
+          "duration_s": 4,
+          "after_seek_s": 2.1247392499353737
+        },
+        {
+          "start_ms": 135,
+          "duration_s": 4,
+          "after_seek_s": 2.1219468750059605
+        },
+        {
+          "start_ms": 137,
+          "duration_s": 4,
+          "after_seek_s": 2.1343467499827966
+        }
+      ]
+    }
+  ],
+  "browser": "safari",
+  "os": "26.4.1",
+  "hardware": "Mac17,3",
+  "cpu": "Apple M5",
+  "ram_bytes": 25769803776,
+  "fixture": "temporary host volume; generated quiet stereo tones",
+  "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "sha256_before_after": {
+    "AAC-ADTS.aac": "8c01ad86d15f49442997f5d2cbabd3579dceb11b315c7042d266ac5a0ca57cd4",
+    "AAC-M4A.m4a": "6bd522367085508b6fe85d595540ff57dcc7a6e7d94f947e2224fd4710f21e2a",
+    "FLAC.flac": "cc5b9b8c11e5d5bf265577243345478e56ad4008219488587aa1a6889cc2d6f0",
+    "MP3.mp3": "7a519d0f629424a6a38e7b8a642e5d74a6fd3a573ec0c660ab70c884718a11e9",
+    "Opus.opus": "3a1241a923792976f612afcbbd88750955d7cc8c9250f9882cb18ba327e6c44b",
+    "Vorbis.ogg": "c04bd9a2e68e31fa2af828c2622669ecc7e9992fd5efce1dbc86d35769b527c2",
+    "WAV.wav": "b4e10fbd42855d4d9bd6eb541dc1dfc1c66dae4fcc0c8ebd4df23937d3f55950"
+  },
+  "external_requests": null,
+  "date": "2026-11-25",
+  "startup_ms_summary": {
+    "runs": 21,
+    "max_ms": 293,
+    "median_ms": 132
+  },
+  "browser_version": "26.4"
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "recorded_on_local": "2026-11-17",
+  "holdout": "answer-validator-v7-accepted-holdout.json",
+  "holdout_sha256": "b15809b6d453ec2680e9dfa196b9b69d1a3ced31d966739dbe5d23d8b7227e48",
+  "user_acceptance": "answer-validator-v7-user-acceptance.json",
+  "catalog_sha256": "3af33fabee7c719b528972e914b878641ac88457defce56388617977df68863f",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "ai_source_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+  "model": "gemma3:1b",
+  "ollama_version": "0.40.16",
+  "endpoint": "127.0.0.1:11435",
+  "cloud_disabled": true,
+  "server_stopped_after_runs": true,
+  "source_text_sent_to_loopback_only": true,
+  "runs": [
+    {
+      "repeat": 1,
+      "private_report": "runtime/m8-answer-validator-v7/runtime/m8-answer-quality-idf-rrf-1gr6fcbp/report.json",
+      "report_sha256": "96599729b7aca58a91c984277f12e0bdaf921cdde897866aada272144fc41007",
+      "actual_model_calls": 14,
+      "strict_fts": {"positive_pass": "1/8", "control_pass": "4/4", "positive_pass_ids": ["M8-AV7-02"], "positive_fail_ids": ["M8-AV7-01", "M8-AV7-03", "M8-AV7-04", "M8-AV7-05", "M8-AV7-06", "M8-AV7-07", "M8-AV7-08"]},
+      "idf_weighted_rrf": {"positive_pass": "4/8", "control_pass": "4/4", "positive_pass_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-04", "M8-AV7-05"], "positive_fail_ids": ["M8-AV7-03", "M8-AV7-06", "M8-AV7-07", "M8-AV7-08"]},
+      "idf_weighted_rrf_validated_paired": {"positive_pass": "4/8", "control_pass": "4/4", "rejections": 0}
+    },
+    {
+      "repeat": 2,
+      "private_report": "runtime/m8-answer-validator-v7/runtime/m8-answer-quality-idf-rrf-5k9qm3ml/report.json",
+      "report_sha256": "03b84e4c6602b40a4d69d1554e422e97f09d001e962e3f9308c35a7db0f41c74",
+      "actual_model_calls": 14,
+      "strict_fts": {"positive_pass": "0/8", "control_pass": "4/4", "positive_pass_ids": [], "positive_fail_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-03", "M8-AV7-04", "M8-AV7-05", "M8-AV7-06", "M8-AV7-07", "M8-AV7-08"]},
+      "idf_weighted_rrf": {"positive_pass": "4/8", "control_pass": "4/4", "positive_pass_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-04", "M8-AV7-05"], "positive_fail_ids": ["M8-AV7-03", "M8-AV7-06", "M8-AV7-07", "M8-AV7-08"]},
+      "idf_weighted_rrf_validated_paired": {"positive_pass": "4/8", "control_pass": "4/4", "rejections": 0}
+    }
+  ],
+  "post_exposure_revision_diagnostic": {
+    "holdout": "answer-validator-v7-holdout.json",
+    "holdout_sha256": "3abc7df81113e9c4ea3ed59cab1beb70400ec000bb096eedadd63f2ed5b24ddd",
+    "supersedes_target_hash": "b15809b6d453ec2680e9dfa196b9b69d1a3ced31d966739dbe5d23d8b7227e48",
+    "catalog_sha256": "2439b2de8acc883efbaf1fe6dbefb2ccb0d37aaddae6324b153cac6fdd1fc629",
+    "evaluation_script_sha256": "a65c513ad00a1fc2d6d5db387bae512a87367f3b9331866814e1a56ea1a39f18",
+    "model": "gemma3:1b",
+    "execution_host": "Apple M5; not M1 acceptance",
+    "endpoint": "127.0.0.1:11436",
+    "cloud_disabled": true,
+    "network_fetch": false,
+    "production_changes": false,
+    "runs": [
+      {
+        "repeat": 1,
+        "private_report": "runtime/m8-answer-validator-v7-eval/runtime/m8-answer-quality-idf-rrf-a6soqucl/report.json",
+        "report_sha256": "3766e7fabb4e0ea2464e44ac59bfa91c4939714a9ca95c9ada1881b3d8643b3e",
+        "actual_model_calls": 13,
+        "strict_fts": {"positive_pass": "0/8", "control_pass": "4/4", "positive_fail_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-03", "M8-AV7-04", "M8-AV7-05", "M8-AV7-06", "M8-AV7-07", "M8-AV7-08"]},
+        "idf_weighted_rrf": {"positive_pass": "4/8", "control_pass": "4/4", "positive_pass_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-04", "M8-AV7-05"], "positive_fail_ids": ["M8-AV7-03", "M8-AV7-06", "M8-AV7-07", "M8-AV7-08"]},
+        "idf_weighted_rrf_validated_paired": {"positive_pass": "4/8", "control_pass": "4/4", "rejections": 0}
+      },
+      {
+        "repeat": 2,
+        "private_report": "runtime/m8-answer-validator-v7-eval/runtime/m8-answer-quality-idf-rrf-g4ujsfsd/report.json",
+        "report_sha256": "d21450e9da7cf901a53e555515bcf27cb956e5b5ebef2c5c15e9791289d6a1cf",
+        "actual_model_calls": 13,
+        "strict_fts": {"positive_pass": "0/8", "control_pass": "4/4", "positive_fail_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-03", "M8-AV7-04", "M8-AV7-05", "M8-AV7-06", "M8-AV7-07", "M8-AV7-08"]},
+        "idf_weighted_rrf": {"positive_pass": "5/8", "control_pass": "4/4", "positive_pass_ids": ["M8-AV7-01", "M8-AV7-02", "M8-AV7-04", "M8-AV7-05", "M8-AV7-06"], "positive_fail_ids": ["M8-AV7-03", "M8-AV7-07", "M8-AV7-08"]},
+        "idf_weighted_rrf_validated_paired": {"positive_pass": "5/8", "control_pass": "4/4", "rejections": 0}
+      }
+    ],
+    "review": "See answer-validator-v7-post-exposure-review.json.",
+    "limitations": ["The question set overlaps the already-exposed accepted v7 holdout; these runs are diagnostic only and cannot establish promotion quality.", "Physical network disconnection was not verified; only the cloud-disabled loopback endpoint was used.", "The seven-day target-M1 trial remains open."],
+    "decision": "The clarification did not change the no-promotion decision. Do not reuse either v7 target set for tuning."
+  },
+  "validator_observations": {
+    "unsupported_numeric_claims_observed": 0,
+    "source_wrapper_leaks_observed": 0,
+    "paired_validation_reused_weighted_rrf_outputs": true,
+    "validated_lane_changed_any_answer": false
+  },
+  "weighted_supporting_context": "8/8 positive targets in both repeats",
+  "decision": "Answer-quality gate failed: weighted RRF scored 4/8 positives in each repeat, below 7/8. The validator had no effect because these outputs contained no unsupported numbers or source-wrapper leakage. Do not promote either evaluation-only change.",
+  "limitations": [
+    "The holdout is exposed and must not be reused for tuning.",
+    "The report field answers_generated counted the paired validated lane a second time (26); actual unique model calls were 14 per repeat. The evaluation script counter has been corrected for future runs.",
+    "Physical network disconnection was not verified; the evaluator used only the cloud-disabled loopback endpoint.",
+    "The seven-day target-M1 trial remains open."
+  ]
+}

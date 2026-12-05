@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "candidate_rejected_not_integrated",
+  "environment": "development M5; retrieval-only; no answer generation",
+  "holdout": {
+    "path": "semantic-retrieval-holdout.json",
+    "sha256": "6088dec48d169912c4fdb80331632f451599dff1813123d8a64bff040078b1a4",
+    "user_review": "accept_all_12 before retrieval scoring",
+    "model": "all-minilm:l6-v2",
+    "embedding_dimensions": 384,
+    "chunks": 344,
+    "index_bytes": 2140755,
+    "build_seconds_m5": 3.27,
+    "context_limits": {
+      "chunks": 4,
+      "characters": 6000
+    },
+    "answerable_cases": 8,
+    "answerable_target_source_in_top4": 7,
+    "answerable_exact_anchor_in_top4": 4,
+    "fts_exact_anchor": 0,
+    "unsupported_controls": 4,
+    "controls_with_related_source_in_top4": 4,
+    "control_answers_generated": 0,
+    "acceptance": "failed: target-source and exact-anchor gates not met"
+  },
+  "exposed_development_probe": {
+    "set": "existing exposed 24-case M8 development set; not blind acceptance evidence",
+    "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "answerable_cases": 19,
+    "structure_aware_vector": {
+      "source_in_top4": 17,
+      "exact_anchor_in_top4": 12,
+      "index_chunks": 2075,
+      "index_bytes": 11289762,
+      "build_seconds_m5": 8.64,
+      "unsupported_controls_with_related_source_in_top4": 2,
+      "answers_generated": 0
+    },
+    "existing_fts": {
+      "exact_anchor": 18,
+      "unsupported_control_contexts": 0
+    },
+    "acceptance": "rejected: lower source and exact-anchor coverage than existing FTS"
+  },
+  "side_effects": {
+    "production_code_changed": false,
+    "saved_runtime_configuration_changed": false,
+    "default_chat_model_changed": false,
+    "refusal_path_changed": false,
+    "chat_generation_calls": 0
+  },
+  "decision": "Do not integrate or enable semantic retrieval. A future candidate needs a new reviewed holdout and exact source-anchor handling."
+}

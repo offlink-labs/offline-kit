@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "approval_date_local": "2026-11-15",
+  "holdout": "tokenwise-vector-fusion-v3-holdout.json",
+  "holdout_sha256": "05f04082ab7a8c23238fc33f314bf756112b18766911bc07efdf670ba5f41c26",
+  "user_acceptance": {
+    "decision": "accept_all_12_targets",
+    "accepted_by_user": true,
+    "accepted_before_recorded_repeats": true
+  },
+  "model": {
+    "name": "all-minilm:l6-v2",
+    "manifest_sha256": "692629b6278dbb5874038a004782bf661d23d1fae05c1c551a3d70dc2e2fe092",
+    "blob_sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+    "ollama_version": "0.40.15"
+  },
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "method": {
+    "chunk_chars": 200,
+    "chunk_overlap": 40,
+    "top_per_term": 50,
+    "top_vector": 50,
+    "rrf_k": 60,
+    "top_context": 4,
+    "context_char_limit": 6000,
+    "catalog_chunks": 1720
+  },
+  "runs": [
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-vector-fusion-_bz9dt59/report.json",
+      "report_sha256": "aeef474f10d4f7449cf05e6ab9ea20cddffdc62d491618e8e8a1f84206c11249",
+      "recorded_at_utc": "2026-11-16T01:55:44Z",
+      "strict_fts_support": "2/8",
+      "lexical_support": "8/8",
+      "vector_support": "8/8",
+      "fused_support": "8/8",
+      "control_related_source_hits": "4/4",
+      "control_false_supports": 0
+    },
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-vector-fusion-fddnpc99/report.json",
+      "report_sha256": "312ab2108e6f421fa292e0f984b2a4e208b18e1e7bf67b14f993b52bf9d1df6a",
+      "recorded_at_utc": "2026-11-16T01:55:54Z",
+      "strict_fts_support": "2/8",
+      "lexical_support": "8/8",
+      "vector_support": "8/8",
+      "fused_support": "8/8",
+      "control_related_source_hits": "4/4",
+      "control_false_supports": 0
+    }
+  ],
+  "decision": "pass_on_this_holdout",
+  "answers_generated": 0,
+  "side_effects": {
+    "endpoint": "http://127.0.0.1:11435",
+    "cloud_disabled": true,
+    "source_text_sent_to_local_embedder": true,
+    "temporary_service_stopped": true,
+    "existing_11434_listener_changed": false,
+    "production_retrieval_changed": false,
+    "model_or_content_downloaded": false
+  },
+  "limitations": [
+    "This confirms retrieval support only; generated answers were not evaluated.",
+    "The candidate remains experimental and needs a broader independent holdout before integration.",
+    "The M1 seven-day trial remains open."
+  ]
+}

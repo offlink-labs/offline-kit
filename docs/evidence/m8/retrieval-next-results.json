@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "candidate": "Schema-constrained query rewrite using the configured local model as retrieval-hint generator",
+  "status": "rejected_not_integrated",
+  "holdout": "docs/evidence/m8/retrieval-next-holdout.json",
+  "holdout_sha256": "f09ffac528e9ccd542163b52350e23ad58dee4beac412fbd39c9a6507eeae3ad",
+  "model": "gemma3:1b",
+  "answerable_cases": 8,
+  "strict_baseline_support": "0/8",
+  "candidate_support": "0/8",
+  "unsupported_controls": 4,
+  "controls_blocked_before_model_call": "4/4",
+  "rewrite_calls": 8,
+  "schema_valid_outputs": "8/8",
+  "answer_generation_scored": false,
+  "production_code_changed": false,
+  "runtime_settings_changed": false,
+  "model_or_index_downloaded": false,
+  "network": "Loopback Ollama only; no source excerpts sent.",
+  "human_reference_review": "pending",
+  "limitation": "No supporting contexts passed; broad retrieval remains below the M8 gate."
+}

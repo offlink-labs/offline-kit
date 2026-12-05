@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "decision_date": "2026-11-22",
+  "decision_timezone": "America/New_York",
+  "milestone": "MAP-03",
+  "technical_accepted": true,
+  "authorized_by": "the user, explicit request in this conversation",
+  "scope": "Tested r7 desktop SSD integration workload on Apple M1 with 8 GiB RAM, using the exact Portugal candidate; read-only Mac-hosted live overview recovery evidence is supplementary.",
+  "hardware": {
+    "chip": "Apple M1",
+    "machine_model": "MacBookAir10,1",
+    "macos": "27.2.1",
+    "macos_build": "26B131",
+    "memory_bytes": 8589934592
+  },
+  "candidate": {
+    "attribution": "\u00a9 OpenStreetMap contributors \u00b7 Protomaps \u00b7 Natural Earth",
+    "bounds": [
+      -31.3,
+      30.0,
+      -6.0,
+      42.2
+    ],
+    "build_recipe": "Recorded in release-notices-DRAFT/README.md; no network rebuild during testing",
+    "bytes": 43270835,
+    "edition": "2026-11-16-z11",
+    "id": "portugal-area-candidate",
+    "import_path": "portugal-area-candidate/2026-11-16-z11",
+    "license": "Review candidate only; redistribution not approved",
+    "max_zoom": 11,
+    "min_zoom": 0,
+    "name": "Portugal area, including islands",
+    "sha256": "bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9",
+    "source_snapshot_date": "2026-11-16T04:00:00Z",
+    "volume_uuid": "095FC9A3-FC49-4CE2-BE79-5CAB8247AA37"
+  },
+  "volume_uuid": "095FC9A3-FC49-4CE2-BE79-5CAB8247AA37",
+  "memory_gates": {
+    "MAP-03": {
+      "gib": 1,
+      "bytes": 1073741824
+    },
+    "MAP-02": {
+      "gib": 1.3,
+      "bytes": 1395864371,
+      "style": "full detail",
+      "tile_cache": 32
+    }
+  },
+  "workload_results": {
+    "initial": {
+      "technical_passed": true,
+      "manual_catalog_chat_passed": true,
+      "peak_browser_rss_kib": 902432,
+      "peak_browser_rss_mib": 881.28125,
+      "swap_growth_bytes": -8388608,
+      "sampled_pressure_levels": [
+        1
+      ],
+      "external_requests": [],
+      "measurements": {
+        "free_after_install_bytes": 470543368192,
+        "free_before_install_bytes": 470586720256,
+        "global_map_bytes": 32826195,
+        "global_plus_installed_regions_bytes": 76097030,
+        "headroom_required_bytes": 64242355,
+        "install_ms": 223.457,
+        "other_installed_region_bytes": 0,
+        "range_requests": {
+          "first_request_ms": 4.311,
+          "pass": true,
+          "request_bytes": 16384,
+          "statuses": [
+            206
+          ],
+          "warm_max_ms": 2.708,
+          "warm_median_ms": 1.77,
+          "warm_min_ms": 1.563,
+          "warm_p95_ms": 2.241,
+          "warm_request_count": 30
+        },
+        "remove_ms": 7.668,
+        "scan_ms": 76.035,
+        "second_scan_elapsed_ms": 86.775,
+        "second_scan_ms": 86.742,
+        "server_ready_after_restart_ms": 884.229
+      }
+    },
+    "post_remount": {
+      "technical_passed": true,
+      "manual_catalog_chat_passed": true,
+      "peak_browser_rss_kib": 883296,
+      "peak_browser_rss_mib": 862.59375,
+      "swap_growth_bytes": 0,
+      "sampled_pressure_levels": [
+        1
+      ],
+      "external_requests": [],
+      "measurements": {
+        "free_after_install_bytes": 470546493440,
+        "free_before_install_bytes": 470589796352,
+        "global_map_bytes": 32826195,
+        "global_plus_installed_regions_bytes": 76097030,
+        "headroom_required_bytes": 64242355,
+        "install_ms": 223.348,
+        "other_installed_region_bytes": 0,
+        "range_requests": {
+          "first_request_ms": 5.123,
+          "pass": true,
+          "request_bytes": 16384,
+          "statuses": [
+            206
+          ],
+          "warm_max_ms": 10.692,
+          "warm_median_ms": 1.7355,
+          "warm_min_ms": 1.56,
+          "warm_p95_ms": 2.445,
+          "warm_request_count": 30
+        },
+        "remove_ms": 8.344,
+        "scan_ms": 74.417,
+        "second_scan_elapsed_ms": 90.998,
+        "second_scan_ms": 90.976,
+        "server_ready_after_restart_ms": 724.005
+      }
+    }
+  },
+  "evidence": {
+    "initial_and_post_remount": "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/evaluation.json",
+    "successful_resume_artifacts": "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T015225Z-21230704",
+    "live_recovery": "map03-diagnostic/live-recovery-results/20261123T022802Z-6ee3bac2/result.json",
+    "staged_app_manifest_sha256": "8b94fcdf637ee691aa00d5f3a968802ca4efe8b3418940e4b3ca39a7dec8136d",
+    "staged_app_matches_r7": true
+  },
+  "reconciliation": {
+    "original_report_preserved": true,
+    "original_phase_status": "incomplete",
+    "original_passed": false,
+    "original_mount_loss_observation": false,
+    "later_recovery_observation_passed": true,
+    "server_restart_required": false,
+    "explanation": "The original report truthfully lacked live mount-loss observation and legal approval. Separate later recovery evidence closes the scoped technical observation; original fields are not rewritten."
+  },
+  "limitations": [
+    "Live recovery used unchanged app/static files and a Python runtime staged on the Mac, with data on the SSD.",
+    "Recovery HTTP methods were restricted to GET/HEAD, with a Python filesystem write guard. No blocked attempts were recorded; this is not a whole-system filesystem audit or uninstrumented mutating-workflow recovery proof.",
+    "Browser rendering/unavailable/recovered and Catalog/Chat checks are operator observations; endpoint statuses, network snapshots and workload metrics are automated.",
+    "No acceptance is inferred for phone support, other MAP milestones, broader model answer quality, or untested package coverage."
+  ],
+  "release": {
+    "authorized": false,
+    "license_approved": false,
+    "license_review_status": "missing",
+    "blockers": [
+      "Written human redistribution approval for the exact candidate package hash and intended scope.",
+      "Final exact-build provenance/notices/access terms clearance remains separate; this technical sign-off does not clear it."
+    ]
+  },
+  "original_evidence_sha256": {
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/evaluation-before-resume-20261123T015223Z-ce4c041f.json": "11db9d5b611ae8f3ac5e443984488fa04e5824e3453550b186894d5b1d5cce05",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/evaluation-before-resume-20261123T014831Z-2f753849.json": "3c61e6d1ccbeb8ad26dc7c7e9bc9db28198a147f914cb152d8aaf2d7ab2f7d5e",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/evaluation.json": "b8582cea57d7ee18c7492f4d5fc35edac55b4575579fad6c36eaf04519dae249",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T013043Z-54d69e94/regional-map.png": "71c7cca8976c5e0ef465d266430e38f151d08514f1fc1ac06658bcddeeefd3d8",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T013043Z-54d69e94/m4-query.stdout.json": "06085975db4b1419992c049bd4097834917cfb1bf8367de4edacbbf389a8a6af",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T013043Z-54d69e94/m4-query.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T013043Z-54d69e94/browser.stdout.json": "ef127de9a1e3d1e94a988b09a4beed5b1dfac7625eb0f1c369299b0f8897cdbf",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T013043Z-54d69e94/browser.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T013043Z-54d69e94/fixture-tests.log": "301b5edb4a22d571f337c7766a4061c1b0968be71992ec33dc3c3964c9bdba61",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T013043Z-54d69e94/server.log": "e3b9d8c1ce97160f021f530a28cf7fd9383ed3e8ff87ed0f74f479b35c8808c7",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T013043Z-54d69e94/browser.json": "2ee3e76b512bf331771098f2412ee9e8fc4c838e878361d20e643f2398a30fbb",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/run/regional-map.png": "71c7cca8976c5e0ef465d266430e38f151d08514f1fc1ac06658bcddeeefd3d8",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/run/m4-query.stdout.json": "06085975db4b1419992c049bd4097834917cfb1bf8367de4edacbbf389a8a6af",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/run/m4-query.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/run/browser.stdout.json": "5e7f1d04693a03cad2ebc48b7d6814e4a7c10f260db28cc0f63afe9c70012b26",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/run/browser.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/run/fixture-tests.log": "3648af7c45362f4344a011006571075e71f18ec76acfc2dcaed405a6133dab60",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/run/server.log": "51b3143c49c7a7f99bf9b1dbb2c7eb9b10a282dfacc2cc6663f231b7f3e276d5",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/run/browser.json": "ec22ba5ff6d2ce8fc9b71873661bee95bedae8b596f4c18f874b8e94d1f5f13a",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T015225Z-21230704/regional-map.png": "71c7cca8976c5e0ef465d266430e38f151d08514f1fc1ac06658bcddeeefd3d8",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T015225Z-21230704/m4-query.stdout.json": "06085975db4b1419992c049bd4097834917cfb1bf8367de4edacbbf389a8a6af",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T015225Z-21230704/m4-query.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T015225Z-21230704/browser.stdout.json": "a0d9d45f10b562dfebdbb36659a3974fd4d3302188d60de3c5d4bbf1a00ed52e",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T015225Z-21230704/browser.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T015225Z-21230704/fixture-tests.log": "13c43ebe8d98b6753918e13ec74196140495ca5352f12d436056809cf4b2cde6",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T015225Z-21230704/server.log": "be378e240668c2fdb367a81aacd63f3cb58b060a77f73e71c0f2f0907a44eb24",
+    "/Volumes/OFFLINE-KIT/M1-maps-r7/checkout/docs/evidence/maps/map03/m1/20261123T011201Z-a6857f39/resume-20261123T015225Z-21230704/browser.json": "1838f844b1dffbcba9ba7eb3f21e075ee85e23e9cc584f93dc58c1141b8ad59b",
+    "map03-diagnostic/live-recovery-results/20261123T022802Z-6ee3bac2/result.json": "1d9500aa7dc0a3e0d28db81f61eaed65d94c6da208da3d4a12ba37c5693bcc60",
+    "map03-diagnostic/live-recovery-results/20261123T022802Z-6ee3bac2/server.log": "e310a9a83efb8e4357fc1eb9be84b5b70726a54969ff12b7030bb6a44467297f"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "status": "passed",
+  "host": "development M5 macOS26.4.1 arm64",
+  "verified_artifacts": {
+    "node-host": {
+      "sha256": "293dcc6c2408da21562d135b0412525e381bb6fe150d688edb58fe850d0f3e13",
+      "bytes": 48568612
+    },
+    "npm-cli": {
+      "sha256": "585f95094ee5cb2788ee11d90f2a518a7c9ef6e083fa141d0b63ca3383675a20",
+      "bytes": 2663834
+    },
+    "npm-cache": {
+      "sha256": "83901d5322b38dc94d169d519d717b4a3ba99b1b1a247112970ae52ee8798018",
+      "bytes": 31843904
+    },
+    "ui-bundle": {
+      "sha256": "948f08413e27de5138c1709449a85ba9d3c9b3652a46a6b3f91d5b888bbe5916",
+      "bytes": 419498
+    }
+  },
+  "node": "v22.12.0",
+  "npm": "11.6.2",
+  "network_denial": "EPERM",
+  "source_sha256": {
+    ".node-version": "ccb4022e91abb8575a29d306d7aff041f578bb86eb1180d69475bb86a5c4512c",
+    "index.html": "1df316b7fb741dc096d1009726a4b0a2ab5c7c87d51bb1b750561f550a395de2",
+    "package-lock.json": "f3dbcdf161dd3f8cffa7f551fd7db8bd73393e7d8c5bb127ba1eb18a314abe24",
+    "package.json": "3e2d747908d485e62cd2143a71a78f568bc0a03e27ac52b0461e87c38724b4dd",
+    "public/assets/licenses/JetBrainsMono-OFL.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+    "public/assets/licenses/Lexend-OFL.txt": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd",
+    "public/assets/licenses/Poppins-OFL.txt": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
+    "src/Catalog.tsx": "109eceb2e91061fac25f65e578048e13e2e76ca033c3016e167b1446d9c44ea4",
+    "src/Chat.tsx": "f989b0da9e2eb6c5e0a036f20995e62d53bec582dbb19495eba9dd5b70d2b6a5",
+    "src/Downloads.tsx": "4a095befd5ad5cbfeab55b09e2147ee6444dcc6c1f2ef155255e325e6fb64c30",
+    "src/Home.tsx": "2545b1cc90d666c4b28297c2591fb5a257c38d56b3a04b0ccb65539f9108e3bf",
+    "src/Settings.tsx": "aa449652dc234ab6f38934d77834ade0bb19d0605f897969f5e41d655e8a4d45",
+    "src/Workspace.tsx": "726e52661b9668e70e48eb47097e0774de4314296a88e5eae6232b2934fd53f3",
+    "src/assets/fonts/README.md": "a20122c5003a2fc502cece66fb09a2c17e6f9a21de6fed905e3ece25dd4ec16e",
+    "src/assets/fonts/jetbrains-mono/JetBrainsMono-variable.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+    "src/assets/fonts/jetbrains-mono/OFL.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+    "src/assets/fonts/lexend/Lexend-variable.ttf": "3add53e641fbc81da64da4bb254285e2831b52b029527bc0714e2b9610832ee6",
+    "src/assets/fonts/lexend/OFL.txt": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd",
+    "src/assets/fonts/poppins/OFL.txt": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
+    "src/assets/fonts/poppins/Poppins-Medium.ttf": "90373e7d838d32468438fc3e152dca0bdb12edcab99ea639f158790b1ba1fd05",
+    "src/assets/fonts/poppins/Poppins-SemiBold.ttf": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+    "src/chat.css": "f40a4a3ec7c07825294961a3485fe1658f97db1f346de2655582617e52272b97",
+    "src/downloads.css": "6890d0eeff7824afb02dd2f592cf1379bfe32d8c3c10845249d96b2445093fad",
+    "src/main.tsx": "23ac5eb4e878b94a7ffcaa417bf9aec10ce11544a393888a3995d65b686d8ac3",
+    "src/settings.css": "1b97f9313b916585e5bca5b10e047b51257b680570276c5f474410a247fbc215",
+    "src/style.css": "975dcfc7401de6ecaf670638e8dc493e2559bda6a79af8e9d9b86d650a17e05d",
+    "src/vite-env.d.ts": "da5bf71d48cf909584a01c80b445f730507068f5b34c920f352e2bfcf0315e4c",
+    "tsconfig.json": "6814d6b848501445ffab796e3692a5c65a309a5041908625af121b1ec72fdb1e"
+  },
+  "built_sha256": {
+    "index.html": "90ee90b0858fdc48b3c5fb3086b772a3d10a27883a98f3b9474c2bff6cd4ac51",
+    "assets/Lexend-variable-C2zszbBe.ttf": "3add53e641fbc81da64da4bb254285e2831b52b029527bc0714e2b9610832ee6",
+    "assets/Poppins-Medium-1iPSBYoM.ttf": "90373e7d838d32468438fc3e152dca0bdb12edcab99ea639f158790b1ba1fd05",
+    "assets/index-CXkIV_tZ.css": "ce2b48c21d047f514e79a7b8148316378022a2a095c622e80b71f4defa32fdb8",
+    "assets/Poppins-SemiBold-DVCj-rhG.ttf": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+    "assets/index-BXPm9IeI.js": "4b76039baef29d30c3b3059e4d4150122c695fe53d79c098701cc39eedbd0441",
+    "assets/JetBrainsMono-variable--VKQJH3W.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+    "assets/licenses/Lexend-OFL.txt": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd",
+    "assets/licenses/Poppins-OFL.txt": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
+    "assets/licenses/JetBrainsMono-OFL.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+  },
+  "staged_sha256": {
+    "index.html": "90ee90b0858fdc48b3c5fb3086b772a3d10a27883a98f3b9474c2bff6cd4ac51",
+    "assets/Lexend-variable-C2zszbBe.ttf": "3add53e641fbc81da64da4bb254285e2831b52b029527bc0714e2b9610832ee6",
+    "assets/Poppins-Medium-1iPSBYoM.ttf": "90373e7d838d32468438fc3e152dca0bdb12edcab99ea639f158790b1ba1fd05",
+    "assets/index-CXkIV_tZ.css": "ce2b48c21d047f514e79a7b8148316378022a2a095c622e80b71f4defa32fdb8",
+    "assets/Poppins-SemiBold-DVCj-rhG.ttf": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+    "assets/index-BXPm9IeI.js": "4b76039baef29d30c3b3059e4d4150122c695fe53d79c098701cc39eedbd0441",
+    "assets/JetBrainsMono-variable--VKQJH3W.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+    "assets/licenses/Lexend-OFL.txt": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd",
+    "assets/licenses/Poppins-OFL.txt": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
+    "assets/licenses/JetBrainsMono-OFL.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+  },
+  "differences": {
+    "built_only": [],
+    "staged_only": [],
+    "changed": []
+  },
+  "commands": [
+    {
+      "label": "network-denial",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-f",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/deny-network.sb",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/work/node-host/node-v22.12.0-darwin-arm64/bin/node",
+        "-e",
+        "const net=require('node:net');const s=net.connect({host:'198.51.100.1',port:9});s.on('error',e=>{console.log(e.code);process.exit(e.code==='EPERM'?0:1)});s.on('connect',()=>process.exit(2));setTimeout(()=>process.exit(3),2000)"
+      ],
+      "exit_code": 0,
+      "seconds": 0.81
+    },
+    {
+      "label": "node-version",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-f",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/deny-network.sb",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/work/node-host/node-v22.12.0-darwin-arm64/bin/node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.031
+    },
+    {
+      "label": "npm-version",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-f",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/deny-network.sb",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/work/node-host/node-v22.12.0-darwin-arm64/bin/node",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/work/npm-cli/package/bin/npm-cli.js",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.086
+    },
+    {
+      "label": "npm-ci",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-f",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/deny-network.sb",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/work/node-host/node-v22.12.0-darwin-arm64/bin/node",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/work/npm-cli/package/bin/npm-cli.js",
+        "ci",
+        "--offline",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exit_code": 0,
+      "seconds": 0.405
+    },
+    {
+      "label": "npm-build",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-f",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/deny-network.sb",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/work/node-host/node-v22.12.0-darwin-arm64/bin/node",
+        "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/work/npm-cli/package/bin/npm-cli.js",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 1.587
+    }
+  ],
+  "source": "/private/tmp/offline-kit-m7-rehearsal.77oxxd/frontend/work/source",
+  "isolation": "new HOME/tmp/source/node_modules; cache restored only from staged archive; env stripped; network* denied for all Node/npm processes",
+  "source_unchanged_after_build": true,
+  "built_file_count": 10,
+  "node_modules_initially_absent": true,
+  "all_dist_files_match_staged_bundle": true
+}

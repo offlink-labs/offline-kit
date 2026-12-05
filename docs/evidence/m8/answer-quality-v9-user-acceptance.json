@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "approval_date_local": "2026-11-17",
+  "holdout": "answer-quality-v9-holdout.json",
+  "accepted_holdout_sha256": "d8326fcec59134b36a87fd93db990897db1dcd732da4cdd97dfdea2855e3665a",
+  "user_acceptance": {
+    "decision": "accept_all_12_targets_and_authorize_two_local_evaluation_repeats",
+    "accepted_by_user": true,
+    "recorded_reply": "Accept all 12 and authorize two local evaluation repeats",
+    "case_ids": [
+      "M8-AQ9-01", "M8-AQ9-02", "M8-AQ9-03", "M8-AQ9-04",
+      "M8-AQ9-05", "M8-AQ9-06", "M8-AQ9-07", "M8-AQ9-08",
+      "M8-AQ9-09", "M8-AQ9-10", "M8-AQ9-11", "M8-AQ9-12"
+    ]
+  },
+  "evaluation_file_sha256": "d8326fcec59134b36a87fd93db990897db1dcd732da4cdd97dfdea2855e3665a",
+  "scope_note": "This approval authorizes the isolated v9 catalog and two local strict-FTS versus IDF-weighted RRF comparison repeats, with paired output validation applied to weighted-RRF answers without additional model calls. It does not authorize production integration or claim target-M1 acceptance."
+}

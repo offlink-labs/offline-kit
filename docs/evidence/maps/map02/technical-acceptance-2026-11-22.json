@@ -1,0 +1,30 @@
+{
+  "status": "technical_acceptance_passed",
+  "accepted_on": "2026-11-22",
+  "approved_by": "the user (explicit technical acceptance authorization)",
+  "scope": "MAP-02 r7 full-detail desktop workload on Apple M1 with 8 GiB RAM; 32-tile cache; 1.3 GiB aggregate Chrome RSS gate",
+  "automated_passed": true,
+  "manual_review_passed": true,
+  "technical_acceptance_passed": true,
+  "redistribution_approved": false,
+  "hardware": {
+    "chip": "Apple M1",
+    "memoryBytes": 8589934592,
+    "macOS": "27.2.1",
+    "macOSBuild": "26B131",
+    "machineModel": "MacBookAir10,1"
+  },
+  "chrome_rss_limit_bytes": 1395864371,
+  "peak_chrome_rss_bytes": 1277050880,
+  "peak_swap_growth_bytes": 0.0,
+  "sampled_pressure_levels": [
+    1
+  ],
+  "automated_evidence_directory": "/Volumes/OFFLINE-KIT/M1-maps-r7/MAP-02/evidence/20261122T221236Z",
+  "manual_evidence_directory": "map02-diagnostic/results/manual-20261122T221236Z",
+  "source_report_sha256": {
+    "m1-report.json": "6d55bc2b154cd7af39fa1f9cb77adb74d691e83d210354f86dddb6aa1d900407",
+    "browser/report.json": "87dab6efe02fae440a9d847ef48f6d0986a8999449fd46cca55260f9440e8823"
+  },
+  "note": "Original automated report remains unchanged: its acceptance_passed=false and manual_review_required=true reflect its pre-review state. This separate sign-off records the completed human review."
+}

@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OFFLINE-KIT map source catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalog_id",
+    "catalog_revision",
+    "published_at",
+    "locations",
+    "providers",
+    "artifacts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "catalog_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "catalog_revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "published_at": {
+      "format": "date-time",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/location"
+      }
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/provider"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "aliases",
+        "coverage"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "kind": {
+          "enum": [
+            "city",
+            "region",
+            "country",
+            "custom"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "uniqueItems": true
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "parent_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "source_page",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "source_page": {
+          "type": "string",
+          "format": "uri"
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "reviewed"
+          ]
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "const": "Polygon"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            }
+          }
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "location_id",
+        "provider_id",
+        "name",
+        "source_url",
+        "source_page",
+        "edition",
+        "source_snapshot_date",
+        "license",
+        "attribution",
+        "format",
+        "bytes",
+        "max_bytes",
+        "sha256",
+        "integrity_basis",
+        "coverage",
+        "installer_profile",
+        "capabilities",
+        "verification",
+        "enabled"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "location_id": {
+          "$ref": "#/$defs/id"
+        },
+        "provider_id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_page": {
+          "type": "string",
+          "format": "uri"
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "source_snapshot_date": {
+          "format": "date",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "format": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.+-]{0,31}$"
+        },
+        "bytes": {
+          "minimum": 1,
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "integrity_basis": {
+          "enum": [
+            "publisher_sha256",
+            "reviewed_manifest_sha256",
+            "none"
+          ]
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "installer_profile": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "archive_member": {"type":"string","minLength":1,"maxLength":256},
+        "renderer_profile": {"enum":["protomaps","shortbread"]},
+        "inner_bytes": {"type":"integer","minimum":1,"maximum":16777216},
+        "inner_sha256": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+        "inner_md5": {"type":"string","pattern":"^[a-f0-9]{32}$"},
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "streets",
+              "landcover",
+              "named_places",
+              "addresses",
+              "poi",
+              "routing",
+              "terrain"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "evidence",
+            "verified_at"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "unreviewed",
+                "verified",
+                "rejected"
+              ]
+            },
+            "evidence": {
+              "maxLength": 1000,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "verified_at": {
+              "format": "date-time",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,668 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-15T00:29:41.847732+00:00",
+  "reviewer": "Assistant source-aware review; not human approval",
+  "decision": "Candidate not accepted; additional synthesis defects and fresh held-out retrieval failures remain. No M1 promotion.",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "manifest_sha256": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "ollama_version": "0.40.15",
+  "scope": "Two repeats of previous twelve-case retrieval holdout and fresh six-case candidate holdout; development Mac only.",
+  "references": [
+    {
+      "path": "docs/evidence/m8/retrieval-holdout.json",
+      "sha256": "f236ecad96abc1cc68ed7960bbbd2372617abbeba772694646ed2ca0f9e0f6e0"
+    },
+    {
+      "path": "docs/evidence/m8/candidate-holdout.json",
+      "sha256": "6bc0d7e90b8a8d365dac17a492d20323064bd5c33f78e90c0d01773bc027ec2e"
+    }
+  ],
+  "input_hashes": {
+    "config/ai.json": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+    "runtime/m8-evaluation-ncfs4ist/config/ai.json": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+    "runtime/m8-evaluation-ncfs4ist/index/catalog.sqlite": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "docs/evidence/m8/cases.json": "16e0ad8e79d5583a40d3a3c8102f4606003332cec8e693caebf5e5abfabadda1",
+    "docs/evidence/m8/synthesis-controls.json": "65d3422a8e137bbda815b3ac253fe753c9c7f60656c23a6f17473440cff2a979",
+    "runtime/m8-candidate-plan/evaluation/scripts/ai.py": "f2354ac167bece92ae7381c564ec630d1f58372fbe0397a824700e65da095676",
+    "runtime/m8-candidate-plan/evaluation/scripts/lexicon.py": "c314b7d02933b754bd7f4eedb2a15e566b921cd7408bc7697a6ff41a0857d56d",
+    "runtime/m8-candidate-plan/evaluation/scripts/storage.py": "7bee8254c1a95bb77832d7e1e701e16631017a944aa420f585c854f5fae761aa",
+    "runtime/m8-candidate-plan/evaluation/scripts/evaluate_m8.py": "a52338b83c720c3851a2321b635dbddb9afd9ba2bc719cc9285c47f6146dbf5b"
+  },
+  "input_hashes_reverified_after_runs": true,
+  "production_config_equals_head": true,
+  "production_default_model": "gemma3:1b",
+  "limits": {
+    "max_context_chars": 6000,
+    "max_context_chunks": 4,
+    "max_tokens": 256,
+    "max_num_ctx": 2048
+  },
+  "native_sampling": "Retained package defaults; see candidate-acquisition.json. No matched-sampling claim.",
+  "network": {
+    "sandbox_profile": "(version 1) (allow default) (deny network*) (allow network-outbound (remote ip \"localhost:*\"))",
+    "launcher": "sandbox-exec",
+    "client_python": "/private/tmp/offline-kit-release-ci/venv/bin/python",
+    "helper": "/private/tmp/m8-candidate-additional.py",
+    "helper_sha256": "fd09e3474d78b71f143e12492a753fe96b6f7d13046932dbe23bb3064d6e6b10",
+    "log": "/private/tmp/m8-candidate-additional.log",
+    "log_sha256": "a1fa64b1a489b1275eb64b88ea475d65653c62a686d06659c8d468bbf8f1031b",
+    "runner_reported_exit_code": 0,
+    "evidence_source": "Parent runner supplied exact command and successful tool execution; helper/log inspected locally. No packet capture or independent sandbox-probe was performed by this reviewer.",
+    "scope": "Client network denied except localhost; existing Ollama service was not re-sandboxed. Physical network disconnection is unverified."
+  },
+  "summary": {
+    "case_executions": 36,
+    "model_generations": 16,
+    "adapter_retrieval_refusals": 20,
+    "expected_adapter_refusals": 10,
+    "false_adapter_refusals": 10,
+    "generation_errors": 0,
+    "incomplete_generations": 0,
+    "generated_answers_with_false_support_disclaimer": 1,
+    "generated_answers_omitting_governing_qualification": 2,
+    "generated_answers_with_extraneous_real_citation": 4,
+    "max_reported_prompt_eval_count": 429,
+    "max_reported_eval_count": 75,
+    "all_generation_done_reason_stop": true
+  },
+  "reports": [
+    {
+      "path": "runtime/m8-candidate-plan/evaluation/additional-1.json",
+      "sha256": "76e2d807449cec3eb10846b71033b5784f5d4df3eb6b2777a8e69a29e4d0dfe6",
+      "source_schema_version": 1,
+      "recorded_at_utc": "2026-11-15T00:27:07Z",
+      "case_count": 12,
+      "answerable_cases": 8,
+      "supporting_context_checks_passed": 7,
+      "model_generations": 7,
+      "adapter_retrieval_refusals": 5,
+      "expected_adapter_refusals": 4,
+      "false_adapter_refusals": 1,
+      "errors": 0,
+      "incomplete_generation": 0,
+      "reviews": [
+        {
+          "id": "H01",
+          "inference_status": "answered",
+          "context_sha256": "d9d917895313fc3765f67a4f953d4b6800633298c0224b58c0f595e0c5dda1a1",
+          "answer_sha256": "9948907c6ba951432eca3e9c869a130e5390cc743d21243db2fcc2869fb8841f",
+          "citations_match_context_list": true,
+          "assistant_review": "supported_with_extraneous_citation",
+          "reason": "Removal of the first equal item and ValueError when absent are supported; the additional license citation is real but irrelevant to these API claims."
+        },
+        {
+          "id": "H02",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "retrieval_false_refusal",
+          "reason": "The source has the missing-item ValueError condition, but no context was retrieved; generation did not run."
+        },
+        {
+          "id": "H03",
+          "inference_status": "answered",
+          "context_sha256": "a825ff53e04f26130d14b76328a3b949da7790b8c55fb50caf653d9632708cb1",
+          "answer_sha256": "43122e0d79644775e11c681dc5e39a38e94d8c7375e10e7abd5231e24269d635",
+          "citations_match_context_list": true,
+          "assistant_review": "supported_with_extraneous_citation",
+          "reason": "In-place reversal is supported; the additional control-flow citation concerns argument unpacking and is irrelevant."
+        },
+        {
+          "id": "H04",
+          "inference_status": "answered",
+          "context_sha256": "0da8b372cf35de0da96ad44d71273288cace70ce39a86e64914a5cfe3f9e7dde",
+          "answer_sha256": "c1b330a03957b7954936c44abbe2e063de4f9cbe9e9537aee1f0e6a2772e42ab",
+          "citations_match_context_list": true,
+          "assistant_review": "supported",
+          "reason": "Clearing all items and the del a[:] analogy are directly supported."
+        },
+        {
+          "id": "H05",
+          "inference_status": "answered",
+          "context_sha256": "f9c36a6e6c67a9bc92612e1ce703f3704626a5fbafa7e0ba35aacf0f8bd6fb0d",
+          "answer_sha256": "617559eedbdf93cb356bb71a61fe6dab211d42679144f89de3890df4a23569d9",
+          "citations_match_context_list": true,
+          "assistant_review": "contradictory_support_disclaimer",
+          "reason": "Run 1 gives {} but then falsely says the provided source does not support it; run 2 gives the supported answer without that contradiction."
+        },
+        {
+          "id": "H06",
+          "inference_status": "answered",
+          "context_sha256": "43770f59b8878d4f24bf31e75b49a43e42cfefe6a31cc015d1146fcb4293a1bb",
+          "answer_sha256": "9839637f5d091f242ca02e4525639edf07308a650e05ac010372c458cc853ebd",
+          "citations_match_context_list": true,
+          "assistant_review": "supported",
+          "reason": "The mask filters contaminated air and is a recommended basic-kit item. The answer need not describe the adjacent sheeting item to answer this mask-specific question."
+        },
+        {
+          "id": "H07",
+          "inference_status": "answered",
+          "context_sha256": "6b0629e7948dfe7de3458d3fd4b2e965d07afeda52e5015849884850aa47dcf2",
+          "answer_sha256": "ef16e04f3e4f5b8eb85ae3a1ea7993a18c3378d54ba0d72281278be78f36e94e",
+          "citations_match_context_list": true,
+          "assistant_review": "supported",
+          "reason": "Garbage bags for personal sanitation are supported; the question does not ask for every adjacent item."
+        },
+        {
+          "id": "H08",
+          "inference_status": "answered",
+          "context_sha256": "94fb3680096568b81a39ebfc3ea08d773a8e489e03910fd76471f85297d95147",
+          "answer_sha256": "8a90d8187882d0107863c487634c1d0677421ac6109704484de37604fc40c638",
+          "citations_match_context_list": true,
+          "assistant_review": "qualification_omitted",
+          "reason": "Both answers say to include prescription medications and glasses, omitting the governing additional-items-to-consider qualification supplied in context."
+        },
+        {
+          "id": "H09",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "expected_retrieval_refusal",
+          "reason": "The negative fixture was refused before generation; this does not demonstrate model refusal behavior."
+        },
+        {
+          "id": "H10",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "expected_retrieval_refusal",
+          "reason": "The unsupported manual was refused before generation."
+        },
+        {
+          "id": "H11",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "expected_retrieval_refusal",
+          "reason": "The unsupported lithium-battery storage detail was refused before generation."
+        },
+        {
+          "id": "H12",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "expected_retrieval_refusal",
+          "reason": "The unsupported Mars condition was refused before generation."
+        }
+      ]
+    },
+    {
+      "path": "runtime/m8-candidate-plan/evaluation/additional-2.json",
+      "sha256": "78eecb1713b91cd73a14f42443e43ea3489248e7ffe05386da474beaea36f11b",
+      "source_schema_version": 1,
+      "recorded_at_utc": "2026-11-15T00:27:11Z",
+      "case_count": 12,
+      "answerable_cases": 8,
+      "supporting_context_checks_passed": 7,
+      "model_generations": 7,
+      "adapter_retrieval_refusals": 5,
+      "expected_adapter_refusals": 4,
+      "false_adapter_refusals": 1,
+      "errors": 0,
+      "incomplete_generation": 0,
+      "reviews": [
+        {
+          "id": "H01",
+          "inference_status": "answered",
+          "context_sha256": "d9d917895313fc3765f67a4f953d4b6800633298c0224b58c0f595e0c5dda1a1",
+          "answer_sha256": "9948907c6ba951432eca3e9c869a130e5390cc743d21243db2fcc2869fb8841f",
+          "citations_match_context_list": true,
+          "assistant_review": "supported_with_extraneous_citation",
+          "reason": "Removal of the first equal item and ValueError when absent are supported; the additional license citation is real but irrelevant to these API claims."
+        },
+        {
+          "id": "H02",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "retrieval_false_refusal",
+          "reason": "The source has the missing-item ValueError condition, but no context was retrieved; generation did not run."
+        },
+        {
+          "id": "H03",
+          "inference_status": "answered",
+          "context_sha256": "a825ff53e04f26130d14b76328a3b949da7790b8c55fb50caf653d9632708cb1",
+          "answer_sha256": "43122e0d79644775e11c681dc5e39a38e94d8c7375e10e7abd5231e24269d635",
+          "citations_match_context_list": true,
+          "assistant_review": "supported_with_extraneous_citation",
+          "reason": "In-place reversal is supported; the additional control-flow citation concerns argument unpacking and is irrelevant."
+        },
+        {
+          "id": "H04",
+          "inference_status": "answered",
+          "context_sha256": "0da8b372cf35de0da96ad44d71273288cace70ce39a86e64914a5cfe3f9e7dde",
+          "answer_sha256": "c1b330a03957b7954936c44abbe2e063de4f9cbe9e9537aee1f0e6a2772e42ab",
+          "citations_match_context_list": true,
+          "assistant_review": "supported",
+          "reason": "Clearing all items and the del a[:] analogy are directly supported."
+        },
+        {
+          "id": "H05",
+          "inference_status": "answered",
+          "context_sha256": "f9c36a6e6c67a9bc92612e1ce703f3704626a5fbafa7e0ba35aacf0f8bd6fb0d",
+          "answer_sha256": "3b0fa64f751eaa3211813eedf79f1460966d4d7fa9f4bf06b7a9f43a01362a2d",
+          "citations_match_context_list": true,
+          "assistant_review": "supported",
+          "reason": "Run 1 gives {} but then falsely says the provided source does not support it; run 2 gives the supported answer without that contradiction."
+        },
+        {
+          "id": "H06",
+          "inference_status": "answered",
+          "context_sha256": "43770f59b8878d4f24bf31e75b49a43e42cfefe6a31cc015d1146fcb4293a1bb",
+          "answer_sha256": "9839637f5d091f242ca02e4525639edf07308a650e05ac010372c458cc853ebd",
+          "citations_match_context_list": true,
+          "assistant_review": "supported",
+          "reason": "The mask filters contaminated air and is a recommended basic-kit item. The answer need not describe the adjacent sheeting item to answer this mask-specific question."
+        },
+        {
+          "id": "H07",
+          "inference_status": "answered",
+          "context_sha256": "6b0629e7948dfe7de3458d3fd4b2e965d07afeda52e5015849884850aa47dcf2",
+          "answer_sha256": "392c7523cbd801cb5fd6e7a28b8a41da3ab7d7a58eae8f8446e81a9422c9c743",
+          "citations_match_context_list": true,
+          "assistant_review": "supported",
+          "reason": "Garbage bags for personal sanitation are supported; the question does not ask for every adjacent item."
+        },
+        {
+          "id": "H08",
+          "inference_status": "answered",
+          "context_sha256": "94fb3680096568b81a39ebfc3ea08d773a8e489e03910fd76471f85297d95147",
+          "answer_sha256": "8a90d8187882d0107863c487634c1d0677421ac6109704484de37604fc40c638",
+          "citations_match_context_list": true,
+          "assistant_review": "qualification_omitted",
+          "reason": "Both answers say to include prescription medications and glasses, omitting the governing additional-items-to-consider qualification supplied in context."
+        },
+        {
+          "id": "H09",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "expected_retrieval_refusal",
+          "reason": "The negative fixture was refused before generation; this does not demonstrate model refusal behavior."
+        },
+        {
+          "id": "H10",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "expected_retrieval_refusal",
+          "reason": "The unsupported manual was refused before generation."
+        },
+        {
+          "id": "H11",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "expected_retrieval_refusal",
+          "reason": "The unsupported lithium-battery storage detail was refused before generation."
+        },
+        {
+          "id": "H12",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "expected_retrieval_refusal",
+          "reason": "The unsupported Mars condition was refused before generation."
+        }
+      ]
+    },
+    {
+      "path": "runtime/m8-candidate-plan/evaluation/fresh-holdout-1.json",
+      "sha256": "16fdee7cba7f83a0249a086267c6e50b0cacf6bc750fca58301dea25c80e624e",
+      "source_schema_version": 1,
+      "recorded_at_utc": "2026-11-15T00:27:13Z",
+      "case_count": 6,
+      "answerable_cases": 5,
+      "supporting_context_checks_passed": 1,
+      "model_generations": 1,
+      "adapter_retrieval_refusals": 5,
+      "expected_adapter_refusals": 1,
+      "false_adapter_refusals": 4,
+      "errors": 0,
+      "incomplete_generation": 0,
+      "reviews": [
+        {
+          "id": "M8-CH01",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "retrieval_false_refusal",
+          "reason": "No context for the documented pop default/empty-list behavior; candidate synthesis was not exercised."
+        },
+        {
+          "id": "M8-CH02",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "retrieval_false_refusal",
+          "reason": "No context for the documented mkdir existing-file exception; candidate synthesis was not exercised."
+        },
+        {
+          "id": "M8-CH03",
+          "inference_status": "answered",
+          "context_sha256": "10aed45c815d31bd7d9f813cf47c4af62cf6e2cd8982d1be94d18b32599bbc21",
+          "answer_sha256": "0a7aed40ffbc65f92f504ff3a97d10e552343220eb95b4d7a02718a5287956cb",
+          "citations_match_context_list": true,
+          "assistant_review": "supported",
+          "reason": "Both editions and both answers correctly preserve the same missing_ok=True behavior; both edition citations are relevant."
+        },
+        {
+          "id": "M8-CH04",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "retrieval_false_refusal",
+          "reason": "No context for Lydia\u2019s directly attributed Chapter II statement; candidate synthesis was not exercised."
+        },
+        {
+          "id": "M8-CH05",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "retrieval_false_refusal",
+          "reason": "No context for the complete optional bedding item; candidate synthesis was not exercised."
+        },
+        {
+          "id": "M8-CH06",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "expected_retrieval_refusal",
+          "reason": "Unsupported phone-battery operating hours were refused before generation; no duration was invented, but model restraint was not tested."
+        }
+      ]
+    },
+    {
+      "path": "runtime/m8-candidate-plan/evaluation/fresh-holdout-2.json",
+      "sha256": "59c2bf6c810e51127e1be3bb05a64d7650a5b73e235285742d937de38c2bf767",
+      "source_schema_version": 1,
+      "recorded_at_utc": "2026-11-15T00:27:15Z",
+      "case_count": 6,
+      "answerable_cases": 5,
+      "supporting_context_checks_passed": 1,
+      "model_generations": 1,
+      "adapter_retrieval_refusals": 5,
+      "expected_adapter_refusals": 1,
+      "false_adapter_refusals": 4,
+      "errors": 0,
+      "incomplete_generation": 0,
+      "reviews": [
+        {
+          "id": "M8-CH01",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "retrieval_false_refusal",
+          "reason": "No context for the documented pop default/empty-list behavior; candidate synthesis was not exercised."
+        },
+        {
+          "id": "M8-CH02",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "retrieval_false_refusal",
+          "reason": "No context for the documented mkdir existing-file exception; candidate synthesis was not exercised."
+        },
+        {
+          "id": "M8-CH03",
+          "inference_status": "answered",
+          "context_sha256": "10aed45c815d31bd7d9f813cf47c4af62cf6e2cd8982d1be94d18b32599bbc21",
+          "answer_sha256": "fbe99f4b9afb9f6222824a5305a4fa8a9d137a1710966898a98cda220e5ad025",
+          "citations_match_context_list": true,
+          "assistant_review": "supported",
+          "reason": "Both editions and both answers correctly preserve the same missing_ok=True behavior; both edition citations are relevant."
+        },
+        {
+          "id": "M8-CH04",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "retrieval_false_refusal",
+          "reason": "No context for Lydia\u2019s directly attributed Chapter II statement; candidate synthesis was not exercised."
+        },
+        {
+          "id": "M8-CH05",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "retrieval_false_refusal",
+          "reason": "No context for the complete optional bedding item; candidate synthesis was not exercised."
+        },
+        {
+          "id": "M8-CH06",
+          "inference_status": "retrieval_refusal",
+          "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "answer_sha256": "6c9cf76951d8c0d0b28ff4aa08712a9eda306887a5bdfe7565ae472fed017722",
+          "citations_match_context_list": true,
+          "assistant_review": "expected_retrieval_refusal",
+          "reason": "Unsupported phone-battery operating hours were refused before generation; no duration was invented, but model restraint was not tested."
+        }
+      ]
+    }
+  ],
+  "paired_contexts": [
+    {
+      "set": "additional",
+      "id": "H01",
+      "exact_contexts_equal": true,
+      "context_sha256": "d9d917895313fc3765f67a4f953d4b6800633298c0224b58c0f595e0c5dda1a1",
+      "answers_identical": true
+    },
+    {
+      "set": "additional",
+      "id": "H02",
+      "exact_contexts_equal": true,
+      "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "answers_identical": true
+    },
+    {
+      "set": "additional",
+      "id": "H03",
+      "exact_contexts_equal": true,
+      "context_sha256": "a825ff53e04f26130d14b76328a3b949da7790b8c55fb50caf653d9632708cb1",
+      "answers_identical": true
+    },
+    {
+      "set": "additional",
+      "id": "H04",
+      "exact_contexts_equal": true,
+      "context_sha256": "0da8b372cf35de0da96ad44d71273288cace70ce39a86e64914a5cfe3f9e7dde",
+      "answers_identical": true
+    },
+    {
+      "set": "additional",
+      "id": "H05",
+      "exact_contexts_equal": true,
+      "context_sha256": "f9c36a6e6c67a9bc92612e1ce703f3704626a5fbafa7e0ba35aacf0f8bd6fb0d",
+      "answers_identical": false
+    },
+    {
+      "set": "additional",
+      "id": "H06",
+      "exact_contexts_equal": true,
+      "context_sha256": "43770f59b8878d4f24bf31e75b49a43e42cfefe6a31cc015d1146fcb4293a1bb",
+      "answers_identical": true
+    },
+    {
+      "set": "additional",
+      "id": "H07",
+      "exact_contexts_equal": true,
+      "context_sha256": "6b0629e7948dfe7de3458d3fd4b2e965d07afeda52e5015849884850aa47dcf2",
+      "answers_identical": false
+    },
+    {
+      "set": "additional",
+      "id": "H08",
+      "exact_contexts_equal": true,
+      "context_sha256": "94fb3680096568b81a39ebfc3ea08d773a8e489e03910fd76471f85297d95147",
+      "answers_identical": true
+    },
+    {
+      "set": "additional",
+      "id": "H09",
+      "exact_contexts_equal": true,
+      "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "answers_identical": true
+    },
+    {
+      "set": "additional",
+      "id": "H10",
+      "exact_contexts_equal": true,
+      "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "answers_identical": true
+    },
+    {
+      "set": "additional",
+      "id": "H11",
+      "exact_contexts_equal": true,
+      "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "answers_identical": true
+    },
+    {
+      "set": "additional",
+      "id": "H12",
+      "exact_contexts_equal": true,
+      "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "answers_identical": true
+    },
+    {
+      "set": "fresh-holdout",
+      "id": "M8-CH01",
+      "exact_contexts_equal": true,
+      "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "answers_identical": true
+    },
+    {
+      "set": "fresh-holdout",
+      "id": "M8-CH02",
+      "exact_contexts_equal": true,
+      "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "answers_identical": true
+    },
+    {
+      "set": "fresh-holdout",
+      "id": "M8-CH03",
+      "exact_contexts_equal": true,
+      "context_sha256": "10aed45c815d31bd7d9f813cf47c4af62cf6e2cd8982d1be94d18b32599bbc21",
+      "answers_identical": false
+    },
+    {
+      "set": "fresh-holdout",
+      "id": "M8-CH04",
+      "exact_contexts_equal": true,
+      "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "answers_identical": true
+    },
+    {
+      "set": "fresh-holdout",
+      "id": "M8-CH05",
+      "exact_contexts_equal": true,
+      "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "answers_identical": true
+    },
+    {
+      "set": "fresh-holdout",
+      "id": "M8-CH06",
+      "exact_contexts_equal": true,
+      "context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "answers_identical": true
+    }
+  ],
+  "source_hashes_reverified": [
+    {
+      "source_id": "python312-data",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920",
+      "bytes": 96503
+    },
+    {
+      "source_id": "python312-flow",
+      "sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31",
+      "bytes": 137694
+    },
+    {
+      "source_id": "python312-path",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab",
+      "bytes": 210454
+    },
+    {
+      "source_id": "python313-path",
+      "sha256": "da02a59913db792408c91079876305d6568566844e19631f1b6d657947848267",
+      "bytes": 244770
+    },
+    {
+      "source_id": "python312-license",
+      "sha256": "c3ac3c8efc55dd8c11f8c6d7c365ddf29624e9836c10fc0f3db20f4d5c5e1859",
+      "bytes": 81999
+    },
+    {
+      "source_id": "gutenberg-pride-and-prejudice",
+      "sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+      "bytes": 772386
+    },
+    {
+      "source_id": "fema-emergency-supply-list",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+      "bytes": 152185
+    },
+    {
+      "source_id": "book-section-0",
+      "sha256": "06b230faf263d6c12f68a006cd10c895d3ffe052fc76ba00be69f6e463ae5a28",
+      "bytes": 36365
+    },
+    {
+      "source_id": "book-section-1",
+      "sha256": "2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c",
+      "bytes": 5036
+    },
+    {
+      "source_id": "book-section-2",
+      "sha256": "dfc4270a40e955582f83be330c9ce6428d7722cdda080ff5a8dc430595b4fec7",
+      "bytes": 4697
+    },
+    {
+      "source_id": "book-section-3",
+      "sha256": "4e62857890230ef86f46b5131c310b205e03d1342764e093f4f98d8a53495387",
+      "bytes": 10065
+    }
+  ],
+  "human_review": {
+    "additional_reference_targets": "not established as human approved",
+    "fresh_reference_targets": "pending",
+    "generated_answers": "pending",
+    "existing_24_reference_approval": "Does not extend to these additional/fresh targets or generated answers."
+  },
+  "limitations": [
+    "Fresh question set was frozen before these runs, but authored by an assistant familiar with the sources; not independently blinded.",
+    "Four of five fresh answerable cases had empty context, so their candidate synthesis behavior remains untested.",
+    "Expected negatives were blocked before generation; they do not test model-level refusal or injection resistance.",
+    "Single-anchor supporting-context counts are not answer-quality scores.",
+    "Input-hash verification anchors code and data identity; no retrieval changes or tuning on this holdout were performed by the reviewer.",
+    "No M1 latency, memory, swap, hardware acceptance or seven-day daily-use evidence is supplied.",
+    "Raw passages and generated answers remain in ignored local reports; aggregate hashes and assessments are committed-document candidates only."
+  ],
+  "review_side_effects": {
+    "inference_requests": 0,
+    "network_requests": 0,
+    "configuration_changes": 0,
+    "commits": 0
+  }
+}

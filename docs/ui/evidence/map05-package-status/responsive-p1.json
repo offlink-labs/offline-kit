@@ -1,0 +1,122 @@
+{
+  "checks": [
+    {
+      "width": 320,
+      "height": 740,
+      "textScale": 100,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "textScale": 200,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "textScale": 100,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "textScale": 200,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "textScale": 100,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "textScale": 200,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "textScale": 100,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "textScale": 200,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "textScale": 100,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "textScale": 200,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "textScale": 100,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "textScale": 200,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "textScale": 100,
+      "compactHistory": false,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "textScale": 200,
+      "compactHistory": false,
+      "passed": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "textScale": 100,
+      "compactHistory": true,
+      "passed": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "textScale": 200,
+      "compactHistory": true,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "allTabNavigation": true,
+  "shortViewportProxy": true,
+  "unavailableStatus": true,
+  "passed": true
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "failed_answer_quality_and_abstention_gates_not_integrated",
+  "holdout_sha256": "3918cad162a077cd8e6b3738d84fbc2682a9986e880977ae04f64e9cd01d9cc6",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "model": "gemma3:1b",
+  "model_host": "127.0.0.1:11435",
+  "model_service": "Ollama 0.40.15; isolated SSD model store; cloud disabled; stopped after two repeats",
+  "existing_11434_listener": "left untouched",
+  "source_text_sent_to_loopback_only": true,
+  "production_changes": false,
+  "runs": [
+    {
+      "id": "run1",
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-f2ninyeg/report.json",
+      "report_sha256": "9f4a681fb475faea48c48192ae5b8c44e234ee71e988e8d2668cc5bb1eb47d28",
+      "recorded_at_utc": "2026-11-16T04:33:52Z",
+      "answers_recorded": 24,
+      "local_model_requests": 13,
+      "strict_fts": {
+        "positive_context_support": "1/8",
+        "positive_correct_answers": "1/8",
+        "control_declines": "4/4"
+      },
+      "idf_weighted_rrf": {
+        "positive_context_support": "7/8",
+        "positive_correct_answers": "7/8",
+        "control_declines": "2/4"
+      }
+    },
+    {
+      "id": "run2",
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-lnrn3k9k/report.json",
+      "report_sha256": "9e1d25ece518dd49a716de89c70133cde35eae42813e192b3d1bcdfd4678d44f",
+      "recorded_at_utc": "2026-11-16T04:33:49Z",
+      "answers_recorded": 24,
+      "local_model_requests": 13,
+      "strict_fts": {
+        "positive_context_support": "1/8",
+        "positive_correct_answers": "1/8",
+        "control_declines": "4/4"
+      },
+      "idf_weighted_rrf": {
+        "positive_context_support": "7/8",
+        "positive_correct_answers": "7/8",
+        "control_declines": "2/4"
+      }
+    }
+  ],
+  "aggregate": "Both weighted runs delivered 7/8 correct positive answers and 2/4 appropriate control responses. Strict FTS delivered 1/8 correct positive answers and 4/4 safe control declines. Weighted RRF regressed on M8-AQ2-03: strict FTS answered Path.read_text returns a decoded string, while weighted RRF returned the example literal \u201cText file\u201d. Weighted outputs also exposed source-fragment leakage on the encoding control and invented a maximum path-component count of 2 on both repeats.",
+  "decision": "Fail. Weighted RRF meets the positive accuracy floor but fails control abstention and regresses a positive case supported by strict FTS. Keep it out of production.",
+  "next_action": "Do not tune on the exposed v2 set. Before changing the answer prompt/model or retrieval, freeze another fresh source-checked answer holdout focused on refusal and example-versus-general-rule confusion."
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source_id": "nasa-spaceplace-dsn-v33",
+  "title": "How Does NASA Communicate with Spacecraft in Deep Space?",
+  "publisher": "NASA Space Place / NASA Science for Kids",
+  "source_url": "https://spaceplace.nasa.gov/dsn-antennas/en/",
+  "captured_on_local_date": "2026-11-19",
+  "article_updated": "2026-07-31",
+  "page_footer_updated": "2026-07-31",
+  "capture_authorization": "User approved capture of under 2 KB from this named NASA Space Place source, excluding third-party media descriptions, then preparation of a fresh v33 holdout for review. Evaluation remains gated on exact-hash review.",
+  "capture_method": "Selected main article text transcribed from the official NASA Space Place page rendered over HTTPS.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/nasa-spaceplace-dsn-v33.txt",
+  "snapshot_bytes": 1734,
+  "snapshot_sha256": "0fcf668f7c6fee6ccd96ceedc8402754dde4be344587c7452b83d42e128610da",
+  "credit": "NASA Space Place, “How Does NASA Communicate with Spacecraft in Deep Space?”",
+  "scope": "Deep Space Network functions, global site spacing, spacecraft antenna constraints, signal reception, Voyager signal weakness, and downstream data processing.",
+  "reuse_note": "Only selected NASA-authored article text is included. Video and third-party media descriptions, image descriptions, captions and credits, external resources, and article navigation are excluded.",
+  "limitations": [
+    "Selected article text, not a full-page archive.",
+    "Page-level checksum and raw HTML were not captured.",
+    "The article is an educational explanation and not a current DSN operations status report."
+  ]
+}

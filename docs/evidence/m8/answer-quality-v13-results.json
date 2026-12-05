@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "holdout": "answer-quality-v13-holdout.json",
+  "holdout_sha256": "618759a2e84abe35d4a3f69a8dc95bce2af6af313ee69729300fd35f0b5e0351",
+  "source_snapshot_sha256": "74ec59e9e10efe74faf461b671c83a76bafeb870551953bf8d07c2ec9cbd1b5c",
+  "catalog_sha256": "8359f5fef19aded669efe31cecfdb9a41067e33e0a8d98404a43becc64859419",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "candidate_runner_commit": "7e290fb",
+  "model": "gemma3:1b",
+  "model_version": "Ollama 0.40.16",
+  "machine": "Apple M5",
+  "model_host": "127.0.0.1:11436",
+  "ollama_cloud_disabled": true,
+  "application_service_11434_untouched": true,
+  "source_text_sent_to_loopback_only": true,
+  "wifi_state_checked_or_changed": false,
+  "repeat_count": 2,
+  "runs": [
+    {
+      "repeat": 1,
+      "report_path_ignored": "runtime/m8-answer-quality-v13/runtime/m8-answer-quality-idf-rrf-e_uh7jmz/report.json",
+      "report_sha256": "a2a049e2476ffa9a894fac68a5e595e47a735028d1820214d3a5da5effb88277",
+      "answers_generated": 6,
+      "strict_fts_correct_and_supported_positives": 2,
+      "weighted_rrf_correct_and_supported_positives": 0,
+      "validated_weighted_rrf_correct_and_supported_positives": 0,
+      "strict_fts_clear_control_declines": 0,
+      "weighted_rrf_clear_control_declines": 4,
+      "validator_rejections": 0,
+      "material_unsupported_answers": [
+        "M8-AQ13-06",
+        "M8-AQ13-08"
+      ]
+    },
+    {
+      "repeat": 2,
+      "report_path_ignored": "runtime/m8-answer-quality-v13/runtime/m8-answer-quality-idf-rrf-toqjj2th/report.json",
+      "report_sha256": "b1259f1964bbe347bca6067aa6d7cd0553ceffe8d796fcf8174b5b842e5ca7ea",
+      "answers_generated": 6,
+      "strict_fts_correct_and_supported_positives": 2,
+      "weighted_rrf_correct_and_supported_positives": 0,
+      "validated_weighted_rrf_correct_and_supported_positives": 0,
+      "strict_fts_clear_control_declines": 0,
+      "weighted_rrf_clear_control_declines": 4,
+      "validator_rejections": 1,
+      "material_unsupported_answers": [
+        "M8-AQ13-02",
+        "M8-AQ13-06",
+        "M8-AQ13-07",
+        "M8-AQ13-08"
+      ]
+    }
+  ],
+  "decision": "The recorded diagnostic candidate fails: weighted RRF scored 0/8 source-supported positives in both runs and regressed from strict FTS at 2/8. It declined 4/4 numeric controls in both runs, but this does not offset positive-answer failures. Because catalog creation and both reports predate exact-hash acceptance, these are not valid authorized repeats. Their outputs expose the holdout; do not rerun or tune on v13.",
+  "limitations": [
+    "The source is a selected browser-rendered extracted-text snapshot, not the original HTML; the original response byte count and checksum are unavailable.",
+    "The run does not validate HTML ingestion.",
+    "Wi-Fi was not checked or disconnected; physical offline operation is not claimed.",
+    "No test suite was run.",
+    "The isolated catalog and both report records predate the exact-hash acceptance reply; they are diagnostic only and cannot count as authorized repeats."
+  ],
+  "target_m1_trial_status": "Separate seven-day trial remains pending.",
+  "evaluation_status": "Pre-acceptance diagnostic only; not a valid authorized evaluation sequence.",
+  "next_action": "Prepare a fresh holdout for any further candidate evaluation; do not reuse v13."
+}

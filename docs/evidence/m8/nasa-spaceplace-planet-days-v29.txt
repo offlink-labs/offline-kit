@@ -1,0 +1,15 @@
+How Long Is One Day on Other Planets?
+
+Planet day lengths (hours):
+Mercury: 1,408 hours
+Venus: 5,832 hours
+Earth: 24 hours
+Mars: 25 hours
+Jupiter: 10 hours
+Saturn: 11 hours
+Uranus: 17 hours
+Neptune: 16 hours
+
+A solar day is one cycle of daytime to nighttime. On Earth, a solar day is around 24 hours. A sidereal day measures how long a planet takes to spin completely around and make one full rotation. On Earth, a sidereal day is almost exactly 23 hours and 56 minutes.
+
+Graphs work best when the numbers are similar in size, usually with the same number of digits.

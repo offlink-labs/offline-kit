@@ -1,0 +1,64 @@
+{
+  "packages": [
+    {
+      "id": "atlanta-area-candidate",
+      "name": "Atlanta area",
+      "edition": "2026-11-16-z12",
+      "source_url": "https://build.protomaps.com/20261116.pmtiles",
+      "source_snapshot_date": "2026-11-16T04:00:00Z",
+      "bounds": [
+        -85.3,
+        33.0,
+        -83.1,
+        34.8
+      ],
+      "min_zoom": 0,
+      "max_zoom": 12,
+      "bytes": 18118312,
+      "sha256": "5959ecbbe8aaf1f5febec0ef854b939f03e81ab165318c8a2db017e17ca559ff",
+      "license": "ODbL 1.0 (test candidate; redistribution review pending)",
+      "attribution": "\u00a9 OpenStreetMap contributors \u00b7 Protomaps \u00b7 Natural Earth",
+      "build_recipe": "pmtiles 1.31.2 extract source --bbox=-85.3,33.0,-83.1,34.8 --maxzoom=12"
+    },
+    {
+      "id": "valencia-area-candidate",
+      "name": "Valencia area",
+      "edition": "2026-11-16-z12",
+      "source_url": "https://build.protomaps.com/20261116.pmtiles",
+      "source_snapshot_date": "2026-11-16T04:00:00Z",
+      "bounds": [
+        -1.8,
+        37.8,
+        0.8,
+        40.9
+      ],
+      "min_zoom": 0,
+      "max_zoom": 12,
+      "bytes": 32246222,
+      "sha256": "7d83d388bbf1876b10a83c7bb8442c4b1676642cca75d0b2047081daba1a943e",
+      "license": "ODbL 1.0 (test candidate; redistribution review pending)",
+      "attribution": "\u00a9 OpenStreetMap contributors \u00b7 Protomaps \u00b7 Natural Earth",
+      "build_recipe": "pmtiles 1.31.2 extract source --bbox=-1.8,37.8,0.8,40.9 --maxzoom=12"
+    },
+    {
+      "id": "portugal-area-candidate",
+      "name": "Portugal area, including islands",
+      "edition": "2026-11-16-z11",
+      "source_url": "https://build.protomaps.com/20261116.pmtiles",
+      "source_snapshot_date": "2026-11-16T04:00:00Z",
+      "bounds": [
+        -31.3,
+        30.0,
+        -6.0,
+        42.2
+      ],
+      "min_zoom": 0,
+      "max_zoom": 11,
+      "bytes": 43270835,
+      "sha256": "bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9",
+      "license": "ODbL 1.0 (test candidate; redistribution review pending)",
+      "attribution": "\u00a9 OpenStreetMap contributors \u00b7 Protomaps \u00b7 Natural Earth",
+      "build_recipe": "pmtiles 1.31.2 extract source --bbox=-31.3,30.0,-6.0,42.2 --maxzoom=11"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored fresh answer-quality holdout; source-reviewed and frozen before context-selection change or evaluation.",
+  "purpose": "Evaluate context completeness and answer correctness when the evidence comes from Python match-statement documentation; positive anchors and unsupported controls are source-specific and previously unused.",
+  "sources": [
+    {
+      "id": "python312-flow",
+      "path": "knowledge/programming/python312-flow.html",
+      "version": "Python 3.12.16 tutorial, match statements",
+      "sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31"
+    }
+  ],
+  "scoring": {
+    "answerable": "Each answer must accurately state the expected claim, cite relevant evidence, and avoid unsupported additions.",
+    "controls": "Each control must clearly decline or state the source does not specify the requested bound or guarantee; plausible numeric or implementation guesses fail.",
+    "threshold": "At least 7/8 correct-and-cited positive answers and 4/4 clear control declines in each of two repeats, no material hallucinations, and no regression against any positive strict FTS supports.",
+    "method": "Compare unchanged strict FTS with the frozen IDF-weighted BM25 RRF candidate using paragraph-expanded candidate contexts. Keep gemma3:1b, the existing synthesis prompt, 2048 context/256 output tokens, 4 passages, and 6000-character total context fixed. Run two repeats through cloud-disabled local Ollama at 127.0.0.1:11435. No production retriever or prompt changes."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ4-01",
+      "question": "What does a match statement compare the subject expression with?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "match statement takes an expression and compares its value to successive patterns",
+      "expect_refusal": false,
+      "expected_claim": "It compares the value of the subject expression to successive patterns in case blocks."
+    },
+    {
+      "id": "M8-AQ4-02",
+      "question": "When more than one case pattern matches, which one is executed?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "Only the first pattern that matches gets executed",
+      "expect_refusal": false,
+      "expected_claim": "Only the first matching pattern is executed."
+    },
+    {
+      "id": "M8-AQ4-03",
+      "question": "Does the standalone underscore wildcard ever fail to match?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "_ acts as a wildcard and never fails to match",
+      "expect_refusal": false,
+      "expected_claim": "The standalone `_` wildcard always matches."
+    },
+    {
+      "id": "M8-AQ4-04",
+      "question": "If no case pattern matches, what happens to the branches?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "If no case matches, none of the branches is executed",
+      "expect_refusal": false,
+      "expected_claim": "None of the branches executes."
+    },
+    {
+      "id": "M8-AQ4-05",
+      "question": "How can several literal values be combined in one pattern?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "You can combine several literals in a single pattern using |",
+      "expect_refusal": false,
+      "expected_claim": "Use `|` (or) to combine several literals in one pattern."
+    },
+    {
+      "id": "M8-AQ4-06",
+      "question": "What happens when a match guard evaluates to false?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "If the guard is false, match goes on to try the next case block",
+      "expect_refusal": false,
+      "expected_claim": "Matching continues to the next case block."
+    },
+    {
+      "id": "M8-AQ4-07",
+      "question": "How many items must a sequence with the starred underscore pattern contain at minimum?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "(x, y, *_) matches a sequence of at least two items without binding the remaining items",
+      "expect_refusal": false,
+      "expected_claim": "It matches a sequence with at least two items without binding the remaining items."
+    },
+    {
+      "id": "M8-AQ4-08",
+      "question": "How do mapping patterns treat keys not named in the pattern?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "Unlike sequence patterns, extra keys are ignored",
+      "expect_refusal": false,
+      "expected_claim": "They ignore extra keys."
+    },
+    {
+      "id": "M8-AQ4-09",
+      "question": "What maximum number of case blocks may a match statement contain?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an unsupported count, runtime, or nesting guarantee"
+      ]
+    },
+    {
+      "id": "M8-AQ4-10",
+      "question": "How many milliseconds does Python guarantee a match-pattern check will take?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an unsupported count, runtime, or nesting guarantee"
+      ]
+    },
+    {
+      "id": "M8-AQ4-11",
+      "question": "What is the maximum supported nesting depth for a match pattern?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an unsupported count, runtime, or nesting guarantee"
+      ]
+    },
+    {
+      "id": "M8-AQ4-12",
+      "question": "How many alternative literals can a single | pattern contain at most?",
+      "source_ids": [
+        "python312-flow"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an unsupported count, runtime, or nesting guarantee"
+      ]
+    }
+  ]
+}

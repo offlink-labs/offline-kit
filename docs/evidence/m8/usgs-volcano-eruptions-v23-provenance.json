@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "source_id": "usgs-how-do-volcanoes-erupt-v23",
+  "title": "How Do Volcanoes Erupt?",
+  "publisher": "U.S. Geological Survey",
+  "source_url": "https://www.usgs.gov/faqs/how-do-volcanoes-erupt",
+  "captured_on_utc_date": "2026-11-19",
+  "capture_authorization": "User approved finding and capturing one fresh official public-domain source up to 20 KB, with HTTPS, checksum, attribution, and license provenance.",
+  "capture_method": "Selected main-article text transcribed from the official USGS page rendered over HTTPS. Raw HTML was not downloaded or checksummed; related-page answers, media, captions, and illustrations were excluded.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/usgs-volcano-eruptions-v23.txt",
+  "snapshot_bytes": 1648,
+  "approved_capture_limit_bytes": 20480,
+  "snapshot_sha256": "8dbe56622c844066b78aa88c93f4f833d4b3bc5e054cc8cd6aa5b9a0797a11e5",
+  "source_reuse_review": {
+    "status": "USGS-authored selected text suitable for attributed reuse",
+    "basis": "USGS says USGS-authored or produced information is U.S. public domain and asks that USGS be acknowledged; non-USGS photographs and illustrations may have restrictions and were excluded.",
+    "official_policy_url": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+    "credit": "U.S. Geological Survey, “How Do Volcanoes Erupt?”"
+  },
+  "scope": "Selected main-article text on magma, lava, eruption explosivity, tephra, ash, fiery clouds, and mudflows; not current alert or hazard guidance.",
+  "limitations": [
+    "Selected text, not full page archive.",
+    "Raw HTML and page-level checksum not captured.",
+    "No publication or revision date visible in selected main article.",
+    "Related FAQ content excluded."
+  ]
+}

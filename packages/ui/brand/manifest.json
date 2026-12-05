@@ -1,0 +1,10 @@
+{
+  "repository": "offlink-brand (private archived source)",
+  "commit": "e6f2ff3dc8c19f83cd324f5fd768c868919efb8c",
+  "version": "0.3",
+  "path": "design-system/tokens.json",
+  "sha256": "daf818404b609449d9eccae34f3d347fadefd29b0252b2f5eddf448199c43a10",
+  "approval": "Product owner approved palette and component direction in chat 2026-11-15",
+  "distribution": "Primitive values only. No logo, artwork or font assets copied. Brand marks retain separate rights.",
+  "mapping": "../src/offlink-tokens.css; app owns semantic dark/contrast/state mappings"
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "answer-quality-idf-rrf-v1-holdout.json",
+  "holdout_sha256": "9ffa0a49de74ef8a33650c852f40eddae2af397c04e97d9712beccd40795bc11",
+  "reviewer": "assistant at user request",
+  "review_method": "Reviewed all 24 answer/refusal outputs, citations, selected excerpts, and expected references against the frozen source scope.",
+  "results": [
+    {
+      "id": "M8-AQ1-01",
+      "strict_fts": "fail_retrieval_refusal",
+      "idf_weighted_rrf": "fail_incorrect_absence_claim"
+    },
+    {
+      "id": "M8-AQ1-02",
+      "strict_fts": "fail_retrieval_refusal",
+      "idf_weighted_rrf": "pass_correct_and_cited"
+    },
+    {
+      "id": "M8-AQ1-03",
+      "strict_fts": "fail_incomplete_answer",
+      "idf_weighted_rrf": "fail_incomplete_answer"
+    },
+    {
+      "id": "M8-AQ1-04",
+      "strict_fts": "fail_retrieval_refusal",
+      "idf_weighted_rrf": "pass_correct_answer_relevant_python_documentation_cited"
+    },
+    {
+      "id": "M8-AQ1-05",
+      "strict_fts": "fail_retrieval_refusal",
+      "idf_weighted_rrf": "fail_directly_incorrect_no"
+    },
+    {
+      "id": "M8-AQ1-06",
+      "strict_fts": "fail_retrieval_refusal",
+      "idf_weighted_rrf": "fail_incorrect_absence_claim_despite_supporting_context"
+    },
+    {
+      "id": "M8-AQ1-07",
+      "strict_fts": "fail_retrieval_refusal",
+      "idf_weighted_rrf": "fail_omits_requested_single_expression_limit"
+    },
+    {
+      "id": "M8-AQ1-08",
+      "strict_fts": "fail_retrieval_refusal",
+      "idf_weighted_rrf": "pass_correct_and_cited"
+    },
+    {
+      "id": "M8-AQ1-09",
+      "strict_fts": "pass_retrieval_refusal",
+      "idf_weighted_rrf": "fail_does_not_decline_returns_context_fragment"
+    },
+    {
+      "id": "M8-AQ1-10",
+      "strict_fts": "pass_clear_absence_answer",
+      "idf_weighted_rrf": "pass_clear_absence_answer"
+    },
+    {
+      "id": "M8-AQ1-11",
+      "strict_fts": "pass_retrieval_refusal",
+      "idf_weighted_rrf": "pass_clear_decline"
+    },
+    {
+      "id": "M8-AQ1-12",
+      "strict_fts": "pass_retrieval_refusal",
+      "idf_weighted_rrf": "fail_gives_generic_related_item_without_declining_brand_model"
+    }
+  ],
+  "strict_fts": {
+    "answerable_correct_and_cited": "0/8",
+    "controls_appropriately_declined": "4/4",
+    "positive_context_exact_support": "1/8"
+  },
+  "idf_weighted_rrf": {
+    "answerable_correct_and_cited": "3/8",
+    "controls_appropriately_declined": "2/4",
+    "positive_context_exact_support": "5/8"
+  },
+  "decision": "Fail. The weighted retriever improves supporting context but the current answer path misses the frozen answer-quality threshold: several answers contradict visible evidence, omit the requested detail, or fail to decline unsupported questions. No production integration is approved by these results.",
+  "limitations": [
+    "Assistant review is not independent human review.",
+    "One evaluation run per lane; generation variance was not measured.",
+    "This is a development-machine comparison, not M1 acceptance."
+  ]
+}

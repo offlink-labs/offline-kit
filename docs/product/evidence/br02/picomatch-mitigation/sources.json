@@ -1,0 +1,20 @@
+[
+  {
+    "version": "4.0.4",
+    "metadata_url": "https://registry.npmjs.org/picomatch/4.0.4",
+    "tarball": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.4.tgz",
+    "integrity": "sha512-QP88BAKvMam/3NxH6vj2o21R6MjxZUAd6nlwAS/pnGvN9IVLocLHxGYIzFhg6fUQ+5th6P4dv4eW9jX3DSIj7A==",
+    "sha256": "515b5ab666558ed9a117483a310892aede54a68dd78f2d8db6604513e578571c",
+    "license": "MIT",
+    "license_notice_sha256": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
+  },
+  {
+    "version": "4.0.7",
+    "metadata_url": "https://registry.npmjs.org/picomatch/4.0.7",
+    "tarball": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+    "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
+    "sha256": "697b463be3cdbd9ffc8f4194fd5019a69ddf95875fb703d78b2b115cc9e740a8",
+    "license": "MIT",
+    "license_notice_sha256": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
+  }
+]

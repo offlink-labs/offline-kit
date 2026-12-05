@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-16T00:19:34Z",
+  "host": "development M5",
+  "branch": "codex/m8-retrieval-diagnostic-closeout",
+  "head_before_closeout_docs": "e50647b6624f7574361beeca659b191d9e3ccf20",
+  "local_ci": {
+    "command": "python3 -B -m unittest discover -s tests -v",
+    "tests_run": 466,
+    "failures": 0,
+    "errors": 0,
+    "status": "passed"
+  },
+  "additional_checks": {
+    "bash_n": [
+      "bootstrap.sh",
+      "scripts/eject_offline.sh",
+      "scripts/serve_ui_offline.sh",
+      "scripts/ssd_mount.sh"
+    ],
+    "bash_n_status": "passed",
+    "make_plan": "passed; read-only plan, no download or install",
+    "make_content_plan_profile_starter": "passed; reports four packages missing from this clean checkout",
+    "git_diff_check": "passed"
+  },
+  "content_plan_note": "The four missing package entries describe this clean checkout at /Volumes/OFFLINE-KIT/offline-kit-main; they do not inspect or override the separate populated /Volumes/OFFLINE-KIT/offline-kit checkout.",
+  "hosted_ci": {
+    "pull_request": 38,
+    "head_sha": "b2fcce7c02e78591fc99c26e107add28b5844796",
+    "repository_visibility": "private",
+    "checks": {
+      "offline_checks": {
+        "conclusion": "success",
+        "run_id": 43779933720,
+        "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43779933720"
+      },
+      "dependency_advisories": {
+        "conclusion": "success",
+        "run_id": 43779933760,
+        "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43779933760"
+      },
+      "frontend_build": {
+        "conclusion": "success",
+        "run_id": 43779933739,
+        "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43779933739"
+      }
+    }
+  },
+  "side_effects": {
+    "production_code_changed": false,
+    "runtime_settings_changed": false,
+    "default_model_changed": false,
+    "refusal_checks_changed": false,
+    "content_downloaded": false
+  },
+  "m1_trial": "not run; seven target-M1 dates remain pending"
+}

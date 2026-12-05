@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "semantic-or-rrf-holdout.json",
+  "holdout_sha256": "25ff6dfa222dcdac6cb1ac26e52f332abe4adc802b48af328890b987c5eea5e8",
+  "decision": "accept_all_12",
+  "review_scope": "Eight answerable reference targets and four unsupported-detail controls.",
+  "limitations": [
+    "Approval covers target references only, not retrieval results or generated answers.",
+    "Review was received before retrieval scoring and answer generation."
+  ]
+}

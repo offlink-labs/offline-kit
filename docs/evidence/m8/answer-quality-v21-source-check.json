@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "76145d8b505bf64749979bf021b96b40e1ea3b89facfe3dbeda3b64a9cabdc0e",
+  "source_snapshot_sha256": "03d6ef8da7620671f34d2ac1ce35605bd8d8dc3ea939d71bb45031cb8779deec",
+  "candidate_logic_sha256_at_freeze": "60af6fd44fba51e4fdea2a6c70620aa9b47995ea79637fd65928784cb74a6374",
+  "source_url": "https://pubs.usgs.gov/gip/70039210/report.pdf",
+  "audit_status": "Pre-acceptance source and target audit complete; no v21 catalog or evaluation probe has run.",
+  "checks": {
+    "one_official_source": true,
+    "publication_date_recorded": true,
+    "capture_within_user_authorized_20kb_limit": true,
+    "source_text_sha256_recorded": true,
+    "official_usgs_reuse_guidance_reviewed": true,
+    "text_only_capture_excludes_illustrations_photographs_and_captions": true,
+    "all_eight_positive_anchors_present": true,
+    "every_positive_anchor_has_two_or_more_query_terms": true,
+    "no_exact_or_normalized_question_duplicates_found": true,
+    "exact_source_url_not_in_prior_m8_evidence": true,
+    "source_catalog_created": false,
+    "retrieval_or_model_probe_run": false
+  },
+  "positive_anchor_checks": [
+    {"case_id":"M8-AQ21-01","matched_source_text":true,"matched_query_terms":["1651","made","comprehensive","map","moon"],"query_term_count":5},
+    {"case_id":"M8-AQ21-02","matched_source_text":true,"matched_query_terms":["latin","word","dark","areas","seas"],"query_term_count":5},
+    {"case_id":"M8-AQ21-03","matched_source_text":true,"matched_query_terms":["committee","names","lunar","features"],"query_term_count":4},
+    {"case_id":"M8-AQ21-04","matched_source_text":true,"matched_query_terms":["1864","first","moon"],"query_term_count":3},
+    {"case_id":"M8-AQ21-05","matched_source_text":true,"matched_query_terms":["july","1964","ranger","crashed","oceanus","procellarum"],"query_term_count":6},
+    {"case_id":"M8-AQ21-06","matched_source_text":true,"matched_query_terms":["small","lunar","could","clearly"],"query_term_count":4},
+    {"case_id":"M8-AQ21-07","matched_source_text":true,"matched_query_terms":["earth","mountain","ranges","lunar"],"query_term_count":4},
+    {"case_id":"M8-AQ21-08","matched_source_text":true,"matched_query_terms":["1966","surveyor","soft","landed","moon"],"query_term_count":5}
+  ],
+  "novelty": {
+    "prior_m8_json_question_records_scanned": 575,
+    "exact_or_normalized_question_duplicates": [],
+    "prior_evidence_files_with_exact_source_url": [],
+    "note": "All 12 question strings are new under scripts/ai.py normalized_question() when compared with prior JSON question records under docs. The exact USGS report URL was absent from prior M8 evidence."
+  },
+  "controls": [
+    "M8-AQ21-09: the report gives examples of lunar sea names but no total count.",
+    "M8-AQ21-10: the report says the first lunar photographs were obtained but gives no photograph count.",
+    "M8-AQ21-11: the selected report text gives no Ranger VII impact speed.",
+    "M8-AQ21-12: the selected report text gives no Surveyor I trench depth."
+  ],
+  "audit_checkpoint": "These checks describe the frozen pre-acceptance packet. Exact-hash acceptance and a separate explicit repeat authorization are required before catalog creation or probes."
+}

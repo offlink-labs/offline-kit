@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "target": {
+    "os": "macos",
+    "architecture": "arm64",
+    "minimum_version": "27.2",
+    "maximum_version_exclusive": "28.0",
+    "hardware": "MacBook Air (M1, 2020), Apple M1, 8 GB",
+    "confirmed_version": "27.2",
+    "confirmation": "User report, 2026-11-13: Golden Gate 27.2; full M7 hardware acceptance pending."
+  },
+  "artifacts": [
+    {
+      "id": "frontend-lock",
+      "kind": "lockfile",
+      "version": "npm-lockfile-v3",
+      "architecture": "any",
+      "minimum_macos": "14.0",
+      "path": "frontend/package-lock.json",
+      "sha256_local": "f3dbcdf161dd3f8cffa7f551fd7db8bd73393e7d8c5bb127ba1eb18a314abe24",
+      "components": [
+        {
+          "id": "project-definition",
+          "path": "frontend/package.json",
+          "sha256_local": "a01e577c52e5ce0d26679bad1ec3fbb75edf488a874a034d09ab1c6b2ca8cd4b"
+        }
+      ]
+    },
+    {
+      "id": "git-host",
+      "kind": "host_tool",
+      "version": "Command Line Tools 27.2 (includes Apple Git)",
+      "architecture": "arm64",
+      "minimum_macos": "26.6",
+      "path": "installers/staged/Command_Line_Tools_27.2.dmg",
+      "sha256_local": "5e271ed712b55dff1125b5885a6edd91d8a3d20b0c389baac519329a43dd6ec0",
+      "source_url": "https://download.developer.apple.com/Developer_Tools/Command_Line_Tools_27.2/Command_Line_Tools_27.2.dmg",
+      "license": "Apple Command Line Tools license included in signed package; user accepts at installation",
+      "publisher_sha256": null,
+      "publisher_reference": "https://developer.apple.com/download/all/?q=Command%20Line%20Tools",
+      "publisher_signature": {
+        "format": "apple_pkg",
+        "package_name": "Command Line Tools.pkg",
+        "signer": "Apple Software",
+        "certificate_sha256": "e074d204ac2498e9dc904a7bc7ced8464119b79d05668028920583b1e896ebb4"
+      },
+      "publisher_reviewed": true,
+      "maximum_macos_exclusive": "28.0",
+      "platform_assessment": {
+        "checked_on": "2026-11-13",
+        "result": "hdiutil verify VALID; native pkgutil signed Apple Software; native spctl accepted, Apple Installer. Signed Distribution: arm64, macOS26.6 <= version <28.0; no prior CLT receipt required. BOM confirms Git. Not installed.",
+        "package_receipt": "com.apple.pkg.CLTools_Executables 27.2.0.0.1792721180",
+        "evidence": "docs/M7_PROVISIONING.md"
+      }
+    },
+    {
+      "id": "uv-host",
+      "kind": "host_tool",
+      "version": "0.13.7",
+      "architecture": "arm64",
+      "minimum_macos": "14.0",
+      "path": "installers/staged/uv-0.13.7-aarch64-apple-darwin.tar.gz",
+      "sha256_local": "81b811b57e4624df7ed3aac148e0359100d9962f3d9dce00aec533dc2e086731",
+      "source_url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-aarch64-apple-darwin.tar.gz",
+      "license": "MIT OR Apache-2.0",
+      "publisher_sha256": "81b811b57e4624df7ed3aac148e0359100d9962f3d9dce00aec533dc2e086731",
+      "publisher_reference": "https://github.com/astral-sh/uv/releases/tag/0.13.7",
+      "publisher_reviewed": true,
+      "attestation_path": "installers/staged/uv-0.13.7-github-attestation.jsonl"
+    },
+    {
+      "id": "ollama-host",
+      "kind": "host_tool",
+      "version": "0.40.16",
+      "architecture": "universal",
+      "minimum_macos": "14.0",
+      "path": "installers/staged/Ollama-darwin-v0.40.16.zip",
+      "sha256_local": "4715531bc49d21337381b193765041e535a9fb4716f84e5d6eccc3a9af1b5303",
+      "source_url": "https://github.com/ollama/ollama/releases/download/v0.40.16/Ollama-darwin.zip",
+      "license": "MIT (https://github.com/ollama/ollama/blob/v0.40.16/LICENSE) with bundled third-party notices",
+      "publisher_sha256": "4715531bc49d21337381b193765041e535a9fb4716f84e5d6eccc3a9af1b5303",
+      "publisher_reference": "https://api.github.com/repos/ollama/ollama/releases/tags/v0.40.16",
+      "publisher_reviewed": true
+    },
+    {
+      "id": "node-host",
+      "kind": "host_tool",
+      "version": "22.23.5",
+      "architecture": "arm64",
+      "minimum_macos": "14.0",
+      "path": "installers/staged/node-v22.23.5-darwin-arm64.tar.gz",
+      "sha256_local": "e7131995759b61a0170b646010d2ad35a5d37b4cb0d471f3e8317eac6f742f3d",
+      "source_url": "https://nodejs.org/dist/v22.23.5/node-v22.23.5-darwin-arm64.tar.gz",
+      "license": "Node.js MIT with bundled npm dependency notices",
+      "publisher_sha256": "e7131995759b61a0170b646010d2ad35a5d37b4cb0d471f3e8317eac6f742f3d",
+      "publisher_reference": "https://nodejs.org/dist/v22.23.5/SHASUMS256.txt",
+      "publisher_reviewed": true
+    },
+    {
+      "id": "npm-cli",
+      "kind": "host_tool",
+      "version": "11.21.2",
+      "architecture": "any",
+      "minimum_macos": "14.0",
+      "path": "installers/staged/npm-11.21.2.tgz",
+      "sha256_local": "8ad8563b81e71b90ef405b140bccf3ba9b5e7884ab210bd49ee4e2f4bc6f61f5",
+      "source_url": "https://registry.npmjs.org/npm/-/npm-11.21.2.tgz",
+      "license": "Artistic-2.0 with bundled dependency notices",
+      "publisher_sha256": null,
+      "publisher_integrity": "sha512-7HPApk+AflMUavSseL1Pm6CnYqMIHk53x+KmuhqmTDqPkjPMgxIpTPcTqsE91EKNw4gFBJV9fnXiSdGm1DXq9A==",
+      "publisher_reference": "https://registry.npmjs.org/npm/11.21.2",
+      "publisher_reviewed": true,
+      "runtime_requirement": "Node ^20.17.0 || >=22.9.0; staged Node22.23.5 satisfies this; invoke bin/npm-cli.js with the staged Node during rebuild.",
+      "qualified_sha256": "31d5184ba5ddc7ba12ce953c47caff34c68d03654ca7951cfa25cfa81e2588ea",
+      "components": [
+        {
+          "id": "tar",
+          "path": "installers/staged/tar-8.1.2.tgz",
+          "sha256_local": "d19d40243adde72d5d9b12a608c86fd541570c2f074f3f55815f13f889ac7574"
+        },
+        {
+          "id": "glob",
+          "path": "installers/staged/glob-15.0.0.tgz",
+          "sha256_local": "61dfbc87602d1dfb1bfd165872cb8785ac4e495240d3d1a4c26d59f4e3231fb0"
+        },
+        {
+          "id": "minimatch",
+          "path": "installers/staged/minimatch-11.0.10.tgz",
+          "sha256_local": "d40cebf4cdc8685dc7d4dad80e9da37e37d40a182d23232a9468062a46304258"
+        },
+        {
+          "id": "path-scurry",
+          "path": "installers/staged/path-scurry-4.1.0.tgz",
+          "sha256_local": "f95af9989022a381c5929fdc31899fb93701971c60f1939cd5b41f0061755bd0"
+        },
+        {
+          "id": "nonrecursive-glob-match",
+          "path": "installers/staged/nonrecursive-glob-match-1.1.0.tgz",
+          "sha256_local": "d8eab172188bcaa83b950160fcd7c0b9dc68f44f7c470660e5d7f4c8a437d658"
+        }
+      ]
+    },
+    {
+      "id": "python-source",
+      "kind": "runtime",
+      "version": "3.12.16-source",
+      "architecture": "any",
+      "minimum_macos": "26.0",
+      "path": "installers/staged/Python-3.12.16.tar.xz",
+      "sha256_local": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+      "source_url": "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz",
+      "license": "Python Software Foundation License",
+      "publisher_sha256": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+      "publisher_reference": "https://www.python.org/downloads/release/python-31216/",
+      "publisher_reviewed": true,
+      "attestation_path": "installers/staged/Python-3.12.16.tar.xz.sigstore"
+    },
+    {
+      "id": "python-arm64",
+      "kind": "bundle",
+      "version": "3.12.16-macos26-arm64",
+      "architecture": "arm64",
+      "minimum_macos": "26.0",
+      "path": "installers/staged/python-3.12.16-macos26-arm64.tar.gz",
+      "sha256_local": "fd158cecf186b612bbabaf58b11e74c33ae601e379c8cb375c8c2a235b9cc2d9",
+      "source_url": null,
+      "license": "Python Software Foundation License; OpenSSL Apache-2.0; gettext LGPL/GPL notices included",
+      "build_provenance": "Built locally from Python 3.12.16 source SHA-256 b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c with Apple Command Line Tools 26.5 and bundled OpenSSL 3.5.9/gettext libraries; dependencies require macOS 26.0; scripts/package_python_runtime.py produced identical SHA-256 twice; extracted interpreter passed arm64, ssl, sqlite3 imports without Homebrew paths"
+    },
+    {
+      "id": "python-project-lock",
+      "kind": "lockfile",
+      "version": "uv-lock-v1-rev3",
+      "architecture": "any",
+      "minimum_macos": "14.0",
+      "path": "projects/offline-lab/uv.lock",
+      "sha256_local": "1ca5b6759cefac45a646d29cb028a807587a11a41110eeee34661fcfafc41d0a",
+      "components": [
+        {
+          "id": "project-definition",
+          "path": "projects/offline-lab/pyproject.toml",
+          "sha256_local": "0a272b470690c64b0874b880504b0c6b1c98f17c655f95e3b32ae238a9f7ec24"
+        },
+        {
+          "id": "tracked-template",
+          "path": "templates/pyproject.toml",
+          "sha256_local": "0a272b470690c64b0874b880504b0c6b1c98f17c655f95e3b32ae238a9f7ec24"
+        }
+      ]
+    },
+    {
+      "id": "python-wheel-cache",
+      "kind": "cache",
+      "version": "offline-lab-cp312-macos-arm64",
+      "architecture": "arm64",
+      "minimum_macos": "14.0",
+      "path": "installers/staged/python-wheelhouse-cp312-arm64.tar.gz",
+      "sha256_local": "acc3e67db4db842ff463b5707331f6b32e91a529f8dca282e6f63b0836ef9785",
+      "source_url": null,
+      "license": "Apache-2.0, BSD-3-Clause, MIT, PSF-2.0 (wheel metadata and bundled licenses)",
+      "build_provenance": "uv export from projects/offline-lab/uv.lock SHA-256 1ca5b6759cefac45a646d29cb028a807587a11a41110eeee34661fcfafc41d0a; pip download used --requirement hashes and CPython 3.12 macOS arm64 tags; pip offline download verification passed; no packages installed or executed; 2026-11-13 disposable M5/macOS26.4.1 rehearsal: empty-cache recovery passed using frozen requirements export, uv pip sync --offline --no-index --require-hashes from these wheels, then uv sync --offline --frozen; see docs/M7_OFFLINE_REHEARSAL.md"
+    },
+    {
+      "id": "npm-cache",
+      "kind": "cache",
+      "version": "npm-11.6.2-lock-aligned",
+      "architecture": "arm64",
+      "minimum_macos": "14.0",
+      "path": "installers/staged/npm-cache-11.6.2.tar.gz",
+      "sha256_local": "83901d5322b38dc94d169d519d717b4a3ba99b1b1a247112970ae52ee8798018",
+      "source_url": null,
+      "license": "0BSD, Apache-2.0, BSD-3-Clause, ISC, MIT, MPL-2.0 (package-lock metadata)",
+      "build_provenance": "npm 11.6.2 cache add for 29 exact Darwin arm64 or platform-independent entries in frontend/package-lock.json SHA-256 f3dbcdf161dd3f8cffa7f551fd7db8bd73393e7d8c5bb127ba1eb18a314abe24, lifecycle scripts disabled; cache verify passed; npm ci --offline --dry-run --cpu=arm64 --os=darwin passed; no packages installed or executed; 2026-11-13 fresh-directory M5 rehearsal with staged Node22.12.0/npm11.6.2 and OS network denial: npm ci --offline installed23packages, build passed, all10outputfiles matched staged UI; see docs/M7_OFFLINE_REHEARSAL.md; 2026-11-13 release hardening: unchanged cache archive reused by Node22.23.5/npm11.21.2 in a new disposable directory with OS network denial; npm ci --offline --ignore-scripts installed23packages, TypeScript/Vite build passed, all10UI output files matched staged UI. Cache generation version remains11.6.2; see docs/evidence/m7-release-hardening/node-upgrade.json."
+    },
+    {
+      "id": "ui-bundle",
+      "kind": "bundle",
+      "version": "0.1.0",
+      "architecture": "any",
+      "minimum_macos": "14.0",
+      "path": "installers/staged/offline-kit-ui-0.1.0.tar.gz",
+      "sha256_local": "df88b5d466c9bdc7d19c34ff45725efe982bd77811f81502cfff242ad1fc1a88",
+      "source_url": null,
+      "license": "React and React DOM MIT; scheduler MIT; Poppins, Lexend, JetBrains Mono OFL-1.1 (notices included in archive)",
+      "build_provenance": "OFFLINK desktop rollout. Production offline guarded build with PR 43, PR 42 screens, and the PR 41 approved icon. See docs/ui/OFFLINK_ROLLOUT.md."
+    },
+    {
+      "id": "gemma3-1b-model",
+      "kind": "model",
+      "version": "gemma3:1b",
+      "architecture": "any",
+      "minimum_macos": "14.0",
+      "path": "models/ollama/blobs/sha256-2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef",
+      "sha256_local": "2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef",
+      "source_url": "https://registry.ollama.ai/v2/library/gemma3/manifests/1b",
+      "license": "Gemma Terms of Use (see model license layer)",
+      "publisher_sha256": "2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef",
+      "publisher_reference": "https://registry.ollama.ai/v2/library/gemma3/manifests/1b",
+      "publisher_reviewed": true,
+      "components": [
+        {
+          "id": "config",
+          "path": "models/ollama/blobs/sha256-76a6b777faea7a8fda1d339bfc81ea919ed429c64ed0d7c1b0617bc14afc76b6",
+          "sha256_local": "76a6b777faea7a8fda1d339bfc81ea919ed429c64ed0d7c1b0617bc14afc76b6",
+          "publisher_sha256": "76a6b777faea7a8fda1d339bfc81ea919ed429c64ed0d7c1b0617bc14afc76b6"
+        },
+        {
+          "id": "weights",
+          "path": "models/ollama/blobs/sha256-2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef",
+          "sha256_local": "2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef",
+          "publisher_sha256": "2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef"
+        },
+        {
+          "id": "template",
+          "path": "models/ollama/blobs/sha256-e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+          "sha256_local": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+          "publisher_sha256": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348"
+        },
+        {
+          "id": "license",
+          "path": "models/ollama/blobs/sha256-dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+          "sha256_local": "dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+          "publisher_sha256": "dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc"
+        },
+        {
+          "id": "params",
+          "path": "models/ollama/blobs/sha256-3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b",
+          "sha256_local": "3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b",
+          "publisher_sha256": "3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b"
+        },
+        {
+          "id": "upstream-manifest-body",
+          "path": "models/ollama/blobs/sha256-97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+          "sha256_local": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+          "publisher_sha256": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c"
+        },
+        {
+          "id": "local-ollama-manifest",
+          "path": "models/ollama/manifests/registry.ollama.ai/library/gemma3/1b",
+          "sha256_local": "313f48e331f7326ce703657512ab64022d8813bbaa512e06d0ace43cb026cf16"
+        },
+        {
+          "id": "terms-notice",
+          "path": "models/ollama/GEMMA-NOTICE.txt",
+          "sha256_local": "66f856d7da72797f528fca46b7c80634ab481f917bfe020960e123d84b19f75f"
+        }
+      ],
+      "license_reviewed": true
+    },
+    {
+      "id": "libreoffice-macos-arm64",
+      "kind": "application_installer",
+      "version": "26.2.7",
+      "architecture": "arm64",
+      "minimum_macos": "11.0",
+      "path": "installers/staged/LibreOffice_26.2.7_MacOS_aarch64.dmg",
+      "sha256_local": "58601808ae2b919c82dc7c4d6a26389de0e167f344ca48e5b6c9189218eb95ae",
+      "source_url": "https://download.documentfoundation.org/libreoffice/stable/26.2.7/mac/aarch64/LibreOffice_26.2.7_MacOS_aarch64.dmg",
+      "license": "MPL-2.0",
+      "publisher_sha256": "58601808ae2b919c82dc7c4d6a26389de0e167f344ca48e5b6c9189218eb95ae",
+      "publisher_reference": "https://download.documentfoundation.org/libreoffice/stable/26.2.7/mac/aarch64/LibreOffice_26.2.7_MacOS_aarch64.dmg.mirrorlist",
+      "publisher_reviewed": true,
+      "platform_assessment": {
+        "checked_on": "2026-11-14",
+        "result": "Publisher mirror-list SHA-256 matched; hdiutil verify VALID; bundled soffice --version reports LibreOffice 26.2.7.3. With user approval, copied to /Applications/LibreOffice.app through the standard install path; LibreOffice Start Center and Writer window opened through the macOS app UI. No security policy bypassed. Real office-file handoff and open/save acceptance pending.",
+        "evidence": "docs/ui/APP_INTEGRATIONS.md"
+      },
+      "app_id": "libreoffice",
+      "local_hash_checked_on": "2026-11-27"
+    },
+    {
+      "id": "libreoffice-macos-arm64-26.8.3",
+      "kind": "application_installer",
+      "version": "26.8.3",
+      "architecture": "arm64",
+      "minimum_macos": "11.0",
+      "path": "installers/staged/LibreOffice_26.8.3_MacOS_aarch64.dmg",
+      "sha256_local": "de943203795e5057785f65515063e2db5eb60b0bb6d8e2534fec59e5cc5fb988",
+      "source_url": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg",
+      "license": "MPL-2.0",
+      "publisher_sha256": "de943203795e5057785f65515063e2db5eb60b0bb6d8e2534fec59e5cc5fb988",
+      "publisher_reference": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg.mirrorlist",
+      "publisher_reviewed": true,
+      "platform_assessment": {
+        "checked_on": "2026-11-14",
+        "result": "Publisher mirror-list SHA-256 matched; hdiutil verify VALID; strict code-signature validation failed and spctl returned an internal Code Signing subsystem error. Not installed or launched.",
+        "evidence": "docs/ui/APP_INTEGRATIONS.md"
+      },
+      "app_id": "libreoffice",
+      "local_hash_checked_on": "2026-11-27"
+    },
+    {
+      "id": "vlc-macos-arm64",
+      "kind": "application_installer",
+      "version": "3.0.24",
+      "architecture": "arm64",
+      "minimum_macos": "10.7.5",
+      "path": "installers/staged/vlc-3.0.24-arm64.dmg",
+      "sha256_local": "64a89d93cdd30b0e97131743e246373db82d6826ea882d265d46d74b136da2b7",
+      "source_url": "https://download.videolan.org/pub/videolan/vlc/last/macosx/vlc-3.0.24-arm64.dmg",
+      "license": "GPL-2.0-or-later with bundled third-party notices",
+      "publisher_sha256": "64a89d93cdd30b0e97131743e246373db82d6826ea882d265d46d74b136da2b7",
+      "publisher_reference": "https://download.videolan.org/pub/videolan/vlc/last/macosx/vlc-3.0.24-arm64.dmg.sha256",
+      "publisher_reviewed": true,
+      "platform_assessment": {
+        "checked_on": "2026-11-15",
+        "result": "Published SHA-256 sidecar matched; detached OpenPGP signature valid for official VideoLAN key fingerprint A341FD7684DBC1FFD69BC25A1D77C0AE835B911E; hdiutil verify VALID; bundle reports version 3.0.24 and LSMinimumSystemVersion 10.7.5. macOS strict code-signature validation also fails for installed Kiwix, VS Code, LibreOffice, Safari and Terminal; spctl reports an internal Code Signing subsystem error, indicating host-wide trust validation trouble. After recording these independent provenance checks, the standard ditto app-bundle copy to /Applications/VLC.app succeeded. After a Mac restart on 2026-11-15, shell-side Launch Services commands still failed in this execution context; the user opened VLC through the Mac UI. The Library detected the configured app and handed off a temporary 5-second WAV tone; the user confirmed hearing it. In a follow-up, the Library handed off a temporary 5-second MP4 moving pattern, and the user confirmed seeing it play in VLC. Both checks were made with Wi-Fi on; temporary media was removed and the catalog refreshed. Disconnected playback acceptance remains pending. No security bypass used.",
+        "evidence": "docs/ui/APP_INTEGRATIONS.md"
+      },
+      "publisher_signature": {
+        "format": "OpenPGP detached",
+        "algorithm": "RSA-4096 with SHA-512",
+        "signing_key_id": "1D77C0AE835B911E",
+        "signing_key_fingerprint": "A341FD7684DBC1FFD69BC25A1D77C0AE835B911E",
+        "signature_path": "installers/staged/vlc-3.0.24-arm64.dmg.asc",
+        "signature_sha256": "0c8039d0f15c914e35611d7eb4ab961434c88ccebb7899a9c6dd190fac0fff17",
+        "public_key_path": "installers/staged/videolan-release-key-1D77C0AE835B911E.asc",
+        "public_key_sha256": "d095f92b76cb21603e16cf5d48ac4d12f6a7948dae09fb3bbd808c97b041e1e9",
+        "verification": "Valid; signature issuer fingerprint matched the key fetched from VideoLAN\u2019s official key directory. Verified with a local OpenPGP v4 RSA/SHA-512 verifier using Python cryptography."
+      },
+      "app_id": "vlc",
+      "local_hash_checked_on": "2026-11-27"
+    }
+  ]
+}

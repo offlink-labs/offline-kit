@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2ecdd"><title>Phone maps · Offlink</title><link rel="icon" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./lib/maplibre-gl.css"><link rel="stylesheet" href="./phone.css"></head>
+<body><main><h1>Phone maps</h1><p>Prepare the viewer, then select a map file to keep on this device.</p>
+<button id="prepare">Prepare offline viewer</button> <span id="footprint"></span>
+<fieldset disabled><legend>Maps on this device</legend>
+<label>Map edition <select id="packs"></select></label><p id="details"></p>
+<label>Choose PMTiles file <input type="file" id="source"></label>
+<button id="save">Save selected map</button><button id="open">Open saved map</button><button id="remove">Remove saved copy</button></fieldset>
+<button hidden id="cancel">Cancel copy</button><p role="status" id="status"></p><div hidden id="map" aria-label="Offline map"></div>
+<p>© OpenStreetMap contributors · Protomaps · Natural Earth. OSM data available under ODbL 1.0.</p></main><script src="./lib/pmtiles.js"></script><script src="./lib/basemaps.js"></script><script type="module" src="./app.js"></script></body></html>

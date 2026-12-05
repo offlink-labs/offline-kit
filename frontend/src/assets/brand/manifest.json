@@ -1,0 +1,26 @@
+{
+  "source_repository": "offlink-brand (private archived source)",
+  "source_commit": "7e980cc90324caabb184ae7b5707542f92293476",
+  "source_manifest": "assets/icon-exports/v0.4/manifest.json",
+  "selection": "Product owner approved O/slash icon without lime dot, 2026-11-16",
+  "status": "approved visual direction; icon in app review, not hardware/legal release",
+  "files": [
+    {
+      "path": "favicon-16.png",
+      "sha256": "b6cb65d92bddd3c3a3829616dcfecb0b0f1cf14951c9278d2d1225673a025e42"
+    },
+    {
+      "path": "favicon-32.png",
+      "sha256": "a48532ac60a8a225b139ba2654700bed6b7389e4be92b5e85b0b91317b58710d"
+    },
+    {
+      "path": "offline-kit-256.png",
+      "sha256": "f50fe9f60eced0d66748f8092ca7f2730c245180db6e0ee6dc887280314074b3"
+    },
+    {
+      "path": "offline-kit-icon.svg",
+      "sha256": "cf9f69c5cd502dcab7a291419c0e5e22dd2eaac0a6a9ce78f9811ddc495f865e"
+    }
+  ],
+  "rights": "Original icon geometry from OFFLINK brand kit; marks remain separate from the open-source application license."
+}

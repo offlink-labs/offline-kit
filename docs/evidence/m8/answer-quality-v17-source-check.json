@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-18",
+  "holdout_sha256": "cf78f5907f46910544be4683962db6633b49125c20edba4e8afbda7f53d9eddc",
+  "source_snapshot_sha256": "7b88dfa582d07d0ff372b6ae7f867152c4bc0eb17ddc52240b087fde1d4d5a7c",
+  "candidate_sha256_at_freeze": "6c190eb7a63547d1947b530778057f30ff48fff1e671da8c988d2897c52b9d05",
+  "checks": {
+    "all_8_positive_anchors_exactly_present": true,
+    "each_positive_anchor_has_two_query_terms_within_200_chars": true,
+    "exact_question_duplicates_in_prior_M8_answer_quality_holdouts": 0,
+    "source_id_new": true,
+    "four_controls_have_no_exact_answer_value_in_source": true,
+    "catalog_retrieval_or_model_probe_run": false
+  },
+  "positive_anchor_query_term_hits_within_200_chars": {
+    "M8-AQ17-01": 4,
+    "M8-AQ17-02": 7,
+    "M8-AQ17-03": 3,
+    "M8-AQ17-04": 3,
+    "M8-AQ17-05": 2,
+    "M8-AQ17-06": 4,
+    "M8-AQ17-07": 2,
+    "M8-AQ17-08": 12
+  },
+  "control_review": {
+    "M8-AQ17-09": "Above-ground feet are defined for inundation, not storm surge.",
+    "M8-AQ17-10": "The source defines storm surge relation but gives no observed height value.",
+    "M8-AQ17-11": "Storm tide height is stated relative to a vertical/tidal datum; no above-ground value is given.",
+    "M8-AQ17-12": "The source defines the unit/reference but gives no location-specific inundation value."
+  },
+  "review_limit": "Source-to-target correspondence review only; this does not test retrieval or generated answers."
+}

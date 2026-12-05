@@ -1,0 +1,148 @@
+{
+  "node": "22.23.5",
+  "scope": "Disposable parser restriction prototype; not installed in build or runtime",
+  "results": [
+    {
+      "version": "4.0.4",
+      "parser_before_sha256": "ce57c04e04994b83e2ca566170fa192e6fe19d710bea6da00ce2f76d01c0dea4",
+      "parser_after_sha256": "8954c2d823838911ec3f553ff2929dbd60ac110fd8d3e2d867ce81d8f2b7eb49",
+      "cases": [
+        {
+          "mode": "original",
+          "pattern": "+(*a)",
+          "timeout_seconds": 1
+        },
+        {
+          "mode": "original",
+          "pattern": "*(a*)",
+          "matched": true
+        },
+        {
+          "mode": "original",
+          "pattern": "+(*?)",
+          "matched": true
+        },
+        {
+          "mode": "original",
+          "pattern": "*(?*a)",
+          "matched": false
+        },
+        {
+          "mode": "original",
+          "pattern": "+(a|aa)",
+          "matched": false
+        },
+        {
+          "mode": "original",
+          "pattern": "**/+(*a)",
+          "timeout_seconds": 1
+        },
+        {
+          "mode": "restricted",
+          "pattern": "+(*a)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        },
+        {
+          "mode": "restricted",
+          "pattern": "*(a*)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        },
+        {
+          "mode": "restricted",
+          "pattern": "+(*?)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        },
+        {
+          "mode": "restricted",
+          "pattern": "*(?*a)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        },
+        {
+          "mode": "restricted",
+          "pattern": "+(a|aa)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        },
+        {
+          "mode": "restricted",
+          "pattern": "**/+(*a)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        }
+      ],
+      "controls": {
+        "entrypoint_and_ignore_rejection": "passed",
+        "fixed_vite_patterns": "passed"
+      }
+    },
+    {
+      "version": "4.0.7",
+      "parser_before_sha256": "4e1e05447668aa1e94366c5516a2bcd8f5fff800cc92b1d0cd7d77703b8618c4",
+      "parser_after_sha256": "13625874f57edbc9ceab7c3d17aa64e26d5eb9853e0f0ec9dece692331be5ba8",
+      "cases": [
+        {
+          "mode": "original",
+          "pattern": "+(*a)",
+          "timeout_seconds": 1
+        },
+        {
+          "mode": "original",
+          "pattern": "*(a*)",
+          "matched": true
+        },
+        {
+          "mode": "original",
+          "pattern": "+(*?)",
+          "matched": true
+        },
+        {
+          "mode": "original",
+          "pattern": "*(?*a)",
+          "matched": false
+        },
+        {
+          "mode": "original",
+          "pattern": "+(a|aa)",
+          "matched": false
+        },
+        {
+          "mode": "original",
+          "pattern": "**/+(*a)",
+          "timeout_seconds": 1
+        },
+        {
+          "mode": "restricted",
+          "pattern": "+(*a)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        },
+        {
+          "mode": "restricted",
+          "pattern": "*(a*)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        },
+        {
+          "mode": "restricted",
+          "pattern": "+(*?)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        },
+        {
+          "mode": "restricted",
+          "pattern": "*(?*a)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        },
+        {
+          "mode": "restricted",
+          "pattern": "+(a|aa)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        },
+        {
+          "mode": "restricted",
+          "pattern": "**/+(*a)",
+          "error": "OFFLINE_KIT_UNSUPPORTED_GLOB"
+        }
+      ],
+      "controls": {
+        "entrypoint_and_ignore_rejection": "passed",
+        "fixed_vite_patterns": "passed"
+      }
+    }
+  ]
+}

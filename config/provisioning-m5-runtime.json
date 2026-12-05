@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "target": {
+    "os": "macos",
+    "architecture": "arm64",
+    "minimum_version": "26.2",
+    "maximum_version_exclusive": "27.0"
+  },
+  "artifacts": [
+    {
+      "id": "git-host",
+      "kind": "host_tool",
+      "version": "Command Line Tools 26.6 (includes Apple Git)",
+      "architecture": "arm64",
+      "minimum_macos": "26.2",
+      "path": "installers/staged/Command_Line_Tools_26.6_Apple_silicon.dmg",
+      "sha256_local": "3f861a1b39f5f64fcd3a0a1d5c777a7fa63493baefcb1506f52b17192e58f9bb",
+      "source_url": "https://download.developer.apple.com/Developer_Tools/Command_Line_Tools_26.6/Command_Line_Tools_26.6_Apple_silicon.dmg",
+      "license": "Apple Command Line Tools license included in signed package; user accepts at installation",
+      "publisher_sha256": null,
+      "publisher_reference": "https://developer.apple.com/download/all/?q=Command%20Line%20Tools",
+      "publisher_signature": {
+        "format": "apple_pkg",
+        "package_name": "Command Line Tools.pkg",
+        "signer": "Apple Software",
+        "certificate_sha256": "e074d204ac2498e9dc904a7bc7ced8464119b79d05668028920583b1e896ebb4"
+      },
+      "publisher_reviewed": true,
+      "maximum_macos_exclusive": "27.0"
+    },
+    {
+      "id": "python-source",
+      "kind": "runtime",
+      "version": "3.12.16-source",
+      "architecture": "any",
+      "minimum_macos": "26.0",
+      "path": "installers/staged/Python-3.12.16.tar.xz",
+      "sha256_local": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+      "source_url": "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz",
+      "license": "Python Software Foundation License",
+      "publisher_sha256": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+      "publisher_reference": "https://www.python.org/downloads/release/python-31216/",
+      "publisher_reviewed": true,
+      "attestation_path": "installers/staged/Python-3.12.16.tar.xz.sigstore"
+    },
+    {
+      "id": "python-m5-runtime",
+      "kind": "bundle",
+      "version": "3.12.16-macos26-arm64",
+      "architecture": "arm64",
+      "minimum_macos": "26.0",
+      "path": "installers/staged/python-3.12.16-macos26-arm64.tar.gz",
+      "sha256_local": "fd158cecf186b612bbabaf58b11e74c33ae601e379c8cb375c8c2a235b9cc2d9",
+      "source_url": null,
+      "license": "Python Software Foundation License; OpenSSL Apache-2.0; gettext LGPL/GPL notices included",
+      "build_provenance": "Built locally from Python 3.12.16 source SHA-256 b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c with Apple Command Line Tools 26.5 and bundled OpenSSL 3.5.9/gettext libraries; dependencies require macOS 26.0; scripts/package_python_runtime.py produced identical SHA-256 twice; extracted interpreter passed arm64, ssl, sqlite3 imports without Homebrew paths"
+    },
+    {
+      "id": "python-project-lock",
+      "kind": "lockfile",
+      "version": "uv-lock-v1-rev3",
+      "architecture": "any",
+      "minimum_macos": "26.0",
+      "path": "projects/offline-lab/uv.lock",
+      "sha256_local": "1ca5b6759cefac45a646d29cb028a807587a11a41110eeee34661fcfafc41d0a",
+      "components": [
+        {
+          "id": "project-definition",
+          "path": "projects/offline-lab/pyproject.toml",
+          "sha256_local": "0a272b470690c64b0874b880504b0c6b1c98f17c655f95e3b32ae238a9f7ec24"
+        },
+        {
+          "id": "tracked-template",
+          "path": "templates/pyproject.toml",
+          "sha256_local": "0a272b470690c64b0874b880504b0c6b1c98f17c655f95e3b32ae238a9f7ec24"
+        }
+      ]
+    },
+    {
+      "id": "python-wheel-cache",
+      "kind": "cache",
+      "version": "offline-lab-cp312-macos-arm64",
+      "architecture": "arm64",
+      "minimum_macos": "26.0",
+      "path": "installers/staged/python-wheelhouse-cp312-arm64.tar.gz",
+      "sha256_local": "acc3e67db4db842ff463b5707331f6b32e91a529f8dca282e6f63b0836ef9785",
+      "source_url": null,
+      "license": "Apache-2.0, BSD-3-Clause, MIT, PSF-2.0 (wheel metadata and bundled licenses)",
+      "build_provenance": "15 CPython 3.12 arm64 wheels match the ignored uv.lock SHA-256 1ca5b6759cefac45a646d29cb028a807587a11a41110eeee34661fcfafc41d0a; uv pip sync --offline --no-index --require-hashes installed the wheels on the M5; 2026-11-13 disposable M5/macOS26.4.1 rehearsal: empty-cache recovery passed using frozen requirements export, uv pip sync --offline --no-index --require-hashes from these wheels, then uv sync --offline --frozen; see docs/M7_OFFLINE_REHEARSAL.md"
+    }
+  ]
+}

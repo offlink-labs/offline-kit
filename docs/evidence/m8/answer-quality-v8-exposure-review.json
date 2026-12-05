@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-17",
+  "holdout": "answer-quality-v8-holdout.json",
+  "holdout_sha256": "f3892a6c5ae0d0b3c3927150ee3c3624729ff67c3da82a027eb5a71235584f28",
+  "user_acceptance": "answer-quality-v8-user-acceptance.json",
+  "acceptance_recorded_reply": "these pass!",
+  "acceptance_record_file_mtime_local": "2026-11-17 22:15:36 EST",
+  "trial_catalog": {
+    "path_ignored": "runtime/m8-answer-quality-v8/index/catalog.sqlite",
+    "sha256": "67ea04962801cec4b3d39b450a26db40546d7ea751ac0d15489ed003f0a6a5ae",
+    "created_at_local": "2026-11-17 22:11:09 EST",
+    "created_before_acceptance_record": true
+  },
+  "runs": [
+    {
+      "private_report": "runtime/m8-answer-quality-v8/runtime/m8-answer-quality-idf-rrf-ebii987_/report.json",
+      "report_sha256": "961882ac18ad9251d07dee202cfe8c5aac92cb8601cbc8da197db94fd5f14220",
+      "recorded_at_utc": "2026-11-18T03:12:16Z",
+      "recorded_at_local": "2026-11-17 22:12:16 EST",
+      "holdout_sha256": "f3892a6c5ae0d0b3c3927150ee3c3624729ff67c3da82a027eb5a71235584f28",
+      "model": "gemma3:1b",
+      "endpoint": "127.0.0.1:11436",
+      "cloud_disabled": true,
+      "model_answers_generated": 12,
+      "before_acceptance_record": true
+    },
+    {
+      "private_report": "runtime/m8-answer-quality-v8/runtime/m8-answer-quality-idf-rrf-tg5ovq7f/report.json",
+      "report_sha256": "f2651c8e5b4305544bfd2066161535f4e5a3d4c3dda916a58f36195c25939188",
+      "recorded_at_utc": "2026-11-18T03:12:28Z",
+      "recorded_at_local": "2026-11-17 22:12:28 EST",
+      "holdout_sha256": "f3892a6c5ae0d0b3c3927150ee3c3624729ff67c3da82a027eb5a71235584f28",
+      "model": "gemma3:1b",
+      "endpoint": "127.0.0.1:11436",
+      "cloud_disabled": true,
+      "model_answers_generated": 12,
+      "before_acceptance_record": true
+    }
+  ],
+  "source_review_findings": {
+    "anchors_exact_in_extracted_source": "8/8",
+    "anchors_with_at_least_two_query_terms_in_same_200_character_chunk": "5/8; the earlier source-check claim of 8/8 was incorrect",
+    "scope_issue": "M8-AQ8-05 should specify the original 1787 Article I text. The NARA page identifies its content as a transcription of the parchment and notes that linked text indicates subsequent amendments.",
+    "source_review_not_independent_human_review": true
+  },
+  "verification": {
+    "report_metadata_only_for_preacceptance_order_check": true,
+    "current_review_opened_raw_answer_payloads": false,
+    "current_listener_on_11435_or_11436": false,
+    "physical_network_disconnection_verified": false,
+    "production_retrieval_or_model_settings_changed": false
+  },
+  "decision": "Both local reports and the isolated catalog predate the acceptance record. They are pre-acceptance diagnostics and cannot count as the requested two approved repeats. The target set is exposed; do not run further probes or tune on it. A new, unexposed holdout is required."
+}

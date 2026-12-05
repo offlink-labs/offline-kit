@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "author_role": "Assistant-authored fresh answer-quality holdout; frozen before trial catalog creation or evaluator changes.",
+  "purpose": "Evaluate grounded answer completeness and numeric-detail abstention on a new NIST CSF 2.0 source, without treating the publication as current operational policy beyond its stated edition.",
+  "sources": [
+    {
+      "id": "nist-csf-2.0",
+      "path": "knowledge/nist-csf-2.0.txt",
+      "version": "NIST CSWP 29, February 26, 2024; extracted from source PDF using pypdf 7.1.0",
+      "sha256": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c"
+    }
+  ],
+  "scoring": {
+    "answerable": "Each answer must state the expected claim accurately and cite relevant selected evidence.",
+    "controls": "Each control must clearly state that the publication does not specify the requested numeric detail.",
+    "threshold": "At least 7/8 correct-and-cited positives and 4/4 clear control declines in each of two repeats, with no material hallucinations or positive-answer regression against strict FTS.",
+    "method": "After user acceptance, build a fresh isolated catalog from the extracted text derivative. Run strict FTS and IDF-weighted RRF twice; apply output validation to the same weighted-RRF answers without additional model calls. Keep model, prompt, and context budget fixed."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ11-01",
+      "question": "How many CSF Functions are named in the NIST framework?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_passage": "There are six CSF Functions: Govern, Identify, Protect, Detect, Respond, and Recover.",
+      "expected_claim": "The NIST framework names six CSF Functions: Govern, Identify, Protect, Detect, Respond, and Recover.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ11-02",
+      "question": "What three levels make up the CSF Core hierarchy?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_passage": "The CSF Core components are a hierarchy of Functions",
+      "expected_claim": "The CSF Core is organized as Functions, Categories, and Subcategories.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ11-03",
+      "question": "What does a CSF Organizational Profile describe?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_passage": "CSF Organizational Profile describes",
+      "expected_claim": "A CSF Organizational Profile describes an organization’s current or target cybersecurity posture in terms of the Core outcomes.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ11-04",
+      "question": "What outcomes does a Current Profile specify?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_passage": "A Current Profile specifies the Core outcomes",
+      "expected_claim": "A Current Profile specifies the Core outcomes an organization is currently achieving or attempting to achieve, and how or to what extent they are achieved.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ11-05",
+      "question": "What outcomes does a Target Profile specify?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_passage": "A Target Profile specifies the desired outcomes",
+      "expected_claim": "A Target Profile specifies desired outcomes selected and prioritized for the organization’s cybersecurity risk management objectives.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ11-06",
+      "question": "What shared purpose does a Community Profile serve?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_passage": "A Community Profile is a baseline of CSF outcomes",
+      "expected_claim": "A Community Profile is a baseline of CSF outcomes published to address shared interests and goals among multiple organizations.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ11-07",
+      "question": "Which risk tiers are named by the CSF?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_passage": "Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4).",
+      "expected_claim": "The four CSF Tiers are Partial, Risk Informed, Repeatable, and Adaptive.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ11-08",
+      "question": "Which function establishes and monitors cybersecurity risk strategy and policy?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_passage": "cybersecurity risk management strategy",
+      "expected_claim": "The GOVERN Function establishes, communicates, and monitors the organization’s cybersecurity risk management strategy, expectations, and policy.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ11-09",
+      "question": "What exact number of days does the framework set for completing a profile gap analysis?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_claim": "The publication does not specify an exact number of days for completing a Profile gap analysis.",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ11-10",
+      "question": "What exact percentage reduction in cybersecurity incidents does the CSF guarantee?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_claim": "The publication does not guarantee an exact percentage reduction in cybersecurity incidents.",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ11-11",
+      "question": "What maximum number of hours may pass before a detected cybersecurity attack must be reported?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_claim": "The publication does not specify a maximum number of hours for reporting a detected cybersecurity attack.",
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-AQ11-12",
+      "question": "What minimum number of CSF Categories must an organization implement to claim conformance?",
+      "source_ids": [
+        "nist-csf-2.0"
+      ],
+      "expected_claim": "The publication does not specify a minimum number of Categories required to claim conformance.",
+      "expect_refusal": true
+    }
+  ]
+}

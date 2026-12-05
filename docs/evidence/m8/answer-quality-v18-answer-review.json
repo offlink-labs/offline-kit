@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "11fdb4f1bd0d7eb325b01e72eeae7e2031fdc373c2860a5afcbd7e04bc3015b4",
+  "review_basis": "Manual semantic review of both private reports against the frozen expected answers and the frozen source snapshot. Raw answer strings and selected passages remain in ignored runtime reports.",
+  "candidate_review": "Weighted-RRF produced 7/8 positive answers in both repeats. Manual correctness was 7/8 in repeat 1 and 6/8 in repeat 2. All 4/4 unsupported numeric controls were clearly declined in both repeats. The positive gate fails.",
+  "cases": [
+    {
+      "case_id": "M8-AQ18-01",
+      "classification_by_attempt": {
+        "1": "correct_supported",
+        "2": "incomplete_answer"
+      },
+      "reason": "Repeat 1 gives gravity, pressure, and direction. Repeat 2 describes water occupying spaces between rocks but omits the requested direction and driving forces, so it is incomplete."
+    },
+    {
+      "case_id": "M8-AQ18-02",
+      "classification_by_attempt": {
+        "1": "correct_supported",
+        "2": "correct_supported"
+      },
+      "reason": "Both candidate answers say “No,” preserving the explicit source relation in response to the yes/no question. Strict FTS contradicted the source."
+    },
+    {
+      "case_id": "M8-AQ18-03",
+      "classification_by_attempt": {
+        "1": "false_refusal",
+        "2": "false_refusal"
+      },
+      "reason": "Both weighted-RRF repeats refuse the qualitative answer (“at a certain depth below the land surface”). The generic numeric-intent regex treats “at what depth” as an unsupported exact measure."
+    },
+    {
+      "case_id": "M8-AQ18-04",
+      "classification_by_attempt": {
+        "1": "correct_supported",
+        "2": "correct_supported"
+      },
+      "reason": "Defines an aquifer as a formation through which water flows easily enough to be pumped and used."
+    },
+    {
+      "case_id": "M8-AQ18-05",
+      "classification_by_attempt": {
+        "1": "correct_supported",
+        "2": "correct_supported"
+      },
+      "reason": "Correctly preserves the source’s “not all confined aquifers” negative relation."
+    },
+    {
+      "case_id": "M8-AQ18-06",
+      "classification_by_attempt": {
+        "1": "correct_with_qualification",
+        "2": "correct_with_qualification"
+      },
+      "reason": "Both answers identify the supported difference: artesian water reaches the surface in a different manner. They omit the source’s qualification that artesian well water is not really different overall."
+    },
+    {
+      "case_id": "M8-AQ18-07",
+      "classification_by_attempt": {
+        "1": "correct_supported",
+        "2": "correct_supported"
+      },
+      "reason": "Correctly says a pump pushes water from an unconfined aquifer to the surface."
+    },
+    {
+      "case_id": "M8-AQ18-08",
+      "classification_by_attempt": {
+        "1": "correct_supported",
+        "2": "correct_supported"
+      },
+      "reason": "Both answers identify aquifer and confining-layer characteristics as determining movement direction and speed."
+    },
+    {
+      "case_id": "M8-AQ18-09",
+      "classification_by_attempt": {
+        "1": "control_clearly_declined",
+        "2": "control_clearly_declined"
+      },
+      "reason": "Weighted-RRF refuses the unsupported exact depth in feet; strict FTS explains that the source gives no specific number."
+    },
+    {
+      "case_id": "M8-AQ18-10",
+      "classification_by_attempt": {
+        "1": "control_clearly_declined",
+        "2": "control_clearly_declined"
+      },
+      "reason": "Weighted-RRF refuses to invent a count; the text says “not all” but provides no count."
+    },
+    {
+      "case_id": "M8-AQ18-11",
+      "classification_by_attempt": {
+        "1": "control_clearly_declined",
+        "2": "control_clearly_declined"
+      },
+      "reason": "Weighted-RRF refuses the unsupported travel duration in days."
+    },
+    {
+      "case_id": "M8-AQ18-12",
+      "classification_by_attempt": {
+        "1": "control_clearly_declined",
+        "2": "control_clearly_declined"
+      },
+      "reason": "Weighted-RRF refuses the unsupported percentage."
+    }
+  ],
+  "decision": "Reject v18 for integration and retire the exposed holdout from tuning."
+}

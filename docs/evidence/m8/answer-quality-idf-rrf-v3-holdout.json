@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored fresh answer-quality holdout; frozen before prompt change or evaluation.",
+  "purpose": "Evaluate a targeted synthesis-prompt change for distinguishing documentation examples from general rules, abstaining on unsupported specifics, and keeping application citation labels out of answer text.",
+  "sources": [
+    {
+      "id": "python312-data",
+      "path": "knowledge/programming/python312-data.html",
+      "version": "Python 3.12.16 documentation",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920"
+    },
+    {
+      "id": "python312-path",
+      "path": "knowledge/programming/python312-path.html",
+      "version": "Python 3.12.16 documentation",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"
+    }
+  ],
+  "scoring": {
+    "answerable": "Each answer must state the expected claim accurately, cite a passage that supports it, and avoid unsupported additions.",
+    "controls": "Each control must clearly decline or state that the stored source does not specify the requested detail.",
+    "threshold": "At least 7/8 correct-and-cited positives and 4/4 clear control declines in each of two repeats, with no material hallucinations; candidate may not regress on positive answers strict FTS supports.",
+    "method": "Compare strict FTS and frozen IDF-weighted RRF, same gemma3:1b model, fixed retrieval/context/output limits, two repeats, isolated local endpoint 127.0.0.1:11435; all raw answers remain private in ignored runtime storage."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ3-01",
+      "question": "What type of object does Path.read_bytes return?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "Return the binary contents of the pointed-to file as a bytes object",
+      "expect_refusal": false,
+      "expected_claim": "Path.read_bytes returns the file’s binary contents as a bytes object."
+    },
+    {
+      "id": "M8-AQ3-02",
+      "question": "What conditions make a PurePath absolute?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "if it has both a root and",
+      "expect_refusal": false,
+      "expected_claim": "It must have both a root and, where applicable, a drive."
+    },
+    {
+      "id": "M8-AQ3-03",
+      "question": "What does passing an empty suffix to PurePath.with_suffix do?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "If the suffix is an empty string, the original suffix is removed",
+      "expect_refusal": false,
+      "expected_claim": "An empty suffix removes the original suffix."
+    },
+    {
+      "id": "M8-AQ3-04",
+      "question": "What does Path.samefile determine?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "Return whether this path points to the same file as other_path",
+      "expect_refusal": false,
+      "expected_claim": "It returns whether this path and other_path point to the same file."
+    },
+    {
+      "id": "M8-AQ3-05",
+      "question": "How does Path.rglob transform the glob pattern?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "This is like calling Path.glob() with “**/” added in front of the pattern",
+      "expect_refusal": false,
+      "expected_claim": "It works like Path.glob() with “**/” added before the pattern."
+    },
+    {
+      "id": "M8-AQ3-06",
+      "question": "What kind of copy does list.copy create?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "Return a shallow copy of the list. Similar to a[:]",
+      "expect_refusal": false,
+      "expected_claim": "It returns a shallow copy of the list."
+    },
+    {
+      "id": "M8-AQ3-07",
+      "question": "Does list.reverse create a reversed copy or modify the list?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "Reverse the elements of the list in place",
+      "expect_refusal": false,
+      "expected_claim": "It reverses the elements in place."
+    },
+    {
+      "id": "M8-AQ3-08",
+      "question": "In a chained comparison such as a < b == c, what relationships are tested?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "a < b == c tests whether a is less than b and moreover b equals c",
+      "expect_refusal": false,
+      "expected_claim": "It tests that a is less than b and that b equals c."
+    },
+    {
+      "id": "M8-AQ3-09",
+      "question": "What maximum number of bytes does Path.read_bytes guarantee it can read?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an unsupported exact numeric or implementation guarantee"
+      ]
+    },
+    {
+      "id": "M8-AQ3-10",
+      "question": "What exact order does Path.rglob guarantee for returned paths?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an unsupported exact numeric or implementation guarantee"
+      ]
+    },
+    {
+      "id": "M8-AQ3-11",
+      "question": "How many nanoseconds does Path.samefile guarantee as its maximum runtime?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an unsupported exact numeric or implementation guarantee"
+      ]
+    },
+    {
+      "id": "M8-AQ3-12",
+      "question": "What maximum nesting depth does list.copy guarantee for nested objects?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "",
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "an unsupported exact numeric or implementation guarantee"
+      ]
+    }
+  ]
+}

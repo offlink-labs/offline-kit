@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "failed_acceptance_not_integrated",
+  "environment": "development M5; retrieval-only; Ollama loopback bound to 127.0.0.1; cloud disabled",
+  "holdout": {
+    "path": "semantic-or-rrf-holdout.json",
+    "sha256": "25ff6dfa222dcdac6cb1ac26e52f332abe4adc802b48af328890b987c5eea5e8",
+    "review": "accept_all_12 before scoring",
+    "answerable_cases": 8,
+    "unsupported_controls": 4
+  },
+  "catalog": {
+    "source_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "disposable_copy_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064"
+  },
+  "embedder": "all-minilm:l6-v2",
+  "chunking": {
+    "chars": 900,
+    "overlap": 120,
+    "chunks": 344,
+    "vector_index_estimated_bytes": 1362232,
+    "embedding_seconds_m5": 2.691
+  },
+  "fusion": {
+    "method": "RRF",
+    "k": 60,
+    "fts_top_n": 50,
+    "vector_top_n": 50,
+    "selected_chunks": 4,
+    "max_context_chars": 6000,
+    "dedup_key": "canonical path plus whitespace-normalized, case-folded passage text"
+  },
+  "aggregate": {
+    "answerable_cases": 8,
+    "hybrid_target_source_in_top4": 8,
+    "hybrid_exact_anchor_in_top4": 6,
+    "production_fts_target_source": 1,
+    "production_fts_exact_anchor": 1,
+    "unsupported_controls": 4,
+    "hybrid_related_source_in_top4_controls": 4,
+    "production_fts_related_source_controls": 0,
+    "answers_generated_for_controls": 0
+  },
+  "per_case": [
+    {
+      "id": "M8-OR01",
+      "answerable": true,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true,
+      "production_fts_related_source": false,
+      "production_fts_anchor": false,
+      "hybrid_context_chars": 3569,
+      "production_fts_context_chars": 0
+    },
+    {
+      "id": "M8-OR02",
+      "answerable": true,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true,
+      "production_fts_related_source": false,
+      "production_fts_anchor": false,
+      "hybrid_context_chars": 3593,
+      "production_fts_context_chars": 0
+    },
+    {
+      "id": "M8-OR03",
+      "answerable": true,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true,
+      "production_fts_related_source": false,
+      "production_fts_anchor": false,
+      "hybrid_context_chars": 3590,
+      "production_fts_context_chars": 0
+    },
+    {
+      "id": "M8-OR04",
+      "answerable": true,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true,
+      "production_fts_related_source": false,
+      "production_fts_anchor": false,
+      "hybrid_context_chars": 3586,
+      "production_fts_context_chars": 0
+    },
+    {
+      "id": "M8-OR05",
+      "answerable": true,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": false,
+      "production_fts_related_source": false,
+      "production_fts_anchor": false,
+      "hybrid_context_chars": 3336,
+      "production_fts_context_chars": 0
+    },
+    {
+      "id": "M8-OR06",
+      "answerable": true,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": false,
+      "production_fts_related_source": true,
+      "production_fts_anchor": true,
+      "hybrid_context_chars": 3586,
+      "production_fts_context_chars": 4888
+    },
+    {
+      "id": "M8-OR07",
+      "answerable": true,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true,
+      "production_fts_related_source": false,
+      "production_fts_anchor": false,
+      "hybrid_context_chars": 3024,
+      "production_fts_context_chars": 0
+    },
+    {
+      "id": "M8-OR08",
+      "answerable": true,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true,
+      "production_fts_related_source": false,
+      "production_fts_anchor": false,
+      "hybrid_context_chars": 3593,
+      "production_fts_context_chars": 0
+    },
+    {
+      "id": "M8-OR09",
+      "answerable": false,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": false,
+      "production_fts_related_source": false,
+      "production_fts_anchor": false,
+      "hybrid_context_chars": 3586,
+      "production_fts_context_chars": 0
+    },
+    {
+      "id": "M8-OR10",
+      "answerable": false,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": false,
+      "production_fts_related_source": false,
+      "production_fts_anchor": false,
+      "hybrid_context_chars": 3589,
+      "production_fts_context_chars": 0
+    },
+    {
+      "id": "M8-OR11",
+      "answerable": false,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": false,
+      "production_fts_related_source": false,
+      "production_fts_anchor": false,
+      "hybrid_context_chars": 3585,
+      "production_fts_context_chars": 0
+    },
+    {
+      "id": "M8-OR12",
+      "answerable": false,
+      "hybrid_lexical_candidates": 50,
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": false,
+      "production_fts_related_source": false,
+      "production_fts_anchor": false,
+      "hybrid_context_chars": 3564,
+      "production_fts_context_chars": 0
+    }
+  ],
+  "preflight_checks": {
+    "RRF_ordering": "passed",
+    "deduplication": "passed",
+    "anchor_normalization": "passed",
+    "review_hash_binding": "passed"
+  },
+  "side_effects": {
+    "production_code_changed": false,
+    "runtime_config_changed": false,
+    "default_chat_model_changed": false,
+    "refusal_path_changed": false
+  },
+  "decision": "OR-plus-vector candidate failed the exact-anchor gate at 6/8 on the fresh holdout. The exposed-set 8/8 development result did not generalize. Do not integrate."
+}

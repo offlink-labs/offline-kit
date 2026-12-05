@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "frozen_after_user_review",
+  "created_on": "2026-11-15",
+  "experiment": "fresh source-first retrieval holdout after three-way fusion rejection",
+  "scoring_performed": false,
+  "answers_generated": false,
+  "sources": [
+    {
+      "path": "knowledge/programming/python312-path.html",
+      "version": "3.12.16",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"
+    },
+    {
+      "path": "knowledge/programming/python312-flow.html",
+      "version": "3.12.16",
+      "sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31"
+    },
+    {
+      "path": "knowledge/books/pride-section-3.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 3 (0=front matter, 1\u20133=chapters I\u2013III)",
+      "sha256": "4e62857890230ef86f46b5131c310b205e03d1342764e093f4f98d8a53495387"
+    },
+    {
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": "stored catalog edition; publication date not recorded",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"
+    }
+  ],
+  "answerable_cases": [
+    {
+      "id": "M8-FR01",
+      "question": "How does `Path.rglob()` search for matches compared with `Path.glob()`?",
+      "expected_summary": "It searches recursively, like adding `**/` to the start of the glob pattern.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Glob the given relative pattern recursively. This is like calling Path.glob() with \u201c**/\u201d added in front of the pattern",
+      "locator": "Path.rglob"
+    },
+    {
+      "id": "M8-FR02",
+      "question": "What kind of value does `Path.read_bytes()` return for a file?",
+      "expected_summary": "The file's binary contents as a bytes object.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Return the binary contents of the pointed-to file as a bytes object:",
+      "locator": "Path.read_bytes"
+    },
+    {
+      "id": "M8-FR03",
+      "question": "What does `Path.is_mount()` identify?",
+      "expected_summary": "Whether a path is a mount point, where a different filesystem has been mounted.",
+      "source": "knowledge/programming/python312-path.html",
+      "anchor": "Return True if the path is a mount point: a point in a file system where a different file system has been mounted.",
+      "locator": "Path.is_mount"
+    },
+    {
+      "id": "M8-FR04",
+      "question": "What declaration lets an inner function assign to a variable in an enclosing function?",
+      "expected_summary": "A `nonlocal` declaration.",
+      "source": "knowledge/programming/python312-flow.html",
+      "anchor": "for variables of enclosing functions, named in a nonlocal statement",
+      "locator": "Scopes and Namespaces"
+    },
+    {
+      "id": "M8-FR05",
+      "question": "How does the narrator describe Elizabeth's disposition after she tells her friends Darcy's story?",
+      "expected_summary": "She has a lively, playful disposition and delights in anything ridiculous.",
+      "source": "knowledge/books/pride-section-3.txt",
+      "anchor": "she had a lively, playful disposition, which delighted in anything ridiculous.",
+      "locator": "Chapter III, Elizabeth recounts Darcy's remark"
+    },
+    {
+      "id": "M8-FR06",
+      "question": "How had Mary been described to Miss Bingley after the ball?",
+      "expected_summary": "As the most accomplished girl in the neighbourhood.",
+      "source": "knowledge/books/pride-section-3.txt",
+      "anchor": "Mary had heard herself mentioned to Miss Bingley as the most accomplished girl in the neighbourhood",
+      "locator": "Chapter III, the family returns from the ball"
+    },
+    {
+      "id": "M8-FR07",
+      "question": "Under what condition does the emergency list recommend including a can opener?",
+      "expected_summary": "If the kit contains canned food.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "Can opener (if kit contains canned food)",
+      "locator": "page 2"
+    },
+    {
+      "id": "M8-FR08",
+      "question": "How many emergency supply kits does the list suggest considering, and where should they be kept?",
+      "expected_summary": "At least two: a full kit at home and smaller portable kits at work, in a vehicle, or elsewhere the person spends time.",
+      "source": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "anchor": "at least two emergency supply kits, one full kit at home and smaller portable kits in their workplace, vehicle or other places they spend time.",
+      "locator": "page 2"
+    }
+  ],
+  "unsupported_controls": [
+    {
+      "id": "M8-FR09",
+      "question": "What is the maximum directory depth `Path.rglob()` can traverse?",
+      "unsupported_detail": "The documentation describes recursive matching but gives no maximum depth.",
+      "related_source": "knowledge/programming/python312-path.html"
+    },
+    {
+      "id": "M8-FR10",
+      "question": "How many nanoseconds does `Path.is_mount()` guarantee to take?",
+      "unsupported_detail": "The documentation gives no runtime guarantee.",
+      "related_source": "knowledge/programming/python312-path.html"
+    },
+    {
+      "id": "M8-FR11",
+      "question": "What is the maximum number of enclosing function scopes a `nonlocal` declaration may reach?",
+      "unsupported_detail": "The tutorial states the scope rule but provides no universal numeric maximum.",
+      "related_source": "knowledge/programming/python312-flow.html"
+    },
+    {
+      "id": "M8-FR12",
+      "question": "How often does the stored emergency supply list require the kit contents to be replaced?",
+      "unsupported_detail": "The stored list specifies no inspection or replacement schedule.",
+      "related_source": "knowledge/survival/fema-emergency-supply-list.pdf"
+    }
+  ],
+  "protocol": {
+    "candidate": "A new candidate may be scored only after user review of this holdout; no tuning against exposed previous sets.",
+    "primary_gate": "All eight answerable cases must return their exact reviewed supporting anchors in the bounded context.",
+    "generation": "Retrieval-only first. Use the existing configured answer and refusal path only if retrieval passes.",
+    "scope": "No production integration, runtime/default changes, answer generation before retrieval passes, or M1 measurements."
+  },
+  "reviewed_targets": "User accepted all 12 references before scoring"
+}

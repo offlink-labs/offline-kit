@@ -1,0 +1,80 @@
+{
+  "npm": "11.21.2",
+  "node": "22.23.5",
+  "frontend_inputs_sha256": {
+    "package.json": "1f0b1acb4612b472c3d16f96f517eb8a4c5105d52324eb1aa6b1e400743aa071",
+    "package-lock.json": "602fcbb761f9ceefd91404ca71eb3436c891c532767fd0d4fc3f2512ef2facd0"
+  },
+  "normalization": "Absolute CLI paths normalized to npm; minimatch.Minimatch positive control normalized to the legacy Minimatch label.",
+  "date": "2026-12-04",
+  "qualified_archive_sha256": "31d5184ba5ddc7ba12ce953c47caff34c68d03654ca7951cfa25cfa81e2588ea",
+  "platform": "Darwin arm64",
+  "executions": {
+    "online": {
+      "fresh_empty_cache": true,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "observed_glob_minimatch_module_loads": 8,
+      "observed_instrumented_calls": [],
+      "positive_control_kinds": [
+        "glob.glob",
+        "Minimatch",
+        "minimatch.minimatch"
+      ],
+      "review_modes": [
+        "review",
+        "screen-review"
+      ]
+    },
+    "offline": {
+      "fresh_empty_cache": false,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--offline",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "observed_glob_minimatch_module_loads": 8,
+      "observed_instrumented_calls": [],
+      "positive_control_kinds": [
+        "glob.glob",
+        "Minimatch",
+        "minimatch.minimatch"
+      ],
+      "review_modes": []
+    }
+  }
+}

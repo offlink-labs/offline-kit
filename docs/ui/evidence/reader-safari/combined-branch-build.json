@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "mode": "offline",
+  "status": "passed",
+  "fresh_empty_cache": false,
+  "bound_inputs_sha256": {
+    "frontend/reader/build.mjs": "3dab09aa067442946b03a69e387e0aa6ba6129646e31b8f62211758d3eeab5e4",
+    "frontend/reader/engine.js": "7c4aafc6d1684a8627caeed2a6ef885ba1b80e72742cb8c4902b3660f6457ea1",
+    "frontend/vendor/foliate-js/PROVENANCE.json": "0edf2b801eb76ae6d5c0368f68e09894868e0ce946ba2374d2ef1d33623b8e2f",
+    "frontend/package.json": "cf8f21775a09f5db2aa0f24ce3dab643b1f284aadd44ea1690a158894bc4ef31",
+    "frontend/package-lock.json": "602fcbb761f9ceefd91404ca71eb3436c891c532767fd0d4fc3f2512ef2facd0",
+    "frontend/.node-version": "b2afc67902c3f2fda89443fd46f58866d10ae3313e6b23257ecf6d4b322cfc90",
+    "frontend/vite.config.ts": "0745dae74903d24cad71515fae117b9ac6e3801dc1a130e1f5a943ca60049755",
+    "Makefile": "d990e78e92c27a3ca97075ffa5c0ac8a9d50f84bd6f0760755fdb95fd6f19fef",
+    ".github/workflows/ui-tests.yml": "b1fd50a0884d3098ff08357a94a3e990a1d1db10e170b74a69cdd827ba478656",
+    ".github/workflows/dependency-audit.yml": "4e3b97a8fbd43851069c40e257b1d6f55a700249198e4044790d5c59180410fa",
+    "scripts/build_ui.py": "44ecc21f366fb4fa687dc5bb7bf0f5f36c5017b73b4be0177a64f5310400a155",
+    "scripts/picomatch_guard.py": "07f520be34674942ce7b3c3417038f0e5cfa81fe250e1ce03a620fd4128c2036",
+    "scripts/prepare_npm_ci.py": "d5db985c4a59673156cafc90fefbc30173f14d1dc7fa86dc5fc4f18e4c0c2ce9",
+    "scripts/audit_dependencies.py": "db54180647508c0d19a039402c959fd97cff8b889846066ce4a5cfe008510278",
+    "scripts/verify_picomatch_build.py": "287a29858cba2c0409e63bb1033ce8fa0a3ead67201c0f224961ad0e168a32e6",
+    "config/picomatch-mitigation.json": "d23ec39dacec5c31d46f70d29f5e444d471ba8f8d804bb7eecfd4d9c5f11c2f3",
+    "tests/ui/check_picomatch_guard.cjs": "bad1b5e2d43957d7c941f468f1a7e06c8b7b99f461ebac88140f5b4b1bbebcbd",
+    "tests/test_picomatch_guard.py": "70e97dfd6a804305eeda64f007000e99811c836e422e66ba5b3e7a8456d95da5",
+    "docs/evidence/maps/map01/npm-reachability-hook.cjs": "3f9abad1a7874f37f9a951aebbafb1856652d270e418c3ba1bd846c1e5806060"
+  },
+  "commands": [
+    {
+      "command": [
+        "/private/tmp/offlink-reading-publish-guard/npm/package/bin/npm-cli.js",
+        "ci",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/private/tmp/offlink-reading-publish-guard/npm/package/bin/npm-cli.js",
+        "run",
+        "build"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "review_modes": [],
+  "reachability": {
+    "calls": [],
+    "loads": 8,
+    "positive_controls": [
+      "glob.glob",
+      "minimatch.Minimatch",
+      "minimatch.minimatch"
+    ]
+  }
+}

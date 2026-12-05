@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "library_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "item_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "library_id",
+        "item_id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "read",
+        "copy",
+        "share"
+      ]
+    },
+    "locations": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "enum": [
+          "ssd",
+          "phone",
+          "provider"
+        ]
+      }
+    },
+    "access": {
+      "type": "string",
+      "enum": [
+        "catalog_known",
+        "selection_required",
+        "readable",
+        "unavailable"
+      ]
+    },
+    "reader": {
+      "type": "string",
+      "enum": [
+        "supported",
+        "unsupported",
+        "app_needed",
+        "runtime_needed",
+        "online_required"
+      ]
+    },
+    "copy_state": {
+      "type": "string",
+      "enum": [
+        "absent",
+        "queued",
+        "copying",
+        "verifying",
+        "ready",
+        "failed",
+        "deleting"
+      ]
+    }
+  },
+  "required": [
+    "contract_version",
+    "target",
+    "action",
+    "locations",
+    "access",
+    "reader",
+    "copy_state"
+  ],
+  "additionalProperties": false
+}

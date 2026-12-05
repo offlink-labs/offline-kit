@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-16",
+  "holdout_sha256": "05f04082ab7a8c23238fc33f314bf756112b18766911bc07efdf670ba5f41c26",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "model": "all-minilm:l6-v2",
+  "model_manifest_sha256": "692629b6278dbb5874038a004782bf661d23d1fae05c1c551a3d70dc2e2fe092",
+  "model_blob_sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+  "ollama_version": "0.40.15",
+  "endpoint": "http://127.0.0.1:11435",
+  "cloud_disabled": true,
+  "temporary_service_stopped": true,
+  "existing_11434_listener_changed": false,
+  "answers_generated": 0,
+  "production_retrieval_changed": false,
+  "method": {
+    "chunk_chars": 200,
+    "chunk_overlap": 40,
+    "top_per_term": 50,
+    "top_vector": 50,
+    "rrf_k": 60,
+    "top_context": 4,
+    "context_char_limit": 6000,
+    "catalog_chunks": 1720
+  },
+  "runs": [
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-vector-fusion-nx0ws__c/report.json",
+      "report_sha256": "c80896d340d97b37d9c13e10f87459f7ac494c4ae527aac1a64deae1b37b8f29",
+      "strict_fts_support": "2/8",
+      "lexical_support": "8/8",
+      "vector_support": "8/8",
+      "fused_support": "8/8",
+      "control_related_source_hits": "4/4",
+      "control_false_supports": 0
+    },
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-vector-fusion-smdcpgci/report.json",
+      "report_sha256": "ef1477ce1c24ada02c0691ec65cf0598df85a25883de0c00d6e70bfbc7dacb98",
+      "strict_fts_support": "2/8",
+      "lexical_support": "8/8",
+      "vector_support": "8/8",
+      "fused_support": "8/8",
+      "control_related_source_hits": "4/4",
+      "control_false_supports": 0
+    }
+  ],
+  "per_case": [
+    {"id":"M8-VF3-01","strict_fts":false,"lexical":true,"vector":true,"fused":true},
+    {"id":"M8-VF3-02","strict_fts":false,"lexical":true,"vector":true,"fused":true},
+    {"id":"M8-VF3-03","strict_fts":false,"lexical":true,"vector":true,"fused":true},
+    {"id":"M8-VF3-04","strict_fts":true,"lexical":true,"vector":true,"fused":true},
+    {"id":"M8-VF3-05","strict_fts":false,"lexical":true,"vector":true,"fused":true},
+    {"id":"M8-VF3-06","strict_fts":false,"lexical":true,"vector":true,"fused":true},
+    {"id":"M8-VF3-07","strict_fts":true,"lexical":true,"vector":true,"fused":true},
+    {"id":"M8-VF3-08","strict_fts":false,"lexical":true,"vector":true,"fused":true}
+  ],
+  "control_false_supports": 0,
+  "gate": "pass_on_this_holdout",
+  "decision": "The retrieval candidate passes this holdout but remains experimental; run a broader independent holdout before considering integration.",
+  "interpretation_limits": ["Retrieval support only; generated answers were not evaluated.", "Related-source hits on unsupported controls are diagnostic and were not counted as support.", "This result does not close the M1 trial."]
+}

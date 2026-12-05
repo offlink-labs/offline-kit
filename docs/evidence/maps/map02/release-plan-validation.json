@@ -1,0 +1,65 @@
+{
+  "checked_at_utc": "2026-11-21T13:10:17.885781+00:00",
+  "scope": "Local integrity and plan consistency only; gate declarations are not evidence or publication approval",
+  "production_catalog_empty": true,
+  "pending_release_gates": [
+    "complete_build_specific_notices_and_access_offer",
+    "network_isolation_and_browser_trace",
+    "seam_review",
+    "target_device_acceptance",
+    "written_counsel_clearance_for_each_hash"
+  ],
+  "publication_authorized": false,
+  "errors": [],
+  "results": [
+    {
+      "package_id": "atlanta-area-candidate",
+      "sha256": "5959ecbbe8aaf1f5febec0ef854b939f03e81ab165318c8a2db017e17ca559ff",
+      "verification_output": "2026/11/21 08:10:17 verify.go:169: Completed verify in 514.708\u00b5s.",
+      "checks": {
+        "size_matches": true,
+        "sha256_matches": true,
+        "immutable_key_matches": true,
+        "url_matches_key": true,
+        "bounds_match": true,
+        "zoom_matches": true,
+        "vector_tile_format": true,
+        "structure_verified": true
+      },
+      "passed": true
+    },
+    {
+      "package_id": "valencia-area-candidate",
+      "sha256": "7d83d388bbf1876b10a83c7bb8442c4b1676642cca75d0b2047081daba1a943e",
+      "verification_output": "2026/11/21 08:10:17 verify.go:169: Completed verify in 203.084\u00b5s.",
+      "checks": {
+        "size_matches": true,
+        "sha256_matches": true,
+        "immutable_key_matches": true,
+        "url_matches_key": true,
+        "bounds_match": true,
+        "zoom_matches": true,
+        "vector_tile_format": true,
+        "structure_verified": true
+      },
+      "passed": true
+    },
+    {
+      "package_id": "portugal-area-candidate",
+      "sha256": "bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9",
+      "verification_output": "2026/11/21 08:10:17 verify.go:169: Completed verify in 449.708\u00b5s.",
+      "checks": {
+        "size_matches": true,
+        "sha256_matches": true,
+        "immutable_key_matches": true,
+        "url_matches_key": true,
+        "bounds_match": true,
+        "zoom_matches": true,
+        "vector_tile_format": true,
+        "structure_verified": true
+      },
+      "passed": true
+    }
+  ],
+  "local_checks_passed": true
+}

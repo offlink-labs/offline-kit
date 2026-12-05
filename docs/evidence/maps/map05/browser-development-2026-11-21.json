@@ -1,0 +1,58 @@
+{
+  "kind": "MAP-05 browser evidence",
+  "at": "2026-11-21T22:16:07.824Z",
+  "origin": "http://127.0.0.1:8769",
+  "networkPolicy": "Non-loopback browser requests blocked and counted",
+  "dnsAttemptsVerified": false,
+  "physicalNetworkIsolationVerified": false,
+  "keyboardSearches": [
+    {
+      "scope": "global",
+      "query": "Portugal",
+      "passed": true,
+      "firstResult": "Portugal"
+    },
+    {
+      "scope": "pt-lisbon-addresses",
+      "query": "Rua do Comércio 75",
+      "passed": true,
+      "firstResult": "Rua do Comércio 75, Lisbon address points and named places"
+    }
+  ],
+  "externalRequests": [],
+  "failedRequests": [
+    {
+      "path": "/api/home",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "path": "/api/maps/status",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    }
+  ],
+  "apiResponses": [
+    {
+      "path": "/api/maps/search/status",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/search/regions",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/search",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/search/regions/pt-lisbon-addresses",
+      "status": 200
+    }
+  ],
+  "pageErrors": [],
+  "searchRequestFailures": [],
+  "browserChecksPassed": true
+}

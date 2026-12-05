@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "source_id": "usgs-steps-to-the-moon-v21",
+  "title": "Steps to the Moon",
+  "publisher": "U.S. Geological Survey, U.S. Department of the Interior",
+  "source_url": "https://pubs.usgs.gov/gip/70039210/report.pdf",
+  "publication_date": "1976",
+  "captured_on_utc_date": "2026-11-18",
+  "capture_authorization": "User authorized capture of selected text from this USGS report, capped at 20 KB, and preparation of a fresh holdout for exact-hash review.",
+  "capture_method": "Selected text transcribed from the official USGS PDF as rendered in the browser. Pages 3–10 and 34 only; image descriptions, photographs, and captions excluded. Original PDF bytes were not downloaded or checksummed.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/steps-to-the-moon-v21.txt",
+  "snapshot_bytes": 2274,
+  "approved_capture_limit_bytes": 20480,
+  "snapshot_sha256": "03d6ef8da7620671f34d2ac1ce35605bd8d8dc3ea939d71bb45031cb8779deec",
+  "source_reuse_review": {
+    "status": "selected USGS-authored text suitable for attributed reuse",
+    "basis": "USGS says most of its information is public domain and may be used without restriction, and asks that USGS be credited as the information source. This capture includes selected text from a USGS publication only; non-text media and captions were excluded.",
+    "official_policy_url": "https://www.usgs.gov/information-policies-and-instructions/acknowledging-or-crediting-usgs",
+    "credit": "U.S. Geological Survey, Steps to the Moon (1976)."
+  },
+  "scope": "Historical statements from the 1976 booklet about lunar naming, early telescopic observations, Ranger VII, Surveyor I, and its printed Moon facts table. Not current lunar reference data.",
+  "limitations": [
+    "Selected text, not a full PDF or page image archive.",
+    "Original PDF bytes and page-level checksum are unavailable.",
+    "Institutional descriptions and measurements are tested only as statements in this 1976 report; they should not be presented as current values without newer sources."
+  ]
+}

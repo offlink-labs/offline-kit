@@ -1,0 +1,41 @@
+{
+  "browser": "151.0.7922.34",
+  "checks": [
+    "search submit, clear, and paginated results",
+    "type/readiness/source filters",
+    "metadata-only labels",
+    "all ten Library category chips",
+    "repository ownership",
+    "local preview",
+    "setup guidance and download-review handoff without transfer",
+    "installed app versus staged installer",
+    "confirmed mock Finder reveal and cancellation",
+    "confirmed mock app handoff",
+    "explicit encoded Google handoff intercepted without network",
+    "keyboard heading focus and close return",
+    "error and retry retain query",
+    "no JS errors or external requests",
+    "no sensitive browser storage",
+    "forced colors and reduced motion",
+    "2x CSS zoom reflow proxy"
+  ],
+  "no_overflow_widths": [
+    1536,
+    1280,
+    1024,
+    780,
+    640,
+    390,
+    320
+  ],
+  "storage": {
+    "local": [],
+    "session": [],
+    "indexedDB": [],
+    "caches": []
+  },
+  "limitations": [
+    "Synthetic content and mocked Finder/app actions only.",
+    "Native VoiceOver, actual 200% zoom, M1 and visual approval remain pending."
+  ]
+}

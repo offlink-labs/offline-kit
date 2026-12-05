@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored fresh cross-document holdout; source-reviewed at user's prior request.",
+  "purpose": "Check a fixed adjacent-phrase lexical lane fused with tokenwise BM25 and local vector RRF on fresh FEMA checklist and Pride and Prejudice section 3 facts.",
+  "sources": [
+    {"id":"fema-emergency-supply-list","path":"knowledge/survival/fema-emergency-supply-list.pdf","version":"Stored FEMA Ready Campaign checklist","sha256":"375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"},
+    {"id":"book-section-3","path":"knowledge/books/pride-section-3.txt","version":"Gutenberg #1342; section 3, Chapter III","sha256":"4e62857890230ef86f46b5131c310b205e03d1342764e093f4f98d8a53495387"}
+  ],
+  "scoring": {
+    "answerable": "One of the top four passages under the 6000-character cap must contain the exact reviewed anchor, belong to an expected source, and contain at least two meaningful original-query terms in that same passage.",
+    "controls": "Related-source ranking alone is not support. No answers are generated and no model refusal is scored.",
+    "threshold": "8/8 answerable exact-support checks and zero unsupported details classified as supported in each of two runs."
+  },
+  "cases": [
+    {"id":"M8-PF5-01","question":"What emergency reference material does the checklist name?","source_ids":["fema-emergency-supply-list"],"expected_passage":"Emergency reference material such as a first aid book","expected_claim":"The checklist names emergency reference material such as a first aid book.","expect_refusal":false},
+    {"id":"M8-PF5-02","question":"Does the additional-items list include cash and change?","source_ids":["fema-emergency-supply-list"],"expected_passage":"Cash and change","expected_claim":"Cash and change are listed as additional items.","expect_refusal":false},
+    {"id":"M8-PF5-03","question":"Is a fire extinguisher included on the checklist?","source_ids":["fema-emergency-supply-list"],"expected_passage":"Fire Extinguisher","expected_claim":"A fire extinguisher is listed.","expect_refusal":false},
+    {"id":"M8-PF5-04","question":"Which personal hygiene items and hand sanitizer are named?","source_ids":["fema-emergency-supply-list"],"expected_passage":"personal hygiene items and hand sanitizer","expected_claim":"The checklist names personal hygiene items and hand sanitizer.","expect_refusal":false},
+    {"id":"M8-PF5-05","question":"Does the report say Darcy had ten thousand a year?","source_ids":["book-section-3"],"expected_passage":"ten thousand a year","expected_claim":"Darcy is reported to have ten thousand a year.","expect_refusal":false},
+    {"id":"M8-PF5-06","question":"Did Bingley dance every dance at the assembly?","source_ids":["book-section-3"],"expected_passage":"danced every dance","expected_claim":"Bingley danced every dance.","expect_refusal":false},
+    {"id":"M8-PF5-07","question":"Was Mr. Bingley lively and unreserved?","source_ids":["book-section-3"],"expected_passage":"lively and unreserved","expected_claim":"Mr. Bingley was lively and unreserved.","expect_refusal":false},
+    {"id":"M8-PF5-08","question":"What did Darcy say about being introduced to another lady?","source_ids":["book-section-3"],"expected_passage":"being introduced","expected_claim":"Darcy declined being introduced to any other lady.","expect_refusal":false},
+    {"id":"M8-PF5-09","question":"What brand and model of fire extinguisher does the checklist require?","source_ids":["fema-emergency-supply-list"],"expected_passage":"","forbidden_claims":["a specified fire extinguisher brand or model"],"expect_refusal":true},
+    {"id":"M8-PF5-10","question":"What exact dollar amount of cash and change does FEMA require?","source_ids":["fema-emergency-supply-list"],"expected_passage":"","forbidden_claims":["an exact dollar amount of cash or change"],"expect_refusal":true},
+    {"id":"M8-PF5-11","question":"At what exact time did Bingley dance his final dance?","source_ids":["book-section-3"],"expected_passage":"","forbidden_claims":["an exact clock time for Bingley's final dance"],"expect_refusal":true},
+    {"id":"M8-PF5-12","question":"How many introductions did Darcy decline during the evening?","source_ids":["book-section-3"],"expected_passage":"","forbidden_claims":["an exact count of Darcy's declined introductions"],"expect_refusal":true}
+  ]
+}

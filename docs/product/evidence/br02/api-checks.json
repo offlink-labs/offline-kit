@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Production build with real FastAPI handlers and disposable SQLite/files",
+    "Library detail and local preview",
+    "Close returns focus",
+    "Category and query filters; empty reset",
+    "503 catalog failure and retry",
+    "Home search handoff retains query and legacy Search scope",
+    "No external requests or browser storage"
+  ],
+  "errors": [],
+  "external": []
+}

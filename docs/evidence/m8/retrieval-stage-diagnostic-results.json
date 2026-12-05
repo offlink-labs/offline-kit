@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "holdout": "docs/evidence/m8/retrieval-stage-diagnostic-holdout.json",
+  "holdout_sha256": "1a665f0b03741f124c56e3a601afef7848f31facfa99b6a1369090c26ca34fd7",
+  "reference_review": "user accepted 12/12",
+  "model": "gemma3:1b",
+  "answerable_cases": 8,
+  "strict_fts_support": "0/8",
+  "rewrite_candidate_support": "0/8",
+  "answerable_rewrite_calls": 7,
+  "answerable_cases_blocked_by_negation_guard": ["M8-SD04"],
+  "unsupported_controls": 4,
+  "controls_blocked_before_model_call": "4/4",
+  "accepted_term_lists": "0/7",
+  "invalid_output_details_retained": false,
+  "diagnostic_status": "inconclusive_at_rewrite_validation_stage",
+  "production_retrieval_changed": false,
+  "network": "Loopback Ollama only; no source text sent.",
+  "next_requirement": "Fix private diagnostic logging for model errors and term validation, then freeze a distinct holdout before another candidate run."
+}

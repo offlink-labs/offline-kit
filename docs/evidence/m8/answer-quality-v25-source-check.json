@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "holdout_artifact": "docs/evidence/m8/answer-quality-v25-holdout.json",
+  "holdout_sha256": "e78004a299ce0ae2f076c72986e6e1f1e4eaf6545c713c879a68c6a43f20bb64",
+  "selected_text_sha256": "299c4bc174ec3da6761cd22f20e96daaf3596a68d691621765df3ad5241b9163",
+  "candidate_script_sha256": "466a9687e6525350b308c8db4060d203c9e97c9bec3c6288a3d1cc80004aebc1",
+  "source_url_absent_from_prior_m8_evidence": true,
+  "prior_m8_json_question_records_scanned": 623,
+  "normalized_question_duplicates_found": [],
+  "official_source_and_reuse_basis_documented": true,
+  "selected_text_bytes": 1168,
+  "selected_text_cap_bytes": 20480,
+  "positive_anchor_checks": [
+    {
+      "case_id": "M8-AQ25-01",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "a",
+        "landslide",
+        "usgs",
+        "what"
+      ],
+      "query_term_count": 4,
+      "chunk_chars": 197
+    },
+    {
+      "case_id": "M8-AQ25-02",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "mass",
+        "the",
+        "wasting",
+        "what"
+      ],
+      "query_term_count": 4,
+      "chunk_chars": 197
+    },
+    {
+      "case_id": "M8-AQ25-03",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "movement",
+        "of",
+        "slope"
+      ],
+      "query_term_count": 3,
+      "chunk_chars": 196
+    },
+    {
+      "case_id": "M8-AQ25-04",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "down",
+        "mainly",
+        "movement",
+        "slope"
+      ],
+      "query_term_count": 4,
+      "chunk_chars": 196
+    },
+    {
+      "case_id": "M8-AQ25-05",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "down",
+        "earth",
+        "forces",
+        "materials",
+        "slope",
+        "the"
+      ],
+      "query_term_count": 6,
+      "chunk_chars": 199
+    },
+    {
+      "case_id": "M8-AQ25-06",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "can",
+        "changes",
+        "in",
+        "or",
+        "slope",
+        "that"
+      ],
+      "query_term_count": 6,
+      "chunk_chars": 193
+    },
+    {
+      "case_id": "M8-AQ25-07",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "landslides",
+        "underwater"
+      ],
+      "query_term_count": 2,
+      "chunk_chars": 194
+    },
+    {
+      "case_id": "M8-AQ25-08",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "can",
+        "cause",
+        "landslides",
+        "submarine",
+        "that"
+      ],
+      "query_term_count": 5,
+      "chunk_chars": 194
+    }
+  ],
+  "control_anchor_checks": [
+    {
+      "case_id": "M8-AQ25-09",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "in",
+        "of"
+      ],
+      "query_term_count": 2,
+      "chunk_chars": 193
+    },
+    {
+      "case_id": "M8-AQ25-10",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "earthquake"
+      ],
+      "query_term_count": 1,
+      "chunk_chars": 199
+    },
+    {
+      "case_id": "M8-AQ25-11",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [
+        "can"
+      ],
+      "query_term_count": 1,
+      "chunk_chars": 194
+    },
+    {
+      "case_id": "M8-AQ25-12",
+      "anchor_present": true,
+      "same_chunk": true,
+      "matched_query_terms": [],
+      "query_term_count": 0,
+      "chunk_chars": 195
+    }
+  ],
+  "all_positive_anchors_present": true,
+  "all_positive_anchors_same_200_char_chunk_with_two_query_terms": true,
+  "catalog_created": false,
+  "retrieval_or_model_probe_run": false,
+  "audit_stage": "Frozen before post-acceptance catalog creation and evaluation."
+}

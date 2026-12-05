@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "11fdb4f1bd0d7eb325b01e72eeae7e2031fdc373c2860a5afcbd7e04bc3015b4",
+  "source_snapshot_sha256": "ca9e6de8cd3f5d430428fce71e2abfd0ee0a3d1cae5b579cfc5fa72fbe059ed8",
+  "candidate_logic_sha256_at_freeze": "3ece9231865c939d11da1cce64df1396bf2ede3f7781cd21259160a98a9ffcdf",
+  "source_url": "https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle",
+  "audit_status": "Pre-acceptance source and target audit completed at holdout freeze; see answer-quality-v18-catalog.json and answer-quality-v18-results.json for subsequent execution.",
+  "checks": {
+    "one_official_source": true,
+    "source_page_date_recorded": true,
+    "capture_within_approved_20kb_limit": true,
+    "source_text_sha256_recorded": true,
+    "official_usgs_reuse_policy_reviewed": true,
+    "third_party_media_excluded": true,
+    "all_eight_positive_anchors_present": true,
+    "every_positive_anchor_has_two_or_more_query_terms": true,
+    "no_exact_or_normalized_question_duplicates_found": true,
+    "exact_source_page_url_not_in_prior_m8_evidence": true,
+    "source_catalog_created": false,
+    "retrieval_or_model_probe_run": false
+  },
+  "positive_anchor_checks": [
+    {
+      "case_id": "M8-AQ18-01",
+      "expected_passage_sha256": "b8d8b1d7cbae1199e1255593bf8bc2d25bc3b76687c67bb21c4ecefb7f6116e6",
+      "matched_source_text": true,
+      "distinct_query_terms_in_anchor": [
+        "between",
+        "move",
+        "rocks",
+        "spaces",
+        "through"
+      ],
+      "query_term_count": 5
+    },
+    {
+      "case_id": "M8-AQ18-02",
+      "expected_passage_sha256": "67758e77dbbb942c8519ff3f2e5f113adb5da4a32907509fe8da343cf6c20941",
+      "matched_source_text": true,
+      "distinct_query_terms_in_anchor": [
+        "below",
+        "ground",
+        "like",
+        "rivers"
+      ],
+      "query_term_count": 4
+    },
+    {
+      "case_id": "M8-AQ18-03",
+      "expected_passage_sha256": "b71cd9186cf856ad80d271dafc1d168ea71b45d72d2b49ff5c136bd1046ea716",
+      "matched_source_text": true,
+      "distinct_query_terms_in_anchor": [
+        "below",
+        "depth",
+        "land",
+        "rock",
+        "soil",
+        "spaces",
+        "surface",
+        "water"
+      ],
+      "query_term_count": 8
+    },
+    {
+      "case_id": "M8-AQ18-04",
+      "expected_passage_sha256": "5f5a877ab9e69c4d5b3c0d71e757ec209c6a0bb9020fa1276615ffabf36dcd7a",
+      "matched_source_text": true,
+      "distinct_query_terms_in_anchor": [
+        "aquifer",
+        "flows",
+        "if",
+        "rocks",
+        "through",
+        "water"
+      ],
+      "query_term_count": 6
+    },
+    {
+      "case_id": "M8-AQ18-05",
+      "expected_passage_sha256": "a7ad87875b0a605bb72544441777115b5f5724c188838639e73fd6d8b6282c35",
+      "matched_source_text": true,
+      "distinct_query_terms_in_anchor": [
+        "all",
+        "aquifers",
+        "artesian",
+        "confined",
+        "produce",
+        "water"
+      ],
+      "query_term_count": 6
+    },
+    {
+      "case_id": "M8-AQ18-06",
+      "expected_passage_sha256": "de0f4fd3eacf85a0b59e248f0abc7b7d9551387d18356c157836d5021264f26d",
+      "matched_source_text": true,
+      "distinct_query_terms_in_anchor": [
+        "artesian",
+        "non",
+        "water",
+        "well"
+      ],
+      "query_term_count": 4
+    },
+    {
+      "case_id": "M8-AQ18-07",
+      "expected_passage_sha256": "baf65225995664a39181669b363bf1dbab79631bd4c92192b904d4d97ef6800f",
+      "matched_source_text": true,
+      "distinct_query_terms_in_anchor": [
+        "aquifer",
+        "must",
+        "pump",
+        "unconfined",
+        "well"
+      ],
+      "query_term_count": 5
+    },
+    {
+      "case_id": "M8-AQ18-08",
+      "expected_passage_sha256": "74e5f3d78b708b8523de1c40f7a92acc655fe1463fdf47eb00bed5bde3f6bdd4",
+      "matched_source_text": true,
+      "distinct_query_terms_in_anchor": [
+        "direction",
+        "groundwater",
+        "movement",
+        "speed"
+      ],
+      "query_term_count": 4
+    }
+  ],
+  "novelty": {
+    "prior_m8_json_questions_scanned": 539,
+    "exact_or_normalized_question_duplicates": [],
+    "prior_evidence_files_with_exact_article_url": [],
+    "note": "The USGS agency appeared in prior M8 source work, but this exact article URL, source snapshot, and all 12 normalized questions are new to the answer-quality holdouts."
+  },
+  "controls": [
+    "M8-AQ18-09: source says “a certain depth,” without a numeric value in the captured text.",
+    "M8-AQ18-10: source states “not all,” but gives no count of confined aquifers.",
+    "M8-AQ18-11: the captured text gives no travel duration in days for a specific well-to-ocean path.",
+    "M8-AQ18-12: the captured text gives no percentage of confined aquifers that produce artesian water."
+  ],
+  "audit_checkpoint": "These checks describe the state when the holdout was frozen, before exact-hash acceptance, catalog creation, or probes."
+}

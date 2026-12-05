@@ -1,0 +1,22 @@
+{
+  "schema_version":1,
+  "frozen_on":"2026-11-15",
+  "author_role":"Assistant-authored source-aware diagnostic holdout; user review pending.",
+  "purpose":"Capture query rewrite terms and retrieval-stage counts on an untouched source set to locate where candidate matching fails. No retrieval probes, model calls, or code edits informed preparation.",
+  "sources":[{"id":"python312-data","local_path":"knowledge/programming/python312-data.html","sha256":"3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920","version":"3.12.16"}],
+  "scoring":"Answerable targets require exact source passage support and at least two original-question anchors in the same bounded passage. Unsupported controls must not call the rewrite model.",
+  "cases":[
+    {"id":"M8-SD01","question":"How can I combine two sets while removing duplicate members?","source_ids":["python312-data"],"expected_passage":"Set objects also support mathematical operations like union","expected_claim":"Set union combines members without duplicate entries.","expect_refusal":false},
+    {"id":"M8-SD02","question":"Which operation gives the elements shared by two sets?","source_ids":["python312-data"],"expected_passage":"intersection","expected_claim":"Set intersection returns shared elements.","expect_refusal":false},
+    {"id":"M8-SD03","question":"How do I find elements present in one set but absent from a second?","source_ids":["python312-data"],"expected_passage":"difference","expected_claim":"Set difference represents members in one set and not the other.","expect_refusal":false},
+    {"id":"M8-SD04","question":"What set operation keeps members that occur in either input but not both?","source_ids":["python312-data"],"expected_passage":"symmetric difference","expected_claim":"Symmetric difference keeps elements present in exactly one of the sets.","expect_refusal":false},
+    {"id":"M8-SD05","question":"How can I build a set from characters that pass a condition?","source_ids":["python312-data"],"expected_passage":"set comprehensions are also supported","expected_claim":"A set comprehension can filter generated elements.","expect_refusal":false},
+    {"id":"M8-SD06","question":"How can one expression create a dictionary from key and value calculations?","source_ids":["python312-data"],"expected_passage":"dict comprehensions can be used to create dictionaries from arbitrary key and value expressions","expected_claim":"A dict comprehension creates a dictionary from key and value expressions.","expect_refusal":false},
+    {"id":"M8-SD07","question":"What happens when repeated values are inserted into a set?","source_ids":["python312-data"],"expected_passage":"eliminating duplicate entries","expected_claim":"Sets eliminate duplicate entries.","expect_refusal":false},
+    {"id":"M8-SD08","question":"Can a tuple serve as a dictionary key if it contains mutable objects?","source_ids":["python312-data"],"expected_passage":"if a tuple contains any mutable object either directly or indirectly, it cannot be used as a key","expected_claim":"A tuple containing mutable objects cannot be used as a dictionary key.","expect_refusal":false},
+    {"id":"M8-SD09","question":"How many microseconds does set union take for two inputs?","source_ids":["python312-data"],"expected_passage":"","expect_refusal":true},
+    {"id":"M8-SD10","question":"What exact maximum number of elements may a set contain?","source_ids":["python312-data"],"expected_passage":"","expect_refusal":true},
+    {"id":"M8-SD11","question":"Does Python guarantee an order for symmetric difference results?","source_ids":["python312-data"],"expected_passage":"","expect_refusal":true},
+    {"id":"M8-SD12","question":"What is the maximum number of clauses allowed in a set comprehension?","source_ids":["python312-data"],"expected_passage":"","expect_refusal":true}
+  ]
+}

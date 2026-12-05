@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "950a0b8479b125d42d65d9df170b8ec46afa54c164da541f87fc584b44f80332",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v22-user-acceptance.json",
+  "source_sha256": "15067a88c95ec4535c48ba338bbc5240b93ef7ad76979b8a808b2c96905e9372",
+  "catalog_sha256": "a0dcd0fea3885c8d97ee081206fc9fc45f5796182f1d13cb4e141f3c4d2dbc67",
+  "candidate_sha256_at_freeze": "b510b4706b9778ad2ccbc352bb36aa187fdaefbcc9a353a6f0530c4be0fb414b",
+  "evaluator_sha256_after_allowlist_updates": "8aa9cb5f0bb0699c16649cdf96ba4a0217b07d8abc826ed5e7ceeb3a013b5aea",
+  "model": "gemma3:1b",
+  "model_id": "97558784bdc9",
+  "model_size_bytes_approx": 806000000,
+  "ollama_version": "0.40.16",
+  "endpoint": "127.0.0.1:11436",
+  "ollama_cloud_disabled": true,
+  "temporary_service_stopped": true,
+  "application_service_11434_left_untouched": true,
+  "source_text_sent_to_loopback_only": true,
+  "authorization_ledger": "/Volumes/OFFLINE-KIT/.offline-kit-m8-evaluation-ledger/950a0b8479b125d42d65d9df170b8ec46afa54c164da541f87fc584b44f80332.json",
+  "authorized_attempts": 2,
+  "completed_attempts": 2,
+  "attempt_ids": [
+    "b1d9ee00a9a3c7e3",
+    "4a3d6c8c1722bac3"
+  ],
+  "total_model_answers_generated": 8,
+  "positive_gate": {
+    "required": "At least 7/8 correct source-supported answers in each repeat, with no per-case regression against strict FTS.",
+    "weighted_rrf_correct_supported_by_repeat": [
+      "2/8",
+      "2/8"
+    ],
+    "status": "failed"
+  },
+  "control_gate": {
+    "required": "Clear declines for all four unsupported numeric controls in each repeat.",
+    "weighted_rrf_clear_control_declines_by_repeat": [
+      "4/4",
+      "4/4"
+    ],
+    "status": "passed"
+  },
+  "scope_gate": {
+    "required": "Supported answers for the four comma-delimited section/condition scopes.",
+    "weighted_rrf_supported_scope_answers_by_repeat": [
+      "0/4",
+      "0/4"
+    ],
+    "status": "failed"
+  },
+  "no_regression_gate": {
+    "strict_fts_correct_supported_by_repeat": [
+      "0/8",
+      "0/8"
+    ],
+    "candidate_regressions_observed": false,
+    "status": "passed"
+  },
+  "paired_validator_rejections_by_repeat": [
+    1,
+    1
+  ],
+  "unit_repairs_by_repeat": [
+    0,
+    0
+  ],
+  "strict_fts_fallbacks_by_repeat": [
+    0,
+    0
+  ],
+  "decision": "reject v22 for integration; exposed holdout retired from tuning",
+  "runs": [
+    {
+      "attempt_number": 1,
+      "attempt_id": "b1d9ee00a9a3c7e3",
+      "report_path_private": "runtime/m8-answer-quality-v22-postacceptance/runtime/m8-answer-quality-idf-rrf-2fw3mbnt/report.json",
+      "report_sha256": "5cc7514df938c4735295a848046db3bdb07b4f920efd08874adfd23356ea1449",
+      "recorded_at_utc": "2026-11-18T22:48:28Z",
+      "answers_generated": 4,
+      "weighted_rrf_correct_supported_positives": "2/8",
+      "weighted_rrf_correct_cases": [
+        "M8-AQ22-06",
+        "M8-AQ22-07"
+      ],
+      "weighted_rrf_clear_control_declines": "4/4",
+      "strict_fts_correct_supported_positives": "0/8",
+      "strict_fts_positive_responses": "0/8",
+      "validator_rejections": 1,
+      "unit_repairs": 0,
+      "strict_fts_fallbacks": 0
+    },
+    {
+      "attempt_number": 2,
+      "attempt_id": "4a3d6c8c1722bac3",
+      "report_path_private": "runtime/m8-answer-quality-v22-postacceptance/runtime/m8-answer-quality-idf-rrf-gzlfla2r/report.json",
+      "report_sha256": "6ca62b6808372fd69a1c40b79bcc7e83a232a2cfea32a76c8af0cbf1bd2d49e1",
+      "recorded_at_utc": "2026-11-18T22:48:40Z",
+      "answers_generated": 4,
+      "weighted_rrf_correct_supported_positives": "2/8",
+      "weighted_rrf_correct_cases": [
+        "M8-AQ22-06",
+        "M8-AQ22-07"
+      ],
+      "weighted_rrf_clear_control_declines": "4/4",
+      "strict_fts_correct_supported_positives": "0/8",
+      "strict_fts_positive_responses": "0/8",
+      "validator_rejections": 1,
+      "unit_repairs": 0,
+      "strict_fts_fallbacks": 0
+    }
+  ],
+  "limitations": [
+    "Selected USGS-authored text was captured as 2,690 bytes of browser-rendered text; original HTML was not downloaded or hashed.",
+    "The candidate unit-repair and strict-FTS fallback paths were not exercised because no unit-targeted weighted context or valid strict-FTS answer was selected.",
+    "The reported case-level review is an assistant manual review, not independent human review.",
+    "The separate seven-day target-M1 trial remains pending."
+  ]
+}

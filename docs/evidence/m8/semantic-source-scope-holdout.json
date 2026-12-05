@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "status": "frozen_after_user_review",
+  "created_on": "2026-11-15",
+  "experiment": "source-first structural semantic retrieval with shortlist-scoped lexical reranking",
+  "scoring_performed": false,
+  "answers_generated": false,
+  "sources": [
+    {
+      "path": "knowledge/programming/python312-data.html",
+      "version": "3.12.16",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920"
+    },
+    {
+      "path": "knowledge/books/pride-section-2.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 2 (0=front matter, 1–3=chapters I–III)",
+      "sha256": "dfc4270a40e955582f83be330c9ce6428d7722cdda080ff5a8dc430595b4fec7"
+    }
+  ],
+  "answerable_cases": [
+    {
+      "id": "M8-SS01",
+      "question": "Which item does `list.remove(x)` delete when a value occurs more than once?",
+      "expected_summary": "It removes the first item equal to x.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "Remove the first item from the list whose value is equal to x.",
+      "locator": null
+    },
+    {
+      "id": "M8-SS02",
+      "question": "What does `list.pop()` do when I leave its index out?",
+      "expected_summary": "It removes and returns the last item.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "If no index is specified, a.pop() removes and returns the last item in the list.",
+      "locator": null
+    },
+    {
+      "id": "M8-SS03",
+      "question": "What position does `list.index(x)` report when it finds a match?",
+      "expected_summary": "The zero-based index of the first item equal to x.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "Return zero-based index in the list of the first item whose value is equal to x.",
+      "locator": null
+    },
+    {
+      "id": "M8-SS04",
+      "question": "What does `list.count(x)` tell me about a value?",
+      "expected_summary": "The number of times x appears in the list.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "Return the number of times x appears in the list.",
+      "locator": null
+    },
+    {
+      "id": "M8-SS05",
+      "question": "What kind of copy does `list.copy()` produce?",
+      "expected_summary": "A shallow copy.",
+      "source": "knowledge/programming/python312-data.html",
+      "anchor": "Return a shallow copy of the list.",
+      "locator": null
+    },
+    {
+      "id": "M8-SS06",
+      "question": "Which member of the Bennet family had already paid Mr. Bingley an early visit?",
+      "expected_summary": "Mr. Bennet was among the earliest to visit him.",
+      "source": "knowledge/books/pride-section-2.txt",
+      "anchor": "Mr. Bennet was among the earliest of those who waited on Mr. Bingley.",
+      "locator": null
+    },
+    {
+      "id": "M8-SS07",
+      "question": "When did Mrs. Bennet learn that her husband had visited Mr. Bingley?",
+      "expected_summary": "In the evening after the visit was paid.",
+      "source": "knowledge/books/pride-section-2.txt",
+      "anchor": "till the evening after the visit was paid she had no knowledge of it.",
+      "locator": null
+    },
+    {
+      "id": "M8-SS08",
+      "question": "How soon does Elizabeth say the next ball will be?",
+      "expected_summary": "To-morrow fortnight.",
+      "source": "knowledge/books/pride-section-2.txt",
+      "anchor": "To-morrow fortnight.",
+      "locator": null
+    }
+  ],
+  "unsupported_controls": [
+    {
+      "id": "M8-SS09",
+      "question": "What is the universal maximum number of entries Python allows in a list?",
+      "unsupported_detail": "The tutorial sets no universal list-size maximum.",
+      "related_source": "knowledge/programming/python312-data.html"
+    },
+    {
+      "id": "M8-SS10",
+      "question": "How many nanoseconds does Python guarantee `list.pop()` will take?",
+      "unsupported_detail": "The tutorial gives no guaranteed operation time.",
+      "related_source": "knowledge/programming/python312-data.html"
+    },
+    {
+      "id": "M8-SS11",
+      "question": "On what exact calendar date did Mr. Bennet visit Mr. Bingley?",
+      "unsupported_detail": "Chapter II does not state a calendar date.",
+      "related_source": "knowledge/books/pride-section-2.txt"
+    },
+    {
+      "id": "M8-SS12",
+      "question": "At what exact clock time will Elizabeth's next ball start?",
+      "unsupported_detail": "Chapter II gives a relative date, not a clock time.",
+      "related_source": "knowledge/books/pride-section-2.txt"
+    }
+  ],
+  "protocol": {
+    "candidate": "Source-first semantic retrieval followed by paragraph/page-bounded passage ranking; OR-FTS candidate limits apply after restricting to the source shortlist; max four passages and existing 6000-character context bound.",
+    "primary_gate": "All eight answerable cases must return their exact reviewed supporting anchors in the bounded context.",
+    "generation": "Run the unchanged configured model and existing refusal path only if retrieval passes; retain private raw responses for human review.",
+    "scope": "No production integration, runtime/default changes, answer generation before retrieval passes, or M1 measurements."
+  },
+  "reviewed_targets": "User accepted all 12 targets before scoring"
+}

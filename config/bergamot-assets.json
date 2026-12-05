@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "pairs": {
+    "en-es": {
+      "model": {"file": "model.enes.intgemm.alphas.bin.gz", "sha256": "fe4025fde24a4d5f80533cfb7acd53d0eb7f194dfc2d8f427f0d4563cfb6ac06", "uncompressed_sha256": "3b1c399511c01c84c36fae5c0524df44096288efdc8236e182b5c97d7ad2244c"},
+      "shortlist": {"file": "lex.50.50.enes.s2t.bin.gz", "sha256": "37a067966f28ff0ba430fddb7412bc5b07afa2cd2fd5a46d9ad74045a1a06380", "uncompressed_sha256": "7d51237c0a07027dcd61643cfbbb0f8c48597d19907ef53d2cae9d6bec2cf25c"},
+      "vocab": {"file": "vocab.enes.spm.gz", "sha256": "ae2760c04bc6eb5362b16e5c2f145c376bb04bac421c33ba3c0766805e6f03b3", "uncompressed_sha256": "5ae254fa9b15aa182e70fd2a6186b1333c63a29a48043a9224c6aa4fcac058ad"}
+    },
+    "es-en": {
+      "model": {"file": "model.esen.intgemm.alphas.bin.gz", "sha256": "54247f1e057180bca1d404dfd5c12836f65bc96cef7af98e59e55acb8bd093b1", "uncompressed_sha256": "4aed7734152ae0045d1a69ae49c86cfda18f53c61f90e95e1d1de1c7c7c3b033"},
+      "shortlist": {"file": "lex.50.50.esen.s2t.bin.gz", "sha256": "3d7856bfa3b12804bdc80f12fd828fd9062c462113ab73fbf87c5c3b68420813", "uncompressed_sha256": "e2610211d3b9577d012638fe7e7e74ed7b4b708ce96b9e792e67c282a6492daa"},
+      "vocab": {"file": "vocab.esen.spm.gz", "sha256": "1658b529b8858cf2e1e8cef2c4e2d69654d77b5f714ac52205864b336dfeb3ee", "uncompressed_sha256": "5ae254fa9b15aa182e70fd2a6186b1333c63a29a48043a9224c6aa4fcac058ad"}
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Starlette 1.10 TestClient imports httpx2; this is required for the full CI suite.
+httpx2==2.16.0
+
+# Validate the catalog schema against an independent implementation in CI.
+jsonschema==4.25.1

@@ -1,0 +1,70 @@
+{
+  "checked_at_utc": "2026-11-21T14:00:11.537588+00:00",
+  "scope": "Real archive bytes, injected local copies and simulated crash boundaries; not HTTP, actual power loss or physical device acceptance",
+  "results": [
+    {
+      "package_id": "atlanta-area-candidate",
+      "sha256": "5959ecbbe8aaf1f5febec0ef854b939f03e81ab165318c8a2db017e17ca559ff",
+      "bytes": 18118312,
+      "passed": true,
+      "checks": [
+        "consent_required",
+        "install_and_fresh_manager_restart",
+        "same_size_checksum_failure_preserves_old_edition",
+        "interrupted_copy_preserves_old_edition",
+        "cancel_before_activation_preserves_old_edition",
+        "low_disk_rejected_before_copy",
+        "promoted_update_adopted_after_simulated_registry_crash",
+        "removal_before_registry_commit_restored",
+        "corrupted_install_detected_and_restored",
+        "removal_after_registry_commit_completed",
+        "removal_persists_across_restart_and_staging_clean",
+        "overview_pins_and_unmanaged_import_preserved",
+        "original_archive_unchanged"
+      ]
+    },
+    {
+      "package_id": "valencia-area-candidate",
+      "sha256": "7d83d388bbf1876b10a83c7bb8442c4b1676642cca75d0b2047081daba1a943e",
+      "bytes": 32246222,
+      "passed": true,
+      "checks": [
+        "consent_required",
+        "install_and_fresh_manager_restart",
+        "same_size_checksum_failure_preserves_old_edition",
+        "interrupted_copy_preserves_old_edition",
+        "cancel_before_activation_preserves_old_edition",
+        "low_disk_rejected_before_copy",
+        "promoted_update_adopted_after_simulated_registry_crash",
+        "removal_before_registry_commit_restored",
+        "corrupted_install_detected_and_restored",
+        "removal_after_registry_commit_completed",
+        "removal_persists_across_restart_and_staging_clean",
+        "overview_pins_and_unmanaged_import_preserved",
+        "original_archive_unchanged"
+      ]
+    },
+    {
+      "package_id": "portugal-area-candidate",
+      "sha256": "bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9",
+      "bytes": 43270835,
+      "passed": true,
+      "checks": [
+        "consent_required",
+        "install_and_fresh_manager_restart",
+        "same_size_checksum_failure_preserves_old_edition",
+        "interrupted_copy_preserves_old_edition",
+        "cancel_before_activation_preserves_old_edition",
+        "low_disk_rejected_before_copy",
+        "promoted_update_adopted_after_simulated_registry_crash",
+        "removal_before_registry_commit_restored",
+        "corrupted_install_detected_and_restored",
+        "removal_after_registry_commit_completed",
+        "removal_persists_across_restart_and_staging_clean",
+        "overview_pins_and_unmanaged_import_preserved",
+        "original_archive_unchanged"
+      ]
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 3,
+  "release": {
+    "id": "legacy-3e9fb3c2e38acd8f4230f029",
+    "status": "local_legacy",
+    "published_at": null,
+    "min_reader_version": 1,
+    "migration_from": 2
+  },
+  "packs": [
+    {
+      "id": "reference",
+      "edition": "legacy-3e9fb3c2e38acd8f4230f029",
+      "title": "reference",
+      "description": "Synthetic reference pack",
+      "language": null,
+      "topics": [],
+      "audience": null,
+      "documents": [
+        {
+          "document_id": "guide",
+          "edition": "legacy-b49d6139ffbf746f9ce997a6",
+          "required": true
+        }
+      ],
+      "legacy_pack_id": "reference"
+    },
+    {
+      "id": "manual",
+      "edition": "legacy-3e9fb3c2e38acd8f4230f029",
+      "title": "manual",
+      "description": "Manual collection",
+      "language": null,
+      "topics": [],
+      "audience": null,
+      "documents": [],
+      "legacy_pack_id": "manual",
+      "manual_url": "https://example.invalid/manual",
+      "hide_when_content_at": [
+        "knowledge/reference"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "guide",
+      "edition": "legacy-b49d6139ffbf746f9ce997a6",
+      "kind": "document",
+      "title": "guide",
+      "title_origin": "legacy_identifier",
+      "credits": [],
+      "language": null,
+      "source_page": "https://example.invalid/guide",
+      "published_at": "2026-01-01T00:00:00Z",
+      "verified_at": "2026-02-01T00:00:00Z",
+      "summary": null,
+      "summary_origin": "unknown",
+      "topics": [],
+      "rights": {
+        "license": "Synthetic fixture only",
+        "license_url": null,
+        "attribution": null,
+        "copyright": null,
+        "modifications": null,
+        "review_status": "unreviewed",
+        "review_evidence": null,
+        "redistribution": "unknown"
+      },
+      "notice": "Preserve this notice verbatim.",
+      "legacy_source_id": "guide",
+      "representations": [
+        {
+          "asset_id": "guide",
+          "version": "legacy-b49d6139ffbf746f9ce997a6",
+          "format": "txt",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "guide",
+      "version": "legacy-b49d6139ffbf746f9ce997a6",
+      "source_url": "https://example.invalid/guide.txt",
+      "download_url": "https://example.invalid/guide.txt",
+      "format": "txt",
+      "connector": "direct_https",
+      "bytes": null,
+      "max_bytes": 1000,
+      "sha256": null,
+      "publisher_checksum": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evidence": null
+      },
+      "refresh_days": 30,
+      "mirrors": [],
+      "legacy": {
+        "source_id": "guide",
+        "pack_id": "reference",
+        "destination": "knowledge/reference/guide.txt",
+        "version": "2026",
+        "edition": "first"
+      },
+      "enabled_by_default": false,
+      "estimated_bytes": 100
+    }
+  ]
+}

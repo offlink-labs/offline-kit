@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/idf-weighted-rrf-v2-holdout.json",
+  "holdout_sha256": "9182f82771b5db1936cb94ec839a241e85336ada8d1bfb999e0e1f3dba3d1e6e",
+  "reviewer": "assistant at user's prior request",
+  "assistant_reviewed_cases": [
+    "M8-IWR2-01",
+    "M8-IWR2-02",
+    "M8-IWR2-03",
+    "M8-IWR2-04",
+    "M8-IWR2-05",
+    "M8-IWR2-06",
+    "M8-IWR2-07",
+    "M8-IWR2-08",
+    "M8-IWR2-09",
+    "M8-IWR2-10",
+    "M8-IWR2-11",
+    "M8-IWR2-12"
+  ],
+  "answerable_anchors_found": "8/8",
+  "answerable_same_chunk_query_overlap": "8/8, at least two meaningful original-query terms",
+  "unsupported_controls_checked": "4/4",
+  "decision": "All positive claims are supported by their scoped sources. The controls request exact dates, expiration details, universal pet capacity, or an unstated book title. No prior scored positive target is reused.",
+  "retrieval_or_model_probes_before_review": false,
+  "limitations": [
+    "Assistant source review was authorized by the user earlier; it is not independent human review.",
+    "No generated answers were reviewed."
+  ]
+}

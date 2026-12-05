@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "failed_acceptance_not_integrated",
+  "environment": "development M5; retrieval-only; isolated Ollama loopback at 127.0.0.1:11435; OLLAMA_NO_CLOUD=1",
+  "holdout": {
+    "path": "semantic-structure-holdout.json",
+    "sha256": "081c138a8d17400a4feb95438d4038d9b40ca0146e11fd08fb660d57749fea4b",
+    "review_path": "semantic-structure-holdout-review.json",
+    "review_sha256": "dc903163dd484b3b4fa47ec1cae97392b9058c1ad1da34242a17f632dbed7014",
+    "review": "accept_all_12_before_scoring",
+    "answerable_cases": 8,
+    "unsupported_controls": 4
+  },
+  "catalog": {
+    "source_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "disposable_copy_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "source_files_verified": 3,
+    "all_answer_anchors_present": true
+  },
+  "candidate": {
+    "method": "source-first maximum passage similarity; paragraph/page-bounded segmentation; passage-level OR-FTS and semantic RRF",
+    "code_location": "disposable prototype; not in repository",
+    "code_sha256": "fb17f1ea627eade30e7a8b8434fbcb78238f7f5a9028996fec9ef3f004f473b3",
+    "embedder": "all-minilm:l6-v2",
+    "embedding_dimensions": 384,
+    "passages": 2150,
+    "document_embedding_seconds_m5": 8.612,
+    "fusion": {
+      "method": "RRF",
+      "k": 60,
+      "semantic_candidate_limit": 50,
+      "lexical_candidate_limit": 50,
+      "source_shortlist": 8,
+      "selected_passages": 4,
+      "max_context_chars": 6000
+    }
+  },
+  "aggregate": {
+    "answerable_cases": 8,
+    "target_source_in_top4": 8,
+    "exact_anchor_in_top4": 5,
+    "production_fts_exact_anchor": 0,
+    "unsupported_controls": 4,
+    "candidate_related_source_in_top4_controls": 4,
+    "production_fts_related_source_in_context_controls": 1,
+    "answers_generated": 0,
+    "acceptance_gate": "failed; 5/8 exact anchors, required 8/8"
+  },
+  "preflight": {
+    "segmentation_synthetic_cases": "passed",
+    "source_hash_binding": "passed",
+    "review_hash_binding": "passed",
+    "answer_anchor_presence": "passed"
+  },
+  "side_effects": {
+    "production_code_changed": false,
+    "catalog_changed": false,
+    "runtime_settings_changed": false,
+    "default_model_changed": false,
+    "refusal_path_changed": false,
+    "model_or_content_downloaded": false,
+    "chat_generation_calls": 0,
+    "existing_ollama_listener_touched": false,
+    "experiment_listener_stopped": true
+  },
+  "decision": "Reject this candidate; do not tune against the now-exposed holdout. Any further candidate requires another user-reviewed holdout."
+}

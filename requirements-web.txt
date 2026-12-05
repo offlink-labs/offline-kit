@@ -1,0 +1,5 @@
+# Direct dependencies for the optional read-only FastAPI browser slice.
+# Use an SSD-local locked environment and staged wheels for replacement-Mac recovery.
+fastapi==0.136.3
+uvicorn==0.48.0
+httpx==0.28.1

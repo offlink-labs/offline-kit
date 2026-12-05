@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "complete_failed_candidate",
+  "holdout_sha256": "9922f760a0214dba231aef621923e8ce20a60f474b3db7d483b4752d817a5418",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "two_valid_runs": true,
+  "result_evidence": "original-rewrite-fusion-v1-results.json",
+  "lane_support_runs": [
+    {
+      "strict_fts": "1/8",
+      "original_query_tokenwise": "6/8",
+      "rewrite_only_fts": "0/8",
+      "hybrid_rrf": "6/8"
+    },
+    {
+      "strict_fts": "1/8",
+      "original_query_tokenwise": "6/8",
+      "rewrite_only_fts": "1/8",
+      "hybrid_rrf": "6/8"
+    }
+  ],
+  "rewrite_attempts_per_run": [
+    8,
+    8
+  ],
+  "valid_rewrites_per_run": [
+    8,
+    8
+  ],
+  "control_rewrite_calls": [
+    0,
+    0
+  ],
+  "control_false_supports": [
+    0,
+    0
+  ],
+  "source_text_sent": false,
+  "answers_generated": 0,
+  "next_action": "Do not tune on this exposed holdout. Investigate a distinct retrieval method and prepare a new source-checked holdout before further probes. The seven-day M1 trial still requires the target M1 device."
+}

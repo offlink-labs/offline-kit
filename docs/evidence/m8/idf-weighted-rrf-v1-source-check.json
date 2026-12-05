@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/idf-weighted-rrf-v1-holdout.json",
+  "holdout_sha256": "afbd1d984da27c5f547237e1a3c03b81cd6600cd92f729b95f9da8daad3d3f1a",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "source_checks": {
+    "python313-path": {
+      "path": "knowledge/programming/python313-path.html",
+      "sha256": "da02a59913db792408c91079876305d6568566844e19631f1b6d657947848267"
+    },
+    "python312-path": {
+      "path": "knowledge/programming/python312-path.html",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"
+    },
+    "python312-data": {
+      "path": "knowledge/programming/python312-data.html",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920"
+    }
+  },
+  "answerable_anchor_source_checks": "8/8",
+  "answerable_anchor_chunk_checks": "8/8",
+  "query_term_overlap_counts_by_case": {
+    "M8-IWR1-01": 5,
+    "M8-IWR1-02": 3,
+    "M8-IWR1-03": 5,
+    "M8-IWR1-04": 3,
+    "M8-IWR1-05": 3,
+    "M8-IWR1-06": 5,
+    "M8-IWR1-07": 5,
+    "M8-IWR1-08": 3
+  },
+  "positive_targets_reused_from_prior_answerable_cases": 0,
+  "unsupported_controls": 4,
+  "retrieval_probe": false,
+  "model_call": false,
+  "network_call": false
+}

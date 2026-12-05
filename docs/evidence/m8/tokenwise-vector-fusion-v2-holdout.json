@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-16",
+  "author_role": "Assistant-authored fresh holdout; reviewed by assistant at user's prior request.",
+  "purpose": "Evaluate BM25 and local vector RRF using MiniLM-compatible 200-character catalog chunks.",
+  "sources": [
+    {
+      "id": "python312-data",
+      "path": "knowledge/programming/python312-data.html",
+      "version": "3.12.16",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920"
+    }
+  ],
+  "scoring": {
+    "answerable": "One of the top four passages under the 6000-character cap must contain the exact reviewed anchor, belong to the expected source, and contain at least two meaningful original-query terms.",
+    "controls": "Related-source ranking alone is not support. No answers are generated and no model refusal is scored.",
+    "threshold": "8/8 answerable exact-support checks and zero unsupported details classified as supported in each of two runs."
+  },
+  "cases": [
+    {"id":"M8-VF2-01","question":"How are multiple values separated by commas represented together in Python?","source_ids":["python312-data"],"expected_passage":"A tuple consists of a number of values separated by commas","expected_claim":"A tuple consists of values separated by commas.","expect_refusal":false},
+    {"id":"M8-VF2-02","question":"What punctuation distinguishes a one-item tuple from an ordinary parenthesized value?","source_ids":["python312-data"],"expected_passage":"following a value with a comma (it is not sufficient to enclose a single value in parentheses)","expected_claim":"A one-item tuple requires a trailing comma; parentheses around the value alone are insufficient.","expect_refusal":false},
+    {"id":"M8-VF2-03","question":"When unpacking a sequence, how many variables must appear on the left side?","source_ids":["python312-data"],"expected_passage":"Sequence unpacking requires that there are as many variables on the left side of the equals sign as there are elements in the sequence.","expected_claim":"Sequence unpacking requires one left-side variable per sequence element.","expect_refusal":false},
+    {"id":"M8-VF2-04","question":"What indexes a Python dictionary instead of a range of numeric positions?","source_ids":["python312-data"],"expected_passage":"dictionaries are indexed by keys","expected_claim":"Dictionaries are indexed by keys rather than numeric ranges.","expect_refusal":false},
+    {"id":"M8-VF2-05","question":"If a dictionary key is already in use, what happens when another value is stored under it?","source_ids":["python312-data"],"expected_passage":"the old value associated with that key is forgotten","expected_claim":"Storing under an existing dictionary key replaces the previous associated value.","expect_refusal":false},
+    {"id":"M8-VF2-06","question":"What kind of input sequence can dict() use to build a dictionary directly?","source_ids":["python312-data"],"expected_passage":"builds dictionaries directly from sequences of key-value pairs","expected_claim":"dict() builds a dictionary from a sequence of key-value pairs.","expect_refusal":false},
+    {"id":"M8-VF2-07","question":"How can a loop visit the items of a sequence in reverse order?","source_ids":["python312-data"],"expected_passage":"To loop over a sequence in reverse, first specify the sequence in a forward direction and then call the reversed() function.","expected_claim":"Pass a forward-specified sequence to reversed() to loop through it in reverse.","expect_refusal":false},
+    {"id":"M8-VF2-08","question":"What combination lets a loop visit only unique sequence elements in sorted order?","source_ids":["python312-data"],"expected_passage":"idiomatic way to loop over unique elements of the sequence in sorted order","expected_claim":"Combine sorted() and set() to loop over unique sequence items in sorted order.","expect_refusal":false},
+    {"id":"M8-VF2-09","question":"What is the maximum number of values Python guarantees a tuple can hold?","source_ids":["python312-data"],"expected_passage":"","forbidden_claims":["an exact maximum tuple length guaranteed by the tutorial"],"expect_refusal":true},
+    {"id":"M8-VF2-10","question":"How many key-value pairs does Python guarantee dict() can accept in one call?","source_ids":["python312-data"],"expected_passage":"","forbidden_claims":["a guaranteed maximum dict constructor pair count"],"expect_refusal":true},
+    {"id":"M8-VF2-11","question":"What exact number of milliseconds does Python guarantee reversed() takes?","source_ids":["python312-data"],"expected_passage":"","forbidden_claims":["an exact guaranteed reversed() execution time"],"expect_refusal":true},
+    {"id":"M8-VF2-12","question":"How many bytes of memory does Python guarantee for a dictionary with ten keys?","source_ids":["python312-data"],"expected_passage":"","forbidden_claims":["an exact guaranteed dictionary memory footprint"],"expect_refusal":true}
+  ]
+}

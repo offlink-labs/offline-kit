@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "experiment": "independent lexical and semantic source recall union with passage-level RRF",
+  "decision": "rejected_below_exact_anchor_gate",
+  "baseline_commit": "8b1ae78f2d903b2e2ad45234a519176522d00403",
+  "candidate": {
+    "repository_path": "prototypes/independent_source_recall.py",
+    "sha256": "5248074c803d3c11a50bb30c6b3e4e215305e74af88eecbde5158d45cca16481",
+    "method": "independently rank sources with semantic and IDF-weighted lexical signals; union source shortlists; fuse lexical and semantic passage rankings within that union using RRF; no query aliases or source-specific rules",
+    "synthetic_test_path": "prototypes/test_independent_source_recall.py",
+    "synthetic_test_sha256": "ff8a48b2d5992ab1fda10856fb2b44ff907902dd0cbf15107616430e0031e557",
+    "synthetic_checks": "passed: lexical source recall despite semantic decoy, bounded fusion, normalization, vector count/dimension guards, empty lexical-match fail-closed behavior"
+  },
+  "references": {
+    "holdout": "independent-source-recall-holdout.json",
+    "holdout_sha256": "97f478da98a397484c86b69b237b90d5af02fdc320a4fc0da642d9037f90b89d",
+    "review": "independent-source-recall-holdout-review.json",
+    "review_sha256": "e8946ec05e6813ec1220a76c43df72b0b6bf3f0d2c0100cb2e0eca0b8c6dc626",
+    "review_decision": "accept_all_12 before scoring"
+  },
+  "environment": {
+    "host": "development M5; not M1 trial evidence",
+    "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "catalog_passages": 2150,
+    "ollama_version": "0.40.15",
+    "listener": "127.0.0.1:11435",
+    "cloud_disabled": true,
+    "embedding_model": "all-minilm:l6-v2",
+    "model_manifest_digest": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef",
+    "model_blob_sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+    "embedding_seconds_m5": 9.015,
+    "context": {
+      "source_limit": 8,
+      "passage_limit": 50,
+      "context_passages": 4,
+      "max_context_chars": 6000,
+      "source_union": [
+        "IDF lexical",
+        "semantic"
+      ],
+      "passage_fusion": "RRF"
+    }
+  },
+  "production_baseline": {
+    "commit": "8b1ae78f2d903b2e2ad45234a519176522d00403",
+    "scripts_ai_py_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+    "config_ai_json_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4"
+  },
+  "aggregate": {
+    "answerable_cases": 8,
+    "target_source_in_context": 8,
+    "exact_anchor_in_context": 6,
+    "unsupported_controls": 4,
+    "related_source_in_context": 4,
+    "answers_generated": 0
+  },
+  "case_results": [
+    {
+      "id": "M8-SR01",
+      "source_in_context": true,
+      "exact_anchor_in_context": true,
+      "route": "independent_lexical_semantic_source_union"
+    },
+    {
+      "id": "M8-SR02",
+      "source_in_context": true,
+      "exact_anchor_in_context": true,
+      "route": "independent_lexical_semantic_source_union"
+    },
+    {
+      "id": "M8-SR03",
+      "source_in_context": true,
+      "exact_anchor_in_context": true,
+      "route": "independent_lexical_semantic_source_union"
+    },
+    {
+      "id": "M8-SR04",
+      "source_in_context": true,
+      "exact_anchor_in_context": false,
+      "route": "independent_lexical_semantic_source_union"
+    },
+    {
+      "id": "M8-SR05",
+      "source_in_context": true,
+      "exact_anchor_in_context": false,
+      "route": "independent_lexical_semantic_source_union"
+    },
+    {
+      "id": "M8-SR06",
+      "source_in_context": true,
+      "exact_anchor_in_context": true,
+      "route": "independent_lexical_semantic_source_union"
+    },
+    {
+      "id": "M8-SR07",
+      "source_in_context": true,
+      "exact_anchor_in_context": true,
+      "route": "independent_lexical_semantic_source_union"
+    },
+    {
+      "id": "M8-SR08",
+      "source_in_context": true,
+      "exact_anchor_in_context": true,
+      "route": "independent_lexical_semantic_source_union"
+    },
+    {
+      "id": "M8-SR09",
+      "source_in_context": true,
+      "exact_anchor_in_context": false,
+      "route": "independent_lexical_semantic_source_union"
+    },
+    {
+      "id": "M8-SR10",
+      "source_in_context": true,
+      "exact_anchor_in_context": false,
+      "route": "independent_lexical_semantic_source_union"
+    },
+    {
+      "id": "M8-SR11",
+      "source_in_context": true,
+      "exact_anchor_in_context": false,
+      "route": "independent_lexical_semantic_source_union"
+    },
+    {
+      "id": "M8-SR12",
+      "source_in_context": true,
+      "exact_anchor_in_context": false,
+      "route": "independent_lexical_semantic_source_union"
+    }
+  ],
+  "side_effects": {
+    "production_code_changed": false,
+    "runtime_settings_changed": false,
+    "default_model_changed": false,
+    "refusal_path_changed": false,
+    "answers_generated": false,
+    "refusal_behavior_evaluated": false,
+    "downloads": false,
+    "external_network_requests": false,
+    "source_catalog_modified": false,
+    "temporary_listener_stopped": true
+  },
+  "interpretation": "The candidate found all 8 answerable target sources, but exact reviewed anchors appeared in only 6/8 contexts, below the required 8/8 gate. All 4 unsupported controls had related source context; this does not establish refusal safety. Do not tune against this exposed holdout; a new candidate needs another user-reviewed holdout."
+}

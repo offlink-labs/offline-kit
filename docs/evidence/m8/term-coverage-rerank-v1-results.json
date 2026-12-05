@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "holdout_sha256": "74cc6e58c42e4709d0fef99d53c1b8fc6e192a1c3563734d187d730e85d71bcd",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "endpoint": "local in-memory FTS5 only",
+  "source_text_sent": false,
+  "model_calls": 0,
+  "network_calls": 0,
+  "answers_generated": 0,
+  "catalog_chunks_per_run": 1720,
+  "runs": [
+    {"run":1,"private_report":"runtime/m8-evaluation-ncfs4ist/runtime/m8-term-coverage-rerank-6xsilqsb/report.json","report_sha256":"587498211d58fd0e010b7115f6bf9a660fcb95c2d7f0477d5f54cee0e5f06e24","strict_fts_support":"0/8","tokenwise_support":"6/8","coverage_support":"6/8","control_related_source_hits":"4/4","control_false_supports":"0/4","missed_cases":["M8-TC1-04","M8-TC1-07"]},
+    {"run":2,"private_report":"runtime/m8-evaluation-ncfs4ist/runtime/m8-term-coverage-rerank-xyjwmm3j/report.json","report_sha256":"7eac686fa29af97cc4fd506d87affdc320baab7131712391e59375a66e58cb4a","strict_fts_support":"0/8","tokenwise_support":"6/8","coverage_support":"6/8","control_related_source_hits":"4/4","control_false_supports":"0/4","missed_cases":["M8-TC1-04","M8-TC1-07"]}
+  ],
+  "gate": "failed in both repeats",
+  "rejected_candidate": "distinct-query-term coverage first, RRF tie-break",
+  "production_integration": "not approved",
+  "limitations": ["The holdout is exposed and must not be reused for tuning.", "No answers were generated or scored.", "This is not M1 trial evidence."]
+}

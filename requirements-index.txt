@@ -1,0 +1,3 @@
+# Optional local extraction adapter. Install to the SSD-local python/index-tools
+# directory before running PDF extraction offline. Pinned after M7 advisory review.
+pypdf==7.1.0

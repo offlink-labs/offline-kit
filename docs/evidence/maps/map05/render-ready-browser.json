@@ -1,0 +1,63 @@
+{
+  "kind": "MAP-05 browser evidence",
+  "at": "2026-11-21T22:47:00.319Z",
+  "origin": "http://127.0.0.1:18769",
+  "networkPolicy": "Non-loopback browser requests blocked and counted",
+  "dnsAttemptsVerified": false,
+  "physicalNetworkIsolationVerified": false,
+  "keyboardSearches": [
+    {
+      "scope": "global",
+      "query": "Portugal",
+      "passed": true,
+      "firstResult": "Portugal"
+    },
+    {
+      "scope": "atlanta-demo",
+      "query": "Example Garden",
+      "passed": true,
+      "firstResult": "Example Garden, East District"
+    }
+  ],
+  "externalRequests": [],
+  "failedRequests": [
+    {
+      "path": "/api/home",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "path": "/api/maps/status",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    }
+  ],
+  "apiResponses": [
+    {
+      "path": "/api/maps/search/status",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/search/regions",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/search",
+      "status": 200
+    },
+    {
+      "path": "/api/maps/search/regions/atlanta-demo",
+      "status": 200
+    }
+  ],
+  "pageErrors": [],
+  "overviewReportedReady": true,
+  "simulatedArchiveFailure": {
+    "injectedFailures": 1,
+    "recoveredOnRetry": true
+  },
+  "searchRequestFailures": [],
+  "browserChecksPassed": true
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "catalog_id": "offline-kit-map-sources",
+  "catalog_revision": "3",
+  "published_at": "2026-11-25T00:00:00Z",
+  "locations": [
+    {
+      "id": "malta",
+      "name": "Malta",
+      "kind": "country",
+      "aliases": [
+        "Republic of Malta"
+      ],
+      "coverage": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [14, 35.7517],
+            [14, 36.26791],
+            [14.07957, 36.33296],
+            [14.39231, 36.29082],
+            [14.8561, 35.98808],
+            [14.84002, 35.7246],
+            [14.50306, 35.51985],
+            [14, 35.7517]
+          ]
+        ]
+      }
+    }
+  ],
+  "providers": [
+    {
+      "id": "bbbike",
+      "name": "BBBike.org",
+      "source_page": "https://data.bbbike.org/osm/",
+      "status": "reviewed",
+      "reviewed_at": "2026-11-25T00:00:00Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "malta-shortbread-pmtiles",
+      "location_id": "malta",
+      "provider_id": "bbbike",
+      "name": "Malta Shortbread PMTiles",
+      "source_url": "https://data.bbbike.org/osm/pmtiles/region/europe/malta/malta.osm.pmtiles-shortbread.zip",
+      "source_page": "https://data.bbbike.org/osm/region/europe/malta/",
+      "edition": "2026-11-23",
+      "source_snapshot_date": "2026-11-23",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors (ODbL 1.0) · Extracts by BBBike.org · Map style © systemed, BBBike.org",
+      "format": "pmtiles-shortbread-zip",
+      "bytes": 4442984,
+      "max_bytes": 16000000,
+      "sha256": "1f913925f9cb75b6ddea7451ae251d21d495ca9b7e72cfc68a99ade04e9d4062",
+      "integrity_basis": "reviewed_manifest_sha256",
+      "coverage": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [14, 35.7517],
+            [14, 36.26791],
+            [14.07957, 36.33296],
+            [14.39231, 36.29082],
+            [14.8561, 35.98808],
+            [14.84002, 35.7246],
+            [14.50306, 35.51985],
+            [14, 35.7517]
+          ]
+        ]
+      },
+      "installer_profile": "pmtiles-v3-shortbread-zip",
+      "capabilities": ["streets", "landcover", "named_places", "addresses", "poi"],
+      "archive_member": "malta-pmtiles-shortbread/malta.pmtiles",
+      "renderer_profile": "shortbread",
+      "inner_bytes": 4493204,
+      "inner_sha256": "bd21aded2e9aa30b748c6c696c49f5eac915c85005dbbb7622ae0ac2d4b529da",
+      "inner_md5": "2788c02e35b6c259e65861f44405845f",
+      "verification": {
+        "status": "verified",
+        "evidence": "Downloaded from the official BBBike regional URL on 2026-11-25. Reviewed ZIP SHA-256 1f913925f9cb75b6ddea7451ae251d21d495ca9b7e72cfc68a99ade04e9d4062 (4,442,984 bytes); embedded CHECKSUM.md5 matched contained PMTiles (4,493,204 bytes; SHA-256 bd21aded2e9aa30b748c6c696c49f5eac915c85005dbbb7622ae0ac2d4b529da). PMTiles v3 MVT/Shortbread; embedded metadata edition 2026-11-23; zoom 0–14; 26 Shortbread vector layers. Reviewed manifest hash is locally pinned; provider page may lag the current edition.",
+        "verified_at": "2026-11-25T00:00:00Z"
+      },
+      "enabled": true
+    }
+  ]
+}

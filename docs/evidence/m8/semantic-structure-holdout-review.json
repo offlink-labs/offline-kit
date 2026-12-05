@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "semantic-structure-holdout.json",
+  "holdout_sha256": "081c138a8d17400a4feb95438d4038d9b40ca0146e11fd08fb660d57749fea4b",
+  "decision": "accept_all_12",
+  "review_scope": "Eight answerable Python/FEMA reference targets and four unsupported-detail controls.",
+  "limitations": [
+    "Approval covers reference fairness only, not retrieval results or generated answers.",
+    "Approval was received before retrieval scoring and answer generation."
+  ]
+}

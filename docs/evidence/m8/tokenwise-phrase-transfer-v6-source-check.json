@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/tokenwise-phrase-transfer-v6-holdout.json",
+  "holdout_sha256": "285cb915c53ba5f0f3f97c3fd6e9c8536fe0c0ab045275514994a38466bf0319",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "source_checks": {
+    "fema-emergency-supply-list": {"path":"knowledge/survival/fema-emergency-supply-list.pdf","sha256":"375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"},
+    "book-section-1": {"path":"knowledge/books/pride-section-1.txt","sha256":"2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c"},
+    "book-section-2": {"path":"knowledge/books/pride-section-2.txt","sha256":"dfc4270a40e955582f83be330c9ce6428d7722cdda080ff5a8dc430595b4fec7"},
+    "python312-flow": {"path":"knowledge/programming/python312-flow.html","sha256":"71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31"}
+  },
+  "answerable_anchor_source_checks": "8/8",
+  "answerable_anchor_chunk_checks": "8/8",
+  "query_term_overlap_counts_by_case": {"M8-PT6-01":2,"M8-PT6-02":2,"M8-PT6-03":2,"M8-PT6-04":3,"M8-PT6-05":3,"M8-PT6-06":2,"M8-PT6-07":3,"M8-PT6-08":3},
+  "phrase_window_hits_in_anchor_chunk_by_case": {"M8-PT6-01":0,"M8-PT6-02":0,"M8-PT6-03":0,"M8-PT6-04":0,"M8-PT6-05":0,"M8-PT6-06":0,"M8-PT6-07":0,"M8-PT6-08":0},
+  "positive_targets_reused_from_prior_answerable_cases": 0,
+  "unsupported_controls": 4,
+  "retrieval_probe": false,
+  "model_call": false
+}

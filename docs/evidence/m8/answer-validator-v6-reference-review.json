@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-16",
+  "holdout": "answer-validator-v6-holdout.json",
+  "holdout_sha256": "bf2b83feeaff45b22582ac1ae38bcdb40f6450ed142dce61c36e7c4a88ec6220",
+  "source": "docs/COMMAND_LINE_TOOLS.md",
+  "source_sha256": "33ab6f8312980daba80f353a24ba71f0e9f599fee6c32317facaa65f758db753",
+  "reviewer": "assistant source review before retrieval or model probes",
+  "positive_claims": "8/8 source-backed",
+  "unsupported_controls": "4/4 request absent exact quantities: installer age, free SSD capacity, installation duration, and Mac count",
+  "duplicates": "No exact question or answer-anchor duplicates in prior frozen M8 JSON holdouts.",
+  "decision": "The source review found all positive targets supported and controls absent. The user then requested completion of the review and evaluation; two diagnostic repeats were run.",
+  "limitations": [
+    "This is a local project guide rather than a third-party corpus source.",
+    "Assistant source review is not independent human review."
+  ]
+}

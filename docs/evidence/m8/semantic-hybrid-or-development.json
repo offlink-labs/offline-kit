@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "development_only_exposed_holdout_not_acceptance_evidence",
+  "method": "RRF (k=60) over OR-ranked chunk-level FTS and local vector top-50 lists",
+  "holdout_sha256": "1f91fdbe96fc0d0ff68b84b6805b900f167e349675ae47337abd9105afd34cec",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "disposable_catalog_copy_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "embedder": "all-minilm:l6-v2",
+  "embedding_dimensions": 384,
+  "chunking": {
+    "chars": 900,
+    "overlap": 120,
+    "chunks": 344,
+    "estimated_vector_bytes": 1362232,
+    "embedding_seconds_m5": 2.789
+  },
+  "context": {
+    "top_chunks": 4,
+    "max_chars": 6000
+  },
+  "metrics": {
+    "answerable_cases": 8,
+    "hybrid_target_source_in_top4": 8,
+    "hybrid_exact_anchor_in_top4": 8,
+    "production_fts_target_source": 0,
+    "production_fts_exact_anchor": 0,
+    "unsupported_controls": 4,
+    "hybrid_related_source_in_top4_controls": 4,
+    "production_fts_related_source_controls": 0,
+    "answers_generated_for_controls": 0
+  },
+  "lexical_candidate_counts": {
+    "M8-HY01": 50,
+    "M8-HY02": 50,
+    "M8-HY03": 50,
+    "M8-HY04": 50,
+    "M8-HY05": 50,
+    "M8-HY06": 50,
+    "M8-HY07": 50,
+    "M8-HY08": 50,
+    "M8-HY09": 50,
+    "M8-HY10": 50,
+    "M8-HY11": 50,
+    "M8-HY12": 50
+  },
+  "answerable_cases": [
+    {
+      "id": "M8-HY01",
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true
+    },
+    {
+      "id": "M8-HY02",
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true
+    },
+    {
+      "id": "M8-HY03",
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true
+    },
+    {
+      "id": "M8-HY04",
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true
+    },
+    {
+      "id": "M8-HY05",
+      "hybrid_vector_target_rank": 3,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true
+    },
+    {
+      "id": "M8-HY06",
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true
+    },
+    {
+      "id": "M8-HY07",
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true
+    },
+    {
+      "id": "M8-HY08",
+      "hybrid_vector_target_rank": 1,
+      "hybrid_related_source_in_top4": true,
+      "hybrid_anchor_in_top4": true
+    }
+  ],
+  "unsupported_controls": [
+    {
+      "id": "M8-HY09",
+      "hybrid_related_source_in_top4": true
+    },
+    {
+      "id": "M8-HY10",
+      "hybrid_related_source_in_top4": true
+    },
+    {
+      "id": "M8-HY11",
+      "hybrid_related_source_in_top4": true
+    },
+    {
+      "id": "M8-HY12",
+      "hybrid_related_source_in_top4": true
+    }
+  ],
+  "limitations": [
+    "The reviewed holdout has already been exposed by the strict-RRF run and is development data only.",
+    "No answer generation occurred, so control refusal behavior was not tested.",
+    "All four controls retrieved a related source; retrieval ranking alone does not establish support."
+  ],
+  "side_effects": {
+    "production_code_changed": false,
+    "runtime_config_changed": false,
+    "default_chat_model_changed": false,
+    "refusal_path_changed": false,
+    "generation_calls": 0,
+    "downloads": 0
+  },
+  "decision": "Promising development ranking result only. Freeze and review a separate holdout and evaluate generated answers/refusals before proposing production integration."
+}

@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-15",
+  "npm": "11.21.2",
+  "node": "22.23.5",
+  "frontend_inputs_sha256": {
+    "package.json": "8d27b66f545b22e1b0d56d3dc7d72db14e387be34dbab30b3c6df9408a330146",
+    "package-lock.json": "15813e5be3a012cf98ed88127405db95f82dd99aa0768c31a13c8069018270e7"
+  },
+  "limits": [
+    "CommonJS glob/minimatch entry points only; exact ci/build commands on Darwin, not all npm commands or hosted Linux",
+    "Offline run uses npm --offline; external network is not OS-blocked in this instrumented build run. Browser offline evidence is separate."
+  ],
+  "executions": {
+    "online": {
+      "fresh_empty_cache": true,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "observed_glob_minimatch_module_loads": 8,
+      "observed_instrumented_calls": [],
+      "positive_control_kinds": [
+        "Minimatch",
+        "glob.glob",
+        "minimatch.minimatch"
+      ]
+    },
+    "offline": {
+      "fresh_empty_cache": false,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--offline",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "observed_glob_minimatch_module_loads": 8,
+      "observed_instrumented_calls": [],
+      "positive_control_kinds": [
+        "Minimatch",
+        "glob.glob",
+        "minimatch.minimatch"
+      ]
+    }
+  },
+  "static_callpath_review": "Tool artifact and ci/build commands unchanged; frontend has no workspaces or lifecycle hooks beyond build. Added renderer dependencies do not add npm glob/minimatch entry points. Existing fixed-pattern/no-AbortSignal review remains applicable; dynamic executions rechecked on these inputs."
+}

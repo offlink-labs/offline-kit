@@ -1,0 +1,30 @@
+{
+  "platform": "darwin",
+  "python": "3.12.16",
+  "tests_run": 304,
+  "failures": 0,
+  "errors": 0,
+  "allowed_platform_skips": 0,
+  "unexpected_skips": [],
+  "status": "passed",
+  "date": "2026-11-14",
+  "scope": "Development M5; documentation-only private release baseline",
+  "accepted_application_revision": "9a5e25cc659b039dcaccb611b4dcacec094a4f69",
+  "seconds": 37.612,
+  "network": "OS network denied for regression and backup/restore",
+  "command": "sandbox-exec -p '(version 1) (allow default) (deny network*)' /private/tmp/offline-kit-release-ci/venv/bin/python -B scripts/run_ci_tests.py --report /private/tmp/offline-kit-release-baseline-tests.json",
+  "recovery_fixture_tests": 18,
+  "release_license_guard": "passed; 230 dependency records, three font notices, no issues",
+  "shell_syntax": "passed: bash -n bootstrap.sh",
+  "read_only_plans": [
+    "make plan: passed",
+    "make content-plan PROFILE=starter: passed"
+  ],
+  "runtime_and_application_diff_from_accepted_revision": "empty",
+  "repository_visibility": "private (GitHub API verified)",
+  "m8_status": "planned; no execution",
+  "document_file_links": {
+    "checked": 120,
+    "missing": 0
+  }
+}

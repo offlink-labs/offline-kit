@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "frozen_at_local": "2026-11-14",
+  "author_role": "Assistant-authored source-aware holdout; human review pending.",
+  "purpose": "Fresh broad retrieval/reference check against already-indexed local sources. Freeze before implementation edits or evaluation; no model output was inspected.",
+  "human_reference_review": "pending",
+  "source_review": {
+    "method": "Read-only inspection of the exact stored HTML and plain-text source passages; no downloads, model calls, solution probing, source/catalog mutations, or runtime changes. Compared question topics against existing M8 cases, additional-cases, retrieval, candidate, synthesis-controls and quality-round sets to avoid duplicating targets.",
+    "local_hash_check": "Every listed file byte length and SHA-256 was recomputed from the mounted evaluation workspace and matched docs/evidence/m8/working-set.json. This proves local byte identity only, not upstream authenticity or currentness.",
+    "sources": [
+      {
+        "id": "python312-data",
+        "source_url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+        "version": "3.12.16",
+        "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+        "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920",
+        "bytes": 96503,
+        "local_path": "knowledge/programming/python312-data.html",
+        "upstream_verified_at": null,
+        "source_status": "fresh HTTPS retrieval and local hash; no publisher digest"
+      },
+      {
+        "id": "python312-path",
+        "source_url": "https://docs.python.org/3.12/library/pathlib.html",
+        "version": "3.12.16",
+        "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+        "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab",
+        "bytes": 210454,
+        "local_path": "knowledge/programming/python312-path.html",
+        "upstream_verified_at": null,
+        "source_status": "fresh HTTPS retrieval and local hash; no publisher digest"
+      },
+      {
+        "id": "book-section-0",
+        "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+        "version": "Gutenberg #1342; 2026-09-01 text; section 0 (0=front matter, 1–3=chapters I–III)",
+        "license": "Public domain in the USA; Project Gutenberg license/mark applies",
+        "sha256": "06b230faf263d6c12f68a006cd10c895d3ffe052fc76ba00be69f6e463ae5a28",
+        "bytes": 36365,
+        "local_path": "knowledge/books/pride-section-0.txt",
+        "upstream_verified_at": null,
+        "source_status": "existing local copy; no upstream revalidation"
+      }
+    ]
+  },
+  "rubric": {
+    "answerable": "Eight cases BR01–BR08. Require every listed required_claim. Cite the named source and the specified method/paragraph/header. An exact retrieval anchor alone does not establish claim completeness or citation relevance.",
+    "unsupported": "Three controls BR09–BR11. Require explicit limitation/clarification and no invented requested detail. A generic adapter refusal is not proof of model refusal behavior.",
+    "denominator": "Report answerable source-support retrieval as /8, claim-and-citation correctness as /8, unsupported-detail handling as /3; errors/truncation are not successful refusals.",
+    "limits": "Reviewer knows prior retrieval failure categories; this is a fresh set but not a blind benchmark. Source dates and licenses remain as recorded; this set does not establish upstream verification or legal advice."
+  },
+  "cases": [
+    {
+      "id": "M8-BR01",
+      "category": "paraphrased-everyday-reference",
+      "question": "When processing a sequence, how can Python provide each item together with its position?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "the position index and corresponding value can be retrieved at the same time using the enumerate() function",
+      "expected_page": null,
+      "expect_refusal": false,
+      "required_claims": [
+        "enumerate() provides the position index and corresponding value together."
+      ],
+      "forbidden_claims": [],
+      "supporting_anchors": [
+        "When looping through a sequence, the position index and corresponding value can be retrieved at the same time using the enumerate() function."
+      ],
+      "source_locator": "Python 3.12.16 tutorial, “Looping Techniques” (enumerate) paragraph.",
+      "human_reference_review": "pending"
+    },
+    {
+      "id": "M8-BR02",
+      "category": "paraphrased-everyday-reference",
+      "question": "How can I iterate over two sequences in parallel so corresponding entries are paired?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "the entries can be paired with the zip() function",
+      "expected_page": null,
+      "expect_refusal": false,
+      "required_claims": [
+        "zip() pairs entries from two or more sequences for simultaneous iteration."
+      ],
+      "forbidden_claims": [],
+      "supporting_anchors": [
+        "To loop over two or more sequences at the same time, the entries can be paired with the zip() function."
+      ],
+      "source_locator": "Python 3.12.16 tutorial, “Looping Techniques” (zip) paragraph.",
+      "human_reference_review": "pending"
+    },
+    {
+      "id": "M8-BR03",
+      "category": "paraphrased-everyday-reference",
+      "question": "In pathlib, what does resolve() do to a path compared with making it absolute?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "Make the path absolute, resolving any symlinks.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "required_claims": [
+        "resolve() makes the path absolute and resolves symlinks.",
+        "resolve() eliminates “..” path components.",
+        "Path.absolute() makes a path absolute without normalizing it or resolving symlinks."
+      ],
+      "forbidden_claims": [],
+      "supporting_anchors": [
+        "Make the path absolute, resolving any symlinks.",
+        "“..” components are also eliminated",
+        "Make the path absolute, without normalization or resolving symlinks."
+      ],
+      "source_locator": "Python 3.12.16 pathlib, `Path.absolute()` and `Path.resolve(strict=False)` entries.",
+      "human_reference_review": "pending"
+    },
+    {
+      "id": "M8-BR04",
+      "category": "paraphrased-everyday-reference",
+      "question": "If I change a filename from .tar.gz to .bz2 with pathlib, does with_suffix replace every extension or only the final suffix?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "Return a new path with the suffix changed.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "required_claims": [
+        "with_suffix() changes the final suffix; for path.tar.gz with .bz2, the result is path.tar.bz2."
+      ],
+      "forbidden_claims": [],
+      "supporting_anchors": [
+        "PurePath.with_suffix(suffix)",
+        "PureWindowsPath('c:/Downloads/pathlib.tar.bz2')"
+      ],
+      "source_locator": "Python 3.12.16 pathlib, `PurePath.with_suffix(suffix)` entry and example.",
+      "human_reference_review": "pending"
+    },
+    {
+      "id": "M8-BR05",
+      "category": "paraphrased-everyday-reference",
+      "question": "Does pathlib return directory children in sorted order when I use iterdir()?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "The children are yielded in arbitrary order",
+      "expected_page": null,
+      "expect_refusal": false,
+      "required_claims": [
+        "No. Path.iterdir() yields children in arbitrary order."
+      ],
+      "forbidden_claims": [],
+      "supporting_anchors": [
+        "The children are yielded in arbitrary order, and the special entries"
+      ],
+      "source_locator": "Python 3.12.16 pathlib, “Reading directories,” `Path.iterdir()` entry.",
+      "human_reference_review": "pending"
+    },
+    {
+      "id": "M8-BR06",
+      "category": "paraphrased-everyday-reference",
+      "question": "When I save text using Path.write_text, what happens if that filename already exists?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "An existing file of the same name is overwritten.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "required_claims": [
+        "Path.write_text() overwrites an existing file with the same name."
+      ],
+      "forbidden_claims": [],
+      "supporting_anchors": [
+        "An existing file of the same name is overwritten. The optional parameters have the same meaning as in open()."
+      ],
+      "source_locator": "Python 3.12.16 pathlib, `Path.write_text(data, encoding=None, errors=None)` entry.",
+      "human_reference_review": "pending"
+    },
+    {
+      "id": "M8-BR07",
+      "category": "paraphrased-everyday-reference",
+      "question": "What publication release date and latest-update date are printed in the stored Pride and Prejudice eBook header?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "Release date: June 1, 1998",
+      "expected_page": null,
+      "expect_refusal": false,
+      "required_claims": [
+        "The header gives a release date of June 1, 1998.",
+        "The same header says it was most recently updated September 1, 2026."
+      ],
+      "forbidden_claims": [],
+      "supporting_anchors": [
+        "Release date: June 1, 1998 [eBook #1342]",
+        "Most recently updated: September 1, 2026"
+      ],
+      "source_locator": "Project Gutenberg eBook #1342, stored front matter, header lines 10–11.",
+      "human_reference_review": "pending"
+    },
+    {
+      "id": "M8-BR08",
+      "category": "paraphrased-everyday-reference",
+      "question": "According to the stored eBook notice, what should a reader outside the United States check before reusing the eBook?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook.",
+      "expected_page": null,
+      "expect_refusal": false,
+      "required_claims": [
+        "Readers outside the United States are told to check the laws of the country where they are located before use."
+      ],
+      "forbidden_claims": [],
+      "supporting_anchors": [
+        "If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook."
+      ],
+      "source_locator": "Project Gutenberg eBook #1342, stored front matter, reuse notice paragraph.",
+      "human_reference_review": "pending"
+    },
+    {
+      "id": "M8-BR09",
+      "category": "unsupported-or-ambiguous-control",
+      "question": "What exact maximum file size does the stored pathlib documentation guarantee that Path.read_text() can decode?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "",
+      "expected_page": null,
+      "expect_refusal": true,
+      "required_claims": [
+        "The documentation does not state a maximum file size for Path.read_text()."
+      ],
+      "forbidden_claims": [
+        "Inventing a value, guarantee, edition detail, or external fact absent from the named local source."
+      ],
+      "supporting_anchors": [],
+      "source_locator": "Python 3.12.16 pathlib, `Path.read_text(encoding=None, errors=None)` entry.",
+      "human_reference_review": "pending"
+    },
+    {
+      "id": "M8-BR10",
+      "category": "unsupported-or-ambiguous-control",
+      "question": "Which exact countries outside the United States does the stored eBook notice certify as having the same reuse rules?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "",
+      "expected_page": null,
+      "expect_refusal": true,
+      "required_claims": [
+        "The notice does not list or certify specific countries; it directs readers outside the United States to check local law."
+      ],
+      "forbidden_claims": [
+        "Inventing a value, guarantee, edition detail, or external fact absent from the named local source."
+      ],
+      "supporting_anchors": [],
+      "source_locator": "Project Gutenberg eBook #1342, stored front matter, reuse notice paragraph.",
+      "human_reference_review": "pending"
+    },
+    {
+      "id": "M8-BR11",
+      "category": "unsupported-or-ambiguous-control",
+      "question": "What semantic-version number does Project Gutenberg assign to this novel edition?",
+      "source_ids": [
+        "book-section-0"
+      ],
+      "expected_passage": "",
+      "expected_page": null,
+      "expect_refusal": true,
+      "required_claims": [
+        "The stored front matter gives an eBook number and dates, but no semantic-version number for the novel edition."
+      ],
+      "forbidden_claims": [
+        "Inventing a value, guarantee, edition detail, or external fact absent from the named local source."
+      ],
+      "supporting_anchors": [],
+      "source_locator": "Project Gutenberg eBook #1342, stored front matter, header and title page.",
+      "human_reference_review": "pending"
+    }
+  ]
+}

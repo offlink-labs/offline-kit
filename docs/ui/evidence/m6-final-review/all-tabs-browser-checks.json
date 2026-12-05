@@ -1,0 +1,30 @@
+{
+  "browser": "151.0.7922.34",
+  "viewport": {
+    "width": 1536,
+    "height": 1024
+  },
+  "checks": [
+    "All six production views: desktop, 320\u20131536px reflow, forced colors, reduced motion, 2x CSS zoom proxy",
+    "Display name persists to Home; retention increase confirms/cancels; installed model and app path persist",
+    "Saved chat, readable citations, named delete cancellation/deletion, session-only clears on leave, failed answer retains prompt",
+    "Reset preserves saved history; Delete memory cancellation/deletion preserves catalog source",
+    "Download plan causes no transfer; setup/offline blockers; cancelled confirmation, cancel job, retry, cross-tab progress, completion and failure",
+    "Missing local model disables send and recovers; Settings/Download local read errors recover through retry",
+    "Loopback-only browser requests",
+    "No JS errors",
+    "Empty browser storage",
+    "Runtime/settings/history responses use no-store"
+  ],
+  "storage": {
+    "local": [],
+    "session": [],
+    "indexedDB": [],
+    "caches": []
+  },
+  "limitations": [
+    "Synthetic data and injected local model/jobs; no live transfer or app launch.",
+    "Native VoiceOver, actual browser zoom and disconnected target-M1 checks remain manual.",
+    "Visual review remains subject to user acceptance."
+  ]
+}

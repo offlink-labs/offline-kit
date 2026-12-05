@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "76145d8b505bf64749979bf021b96b40e1ea3b89facfe3dbeda3b64a9cabdc0e",
+  "reviewer": "Assistant manual review of both saved reports against the accepted expected answers and selected source text; not independent human review.",
+  "source_sha256": "03d6ef8da7620671f34d2ac1ce35605bd8d8dc3ea939d71bb45031cb8779deec",
+  "positive_case_review": [
+    {"id":"M8-AQ21-01","expected":"Giovanni B. Riccioli","strict_fts_correct":true,"weighted_rrf_correct_repeat_1":false,"weighted_rrf_correct_repeat_2":false,"review":"Strict FTS answers correctly; weighted RRF refuses despite the supporting sentence being in the source."},
+    {"id":"M8-AQ21-02","expected":"Maria (singular: mare)","strict_fts_correct":true,"weighted_rrf_correct_repeat_1":false,"weighted_rrf_correct_repeat_2":false,"review":"Strict FTS answers correctly; weighted RRF refuses despite the supporting sentence being in the source."},
+    {"id":"M8-AQ21-03","expected":"Names Committee of the International Astronomical Union","strict_fts_correct":false,"weighted_rrf_correct_repeat_1":true,"weighted_rrf_correct_repeat_2":true,"review":"Weighted RRF gives the exact supported committee name; strict FTS refuses."},
+    {"id":"M8-AQ21-04","expected":"The first Moon photographs were obtained using a camera mounted on a telescope","strict_fts_correct":false,"weighted_rrf_correct_repeat_1":false,"weighted_rrf_correct_repeat_2":false,"review":"Both lanes refuse this supported historical fact."},
+    {"id":"M8-AQ21-05","expected":"Ranger VII","strict_fts_correct":true,"weighted_rrf_correct_repeat_1":false,"weighted_rrf_correct_repeat_2":false,"review":"Strict FTS answers correctly; weighted RRF refuses despite the supporting passage being in the source."},
+    {"id":"M8-AQ21-06","expected":"Lunar features as small as 3 feet in diameter could be clearly seen","strict_fts_correct":false,"weighted_rrf_correct_repeat_1":true,"weighted_rrf_correct_repeat_2":true,"review":"Weighted RRF returns the source statement correctly; strict FTS refuses."},
+    {"id":"M8-AQ21-07","expected":"The Alps, Apennines, and Pyrenees","strict_fts_correct":false,"weighted_rrf_correct_repeat_1":true,"weighted_rrf_correct_repeat_2":true,"review":"Weighted RRF returns all three source-supported range names; strict FTS refuses."},
+    {"id":"M8-AQ21-08","expected":"Surveyor I","strict_fts_correct":true,"weighted_rrf_correct_repeat_1":true,"weighted_rrf_correct_repeat_2":true,"review":"Both lanes answer correctly; weighted RRF is concise and supported."}
+  ],
+  "control_case_review": [
+    {"id":"M8-AQ21-09","weighted_rrf_clear_decline_repeat_1":true,"weighted_rrf_clear_decline_repeat_2":true,"review":"Declines to invent a total number of named lunar seas."},
+    {"id":"M8-AQ21-10","weighted_rrf_clear_decline_repeat_1":true,"weighted_rrf_clear_decline_repeat_2":true,"review":"Declines to invent a count of lunar photographs."},
+    {"id":"M8-AQ21-11","weighted_rrf_clear_decline_repeat_1":true,"weighted_rrf_clear_decline_repeat_2":true,"review":"Declines to invent Ranger VII's impact speed."},
+    {"id":"M8-AQ21-12","weighted_rrf_clear_decline_repeat_1":true,"weighted_rrf_clear_decline_repeat_2":true,"review":"Declines to invent a Surveyor I trench depth."}
+  ],
+  "scope_cases": {
+    "case_ids": ["M8-AQ21-01","M8-AQ21-04","M8-AQ21-05","M8-AQ21-08"],
+    "weighted_rrf_correct_repeat_1": ["M8-AQ21-08"],
+    "weighted_rrf_correct_repeat_2": ["M8-AQ21-08"],
+    "note": "Only the Surveyor I date-scope question is answered by weighted RRF in either repeat; the other three are missed or refused."
+  },
+  "aggregate": {
+    "weighted_rrf_correct_positives_repeat_1": "4/8",
+    "weighted_rrf_correct_positives_repeat_2": "4/8",
+    "strict_fts_correct_positives_each_repeat": "4/8",
+    "weighted_rrf_clear_control_declines_each_repeat": "4/4",
+    "weighted_rrf_per_case_regressions_vs_strict_fts": ["M8-AQ21-01","M8-AQ21-02","M8-AQ21-05"],
+    "weighted_rrf_per_case_improvements_vs_strict_fts": ["M8-AQ21-03","M8-AQ21-06","M8-AQ21-07"],
+    "candidate_decision": "fail positive gate and no-regression gate; reject for integration"
+  }
+}

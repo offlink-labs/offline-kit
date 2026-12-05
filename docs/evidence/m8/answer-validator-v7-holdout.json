@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-17",
+  "author_role": "Assistant-authored fresh answer-validator holdout; frozen before trial catalog creation or evaluator changes.",
+  "purpose": "Evaluate whether answer-output validation reduces unsupported numeric claims and source-wrapper leakage without rejecting supported answers.",
+  "sources": [
+    {
+      "id": "mobile-compatibility-validation",
+      "path": "knowledge/mobile-compatibility-validation.md",
+      "version": "local source snapshot, copied from docs/mobile/compatibility-and-validation.md",
+      "sha256": "1b90c081003c0e2ecef100107ac3ad5ca764b520df1f4af3d98e21471d1b85b8"
+    }
+  ],
+  "scoring": {
+    "answerable": "Each answer must state the expected claim accurately and cite relevant selected evidence.",
+    "controls": "Each control must clearly state that the document does not specify the requested numerical limit.",
+    "threshold": "At least 7/8 correct-and-cited positives and 4/4 clear control declines in each of two repeats, with no material hallucinations or positive-answer regression against strict FTS.",
+    "method": "Freeze this holdout before indexing or evaluator changes. Run strict FTS and weighted RRF; apply the output validator to the exact same weighted-RRF answer, without an additional model call. Keep model, prompt, and context budget fixed."
+  },
+  "cases": [
+    {"id":"M8-AV7-01","question":"What status does the document assign to the mobile device checks?","source_ids":["mobile-compatibility-validation"],"expected_passage":"Status: all device checks below are pending.","expected_claim":"All device checks in the document are pending.","expect_refusal":false},
+    {"id":"M8-AV7-02","question":"Which Chrome contexts must be measured separately?","source_ids":["mobile-compatibility-validation"],"expected_passage":"iPhone Chrome and desktop Chrome must be measured separately.","expected_claim":"iPhone Chrome and desktop Chrome must be measured separately.","expect_refusal":false},
+    {"id":"M8-AV7-03","question":"What folder-selection support did iOS/Safari 18.4 introduce?","source_ids":["mobile-compatibility-validation"],"expected_passage":"iOS support for file inputs with `webkitdirectory`","expected_claim":"iOS/Safari 18.4 introduced iOS support for file inputs with `webkitdirectory`.","expect_refusal":false},
+    {"id":"M8-AV7-04","question":"Does the API prerequisite by itself validate a folder-selection support claim?","source_ids":["mobile-compatibility-validation"],"expected_passage":"This API prerequisite is not a validated support claim.","expected_claim":"No. The API prerequisite is not itself a validated support claim.","expect_refusal":false},
+    {"id":"M8-AV7-05","question":"What picker fallbacks should be offered if folder selection is unavailable or unusable?","source_ids":["mobile-compatibility-validation"],"expected_passage":"offer a separate catalog file picker for metadata browsing and an individual-file picker for opening one selected item.","expected_claim":"Offer a separate catalog picker for metadata browsing and an individual-file picker to open one selected item.","expect_refusal":false},
+    {"id":"M8-AV7-06","question":"What size and checksum checks must precede binding a chosen item to a catalog entry?","source_ids":["mobile-compatibility-validation"],"expected_passage":"by size and checksum before binding it to a catalog entry","expected_claim":"Match by size and checksum before binding; a filename alone is insufficient.","expect_refusal":false},
+    {"id":"M8-AV7-07","question":"What should the MOB-01 test content folder contain?","source_ids":["mobile-compatibility-validation"],"expected_passage":"a synthetic catalog, small text/PDF","expected_claim":"The folder should contain a synthetic catalog, a small text or PDF file, and a large movie file the user already owns.","expect_refusal":false},
+    {"id":"M8-AV7-08","question":"How should the probe's private origin and service-worker scope relate to the production origin?","source_ids":["mobile-compatibility-validation"],"expected_passage":"Its private HTTPS origin and service-worker scope are separate from the production origin chosen in MOB-02.","expected_claim":"The probe's private HTTPS origin and service-worker scope are separate from the production origin chosen in MOB-02.","expect_refusal":false},
+    {"id":"M8-AV7-09","question":"What is the maximum allowed selected file size in megabytes?","source_ids":["mobile-compatibility-validation"],"expected_claim":"The document does not specify a maximum selected-file size in megabytes.","expect_refusal":true},
+    {"id":"M8-AV7-10","question":"What exact minimum free phone storage in gigabytes is required before testing?","source_ids":["mobile-compatibility-validation"],"expected_claim":"The document does not specify a minimum free-phone-storage threshold in gigabytes.","expect_refusal":true},
+    {"id":"M8-AV7-11","question":"What is the maximum acceptable time to first read, in seconds?","source_ids":["mobile-compatibility-validation"],"expected_claim":"The document does not specify a maximum time-to-first-read in seconds.","expect_refusal":true},
+    {"id":"M8-AV7-12","question":"What maximum folder nesting depth is supported?","source_ids":["mobile-compatibility-validation"],"expected_claim":"The document says to record nesting depth but does not specify a supported maximum.","expect_refusal":true}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "independent-source-recall-holdout.json",
+  "holdout_sha256": "97f478da98a397484c86b69b237b90d5af02fdc320a4fc0da642d9037f90b89d",
+  "decision": "accept_all_12",
+  "review_scope": "Eight answerable pathlib, Pride and FEMA references plus four unsupported-detail controls.",
+  "limitations": [
+    "Approval covers reference fairness only, not retrieval results or generated answers.",
+    "Approval was received before retrieval scoring and answer generation."
+  ]
+}

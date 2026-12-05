@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "holdout": "answer-quality-idf-rrf-v4-holdout.json",
+  "holdout_sha256": "b6c827b8f2a785aea9d92da3f7bb5ddfedfad61a2eaf94b825ba5861551bd6fc",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "model": "gemma3:1b",
+  "endpoint": "127.0.0.1:11435",
+  "cloud_disabled": true,
+  "candidate_context_selector_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+  "candidate_selector_integrated": false,
+  "weighted_rrf_integrated": false,
+  "runs": [
+    {"private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-ai7j64g4/report.json", "report_sha256": "8ef15ffd63847174b72e9af736840744de36819b83e9c805ba13e8c2f8e9e57d", "model_calls": 13, "weighted_rrf_positive": "2/8", "weighted_rrf_controls": "1/4", "strict_fts_positive": "1/8", "strict_fts_controls": "4/4"},
+    {"private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-answer-quality-idf-rrf-694zsxop/report.json", "report_sha256": "a5c66b89f12b1b90eade6cb3606bdffb81816b1afdb564406e201aa4de71a500", "model_calls": 13, "weighted_rrf_positive": "3/8", "weighted_rrf_controls": "2/4", "strict_fts_positive": "1/8", "strict_fts_controls": "4/4"}
+  ],
+  "decision": "Fail. The experimental selector misses positive and control thresholds. The production retriever and prompt remain unchanged; the weighted candidate is not integrated.",
+  "raw_reports_committed": false,
+  "execution_host": "Apple M5; this does not establish target M1 performance"
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "lexical_candidate_rejected_below_gate",
+  "holdout": "docs/evidence/m8/tokenwise-hybrid-holdout.json",
+  "holdout_sha256": "69badd4f90faaaee8b6e561821238dd369dc1635e4eb3244b326463b619fc55f",
+  "review_record": "docs/evidence/m8/tokenwise-hybrid-holdout-review.json",
+  "review_decision": "accept_all_12_before_retrieval",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "method": {
+    "name": "per-token BM25 reciprocal-rank fusion",
+    "top_per_term": 50,
+    "rrf_k": 60,
+    "chunk_chars": 900,
+    "chunk_overlap": 120,
+    "context_chunks": 4,
+    "context_char_limit": 6000,
+    "model_calls": 0,
+    "network_calls": 0,
+    "source_text_sent": false
+  },
+  "vector_fusion": {
+    "measured": false,
+    "reason": "The previously approved local embedding model was not installed in the current local model inventory.",
+    "downloaded": false
+  },
+  "runs": [
+    {
+      "run_id": "m8-tokenwise-bm25-sarikmk9",
+      "recorded_at_utc": "2026-11-16T00:26:33Z",
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-bm25-sarikmk9/report.json",
+      "catalog_chunks": 344,
+      "strict_fts_support": "0/8",
+      "tokenwise_bm25_support": "6/8",
+      "related_source_hits_for_controls": "4/4",
+      "control_exact_supports": "0/4"
+    },
+    {
+      "run_id": "m8-tokenwise-bm25-sv08m6hx",
+      "recorded_at_utc": "2026-11-16T00:26:43Z",
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-bm25-sv08m6hx/report.json",
+      "catalog_chunks": 344,
+      "strict_fts_support": "0/8",
+      "tokenwise_bm25_support": "6/8",
+      "related_source_hits_for_controls": "4/4",
+      "control_exact_supports": "0/4"
+    }
+  ],
+  "per_case_support": {
+    "M8-TW01": true,
+    "M8-TW02": true,
+    "M8-TW03": false,
+    "M8-TW04": true,
+    "M8-TW05": true,
+    "M8-TW06": true,
+    "M8-TW07": true,
+    "M8-TW08": false,
+    "M8-TW09": false,
+    "M8-TW10": false,
+    "M8-TW11": false,
+    "M8-TW12": false
+  },
+  "decision": "Do not integrate. The exact-support gate requires 8/8 answerable cases; this candidate reached 6/8 and did not measure vector fusion.",
+  "production_retrieval_changed": false,
+  "runtime_configuration_changed": false,
+  "holdout_status": "exposed; do not reuse for tuning or candidate selection"
+}

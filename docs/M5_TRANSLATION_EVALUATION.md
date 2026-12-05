@@ -1,0 +1,55 @@
+# M5 translation runtime evaluation
+
+**Updated:** 2026-11-17
+
+**State:** The blind English→Spanish review favors Bergamot on this small set. The Spanish→English no-glossary baseline scored 8.63/10 with two material item-level errors; three glossary-assisted corrections were scored 10/10, yielding a combined original fixture mean of 9.81/10 with the other five ratings unchanged. In the additional ambiguity set, the user scored the *como* correction 10/10 and the *bajo* correction 9.5/10. These results apply to the reviewed terms only. Node 22.23.5 sidecar and disposable fake-SSD CLI validation passed on the development M5. The Bergamot and Mozilla model MPL-2.0 notice basis is documented; OS-level network isolation and target-M1 acceptance remain open. Argos remains the configured default until migration acceptance passes.
+
+## Why compare
+
+OFFLINE-KIT has a local-only Argos adapter in `scripts/ai.py`, CLI commands for translation status and text translation, and a language-pair registry in `config/ai.json`. These provide an integration baseline, not verified translation acceptance. The English↔Spanish artifacts have since been staged and evaluated as recorded below.
+
+Mozilla's Firefox Translations repository describes Bergamot-compatible models under MPL-2.0 and publishes a registry with pair/version/hash and evaluation metadata. Bergamot is exposed through a Wasm API in Firefox, so embedding it in this Python/FastAPI product requires a separately maintained integration layer. Argos is a Python library with installable `.argosmodel` packages and automatic one-hop pivot support; its engine license does not establish the license of every individual model package. CTranslate2 publishes macOS ARM64 wheels, but our pinned runtime and exact M1 install still need validation.
+
+Upstream references:
+
+- [Mozilla Translations models and license](https://github.com/mozilla/translations)
+- [Mozilla model registry](https://mozilla.github.io/translations/firefox-models/)
+- [Bergamot engine documentation](https://firefox-source-docs.mozilla.org/toolkit/components/translations/resources/03_bergamot.html)
+- [Firefox translation architecture and pivot behavior](https://firefox-source-docs.mozilla.org/toolkit/components/translations/resources/01_overview.html)
+- [Argos Translate library and package behavior](https://github.com/argosopentech/argos-translate)
+- [Argos package index](https://github.com/argosopentech/argospm-index)
+- [CTranslate2 supported Python wheel platforms](https://opennmt.net/CTranslate2/installation.html)
+
+## Bounded comparison
+
+1. **Use the same evaluation set.** Begin with English→Spanish and Spanish→English where both systems have reviewed models/packages. Use a small fixed set covering everyday instructions, travel/reference wording, names and numbers, and a few ambiguous sentences. Keep source text and expected meaning in a tracked fixture; do not use sensitive user text.
+2. **Review quality consistently.** Have translations reviewed without showing the engine identity first. Score meaning preservation, omissions/additions, names/numbers, and readability. Treat published Mozilla metrics as useful context only: scores from different datasets or setups are not a direct Argos-versus-Bergamot comparison.
+3. **Measure the target workload.** On the actual 8 GB M1, record cold-start and warm latency, peak memory/pressure, and installed footprint for the same inputs. Label development-M5 observations separately; they cannot close M1 acceptance.
+4. **Rehearse full offline setup.** For each candidate, pin the exact runtime/model versions and stage only artifacts that have reviewed official sources, package-specific licenses, size, and integrity data. Install from the SSD with network access disabled; confirm status and translation still work. Bergamot's model registry hash is not by itself an integrity check for every downloaded artifact, so verify the fetched files independently.
+5. **Choose and record.** Keep Argos as the initial implementation path unless Bergamot shows a meaningful quality or resource advantage that justifies the additional runtime/integration and maintenance cost. Record the evidence and decision before expanding beyond the comparison pair.
+
+## Guardrails and exit criteria
+
+- No translator or status command downloads software or models. Network transfers are separate, explicit, size-bounded provisioning actions.
+- Maintain language direction explicitly. Do not assume a reverse-direction model exists; do not silently use pivot translation. If pivot is enabled later, show the route and mark its quality limitation.
+- Record runtime and per-model/package version, source URL, license, local SHA-256, compressed and installed size, and target platform compatibility. Preserve attribution/notices required by each license.
+- No network connection is needed after setup. An unavailable runtime or pair returns a clear message and leaves source text unchanged.
+- Initial evaluation is complete only when comparable blind quality notes and target-M1 setup/resource measurements exist. If the M1 cannot be used, label the decision provisional and keep target acceptance open.
+- Translation acceptance remains separate from semantic search, RAG, Graphify, and the overall M5 completion gate.
+
+## Work completed so far
+
+- Added the fixed, non-sensitive eight-item bilingual fixture at `tests/fixtures/m5-translation-evaluation.json`. It covers the listed categories and gives reviewers a shared meaning-preservation rubric.
+- Recorded the exact runtime, model directions, artifact sizes and SHA-256 values, license status, and transfer limits in [M5 translation asset manifest](M5_TRANSLATION_ASSET_MANIFEST.md). The actual model binaries and local manifests remain in ignored staging directories.
+- Staged the six official Mozilla model artifacts for `en-es` and `es-en` under the ignored `models/translation-evaluation/bergamot/` directory. The compressed footprint is 51,614,406 bytes (49.2 MiB); every file is below the 100 MB per-file limit. Local compressed and uncompressed SHA-256 hashes are recorded in the ignored `MANIFEST.json`; the uncompressed model hashes match Mozilla's registry. Mozilla's current registry identifies the models as `base-memory` release models and reports FLORES200-plus metrics. These published metrics are context, not a direct comparison with Argos.
+- Staged Argos `en-es` package 1.0 under ignored `models/translation-evaluation/argos/`. It is 87,503,191 bytes (83.4 MiB), SHA-256 `d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4`. The reverse Argos package currently indexed is 285,208,831 bytes and was not fetched because it exceeds the per-file cap. The package archive has no license field. A maintainer statement points to MIT/CC0, but the exact package license and third-party attribution still need confirmation; do not distribute the staged archive until that review is closed.
+- Ran the official Bergamot WASM package 0.4.9 against the staged Mozilla models using a custom local backing. It translated all eight fixture inputs in both directions without calling the network model fetch path. The temporary Node worker shim and exact memory/timing observations are in the asset manifest. The WASM npm release is old and still needs product integration review.
+- Ran Argos package 1.0 through Argos Translate 1.11.0 and CTranslate2 4.9.0 for the eight en→es fixture inputs. This was a model-only pass using a test-only single-sentence boundary stub; the default SBD runtime was not validated. The runtime dependency resolver selected a 138.6 MB Torch wheel, so a complete default installation was stopped to honor the 100 MB cap.
+- Completed the candidate-blinded en→es review in [M5 English→Spanish blind review](evidence/translation/M5_EN_ES_BLIND_REVIEW.md). Bergamot was preferred on four items, Argos on two, with two ties. Across all eight numeric ratings, Bergamot averaged 9.13/10 and Argos 8.75/10. This small set makes Bergamot the quality leader in this review, but does not settle the runtime choice.
+- Verified that the host is an Apple M5 with 24 GB RAM, not the target 8 GB M1. Bergamot v0.4.5 native source configured for arm64 but failed to build against current Apple Clang due to bundled legacy SentencePiece, zlib, and x86-only FAISS issues. A temporary local patch to SentencePiece resolved only its first error; no project source was changed. The WASM runtime provided a working evaluation path without requiring this native build.
+
+## Current status and remaining acceptance work
+
+The fixture, bounded model staging, both-direction Bergamot WASM smoke test, blind en→es review, Node 22.23.5 component compatibility spike, and disposable fake-SSD CLI checks are complete on the M5. The spike completed all 16 original fixture translations with a fetch guard; peak RSS was about 636.2 MiB, and unloading a direction did not lower worker RSS. The host blocked the OS-level network-denial attempt before it ran. CLI checks cover status, glossary translation, unsupported pairs, and a missing glossary. The Spanish→English no-glossary baseline mean was 8.63/10 and included the “banco” and “para” errors. The user scored four glossary-assisted corrections: three 10/10 and one 9.5/10. With the other five original fixture ratings unchanged, the original eight-item mean is 9.81/10. The new contrast set showed correct sampled choices for financial-bank versus bench, contextual bus *para* versus *para Marta*, both tested *vino* senses, and the *como* question sense. The unassisted bread-*como* and *bajo* verb cases failed; their phrase-level glossary corrections scored 10/10 and 9.5/10 respectively. See the [ambiguity-context review](evidence/translation/M5_AMBIGUITY_CONTEXT_REVIEW.md), [Spanish→English review](evidence/translation/M5_ES_EN_REVIEW.md), and [mitigation spike](evidence/translation/M5_BERGAMOT_MITIGATION_SPIKE.md). These findings do not establish broad disambiguation. Bergamot also led the small blind English→Spanish review, while its observed M5 process peak was higher than the Argos model-only run; the measurements are not fully comparable because Argos used a single-sentence boundary stub. Remaining gates are notice review, OS-level offline validation, and target-M1 resource/CLI acceptance. Keep Argos as the configured default until the required acceptance gates pass. Detailed runtime evidence is in the [Node 22 compatibility evidence](evidence/translation/M5_NODE22_COMPATIBILITY.md).
+
+Argos license review is needed only if its package is retained or distributed. Bergamot now has an opt-in Python-managed sidecar, SHA-256-pinned package preparation, a local hash manifest, and pair-specific terminology controls using protected placeholders. The glossary provides explicit term selection; it does not infer ambiguous meanings or replace the need for reviewer evaluation. CLI/service acceptance, OS-level network denial, product disposition of the es→en quality findings, and target-M1 measurement remain open. Keep staged model binaries and temporary upstream source/build output out of Git.

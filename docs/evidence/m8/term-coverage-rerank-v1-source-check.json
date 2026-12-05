@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/term-coverage-rerank-v1-holdout.json",
+  "holdout_sha256": "74cc6e58c42e4709d0fef99d53c1b8fc6e192a1c3563734d187d730e85d71bcd",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "source_checks": {
+    "fema-emergency-supply-list": {"path":"knowledge/survival/fema-emergency-supply-list.pdf","sha256":"375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"},
+    "book-section-1": {"path":"knowledge/books/pride-section-1.txt","sha256":"2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c"},
+    "book-section-2": {"path":"knowledge/books/pride-section-2.txt","sha256":"dfc4270a40e955582f83be330c9ce6428d7722cdda080ff5a8dc430595b4fec7"},
+    "python312-path": {"path":"knowledge/programming/python312-path.html","sha256":"7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"}
+  },
+  "answerable_anchor_source_checks": "8/8",
+  "answerable_anchor_chunk_checks": "8/8",
+  "query_term_overlap_counts_by_case": {"M8-TC1-01":2,"M8-TC1-02":2,"M8-TC1-03":2,"M8-TC1-04":2,"M8-TC1-05":2,"M8-TC1-06":2,"M8-TC1-07":3,"M8-TC1-08":3},
+  "positive_targets_reused_from_prior_answerable_cases": 0,
+  "unsupported_controls": 4,
+  "retrieval_probe": false,
+  "model_call": false
+}

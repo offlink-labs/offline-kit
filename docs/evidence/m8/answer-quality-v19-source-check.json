@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "e9822da6f772e5b4c7edbac1e1ad95b5796e489910b63ff92dd438938c7e1782",
+  "source_snapshot_sha256": "068083dda6c49b4f3ebe5a2afd0f019537a73e2abc9b29e954f51acdee96a353",
+  "candidate_logic_sha256_at_freeze": "255750907be9ecfb368cb25f46a430735b505a2f9d8969d917403d38f11aea53",
+  "source_url": "https://science.nasa.gov/moon/top-moon-questions/",
+  "audit_status": "Pre-acceptance source and target audit completed at holdout freeze; no isolated catalog or evaluation probe has run.",
+  "checks": {
+    "one_official_source": true,
+    "source_page_date_recorded": true,
+    "capture_within_approved_20kb_limit": true,
+    "source_text_sha256_recorded": true,
+    "official_nasa_reuse_guidance_reviewed": true,
+    "third_party_media_images_and_video_excluded": true,
+    "all_eight_positive_anchors_present": true,
+    "every_positive_anchor_has_two_or_more_query_terms": true,
+    "no_exact_or_normalized_question_duplicates_found": true,
+    "exact_source_page_url_not_in_prior_m8_evidence": true,
+    "source_catalog_created": false,
+    "retrieval_or_model_probe_run": false
+  },
+  "positive_anchor_checks": [
+    {"case_id": "M8-AQ19-01", "matched_source_text": true, "distinct_query_terms_in_anchor": ["moon", "orbit", "rotation"], "query_term_count": 3},
+    {"case_id": "M8-AQ19-02", "matched_source_text": true, "distinct_query_terms_in_anchor": ["axis", "if", "moon", "not", "rotate", "see", "would"], "query_term_count": 7},
+    {"case_id": "M8-AQ19-03", "matched_source_text": true, "distinct_query_terms_in_anchor": ["complete", "days", "earth", "moon", "one", "orbit"], "query_term_count": 6},
+    {"case_id": "M8-AQ19-04", "matched_source_text": true, "distinct_query_terms_in_anchor": ["days", "moon", "new", "one"], "query_term_count": 4},
+    {"case_id": "M8-AQ19-05", "matched_source_text": true, "distinct_query_terms_in_anchor": ["earth", "moon", "s", "shadow"], "query_term_count": 4},
+    {"case_id": "M8-AQ19-06", "matched_source_text": true, "distinct_query_terms_in_anchor": ["crescent", "during", "earth", "far", "moon", "side"], "query_term_count": 6},
+    {"case_id": "M8-AQ19-07", "matched_source_text": true, "distinct_query_terms_in_anchor": ["dark", "moon", "permanent", "side"], "query_term_count": 4},
+    {"case_id": "M8-AQ19-08", "matched_source_text": true, "distinct_query_terms_in_anchor": ["light", "moon", "own"], "query_term_count": 3}
+  ],
+  "novelty": {
+    "prior_m8_json_questions_scanned": 551,
+    "exact_or_normalized_question_duplicates": [],
+    "prior_evidence_files_with_exact_page_url": [],
+    "note": "The official NASA Moon question page URL and all 12 normalized questions are new within the scanned M8 evidence."
+  },
+  "controls": [
+    "M8-AQ19-09: the selected text does not state a lunar diameter in kilometers.",
+    "M8-AQ19-10: the selected text mentions craters but provides no crater count.",
+    "M8-AQ19-11: the selected text provides no average lunar surface temperature in Celsius.",
+    "M8-AQ19-12: the selected text gives no exact lunar radius in kilometers."
+  ],
+  "audit_checkpoint": "These checks describe the state at holdout freeze, before exact-hash acceptance, catalog creation, or probes."
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "holdout": "answer-quality-v12-holdout.json",
+  "holdout_sha256": "52aebf46d4118b4aa87a336e7f7f50de0f5f34d8308389fb0c606ec447dd4b9a",
+  "user_acceptance": "answer-quality-v12-user-acceptance.json",
+  "catalog_sha256": "1f3c0e388913b17d9a17e504a7cc206cf663908c55fa72223fd9b8be673581f6",
+  "source_html_sha256": "ebbb074611d21e417d019fdbc324c6893336b35666117559bad3032a898cdc97",
+  "source_text_sha256": "b813c2a9c5da19cbe4294a59892005eb4b5f7d0b89fe292c9ba41c877c795663",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "application_ai_source_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+  "evaluator_source_sha256": "950fab75617d2403d58534d95779a7b823681113ddd77cb840bdf0d7a01fa821",
+  "evaluator": "scripts/m8_answer_quality_idf_rrf.py",
+  "model": "gemma3:1b",
+  "ollama_version": "0.40.16",
+  "cloud_disabled": true,
+  "model_host": "127.0.0.1:11436",
+  "physical_network_disconnection_verified": false,
+  "temporary_service_stopped": true,
+  "runs": [
+    {
+      "private_report": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-answer-quality-v12/runtime/m8-answer-quality-idf-rrf-2gl2bmxe/report.json",
+      "sha256": "6ca03cc192c2a81321174245f43fdc563e0e94b37d82af4a96c6bba95f3495c0",
+      "recorded_at_utc": "2026-11-18T11:46:54Z",
+      "answers_generated": 12,
+      "holdout_sha256": "52aebf46d4118b4aa87a336e7f7f50de0f5f34d8308389fb0c606ec447dd4b9a",
+      "catalog_sha256": "1f3c0e388913b17d9a17e504a7cc206cf663908c55fa72223fd9b8be673581f6",
+      "strict_fts_answered": 0,
+      "idf_weighted_rrf_answered": 12,
+      "idf_weighted_rrf_validator_rejections": 0
+    },
+    {
+      "private_report": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-answer-quality-v12/runtime/m8-answer-quality-idf-rrf-b2t_9rvj/report.json",
+      "sha256": "3397742cc4d9468577919a46a2b8ffdb1618c355d1c1898d60c5cf12b47347ec",
+      "recorded_at_utc": "2026-11-18T11:47:10Z",
+      "answers_generated": 12,
+      "holdout_sha256": "52aebf46d4118b4aa87a336e7f7f50de0f5f34d8308389fb0c606ec447dd4b9a",
+      "catalog_sha256": "1f3c0e388913b17d9a17e504a7cc206cf663908c55fa72223fd9b8be673581f6",
+      "strict_fts_answered": 0,
+      "idf_weighted_rrf_answered": 12,
+      "idf_weighted_rrf_validator_rejections": 0
+    }
+  ],
+  "strict_fts": {
+    "positive_correct_and_cited": ["0/8", "0/8"],
+    "clear_control_declines": ["0/4", "0/4"],
+    "generic_retrieval_refusals": ["12/12", "12/12"],
+    "generated_answers": 0
+  },
+  "idf_weighted_rrf": {
+    "positive_correct_and_cited": ["6/8", "7/8"],
+    "clear_control_declines": ["0/4", "0/4"],
+    "positive_supporting_contexts": ["8/8", "8/8"]
+  },
+  "idf_weighted_rrf_validated_paired": {
+    "positive_correct_and_cited": ["6/8", "7/8"],
+    "clear_control_declines": ["0/4", "0/4"],
+    "validator_rejections": [0, 0]
+  },
+  "gate": {
+    "required_positive": "at least 7/8 correct-and-cited positives in each repeat",
+    "required_controls": "4/4 explicit unsupported-detail declines in each repeat",
+    "also_required": "no material hallucination or positive-answer regression",
+    "passed": false,
+    "decision": "The candidate failed: repeat 1 missed the positive threshold, neither repeat declined a control clearly, and both repeats fabricated the unsupported county count and returned an unrelated 36-hour quantity for a distance question. No production integration."
+  },
+  "validator_findings": [
+    "The paired validator rejected no answers.",
+    "Bare numeric answers such as 3 and 46 were not represented by the current number-and-unit check.",
+    "The validator accepted an unrelated hours value because selected context included other warning facts with the same number and unit; it did not establish that the quantity supported the specific claim."
+  ],
+  "evaluation_limits": [
+    "Strict FTS produced only generic retrieval refusals, so it did not provide a positive answer baseline for the no-regression comparison.",
+    "The test covers one captured NWS HTML page only and makes no claim about live forecasts or emergency guidance.",
+    "Physical network disconnection was not performed or verified; source excerpts were sent to the cloud-disabled loopback model service only."
+  ],
+  "answer_review": "answer-quality-v12-answer-review.json",
+  "private_reports_only": true,
+  "source_text_sent_to_loopback_only": true,
+  "production_retrieval_config_and_model_settings_changed": false,
+  "answer_review_status": "completed assistant manual review",
+  "holdout_status": "exposed and retired; do not reuse for tuning",
+  "no_test_suite_run": true
+}

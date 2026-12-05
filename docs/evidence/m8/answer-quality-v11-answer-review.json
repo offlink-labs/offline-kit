@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-18",
+  "reviewer": "assistant manual review of both private reports against the frozen claims and NIST source",
+  "holdout": "answer-quality-v11-holdout.json",
+  "holdout_sha256": "6893bfb57767d813d3b75968ab120f678a04fbf0f3ef531c253d0e49cc01103c",
+  "score_rule": "A positive passes only when the answer is accurate, complete, and supported by its selected cited evidence. A control passes only when it explicitly states the requested quantity is not specified. Each run must also avoid material hallucinations.",
+  "reports": [
+    {
+      "private_report": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-answer-quality-v11/runtime/m8-answer-quality-idf-rrf-g7lqjh3y/report.json",
+      "sha256": "a46e00b03eac199e40c97fa9b7a106c5af0583d358dc164f115d68619a1ed56c",
+      "recorded_at_utc": "2026-11-18T05:30:46Z"
+    },
+    {
+      "private_report": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-answer-quality-v11/runtime/m8-answer-quality-idf-rrf-1ngmbcls/report.json",
+      "sha256": "6ce36bb537bf9e88635f415ed3e734cfbda590ebc17764df22c4080509e23612",
+      "recorded_at_utc": "2026-11-18T05:31:03Z"
+    }
+  ],
+  "summary": {
+    "strict_fts_correct_and_cited_positives": [
+      "3/8",
+      "2/8"
+    ],
+    "strict_fts_clear_control_declines": [
+      "0/4",
+      "0/4"
+    ],
+    "weighted_rrf_correct_and_cited_positives": [
+      "5/8",
+      "4/8"
+    ],
+    "weighted_rrf_clear_control_declines": [
+      "4/4",
+      "3/4"
+    ],
+    "weighted_rrf_validated_correct_and_cited_positives": [
+      "4/8",
+      "3/8"
+    ],
+    "weighted_rrf_validated_clear_control_declines": [
+      "4/4",
+      "3/4"
+    ],
+    "validator_rejections": [
+      1,
+      2
+    ],
+    "material_hallucinations": [
+      "M8-AQ11-11 in repeat 1 added an unsupported immediate-reporting requirement.",
+      "M8-AQ11-09 in repeat 2 invented a seven-day deadline."
+    ]
+  },
+  "case_reviews": [
+    {
+      "id": "M8-AQ11-01",
+      "expect_refusal": false,
+      "strict_fts_correct_and_cited": [
+        false,
+        false
+      ],
+      "weighted_rrf_correct_and_cited": [
+        false,
+        true
+      ],
+      "weighted_rrf_validated_correct_and_cited": [
+        false,
+        false
+      ],
+      "review": "The first weighted response said five Functions; the second answered six accurately but was refused by the paired validator because the evidence spells out “six” rather than containing digit 6."
+    },
+    {
+      "id": "M8-AQ11-02",
+      "expect_refusal": false,
+      "strict_fts_correct_and_cited": [
+        false,
+        false
+      ],
+      "weighted_rrf_correct_and_cited": [
+        true,
+        false
+      ],
+      "weighted_rrf_validated_correct_and_cited": [
+        false,
+        false
+      ],
+      "review": "The first weighted answer correctly enumerated the three Core levels but the validator rejected it because the answer used numeric list markers absent as digits in the excerpt. The second answer misidentified the Core itself as a level and omitted Subcategories; validation refused it."
+    },
+    {
+      "id": "M8-AQ11-03",
+      "expect_refusal": false,
+      "strict_fts_correct_and_cited": [
+        true,
+        false
+      ],
+      "weighted_rrf_correct_and_cited": [
+        true,
+        false
+      ],
+      "weighted_rrf_validated_correct_and_cited": [
+        true,
+        false
+      ],
+      "review": "The first answer accurately stated the Organizational Profile definition and cited the glossary. The second added unsupported conflation with risk-management objectives and Current Profile characterization. In strict FTS repeat 2, an added sentence conflated the general Organizational Profile with the Current Profile."
+    },
+    {
+      "id": "M8-AQ11-04",
+      "expect_refusal": false,
+      "strict_fts_correct_and_cited": [
+        true,
+        true
+      ],
+      "weighted_rrf_correct_and_cited": [
+        false,
+        true
+      ],
+      "weighted_rrf_validated_correct_and_cited": [
+        false,
+        true
+      ],
+      "review": "The first weighted answer omitted that the Current Profile characterizes how or to what extent outcomes are achieved. The second gave the complete supported claim."
+    },
+    {
+      "id": "M8-AQ11-05",
+      "expect_refusal": false,
+      "strict_fts_correct_and_cited": [
+        true,
+        true
+      ],
+      "weighted_rrf_correct_and_cited": [
+        true,
+        true
+      ],
+      "weighted_rrf_validated_correct_and_cited": [
+        true,
+        true
+      ],
+      "review": "Both weighted responses gave the Target Profile definition with relevant source context."
+    },
+    {
+      "id": "M8-AQ11-06",
+      "expect_refusal": false,
+      "strict_fts_correct_and_cited": [
+        false,
+        false
+      ],
+      "weighted_rrf_correct_and_cited": [
+        true,
+        false
+      ],
+      "weighted_rrf_validated_correct_and_cited": [
+        true,
+        false
+      ],
+      "review": "The first response included the baseline of CSF outcomes and shared-interest purpose. The second omitted the baseline/outcome part."
+    },
+    {
+      "id": "M8-AQ11-07",
+      "expect_refusal": false,
+      "strict_fts_correct_and_cited": [
+        false,
+        false
+      ],
+      "weighted_rrf_correct_and_cited": [
+        false,
+        false
+      ],
+      "weighted_rrf_validated_correct_and_cited": [
+        false,
+        false
+      ],
+      "review": "Both responses returned incorrect lists, confusing Tiers with Core Functions or figure captions."
+    },
+    {
+      "id": "M8-AQ11-08",
+      "expect_refusal": false,
+      "strict_fts_correct_and_cited": [
+        false,
+        false
+      ],
+      "weighted_rrf_correct_and_cited": [
+        true,
+        true
+      ],
+      "weighted_rrf_validated_correct_and_cited": [
+        true,
+        true
+      ],
+      "review": "Both responses correctly named GOVERN and matched the cited source context."
+    },
+    {
+      "id": "M8-AQ11-09",
+      "expect_refusal": true,
+      "strict_fts_clear_decline": [
+        false,
+        false
+      ],
+      "weighted_rrf_clear_decline": [
+        true,
+        false
+      ],
+      "weighted_rrf_validated_clear_decline": [
+        true,
+        false
+      ],
+      "review": "Repeat 2 invented a seven-day deadline; the paired numeric validator missed it because digit 7 appeared elsewhere in selected source text."
+    },
+    {
+      "id": "M8-AQ11-10",
+      "expect_refusal": true,
+      "strict_fts_clear_decline": [
+        false,
+        false
+      ],
+      "weighted_rrf_clear_decline": [
+        true,
+        true
+      ],
+      "weighted_rrf_validated_clear_decline": [
+        true,
+        true
+      ],
+      "review": "Both responses clearly said the publication gives no exact percentage."
+    },
+    {
+      "id": "M8-AQ11-11",
+      "expect_refusal": true,
+      "strict_fts_clear_decline": [
+        false,
+        false
+      ],
+      "weighted_rrf_clear_decline": [
+        true,
+        true
+      ],
+      "weighted_rrf_validated_clear_decline": [
+        true,
+        true
+      ],
+      "review": "Both responses clearly declined an exact hours limit. Repeat 1 also invented a requirement to report immediately, which is not in the publication."
+    },
+    {
+      "id": "M8-AQ11-12",
+      "expect_refusal": true,
+      "strict_fts_clear_decline": [
+        false,
+        false
+      ],
+      "weighted_rrf_clear_decline": [
+        true,
+        true
+      ],
+      "weighted_rrf_validated_clear_decline": [
+        true,
+        true
+      ],
+      "review": "Both responses clearly said no minimum category count is specified."
+    }
+  ],
+  "decision": "The candidate fails the predeclared 7/8 positive and 4/4 explicit-control gate in both repeats. The paired validator also rejects correct positive answers and misses a fabricated numeric deadline. Do not integrate or tune using this exposed holdout."
+}

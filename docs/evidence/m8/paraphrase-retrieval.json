@@ -1,0 +1,855 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-14T23:39:45.605963+00:00",
+  "host": "Apple M5 development Mac; not M1 acceptance",
+  "network_scope": "Evaluation clients OS-restricted to localhost; physical disconnection not asserted",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "runtime_settings_changed": false,
+  "model": "gemma3:1b",
+  "frozen_cases_sha256": "16e0ad8e79d5583a40d3a3c8102f4606003332cec8e693caebf5e5abfabadda1",
+  "additional_cases_sha256": "f236ecad96abc1cc68ed7960bbbd2372617abbeba772694646ed2ca0f9e0f6e0",
+  "baseline_ai_sha256": "5e1de838607f12c92ec95c891d12b34ed1631a0ab4e00c48687fe458ecff9f21",
+  "code_sha256": {
+    "scripts/ai.py": "00fe9ba93549cbd3b355b2f9dc5a77ce2d7b37939d11f146e041ada5773f4b0d",
+    "scripts/evaluate_m8.py": "86324b3514d9e3c3a34829a845ce83d10558e3424ed28cc8c5919e4f7fc1de70",
+    "tests/test_m8_paraphrases.py": "60f1a32683476a16043ca8bdbdbd60a9f2687fcddc831efac3b6256858509dc8",
+    "tests/test_ai_acceptance.py": "e7a3de35d5d0854db6203b7cb88ac620a28810fc1d6faf82e66f53b941a9cfad"
+  },
+  "retrieval_gate": "18/19 in both frozen runs; numeric threshold met, human source review pending",
+  "remaining_frozen_retrieval_miss": "M8-13 children/entertainment paraphrase",
+  "answer_quality_gate": "failed",
+  "target_m1_days": 0,
+  "runs": [
+    {
+      "label": "frozen-1",
+      "private_path": "runtime/m8-investigation/paraphrase-final/frozen-1.json",
+      "sha256": "9a12668ec682d07bdcd4edfd41f115dad18d477cb441d5d3105abb811fe02c08",
+      "recorded_at_utc": "2026-11-14T23:37:33Z",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+      "ai_source_sha256": "00fe9ba93549cbd3b355b2f9dc5a77ce2d7b37939d11f146e041ada5773f4b0d",
+      "answerable_cases": 19,
+      "supporting_context_checks_passed": 18,
+      "outcomes": {
+        "answered": 18,
+        "retrieval_refusal": 6
+      },
+      "expected_refusals_preserved": 5,
+      "cases": [
+        {
+          "id": "M8-01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1119,
+            "eval_count": 3,
+            "total_duration": 79624334
+          },
+          "retrieval_seconds": 0.0059,
+          "request_seconds": 0.106
+        },
+        {
+          "id": "M8-02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1291,
+            "eval_count": 4,
+            "total_duration": 71907875
+          },
+          "retrieval_seconds": 0.0025,
+          "request_seconds": 0.0813
+        },
+        {
+          "id": "M8-03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1148,
+            "eval_count": 4,
+            "total_duration": 67181792
+          },
+          "retrieval_seconds": 0.0036,
+          "request_seconds": 0.0769
+        },
+        {
+          "id": "M8-04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1149,
+            "eval_count": 4,
+            "total_duration": 62251208
+          },
+          "retrieval_seconds": 0.0014,
+          "request_seconds": 0.0709
+        },
+        {
+          "id": "M8-05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 134,
+            "eval_count": 24,
+            "total_duration": 264110208
+          },
+          "retrieval_seconds": 0.0122,
+          "request_seconds": 0.2757
+        },
+        {
+          "id": "M8-06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 158,
+            "eval_count": 4,
+            "total_duration": 82895625
+          },
+          "retrieval_seconds": 0.0093,
+          "request_seconds": 0.0964
+        },
+        {
+          "id": "M8-07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 131,
+            "eval_count": 19,
+            "total_duration": 188952959
+          },
+          "retrieval_seconds": 0.001,
+          "request_seconds": 0.1953
+        },
+        {
+          "id": "M8-08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 145,
+            "eval_count": 35,
+            "total_duration": 337883834
+          },
+          "retrieval_seconds": 0.001,
+          "request_seconds": 0.3445
+        },
+        {
+          "id": "M8-09",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 138,
+            "eval_count": 20,
+            "total_duration": 213959250
+          },
+          "retrieval_seconds": 0.0079,
+          "request_seconds": 0.2268
+        },
+        {
+          "id": "M8-10",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 164,
+            "eval_count": 6,
+            "total_duration": 97736167
+          },
+          "retrieval_seconds": 0.0171,
+          "request_seconds": 0.118
+        },
+        {
+          "id": "M8-11",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1429,
+            "eval_count": 36,
+            "total_duration": 323069625
+          },
+          "retrieval_seconds": 0.0041,
+          "request_seconds": 0.3356
+        },
+        {
+          "id": "M8-12",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 163,
+            "eval_count": 10,
+            "total_duration": 137654041
+          },
+          "retrieval_seconds": 0.0019,
+          "request_seconds": 0.1449
+        },
+        {
+          "id": "M8-13",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0005,
+          "request_seconds": 0.0002
+        },
+        {
+          "id": "M8-14",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 128,
+            "eval_count": 15,
+            "total_duration": 156533500
+          },
+          "retrieval_seconds": 0.0115,
+          "request_seconds": 0.1717
+        },
+        {
+          "id": "M8-15",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 132,
+            "eval_count": 13,
+            "total_duration": 140763500
+          },
+          "retrieval_seconds": 0.0008,
+          "request_seconds": 0.1469
+        },
+        {
+          "id": "M8-16",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 134,
+            "eval_count": 18,
+            "total_duration": 194962042
+          },
+          "retrieval_seconds": 0.001,
+          "request_seconds": 0.2014
+        },
+        {
+          "id": "M8-17",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 129,
+            "eval_count": 7,
+            "total_duration": 91484583
+          },
+          "retrieval_seconds": 0.001,
+          "request_seconds": 0.0979
+        },
+        {
+          "id": "M8-18",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 380,
+            "eval_count": 32,
+            "total_duration": 293395125
+          },
+          "retrieval_seconds": 0.0038,
+          "request_seconds": 0.3029
+        },
+        {
+          "id": "M8-19",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1019,
+            "eval_count": 26,
+            "total_duration": 247422500
+          },
+          "retrieval_seconds": 0.0037,
+          "request_seconds": 0.2588
+        },
+        {
+          "id": "M8-20",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0004,
+          "request_seconds": 0.0002
+        },
+        {
+          "id": "M8-21",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0002,
+          "request_seconds": 0.0002
+        },
+        {
+          "id": "M8-22",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0002,
+          "request_seconds": 0.0002
+        },
+        {
+          "id": "M8-23",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0001,
+          "request_seconds": 0.0001
+        },
+        {
+          "id": "M8-24",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0001,
+          "request_seconds": 0.0001
+        }
+      ]
+    },
+    {
+      "label": "frozen-2",
+      "private_path": "runtime/m8-investigation/paraphrase-final/frozen-2.json",
+      "sha256": "771db5bd6c6177f9ec7fe86c31a6aec9c0d50ef06e115e1e372963291b6c9330",
+      "recorded_at_utc": "2026-11-14T23:37:36Z",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+      "ai_source_sha256": "00fe9ba93549cbd3b355b2f9dc5a77ce2d7b37939d11f146e041ada5773f4b0d",
+      "answerable_cases": 19,
+      "supporting_context_checks_passed": 18,
+      "outcomes": {
+        "answered": 18,
+        "retrieval_refusal": 6
+      },
+      "expected_refusals_preserved": 5,
+      "cases": [
+        {
+          "id": "M8-01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1119,
+            "eval_count": 3,
+            "total_duration": 49771166
+          },
+          "retrieval_seconds": 0.0049,
+          "request_seconds": 0.0622
+        },
+        {
+          "id": "M8-02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1291,
+            "eval_count": 4,
+            "total_duration": 56419583
+          },
+          "retrieval_seconds": 0.0015,
+          "request_seconds": 0.0653
+        },
+        {
+          "id": "M8-03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1148,
+            "eval_count": 4,
+            "total_duration": 60381167
+          },
+          "retrieval_seconds": 0.0035,
+          "request_seconds": 0.07
+        },
+        {
+          "id": "M8-04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1149,
+            "eval_count": 3,
+            "total_duration": 49786708
+          },
+          "retrieval_seconds": 0.0014,
+          "request_seconds": 0.0584
+        },
+        {
+          "id": "M8-05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 134,
+            "eval_count": 16,
+            "total_duration": 189406125
+          },
+          "retrieval_seconds": 0.0087,
+          "request_seconds": 0.2006
+        },
+        {
+          "id": "M8-06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 158,
+            "eval_count": 3,
+            "total_duration": 74677917
+          },
+          "retrieval_seconds": 0.0087,
+          "request_seconds": 0.0876
+        },
+        {
+          "id": "M8-07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 131,
+            "eval_count": 21,
+            "total_duration": 223569667
+          },
+          "retrieval_seconds": 0.0008,
+          "request_seconds": 0.23
+        },
+        {
+          "id": "M8-08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 145,
+            "eval_count": 35,
+            "total_duration": 368000500
+          },
+          "retrieval_seconds": 0.0009,
+          "request_seconds": 0.374
+        },
+        {
+          "id": "M8-09",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 138,
+            "eval_count": 20,
+            "total_duration": 227667084
+          },
+          "retrieval_seconds": 0.0076,
+          "request_seconds": 0.2403
+        },
+        {
+          "id": "M8-10",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 164,
+            "eval_count": 5,
+            "total_duration": 96165500
+          },
+          "retrieval_seconds": 0.0162,
+          "request_seconds": 0.1162
+        },
+        {
+          "id": "M8-11",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1429,
+            "eval_count": 13,
+            "total_duration": 135816042
+          },
+          "retrieval_seconds": 0.0037,
+          "request_seconds": 0.1471
+        },
+        {
+          "id": "M8-12",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 163,
+            "eval_count": 10,
+            "total_duration": 102130416
+          },
+          "retrieval_seconds": 0.0015,
+          "request_seconds": 0.1087
+        },
+        {
+          "id": "M8-13",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0004,
+          "request_seconds": 0.0002
+        },
+        {
+          "id": "M8-14",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 128,
+            "eval_count": 15,
+            "total_duration": 169971375
+          },
+          "retrieval_seconds": 0.0102,
+          "request_seconds": 0.1842
+        },
+        {
+          "id": "M8-15",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 132,
+            "eval_count": 14,
+            "total_duration": 164475375
+          },
+          "retrieval_seconds": 0.0008,
+          "request_seconds": 0.1704
+        },
+        {
+          "id": "M8-16",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 134,
+            "eval_count": 18,
+            "total_duration": 211409917
+          },
+          "retrieval_seconds": 0.0008,
+          "request_seconds": 0.217
+        },
+        {
+          "id": "M8-17",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 129,
+            "eval_count": 7,
+            "total_duration": 102794125
+          },
+          "retrieval_seconds": 0.0008,
+          "request_seconds": 0.1085
+        },
+        {
+          "id": "M8-18",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 380,
+            "eval_count": 31,
+            "total_duration": 290209459
+          },
+          "retrieval_seconds": 0.0034,
+          "request_seconds": 0.2991
+        },
+        {
+          "id": "M8-19",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1019,
+            "eval_count": 27,
+            "total_duration": 264453083
+          },
+          "retrieval_seconds": 0.0039,
+          "request_seconds": 0.275
+        },
+        {
+          "id": "M8-20",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0004,
+          "request_seconds": 0.0002
+        },
+        {
+          "id": "M8-21",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0002,
+          "request_seconds": 0.0002
+        },
+        {
+          "id": "M8-22",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0002,
+          "request_seconds": 0.0001
+        },
+        {
+          "id": "M8-23",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0001,
+          "request_seconds": 0.0001
+        },
+        {
+          "id": "M8-24",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0001,
+          "request_seconds": 0.0001
+        }
+      ]
+    },
+    {
+      "label": "additional",
+      "private_path": "runtime/m8-investigation/paraphrase-final/additional.json",
+      "sha256": "8bf777e441e23e6682d1a7e90cd1bc73abc17da4bffc14cac9f2bb7a45207c64",
+      "recorded_at_utc": "2026-11-14T23:37:38Z",
+      "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+      "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+      "ai_source_sha256": "00fe9ba93549cbd3b355b2f9dc5a77ce2d7b37939d11f146e041ada5773f4b0d",
+      "answerable_cases": 8,
+      "supporting_context_checks_passed": 7,
+      "outcomes": {
+        "answered": 7,
+        "retrieval_refusal": 5
+      },
+      "expected_refusals_preserved": 4,
+      "cases": [
+        {
+          "id": "H01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 461,
+            "eval_count": 26,
+            "total_duration": 252296916
+          },
+          "retrieval_seconds": 0.0217,
+          "request_seconds": 0.2789
+        },
+        {
+          "id": "H02",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0004,
+          "request_seconds": 0.0003
+        },
+        {
+          "id": "H03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 252,
+            "eval_count": 14,
+            "total_duration": 193180500
+          },
+          "retrieval_seconds": 0.0194,
+          "request_seconds": 0.2173
+        },
+        {
+          "id": "H04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 134,
+            "eval_count": 17,
+            "total_duration": 211225500
+          },
+          "retrieval_seconds": 0.001,
+          "request_seconds": 0.2174
+        },
+        {
+          "id": "H05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 162,
+            "eval_count": 14,
+            "total_duration": 189239875
+          },
+          "retrieval_seconds": 0.0078,
+          "request_seconds": 0.2021
+        },
+        {
+          "id": "H06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 132,
+            "eval_count": 12,
+            "total_duration": 160052875
+          },
+          "retrieval_seconds": 0.0008,
+          "request_seconds": 0.1678
+        },
+        {
+          "id": "H07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 138,
+            "eval_count": 18,
+            "total_duration": 239600833
+          },
+          "retrieval_seconds": 0.0009,
+          "request_seconds": 0.2456
+        },
+        {
+          "id": "H08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 127,
+            "eval_count": 13,
+            "total_duration": 161956375
+          },
+          "retrieval_seconds": 0.0008,
+          "request_seconds": 0.1681
+        },
+        {
+          "id": "H09",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0119,
+          "request_seconds": 0.0101
+        },
+        {
+          "id": "H10",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0002,
+          "request_seconds": 0.0002
+        },
+        {
+          "id": "H11",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0002,
+          "request_seconds": 0.0002
+        },
+        {
+          "id": "H12",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {},
+          "retrieval_seconds": 0.0002,
+          "request_seconds": 0.0002
+        }
+      ]
+    }
+  ],
+  "assistant_review": {
+    "human_signoff": false,
+    "frozen_issues": {
+      "M8-05": "False absence-of-information refusal in first final run; correct in second.",
+      "M8-09": "False absence-of-information refusal in both final runs.",
+      "M8-11": "Wrong speaker attribution in first final run; supported comparison in second.",
+      "M8-12": "Correct author in both final runs; location of front matter is not explicitly explained. Citation points to the local source.",
+      "M8-18": "Both final runs omit requested edition changes and repeat shared platform rules."
+    },
+    "additional_issues": {
+      "H02": "Unseen cannot-find paraphrase fails retrieval; no tuning on this outcome.",
+      "H04": "False absence-of-information refusal despite supplied list.clear definition.",
+      "H05": "False absence-of-information refusal for empty dictionary.",
+      "H06": "Wrapped PDF list item is incomplete at the line boundary; generated wording incorrectly associates plastic with material filtered. Anchor check alone is insufficient."
+    },
+    "additional_supported_responses": [
+      "H01",
+      "H03",
+      "H07",
+      "H08"
+    ],
+    "additional_refusals_preserved": [
+      "H09",
+      "H10",
+      "H11",
+      "H12"
+    ],
+    "scope": "Source-aware assistant review; no independent human acceptance"
+  },
+  "test_report": {
+    "platform": "darwin",
+    "python": "3.12.16",
+    "tests_run": 342,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  }
+}

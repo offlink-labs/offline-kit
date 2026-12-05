@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-17",
+  "holdout": "answer-quality-v10-holdout.json",
+  "holdout_sha256": "1c71ed4eedfa4f12e80dc412dc5bfeb572a46310a368985a5ec77858c6efe877",
+  "source": "runtime/m8-source-staging/nara-emancipation/transcript.html",
+  "source_sha256": "0329bdaf798b267d1655e0d439d386c68900025baf7e20217633e6c5c960dbe1",
+  "reviewer": "assistant source review before retrieval or model probes",
+  "positive_claims": "8/8 directly supported by exact passages in the NARA transcription",
+  "unsupported_controls": "4/4 request exact numerical details absent from the transcript: wage amount, service age, precise voter percentage, and vessel count",
+  "anchor_checks": "All 8 anchors occur within a 200-character candidate chunk containing at least two terms from the question.",
+  "novelty": "No duplicate IDs, questions, or positive anchors among 373 cases in 33 prior frozen holdout files; source ID is new.",
+  "limitations": [
+    "This is a transcription of a historical document, not current legal advice or a full historical analysis.",
+    "The transcript page was last reviewed on 2017-05-05; the holdout tests its recorded text, not current interpretation.",
+    "The assistant source review is not independent human review.",
+    "No v10 trial catalog, retrieval probe, or model probe has been run."
+  ],
+  "decision": "Ready for user target review; do not create the isolated evaluation catalog until the exact holdout hash is accepted."
+}

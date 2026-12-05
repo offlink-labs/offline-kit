@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "library_id": "fixture-alpha",
+  "revision": "1",
+  "generated_at": "2026-11-14T00:00:00Z",
+  "items": [
+    {
+      "id": "notes",
+      "revision": "1",
+      "title": "Field Notes",
+      "path": "notes.txt",
+      "mime_type": "text/plain",
+      "size_bytes": 21,
+      "sha256": "411db512abf1b4dcbe835c3ac66ab3f24216285c700134916b00097081cf2ec2",
+      "tags": [
+        "coastal",
+        "field"
+      ],
+      "source_kind": "personal",
+      "integrity_verified_at": "2026-11-14T00:00:00Z",
+      "publisher_sha256_verified": false
+    },
+    {
+      "id": "unicode",
+      "revision": "1",
+      "title": "Straße Guide",
+      "path": "guide.txt",
+      "mime_type": "text/plain",
+      "size_bytes": 24,
+      "sha256": "1f760a6da4e4eeefe7be4926bf3b334fcebd68f0c00025ad68a3122dda3d4051",
+      "tags": [
+        "city"
+      ],
+      "source_kind": "personal",
+      "integrity_verified_at": "2026-11-14T00:00:00Z",
+      "publisher_sha256_verified": false
+    }
+  ],
+  "packs": [
+    {
+      "id": "all",
+      "title": "Synthetic pack",
+      "item_ids": [
+        "notes",
+        "unicode"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": 3,
+  "release": {
+    "id": "fixture-2026-01",
+    "status": "published",
+    "published_at": "2026-03-01T00:00:00Z",
+    "min_reader_version": 1
+  },
+  "packs": [
+    {
+      "id": "reference",
+      "edition": "2026-01",
+      "title": "Example reference set",
+      "description": "Synthetic reference pack",
+      "language": null,
+      "topics": [],
+      "audience": null,
+      "documents": [
+        {
+          "document_id": "guide",
+          "edition": "2026-01",
+          "required": true
+        },
+        {
+          "document_id": "overview",
+          "edition": "2026-01",
+          "required": true
+        },
+        {
+          "document_id": "checklist",
+          "edition": "2026-01",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "quick-reference",
+      "edition": "2026-01",
+      "title": "Example quick reference",
+      "description": "Synthetic reference pack",
+      "language": null,
+      "topics": [],
+      "audience": null,
+      "documents": [
+        {
+          "document_id": "guide",
+          "edition": "2026-01",
+          "required": true
+        },
+        {
+          "document_id": "checklist",
+          "edition": "2026-01",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "guide",
+      "edition": "2026-01",
+      "kind": "document",
+      "title": "Example guide",
+      "title_origin": "curator",
+      "credits": [
+        {
+          "name": "Example Publisher",
+          "role": "publisher"
+        }
+      ],
+      "language": null,
+      "source_page": "https://example.invalid/guide",
+      "published_at": "2026-01-01T00:00:00Z",
+      "verified_at": "2026-02-01T00:00:00Z",
+      "summary": null,
+      "summary_origin": "unknown",
+      "topics": [],
+      "rights": {
+        "license": "Synthetic fixture only",
+        "license_url": null,
+        "attribution": "Example Publisher \u2014 synthetic fixture only",
+        "copyright": null,
+        "modifications": null,
+        "review_status": "reviewed",
+        "review_evidence": "Synthetic test evidence, not a real rights assessment",
+        "redistribution": "permitted"
+      },
+      "notice": "Preserve this notice verbatim.",
+      "representations": [
+        {
+          "asset_id": "guide",
+          "version": "2026-01",
+          "format": "txt",
+          "role": "primary"
+        },
+        {
+          "asset_id": "guide-pdf",
+          "version": "2026-01",
+          "format": "pdf",
+          "role": "alternative"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "edition": "2026-01",
+      "kind": "document",
+      "title": "Example overview",
+      "title_origin": "curator",
+      "credits": [
+        {
+          "name": "Example Publisher",
+          "role": "publisher"
+        }
+      ],
+      "language": null,
+      "source_page": "https://example.invalid/guide",
+      "published_at": "2026-01-01T00:00:00Z",
+      "verified_at": "2026-02-01T00:00:00Z",
+      "summary": null,
+      "summary_origin": "unknown",
+      "topics": [],
+      "rights": {
+        "license": "Synthetic fixture only",
+        "license_url": null,
+        "attribution": "Example Publisher \u2014 synthetic fixture only",
+        "copyright": null,
+        "modifications": null,
+        "review_status": "reviewed",
+        "review_evidence": "Synthetic test evidence, not a real rights assessment",
+        "redistribution": "permitted"
+      },
+      "notice": "Preserve this notice verbatim.",
+      "representations": [
+        {
+          "asset_id": "reference-archive",
+          "version": "2026-01",
+          "format": "html",
+          "role": "primary",
+          "member": "overview/index.html"
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "edition": "2026-01",
+      "kind": "document",
+      "title": "Example checklist",
+      "title_origin": "curator",
+      "credits": [
+        {
+          "name": "Example Publisher",
+          "role": "publisher"
+        }
+      ],
+      "language": null,
+      "source_page": "https://example.invalid/guide",
+      "published_at": "2026-01-01T00:00:00Z",
+      "verified_at": "2026-02-01T00:00:00Z",
+      "summary": null,
+      "summary_origin": "unknown",
+      "topics": [],
+      "rights": {
+        "license": "Synthetic fixture only",
+        "license_url": null,
+        "attribution": "Example Publisher \u2014 synthetic fixture only",
+        "copyright": null,
+        "modifications": null,
+        "review_status": "reviewed",
+        "review_evidence": "Synthetic test evidence, not a real rights assessment",
+        "redistribution": "permitted"
+      },
+      "notice": "Preserve this notice verbatim.",
+      "representations": [
+        {
+          "asset_id": "reference-archive",
+          "version": "2026-01",
+          "format": "html",
+          "role": "primary",
+          "member": "checklist/index.html"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "guide",
+      "version": "2026-01",
+      "source_url": "https://example.invalid/guide.txt",
+      "download_url": "https://example.invalid/guide.txt",
+      "format": "txt",
+      "connector": "direct_https",
+      "bytes": 100,
+      "max_bytes": 1000,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "publisher_checksum": null,
+      "refresh_days": 30,
+      "mirrors": [],
+      "enabled_by_default": false,
+      "estimated_bytes": 100
+    },
+    {
+      "id": "guide-pdf",
+      "version": "2026-01",
+      "source_url": "https://example.invalid/guide.pdf",
+      "download_url": "https://example.invalid/guide.pdf",
+      "format": "pdf",
+      "connector": "direct_https",
+      "bytes": 100,
+      "max_bytes": 1000,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "publisher_checksum": null,
+      "refresh_days": 30,
+      "mirrors": [],
+      "enabled_by_default": false,
+      "estimated_bytes": 100
+    },
+    {
+      "id": "reference-archive",
+      "version": "2026-01",
+      "source_url": "https://example.invalid/reference.zip",
+      "download_url": "https://example.invalid/reference.zip",
+      "format": "zip",
+      "connector": "direct_https",
+      "bytes": 100,
+      "max_bytes": 1000,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "publisher_checksum": null,
+      "refresh_days": 30,
+      "mirrors": [],
+      "enabled_by_default": false,
+      "estimated_bytes": 100
+    }
+  ]
+}

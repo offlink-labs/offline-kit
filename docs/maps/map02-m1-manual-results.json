@@ -1,0 +1,38 @@
+{
+  "status": "technical_acceptance_passed",
+  "operator": "the user",
+  "started_at": null,
+  "evidence_directory": "/Volumes/OFFLINE-KIT/M1-maps-r7/MAP-02/evidence/20261122T221236Z",
+  "network_disconnected_for_entire_run": true,
+  "visible_regional_labels_confirmed": true,
+  "missing_detail_falls_back_to_overview": true,
+  "corrupt_detail_falls_back_to_overview": true,
+  "restored_detail_renders_after_restart": true,
+  "three_regions_independently_selectable": true,
+  "coverage_transition_accepted": true,
+  "no_sustained_warning_or_critical_pressure": true,
+  "network_restored_after_test": true,
+  "notes_and_failures": [
+    "Operator reported the visual, missing archive, and corrupt archive checks passed. The attached screenshots show visible Atlanta, Valencia and Portugal detail and attribution.",
+    "Atlanta PMTiles matches the sealed SHA-256 after restoration. Full bundle preflight failed on the regional registry checksum. The submitted restore command did not include output or an explicit post-restart Atlanta render confirmation.",
+    "Normal pressure was observed during the automated run.",
+    "The registry was restored from a checksum-matching copy and full bundle preflight passed. The operator confirmed all restart steps passed offline. The final screenshot shows Atlanta streets, labels, attribution and the offline-ready message.",
+    "Technical acceptance finalized on explicit product-owner authorization. Historical registry mismatch was resolved before restart confirmation. This sign-off does not approve redistribution or other device/workload scopes."
+  ],
+  "reviewed_by": "Codex (evidence review)",
+  "accepted": true,
+  "screenshots": [
+    "Screenshot 2026-11-22 at 5.49.37\u202fPM.png",
+    "Screenshot 2026-11-22 at 5.49.49\u202fPM.png",
+    "Screenshot 2026-11-22 at 5.50.21\u202fPM.png",
+    "Screenshot 2026-11-22 at 5.50.36\u202fPM.png",
+    "Screenshot 2026-11-22 at 5.51.01\u202fPM.png",
+    "Screenshot 2026-11-22 at 5.51.13\u202fPM.png",
+    "Screenshot 2026-11-22 at 5.51.24\u202fPM.png",
+    "Screenshot 2026-11-22 at 6.11.32\u202fPM.png"
+  ],
+  "acceptance_scope": "MAP-02 r7 full-detail desktop workload on Apple M1 with 8 GiB RAM; 32-tile cache; 1.3 GiB aggregate Chrome RSS gate",
+  "accepted_on": "2026-11-22",
+  "approved_by": "the user (explicit technical acceptance authorization)",
+  "redistribution_approved": false
+}

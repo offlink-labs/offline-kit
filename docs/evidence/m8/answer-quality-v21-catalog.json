@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-18T22:51:19Z",
+  "workspace": "runtime/m8-answer-quality-v21-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v21-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "ff65cfda0940f1124834112411b4dedfe552b1a1f4d63ced508b24d0ec7d51b0",
+  "source_scope": "One indexed selected-text source only: knowledge/steps-to-the-moon-v21.txt. Isolated catalog and config; production catalog and config untouched.",
+  "source_sha256": "03d6ef8da7620671f34d2ac1ce35605bd8d8dc3ea939d71bb45031cb8779deec",
+  "source_manifest_sha256": "e3b547855a41a826897f82f05d045b66dfa8d964b18a7d96feaddcde08a448f8",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "candidate_sha256_at_holdout_freeze": "60af6fd44fba51e4fdea2a6c70620aa9b47995ea79637fd65928784cb74a6374",
+  "evaluator_sha256_after_holdout_and_catalog_allowlist_updates": "2d8865296dc5938445e5343ab2432ad2088d2b34348db98539a475d4ff860c60",
+  "allowlist_diff_scope": "Only added the accepted v21 holdout SHA-256 and this catalog SHA-256 to evaluator authorization constants; no retrieval, scoring, answer, or validation logic changed.",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v21-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run_at_catalog_creation": false
+  }
+}

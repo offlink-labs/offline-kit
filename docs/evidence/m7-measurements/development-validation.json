@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-14",
+  "scope": "Development M5 only; not target M1 acceptance",
+  "host": {
+    "chip": "Apple M5",
+    "memory_bytes": 25769803776,
+    "macos": "26.4.1"
+  },
+  "source_sha256": {
+    "scripts/measure_m1.py": "796b811ef5398ea660e392cda1002b22284173bf603dffa5d6ffa0a0625443bd",
+    "scripts/measure_m1.sh": "d67c7398ec3e1ca090bd9fa53f9b22bfc51cb93c01f740ade4dc16948d691475",
+    "scripts/measure_m1_browser.js": "d1f58ea30febc5f814bd03f55a2ba1270369f8b55ce850c4e7b450c9ffd48006",
+    "tests/test_m1_measurement.py": "8e87eedc9e8490d3c9a4e643f4f846fba1760680c03bcd217c4ee2b499264453"
+  },
+  "live_browser": {
+    "passed": true,
+    "safari": true,
+    "safari_version": "26.4",
+    "results": [
+      {
+        "phase": "search",
+        "status": 200,
+        "valid": true,
+        "no_store": true,
+        "seconds": 0.004
+      },
+      {
+        "phase": "chat_0",
+        "status": 200,
+        "valid": true,
+        "no_store": true,
+        "seconds": 0.614,
+        "rendered_seconds": 0.639
+      },
+      {
+        "phase": "chat_1",
+        "status": 200,
+        "valid": true,
+        "no_store": true,
+        "seconds": 0.061,
+        "rendered_seconds": 0.109
+      },
+      {
+        "phase": "chat_2",
+        "status": 200,
+        "valid": true,
+        "no_store": true,
+        "seconds": 0.053,
+        "rendered_seconds": 0.114
+      },
+      {
+        "phase": "chat_3",
+        "status": 200,
+        "valid": true,
+        "no_store": true,
+        "seconds": 0.05,
+        "rendered_seconds": 0.11
+      }
+    ]
+  },
+  "memory_sample_count": 14,
+  "memory_sample_errors": 0,
+  "physical_footprint_missing_samples": 0,
+  "sampled_group_peaks": {
+    "safari_and_shared_webkit": {
+      "rss_bytes": 314359808,
+      "physical_footprint_bytes": 420622192
+    },
+    "ollama_with_runner": {
+      "rss_bytes": 1023934464,
+      "physical_footprint_bytes": 184486072
+    },
+    "ui_python": {
+      "rss_bytes": 59703296,
+      "physical_footprint_bytes": 47891032
+    }
+  },
+  "swap_counter_before_bytes": 19820120637,
+  "swap_counter_after_bytes": 19992674304,
+  "owned_services_stopped": true,
+  "cleanup_errors": 0,
+  "ssd_report_matches_internal": true,
+  "regression": {
+    "platform": "darwin",
+    "python": "3.12.16",
+    "tests_run": 303,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "regression_seconds": 39.933,
+  "release_license_guard": "passed",
+  "shell_syntax": "passed",
+  "read_only_plans": "passed",
+  "diff_check": "passed",
+  "limitations": [
+    "One-second sampled group peaks, not absolute peaks",
+    "Safari/shared WebKit group may include other tabs and apps; close those before running",
+    "Group physical footprints can double-count shared memory; system pressure/swap are reported separately",
+    "First Chat is first observed; not a certified cold-start measurement",
+    "Fetch timing includes body read/JSON inspection; rendered timing includes UI polling (50 ms)",
+    "No automatic performance threshold or milestone sign-off"
+  ]
+}

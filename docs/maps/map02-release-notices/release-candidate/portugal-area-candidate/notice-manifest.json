@@ -1,0 +1,56 @@
+{
+  "package_id": "portugal-area-candidate",
+  "archive_sha256": "bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9",
+  "status": "prepared_pending_build_confirmation_and_counsel",
+  "files": [
+    {
+      "file": "ACCESS-TERMS.md",
+      "bytes": 3147,
+      "sha256": "103f715ceb3f434e1c6ccc0a9aef41d3bceb5cb4158c335967ce9686d5f9d9b2",
+      "planned_url": "https://maps.offlinklabs.com/regions/portugal-area-candidate/2026-11-16-z11/bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9/notices/103f715ceb3f434e1c6ccc0a9aef41d3bceb5cb4158c335967ce9686d5f9d9b2/ACCESS-TERMS.md",
+      "published": false
+    },
+    {
+      "file": "BUILD-INVENTORY.md",
+      "bytes": 1903,
+      "sha256": "422863198c23acb66d8add8fa585ddf1d051e8e3e713b3950a76e1e4a791e151",
+      "planned_url": "https://maps.offlinklabs.com/regions/portugal-area-candidate/2026-11-16-z11/bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9/notices/422863198c23acb66d8add8fa585ddf1d051e8e3e713b3950a76e1e4a791e151/BUILD-INVENTORY.md",
+      "published": false
+    },
+    {
+      "file": "CC-BY-4.0.txt",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "planned_url": "https://maps.offlinklabs.com/regions/portugal-area-candidate/2026-11-16-z11/bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9/notices/9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411/CC-BY-4.0.txt",
+      "published": false
+    },
+    {
+      "file": "EXTRACTION.txt",
+      "bytes": 672,
+      "sha256": "b618a935c229c170f63953d01adc082c81369bdec69118e37fbc9455cd5df8d3",
+      "planned_url": "https://maps.offlinklabs.com/regions/portugal-area-candidate/2026-11-16-z11/bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9/notices/b618a935c229c170f63953d01adc082c81369bdec69118e37fbc9455cd5df8d3/EXTRACTION.txt",
+      "published": false
+    },
+    {
+      "file": "NOTICE.md",
+      "bytes": 1807,
+      "sha256": "537e7ca8ef4e57ba300369c5ad800aa7216f1e3d204f3072b44dd7d968c2dfb8",
+      "planned_url": "https://maps.offlinklabs.com/regions/portugal-area-candidate/2026-11-16-z11/bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9/notices/537e7ca8ef4e57ba300369c5ad800aa7216f1e3d204f3072b44dd7d968c2dfb8/NOTICE.md",
+      "published": false
+    },
+    {
+      "file": "ODbL-1.0.txt",
+      "bytes": 25278,
+      "sha256": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5",
+      "planned_url": "https://maps.offlinklabs.com/regions/portugal-area-candidate/2026-11-16-z11/bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9/notices/607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5/ODbL-1.0.txt",
+      "published": false
+    },
+    {
+      "file": "SOURCE-BUILD.json",
+      "bytes": 468,
+      "sha256": "712a1eab6c578dde6b5f266631a786554bc29a4aa3b138c9c87009b91037f998",
+      "planned_url": "https://maps.offlinklabs.com/regions/portugal-area-candidate/2026-11-16-z11/bef8d959842e068ee092b12753ebd5f234290b0f43b1486aed629320a9c5d6b9/notices/712a1eab6c578dde6b5f266631a786554bc29a4aa3b138c9c87009b91037f998/SOURCE-BUILD.json",
+      "published": false
+    }
+  ]
+}

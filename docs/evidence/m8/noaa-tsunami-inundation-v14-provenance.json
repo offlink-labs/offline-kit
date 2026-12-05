@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_id": "noaa-tsunami-inundation-v14",
+  "title": "Tsunami Inundation",
+  "publisher": "National Oceanic and Atmospheric Administration",
+  "source_url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-inundation",
+  "rights_reference": "https://oceanservice.noaa.gov/disclaimer.html",
+  "rights_summary": "NOAA National Ocean Service says information presented on its website is public information and may be distributed or copied unless specifically noted otherwise. Credit NOAA. Third-party media and linked material are excluded.",
+  "acquired_on_local": "2026-11-18",
+  "acquisition_method": "Selected text from the official page as rendered by the browser search service. No raw HTML download was made.",
+  "local_snapshot_path": "runtime/m8-source-staging/noaa-tsunami-inundation/source.txt",
+  "local_snapshot_sha256": "0ccd832941796ee3e67606c113cdad94e3e3b449bf1a0d7927d1b1b5f1fc09b9",
+  "local_snapshot_bytes": 3633,
+  "upstream_byte_count": null,
+  "upstream_sha256": null,
+  "scope": "Selected textual page content only; excludes navigation, linked pages, images, and video.",
+  "limitations": [
+    "The checksum verifies only the staged browser-rendered text snapshot, not the upstream HTML.",
+    "This evaluation will not validate HTML ingestion.",
+    "No upstream response byte count or checksum was available."
+  ],
+  "evaluation_status": "Two pre-acceptance diagnostic reports exist; user acceptance was recorded afterward. Candidate failed the positive gate and v14 is exposed and retired. See docs/M8_ANSWER_QUALITY_V14_RESULTS.md. Source snapshot remains local and ignored."
+}

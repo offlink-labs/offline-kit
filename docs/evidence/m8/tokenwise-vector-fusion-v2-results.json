@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-16",
+  "status": "inconclusive_invalid_anchor_overlap",
+  "holdout": "tokenwise-vector-fusion-v2-holdout.json",
+  "holdout_sha256": "28a31b515b422933b1d3194da6d163ce339276f3a48fb7150c91dc3418a7514f",
+  "reference_review": {
+    "decision": "assistant_source_reviewed_all_12_at_user_request",
+    "reviewed_by_user": false,
+    "review_order": "before retrieval/model probes",
+    "record": "tokenwise-vector-fusion-v2-review.json"
+  },
+  "source": {
+    "id": "python312-data",
+    "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920",
+    "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064"
+  },
+  "model": {
+    "name": "all-minilm:l6-v2",
+    "digest_prefix": "1b226e2802db",
+    "ollama_version": "0.40.15",
+    "already_staged_on_ssd": true
+  },
+  "method": {
+    "chunk_chars": 200,
+    "chunk_overlap": 40,
+    "top_per_term": 50,
+    "top_vector": 50,
+    "rrf_k": 60,
+    "top_context": 4,
+    "context_char_limit": 6000,
+    "catalog_chunks": 1720,
+    "runs_required": 2
+  },
+  "scorability_audit": {
+    "answerable_cases_with_at_least_two_query_terms_in_anchor_chunk": 7,
+    "answerable_cases_total": 8,
+    "unscorable_case_ids": ["M8-VF2-04"],
+    "unscorable_case_query_terms_in_anchor_chunk": ["range"],
+    "evidence": "tokenwise-vector-fusion-v2-overlap-audit.json",
+    "decision": "The predeclared exact-support verifier requires two original-query terms in the same anchor-containing context. VF2-04 does not meet this precondition, so the 7/8 raw score cannot decide the fixed 8/8 gate."
+  },
+  "runs": [
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-vector-fusion-iqogiunt/report.json",
+      "report_sha256": "0d6cd89cd72c95bd2de19413040047ccec789d27c9023b74864e4e2f8b53a127",
+      "strict_fts_support": "0/8",
+      "lexical_support": "7/8",
+      "vector_support": "6/8",
+      "fused_support": "7/8 raw; 7/7 scorable",
+      "control_related_source_hits": "4/4",
+      "control_false_supports": 0
+    },
+    {
+      "private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-vector-fusion-3ua04kwi/report.json",
+      "report_sha256": "aabe21bf68bd2667abf26bb90e5b94beac347439f7b91faa583f5288e2374e06",
+      "strict_fts_support": "0/8",
+      "lexical_support": "7/8",
+      "vector_support": "6/8",
+      "fused_support": "7/8 raw; 7/7 scorable",
+      "control_related_source_hits": "4/4",
+      "control_false_supports": 0
+    }
+  ],
+  "per_case_fused_support": [
+    {"id":"M8-VF2-01","scorable":true,"run_1":true,"run_2":true},
+    {"id":"M8-VF2-02","scorable":true,"run_1":true,"run_2":true},
+    {"id":"M8-VF2-03","scorable":true,"run_1":true,"run_2":true},
+    {"id":"M8-VF2-04","scorable":false,"run_1":false,"run_2":false},
+    {"id":"M8-VF2-05","scorable":true,"run_1":true,"run_2":true},
+    {"id":"M8-VF2-06","scorable":true,"run_1":true,"run_2":true},
+    {"id":"M8-VF2-07","scorable":true,"run_1":true,"run_2":true},
+    {"id":"M8-VF2-08","scorable":true,"run_1":true,"run_2":true}
+  ],
+  "side_effects": {
+    "temporary_server": "127.0.0.1:11435; cloud disabled; stopped after run 2",
+    "existing_11434_listener_changed": false,
+    "source_text_sent_to_local_model": true,
+    "answers_generated": 0,
+    "model_or_content_downloaded": false,
+    "production_retrieval_code_changed": false,
+    "production_runtime_settings_changed": false
+  },
+  "decision": "Inconclusive: one frozen answerable case lacks the minimum two original-query terms in its exact anchor chunk. Do not tune against this exposed holdout or integrate this method. Prepare a fresh holdout with per-case anchor-overlap prevalidation before another run."
+}

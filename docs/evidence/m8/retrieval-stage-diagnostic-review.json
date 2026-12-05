@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "review_date_local": "2026-11-15",
+  "reviewer": "User, interactive case-by-case source review",
+  "holdout": "docs/evidence/m8/retrieval-stage-diagnostic-holdout.json",
+  "holdout_sha256": "1a665f0b03741f124c56e3a601afef7848f31facfa99b6a1369090c26ca34fd7",
+  "decision": "reference targets accepted",
+  "cases_reviewed": 12,
+  "pass": 12,
+  "revise": 0,
+  "case_ids": ["M8-SD01","M8-SD02","M8-SD03","M8-SD04","M8-SD05","M8-SD06","M8-SD07","M8-SD08","M8-SD09","M8-SD10","M8-SD11","M8-SD12"],
+  "scope": "Approval covers the expected source claims and refusal classification only; it does not approve any retrieval candidate or answer quality."
+}

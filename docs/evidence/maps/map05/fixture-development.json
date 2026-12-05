@@ -1,0 +1,577 @@
+{
+  "fixture_status": "candidate; independent review pending",
+  "root": "/private/tmp/map05-fixture.qLqkk3",
+  "passed": true,
+  "passed_cases": 40,
+  "total_cases": 40,
+  "checks": [
+    {
+      "scope": "global",
+      "query": "Portugal",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:PRT"
+      ],
+      "actual_ids": [
+        "country:PRT"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "España",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:ESP"
+      ],
+      "actual_ids": [
+        "country:ESP"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Deutschland",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:DEU"
+      ],
+      "actual_ids": [
+        "country:DEU"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "França",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:FRA"
+      ],
+      "actual_ids": [
+        "country:FRA",
+        "country:PYF",
+        "country:ATF",
+        "city:1159148983"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "日本",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:JPN"
+      ],
+      "actual_ids": [
+        "country:JPN"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Italia",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:ITA"
+      ],
+      "actual_ids": [
+        "country:ITA"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Nederland",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:NLD"
+      ],
+      "actual_ids": [
+        "country:NLD"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Lisbon",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151273"
+      ],
+      "actual_ids": [
+        "city:1159151273"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "London",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151577",
+        "city:1159125229"
+      ],
+      "actual_ids": [
+        "city:1159125229",
+        "city:1159131487",
+        "city:1159151577",
+        "city:1159149515",
+        "city:1159135089",
+        "city:1159124557"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Madrid",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151503"
+      ],
+      "actual_ids": [
+        "city:1159151503"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "United States",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:USA"
+      ],
+      "actual_ids": [
+        "country:USA",
+        "country:MEX",
+        "country:UMI",
+        "country:VIR"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Brazil",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:BRA"
+      ],
+      "actual_ids": [
+        "country:BRA",
+        "country:BRI"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "India",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "country:IND"
+      ],
+      "actual_ids": [
+        "country:IND",
+        "city:1159146137",
+        "country:IOA",
+        "country:IOT",
+        "city:1159149289"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Sydney",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159150267"
+      ],
+      "actual_ids": [
+        "city:1159150267",
+        "city:1159151623"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Valencia",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159150507",
+        "city:1159150791"
+      ],
+      "actual_ids": [
+        "city:1159150507",
+        "city:1159150791"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Atlanta",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151489"
+      ],
+      "actual_ids": [
+        "city:1159151489"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "New York",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151575"
+      ],
+      "actual_ids": [
+        "city:1159151575"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Tokyo",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "city:1159151609"
+      ],
+      "actual_ids": [
+        "city:1159151609"
+      ]
+    },
+    {
+      "scope": "global",
+      "query": "Atlantis",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "global",
+      "query": "NoSuchPlace12345",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "regional",
+      "query": "12 Example Lane",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:a1",
+        "atlanta-demo:a2"
+      ],
+      "actual_ids": [
+        "atlanta-demo:a1",
+        "atlanta-demo:a2"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "North District 12",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:a1"
+      ],
+      "actual_ids": [
+        "atlanta-demo:a1"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "South District 12",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:a2"
+      ],
+      "actual_ids": [
+        "atlanta-demo:a2"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "12 Example Ln",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:a1",
+        "atlanta-demo:a2"
+      ],
+      "actual_ids": [
+        "atlanta-demo:a1",
+        "atlanta-demo:a2"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Example Library",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:p1"
+      ],
+      "actual_ids": [
+        "atlanta-demo:p1"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Biblioteca Ejemplo",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:p1"
+      ],
+      "actual_ids": [
+        "atlanta-demo:p1"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Example Garden",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:p2"
+      ],
+      "actual_ids": [
+        "atlanta-demo:p2"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Jardin Exemple",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:p2"
+      ],
+      "actual_ids": [
+        "atlanta-demo:p2"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "East Garden",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:p2"
+      ],
+      "actual_ids": [
+        "atlanta-demo:p2"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "North Library",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:p1"
+      ],
+      "actual_ids": [
+        "atlanta-demo:p1"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "12",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:a1",
+        "atlanta-demo:a2"
+      ],
+      "actual_ids": [
+        "atlanta-demo:a1",
+        "atlanta-demo:a2"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Library",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:p1"
+      ],
+      "actual_ids": [
+        "atlanta-demo:p1"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Garden",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:p2"
+      ],
+      "actual_ids": [
+        "atlanta-demo:p2"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Jard",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:p2"
+      ],
+      "actual_ids": [
+        "atlanta-demo:p2"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "Bibliot",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [
+        "atlanta-demo:p1"
+      ],
+      "actual_ids": [
+        "atlanta-demo:p1"
+      ]
+    },
+    {
+      "scope": "regional",
+      "query": "1 Example Lane",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "regional",
+      "query": "13 Example Lane",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "regional",
+      "query": "Lisbon",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "regional",
+      "query": "West District",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    },
+    {
+      "scope": "regional",
+      "query": "South Library",
+      "passed": true,
+      "status": 200,
+      "expected_ids": [],
+      "actual_ids": []
+    }
+  ],
+  "scope_measurements": {
+    "global": {
+      "warm_requests": 30,
+      "warm_p95_ms": 0.8812499872874469,
+      "warm_ms": [
+        0.845166010549292,
+        0.86433399701491,
+        0.8053749916143715,
+        0.865459005581215,
+        0.8237500151153654,
+        0.8083749853540212,
+        0.887875008629635,
+        0.804667011834681,
+        0.8317079918924719,
+        0.8049579919315875,
+        0.8493750065099448,
+        0.8723750070203096,
+        0.8553749939892441,
+        0.8409160072915256,
+        0.8104589942377061,
+        0.7923750090412796,
+        0.8413330069743097,
+        0.8051659970078617,
+        0.8003330149222165,
+        0.8595419931225479,
+        0.8291249978356063,
+        0.8812499872874469,
+        0.791957980254665,
+        0.8381670049857348,
+        0.816208979813382,
+        0.8133340161293745,
+        0.8507920138072222,
+        0.8089169859886169,
+        0.8271670085377991,
+        0.8034579805098474
+      ],
+      "baseline_rss_bytes": 52494336,
+      "prior_peak_bytes": 52494336,
+      "peak_rss_bytes": 62324736,
+      "peak_growth_upper_bound_bytes": 9830400,
+      "passed": true
+    },
+    "regional": {
+      "warm_requests": 30,
+      "warm_p95_ms": 0.9605420054867864,
+      "warm_ms": [
+        0.9222500084433705,
+        0.9068749786820263,
+        0.894374999916181,
+        0.9437499975319952,
+        0.9143750066868961,
+        0.9682500094641,
+        0.9525409841444343,
+        0.8992920047603548,
+        0.890750001417473,
+        0.860708998516202,
+        0.9158749890048057,
+        0.85570800001733,
+        0.8546250173822045,
+        0.8600840228609741,
+        0.8504590077791363,
+        0.9174160077236593,
+        0.834999984363094,
+        0.8775420137681067,
+        0.8584999886807054,
+        0.8431250171270221,
+        0.9605420054867864,
+        0.8460830140393227,
+        0.8706249936949462,
+        0.866540998686105,
+        0.8590419893153012,
+        0.9006670152302831,
+        0.8482499979436398,
+        0.9572920098435134,
+        0.8861660026013851,
+        0.8738750184420496
+      ],
+      "baseline_rss_bytes": 52183040,
+      "prior_peak_bytes": 52183040,
+      "peak_rss_bytes": 52461568,
+      "peak_growth_upper_bound_bytes": 278528,
+      "passed": true
+    }
+  },
+  "network_isolation_verified": false,
+  "limitations": [
+    "Candidate cases need independent review.",
+    "TestClient bypasses browser network tracing and app startup.",
+    "Process maximum RSS is not search-only peak memory."
+  ]
+}

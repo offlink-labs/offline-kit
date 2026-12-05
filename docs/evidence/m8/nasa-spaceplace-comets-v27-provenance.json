@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_id": "nasa-spaceplace-comets-v27",
+  "title": "What Is a Comet?",
+  "publisher": "NASA Space Place / NASA Science for Kids",
+  "source_url": "https://spaceplace.nasa.gov/comets/en/",
+  "captured_on_local_date": "2026-11-18",
+  "source_page_updated": "2026-07-31",
+  "capture_authorization": "User directed continuation of M8 after being told a new source and holdout were required; evaluation remains gated on exact-hash review. Selected text is under 2 KB.",
+  "capture_method": "Selected main-article text transcribed from the official NASA Space Place page rendered over HTTPS. Video, images, captions, external educator resources, and third-party credits were excluded; raw HTML was not saved.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/nasa-spaceplace-comets-v27.txt",
+  "snapshot_bytes": 1894,
+  "snapshot_sha256": "fc6231d66e0a1d835aea66aab32cc615f13cc096f8dc73c48a2cc3ea87466156",
+  "credit": "NASA Space Place, “What Is a Comet?”",
+  "scope": "Explanatory text about comet composition, the Kuiper Belt and Oort Cloud, orbital periods, the nucleus and coma, and comet tails. No real-time or current comet-position claims are included.",
+  "reuse_note": "Only selected NASA Space Place article text was captured. Image/video descriptions, captions, and externally credited media material were excluded.",
+  "limitations": [
+    "Selected article text, not a full-page archive.",
+    "Raw HTML and page-level checksum were not captured.",
+    "NASA article updated 2026-07-31; this is explanatory material, not a real-time ephemeris."
+  ]
+}

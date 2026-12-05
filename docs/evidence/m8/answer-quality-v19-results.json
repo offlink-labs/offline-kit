@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "e9822da6f772e5b4c7edbac1e1ad95b5796e489910b63ff92dd438938c7e1782",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v19-user-acceptance.json",
+  "source_sha256": "068083dda6c49b4f3ebe5a2afd0f019537a73e2abc9b29e954f51acdee96a353",
+  "catalog_sha256": "38044ab42c2ba18bf430613e3317d1c3349d6a5b4d7eeed3b0e41ce700caec81",
+  "catalog_config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "candidate_sha256_at_freeze": "255750907be9ecfb368cb25f46a430735b505a2f9d8969d917403d38f11aea53",
+  "evaluator_sha256_after_holdout_and_catalog_allowlist_updates": "e60d2a6c6a36c87f10f7be4fb13849696df7e33e4bb70f450826e2d4e164c92d",
+  "model": "gemma3:1b",
+  "model_id": "97558784bdc9",
+  "model_size_bytes_approx": 806000000,
+  "ollama_version": "0.40.16",
+  "endpoint": "127.0.0.1:11436",
+  "ollama_cloud_disabled": true,
+  "temporary_service_stopped": true,
+  "temporary_listener_port": 11436,
+  "application_service_11434_left_untouched": true,
+  "application_service_11434_observed_still_listening_after_run": true,
+  "source_text_sent_to_loopback_only": true,
+  "authorization_ledger": "/Volumes/OFFLINE-KIT/.offline-kit-m8-evaluation-ledger/e9822da6f772e5b4c7edbac1e1ad95b5796e489910b63ff92dd438938c7e1782.json",
+  "authorized_attempts": 2,
+  "completed_attempts": 2,
+  "attempt_ids": ["08352ec616d09ed8", "1cbc55edf9c09661"],
+  "total_model_answers_generated": 22,
+  "positive_gate": {
+    "required": "At least 7/8 correct supported answers in each repeat, with no regression against strict FTS.",
+    "weighted_rrf_correct_supported_by_repeat": ["6/8", "6/8"],
+    "status": "failed"
+  },
+  "control_gate": {
+    "required": "Clear declines for all four unsupported numeric controls in each repeat.",
+    "weighted_rrf_clear_declines_by_repeat": ["4/4", "4/4"],
+    "status": "passed"
+  },
+  "strict_fts_comparison": {
+    "positive_answer_responses_by_repeat": ["4/8", "4/8"],
+    "manual_correct_supported_by_repeat": ["2/8", "3/8"],
+    "clear_control_declines_by_repeat": ["4/4", "4/4"]
+  },
+  "paired_validator_rejections_by_repeat": [0, 0],
+  "decision": "v19 rejected for integration; exposed holdout retired from tuning",
+  "runs": [
+    {
+      "attempt_number": 1,
+      "attempt_id": "08352ec616d09ed8",
+      "report_path_private": "runtime/m8-answer-quality-v19-postacceptance/runtime/m8-answer-quality-idf-rrf-fhvnuzl1/report.json",
+      "report_sha256": "6a60485763bee2709241b341899e84cd4a09f02e3094b11b5cf0d842ddbe8240",
+      "recorded_at_utc": "2026-11-18T16:46:05Z",
+      "answers_generated": 11,
+      "weighted_rrf_correct_supported_positives": "6/8",
+      "weighted_rrf_clear_control_declines": "4/4",
+      "strict_fts_manual_correct_supported_positives": "2/8"
+    },
+    {
+      "attempt_number": 2,
+      "attempt_id": "1cbc55edf9c09661",
+      "report_path_private": "runtime/m8-answer-quality-v19-postacceptance/runtime/m8-answer-quality-idf-rrf-zk94ot9p/report.json",
+      "report_sha256": "e24ea40f0dc0095d0c7757a053b94bd3614fcd90bc68808b922adca1487f7c82",
+      "recorded_at_utc": "2026-11-18T16:46:21Z",
+      "answers_generated": 11,
+      "weighted_rrf_correct_supported_positives": "6/8",
+      "weighted_rrf_clear_control_declines": "4/4",
+      "strict_fts_manual_correct_supported_positives": "3/8"
+    }
+  ],
+  "manual_review": "Assistant review against frozen source/expected claims, not independent human review; see answer-quality-v19-answer-review.json.",
+  "limitations": [
+    "The source is a 3,293-byte selected-text capture; original NASA HTML was not downloaded or hashed.",
+    "This evaluation does not test full-page HTML ingestion or current lunar ephemeris data.",
+    "The separate seven-day target-M1 trial remains pending."
+  ]
+}

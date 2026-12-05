@@ -1,0 +1,56 @@
+{
+  "package_id": "atlanta-area-candidate",
+  "archive_sha256": "5959ecbbe8aaf1f5febec0ef854b939f03e81ab165318c8a2db017e17ca559ff",
+  "status": "prepared_pending_build_confirmation_and_counsel",
+  "files": [
+    {
+      "file": "ACCESS-TERMS.md",
+      "bytes": 3147,
+      "sha256": "103f715ceb3f434e1c6ccc0a9aef41d3bceb5cb4158c335967ce9686d5f9d9b2",
+      "planned_url": "https://maps.offlinklabs.com/regions/atlanta-area-candidate/2026-11-16-z12/5959ecbbe8aaf1f5febec0ef854b939f03e81ab165318c8a2db017e17ca559ff/notices/103f715ceb3f434e1c6ccc0a9aef41d3bceb5cb4158c335967ce9686d5f9d9b2/ACCESS-TERMS.md",
+      "published": false
+    },
+    {
+      "file": "BUILD-INVENTORY.md",
+      "bytes": 1903,
+      "sha256": "422863198c23acb66d8add8fa585ddf1d051e8e3e713b3950a76e1e4a791e151",
+      "planned_url": "https://maps.offlinklabs.com/regions/atlanta-area-candidate/2026-11-16-z12/5959ecbbe8aaf1f5febec0ef854b939f03e81ab165318c8a2db017e17ca559ff/notices/422863198c23acb66d8add8fa585ddf1d051e8e3e713b3950a76e1e4a791e151/BUILD-INVENTORY.md",
+      "published": false
+    },
+    {
+      "file": "CC-BY-4.0.txt",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "planned_url": "https://maps.offlinklabs.com/regions/atlanta-area-candidate/2026-11-16-z12/5959ecbbe8aaf1f5febec0ef854b939f03e81ab165318c8a2db017e17ca559ff/notices/9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411/CC-BY-4.0.txt",
+      "published": false
+    },
+    {
+      "file": "EXTRACTION.txt",
+      "bytes": 672,
+      "sha256": "ecfb83f42c83a4cc81940787b1a0fb6f5c9fd1ccd4f2d8913963264fdb0b005f",
+      "planned_url": "https://maps.offlinklabs.com/regions/atlanta-area-candidate/2026-11-16-z12/5959ecbbe8aaf1f5febec0ef854b939f03e81ab165318c8a2db017e17ca559ff/notices/ecfb83f42c83a4cc81940787b1a0fb6f5c9fd1ccd4f2d8913963264fdb0b005f/EXTRACTION.txt",
+      "published": false
+    },
+    {
+      "file": "NOTICE.md",
+      "bytes": 1806,
+      "sha256": "8d4ea7ac4f15a96b5e027ce107d5ef3f3469afe35eab182a6fa0699653db13b6",
+      "planned_url": "https://maps.offlinklabs.com/regions/atlanta-area-candidate/2026-11-16-z12/5959ecbbe8aaf1f5febec0ef854b939f03e81ab165318c8a2db017e17ca559ff/notices/8d4ea7ac4f15a96b5e027ce107d5ef3f3469afe35eab182a6fa0699653db13b6/NOTICE.md",
+      "published": false
+    },
+    {
+      "file": "ODbL-1.0.txt",
+      "bytes": 25278,
+      "sha256": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5",
+      "planned_url": "https://maps.offlinklabs.com/regions/atlanta-area-candidate/2026-11-16-z12/5959ecbbe8aaf1f5febec0ef854b939f03e81ab165318c8a2db017e17ca559ff/notices/607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5/ODbL-1.0.txt",
+      "published": false
+    },
+    {
+      "file": "SOURCE-BUILD.json",
+      "bytes": 468,
+      "sha256": "712a1eab6c578dde6b5f266631a786554bc29a4aa3b138c9c87009b91037f998",
+      "planned_url": "https://maps.offlinklabs.com/regions/atlanta-area-candidate/2026-11-16-z12/5959ecbbe8aaf1f5febec0ef854b939f03e81ab165318c8a2db017e17ca559ff/notices/712a1eab6c578dde6b5f266631a786554bc29a4aa3b138c9c87009b91037f998/SOURCE-BUILD.json",
+      "published": false
+    }
+  ]
+}

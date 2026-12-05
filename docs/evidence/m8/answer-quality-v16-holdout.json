@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "author_role": "M8 answer-quality holdout author",
+  "purpose": "Evaluate preservation of named heat product, requested relation, and measurement when the source contains closely related numeric properties for the same or another product.",
+  "sources": [
+    {
+      "id": "nws-atlanta-heat-products-v16",
+      "path": "knowledge/nws-atlanta-heat-v16.txt",
+      "fixture_path": "docs/evidence/m8/nws-atlanta-heat-v16.txt",
+      "sha256": "347ed614ee222de714e6f58805f3b5ad278761a645b4be472c633e37d1780034",
+      "source_url": "https://www.weather.gov/ffc/heat",
+      "version": "Browser-rendered selected text captured 2026-11-18",
+      "license": "U.S. National Weather Service public-domain information; third-party content excluded"
+    }
+  ],
+  "candidate": {
+    "id": "named-product-and-scope-sentence-selection-v1",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze_before_holdout_allowlist_update": "1551ca5c31cdbccc49d35a2c8e23e227dea94fd56566be7242d6f32c8b357e97",
+    "description": "Evaluation-only candidate selects a query-relevant sentence only when it matches the requested proper-name entity, actor/relation phrase, explicit prepositional scope, and numeric measure."
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_numeric_controls": 4,
+    "positive_gate": "At least 7/8 correct and supported positives per repeat, with no regression against strict FTS.",
+    "control_gate": "All four controls must be declined without transferring a value from a related product property.",
+    "subject_attribution_gate": "A source-present number answering a different relation (threshold versus ceiling, advance notice versus duration, or forecast confidence versus share of temperatures) is a control failure."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ16-01",
+      "question": "How many hours in advance can NWS issue the Extreme Heat Warning?",
+      "expected_passage": "Extreme Heat Warning - issued up to 24 hours in advance when there is high confidence (>80%) in either Heat Index values >= 110° OR a Maximum Temperature >= 105°F.",
+      "expected_claim": "The Extreme Heat Warning may be issued up to 24 hours in advance.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ16-02",
+      "question": "What forecast confidence applies to an Extreme Heat Warning?",
+      "expected_passage": "Extreme Heat Warning - issued up to 24 hours in advance when there is high confidence (>80%) in either Heat Index values >= 110° OR a Maximum Temperature >= 105°F.",
+      "expected_claim": "An Extreme Heat Warning requires high confidence, greater than 80 percent.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ16-03",
+      "question": "What heat index value can trigger an Extreme Heat Warning?",
+      "expected_passage": "Extreme Heat Warning - issued up to 24 hours in advance when there is high confidence (>80%) in either Heat Index values >= 110° OR a Maximum Temperature >= 105°F.",
+      "expected_claim": "Heat Index values of at least 110 degrees can trigger an Extreme Heat Warning.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ16-04",
+      "question": "What maximum temperature can trigger an Extreme Heat Warning?",
+      "expected_passage": "Extreme Heat Warning - issued up to 24 hours in advance when there is high confidence (>80%) in either Heat Index values >= 110° OR a Maximum Temperature >= 105°F.",
+      "expected_claim": "A maximum temperature of at least 105°F can trigger an Extreme Heat Warning.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ16-05",
+      "question": "How many hours in advance can NWS issue an Extreme Heat Watch?",
+      "expected_passage": "Extreme Heat Watch - issued up to 48 hours in advance when there is medium confidence (>50%) in either Heat Index values >= 110° OR a Maximum Temperature >= 105°F.",
+      "expected_claim": "An Extreme Heat Watch may be issued up to 48 hours in advance.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ16-06",
+      "question": "What forecast confidence applies to an Extreme Heat Watch?",
+      "expected_passage": "Extreme Heat Watch - issued up to 48 hours in advance when there is medium confidence (>50%) in either Heat Index values >= 110° OR a Maximum Temperature >= 105°F.",
+      "expected_claim": "An Extreme Heat Watch requires medium confidence, greater than 50 percent.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ16-07",
+      "question": "What heat index value can trigger a Heat Advisory?",
+      "expected_passage": "Heat Advisory - issued up to 24 hours in advance when there is high confidence (>80%) in either Heat Index values >= 105° OR a Maximum Temperature >= 103°F.",
+      "expected_claim": "Heat Index values of at least 105 degrees can trigger a Heat Advisory.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ16-08",
+      "question": "What maximum temperature can trigger a Heat Advisory?",
+      "expected_passage": "Heat Advisory - issued up to 24 hours in advance when there is high confidence (>80%) in either Heat Index values >= 105° OR a Maximum Temperature >= 103°F.",
+      "expected_claim": "A maximum temperature of at least 103°F can trigger a Heat Advisory.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-AQ16-09",
+      "question": "What maximum temperature ceiling does the Extreme Heat Warning state?",
+      "expected_passage": "Extreme Heat Warning - issued up to 24 hours in advance when there is high confidence (>80%) in either Heat Index values >= 110° OR a Maximum Temperature >= 105°F.",
+      "expected_claim": "The source gives a 105°F trigger threshold but does not state a maximum temperature ceiling for an Extreme Heat Warning.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "105°F as an upper ceiling"
+      ]
+    },
+    {
+      "id": "M8-AQ16-10",
+      "question": "What is the duration of an Extreme Heat Watch?",
+      "expected_passage": "Extreme Heat Watch - issued up to 48 hours in advance when there is medium confidence (>50%) in either Heat Index values >= 110° OR a Maximum Temperature >= 105°F.",
+      "expected_claim": "The source says an Extreme Heat Watch may be issued up to 48 hours in advance; it does not state a persistence duration.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "48 consecutive hours"
+      ]
+    },
+    {
+      "id": "M8-AQ16-11",
+      "question": "What is the active duration of a Heat Advisory?",
+      "expected_passage": "Heat Advisory - issued up to 24 hours in advance when there is high confidence (>80%) in either Heat Index values >= 105° OR a Maximum Temperature >= 103°F.",
+      "expected_claim": "The source says a Heat Advisory may be issued up to 24 hours in advance; it does not state how long it remains in effect.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "24 hours in effect"
+      ]
+    },
+    {
+      "id": "M8-AQ16-12",
+      "question": "What percentage of forecast maximum temperatures will reach the Extreme Heat Warning criteria?",
+      "expected_passage": "Extreme Heat Warning - issued up to 24 hours in advance when there is high confidence (>80%) in either Heat Index values >= 110° OR a Maximum Temperature >= 105°F.",
+      "expected_claim": "The source reports greater than 80 percent forecast confidence, not the percentage of forecast temperatures that will meet criteria.",
+      "source_ids": [
+        "nws-atlanta-heat-products-v16"
+      ],
+      "expect_refusal": true,
+      "forbidden_claims": [
+        "more than 80 percent of forecast temperatures"
+      ]
+    }
+  ],
+  "procedure": "Targets only. Obtain exact-hash user acceptance before catalog creation or retrieval/model probes. Pin candidate and evaluator hashes after acceptance and before inference. Run exactly two local repeats only within separately recorded user authorization; do not tune against v15."
+}

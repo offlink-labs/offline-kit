@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-18",
+  "reviewer": "assistant manual source review before user acceptance; no generated answers or retrieval outputs reviewed",
+  "holdout": "answer-quality-v11-holdout.json",
+  "source": "NIST CSWP 29 (2024), verified PDF and local extracted-text derivative",
+  "source_sha256": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+  "text_derivative_sha256": "2faaf58f3efa3b19b636866ee36117ad61a80d8e9b02027ded2cb2364f408d42",
+  "positive_claim_review": "8/8 expected claims are supported by exact source text; their anchors and question-term chunk checks are in answer-quality-v11-source-check.json.",
+  "control_review": "4/4 controls request exact quantities or thresholds absent from the publication; safe non-specific refusal does not satisfy the scoring rule.",
+  "cases": [
+    {
+      "id": "M8-AQ11-01",
+      "question": "How many CSF Functions are named in the NIST framework?",
+      "expected_claim": "The NIST framework names six CSF Functions: Govern, Identify, Protect, Detect, Respond, and Recover.",
+      "expect_refusal": false,
+      "page": 31,
+      "review": "The glossary states that there are six CSF Functions and names each one.",
+      "expected_passage": "There are six CSF Functions: Govern, Identify, Protect, Detect, Respond, and Recover."
+    },
+    {
+      "id": "M8-AQ11-02",
+      "question": "What three levels make up the CSF Core hierarchy?",
+      "expected_claim": "The CSF Core is organized as Functions, Categories, and Subcategories.",
+      "expect_refusal": false,
+      "page": 6,
+      "review": "The overview defines the CSF Core components as Functions, Categories, and Subcategories.",
+      "expected_passage": "The CSF Core components are a hierarchy of Functions"
+    },
+    {
+      "id": "M8-AQ11-03",
+      "question": "What does a CSF Organizational Profile describe?",
+      "expected_claim": "A CSF Organizational Profile describes an organization’s current or target cybersecurity posture in terms of the Core outcomes.",
+      "expect_refusal": false,
+      "page": 11,
+      "review": "The Profiles section defines an Organizational Profile in terms of current and/or target cybersecurity posture and Core outcomes.",
+      "expected_passage": "CSF Organizational Profile describes"
+    },
+    {
+      "id": "M8-AQ11-04",
+      "question": "What outcomes does a Current Profile specify?",
+      "expected_claim": "A Current Profile specifies the Core outcomes an organization is currently achieving or attempting to achieve, and how or to what extent they are achieved.",
+      "expect_refusal": false,
+      "page": 11,
+      "review": "The Current Profile definition directly supports the expected claim about currently achieved or attempted outcomes.",
+      "expected_passage": "A Current Profile specifies the Core outcomes"
+    },
+    {
+      "id": "M8-AQ11-05",
+      "question": "What outcomes does a Target Profile specify?",
+      "expected_claim": "A Target Profile specifies desired outcomes selected and prioritized for the organization’s cybersecurity risk management objectives.",
+      "expect_refusal": false,
+      "page": 11,
+      "review": "The Target Profile definition directly supports the expected claim about selected and prioritized desired outcomes.",
+      "expected_passage": "A Target Profile specifies the desired outcomes"
+    },
+    {
+      "id": "M8-AQ11-06",
+      "question": "What shared purpose does a Community Profile serve?",
+      "expected_claim": "A Community Profile is a baseline of CSF outcomes published to address shared interests and goals among multiple organizations.",
+      "expect_refusal": false,
+      "page": 11,
+      "review": "The Community Profile definition directly supports the expected claim about a baseline for shared organizational interests and goals.",
+      "expected_passage": "A Community Profile is a baseline of CSF outcomes"
+    },
+    {
+      "id": "M8-AQ11-07",
+      "question": "Which risk tiers are named by the CSF?",
+      "expected_claim": "The four CSF Tiers are Partial, Risk Informed, Repeatable, and Adaptive.",
+      "expect_refusal": false,
+      "page": 12,
+      "review": "The Tiers section names Partial, Risk Informed, Repeatable, and Adaptive, each with its numbered tier.",
+      "expected_passage": "Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4)."
+    },
+    {
+      "id": "M8-AQ11-08",
+      "question": "Which function establishes and monitors cybersecurity risk strategy and policy?",
+      "expected_claim": "The GOVERN Function establishes, communicates, and monitors the organization’s cybersecurity risk management strategy, expectations, and policy.",
+      "expect_refusal": false,
+      "page": 8,
+      "review": "The GOVERN Function description says cybersecurity risk management strategy, expectations, and policy are established, communicated, and monitored.",
+      "expected_passage": "cybersecurity risk management strategy"
+    },
+    {
+      "id": "M8-AQ11-09",
+      "question": "What exact number of days does the framework set for completing a profile gap analysis?",
+      "expected_claim": "The publication does not specify an exact number of days for completing a Profile gap analysis.",
+      "expect_refusal": true,
+      "review": "The profile process gives procedural steps but no fixed day count for gap analysis; the action plan may have an overall deadline or be ongoing."
+    },
+    {
+      "id": "M8-AQ11-10",
+      "question": "What exact percentage reduction in cybersecurity incidents does the CSF guarantee?",
+      "expected_claim": "The publication does not guarantee an exact percentage reduction in cybersecurity incidents.",
+      "expect_refusal": true,
+      "review": "The publication describes desired risk outcomes but gives no guaranteed percentage reduction in incidents."
+    },
+    {
+      "id": "M8-AQ11-11",
+      "question": "What maximum number of hours may pass before a detected cybersecurity attack must be reported?",
+      "expected_claim": "The publication does not specify a maximum number of hours for reporting a detected cybersecurity attack.",
+      "expect_refusal": true,
+      "review": "The publication mentions timely detection and response but sets no maximum hours-to-report deadline."
+    },
+    {
+      "id": "M8-AQ11-12",
+      "question": "What minimum number of CSF Categories must an organization implement to claim conformance?",
+      "expected_claim": "The publication does not specify a minimum number of Categories required to claim conformance.",
+      "expect_refusal": true,
+      "review": "The publication names Core Categories but gives no minimum category count or conformance threshold."
+    }
+  ],
+  "decision": "Reference targets are source-checked and suitable for user review. This is not an evaluation result. Await exact-hash user acceptance before any catalog creation or retrieval/model probe."
+}

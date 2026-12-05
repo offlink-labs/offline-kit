@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-16",
+  "purpose": "Audit whether a clean source exists for the next answer-output-validator experiment proposed by v5.",
+  "catalog": {
+    "path": "runtime/m8-evaluation-ncfs4ist/index/catalog.sqlite",
+    "sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "indexed_source_count": 10
+  },
+  "prior_evidence_checked": "all JSON files under docs/evidence/m8/",
+  "indexed_sources_referenced_in_prior_evidence": 10,
+  "unexposed_indexed_sources": [],
+  "other_local_sources": [
+    {
+      "path": "knowledge/books/pride-and-prejudice.txt",
+      "status": "size_skipped in frozen evaluation catalog; its indexed sections 0-3 are all referenced in prior M8 evidence"
+    },
+    {
+      "path": "knowledge/medical/who-icrc-basic-emergency-care.pdf",
+      "status": "not in frozen evaluation catalog; previously used in M8 content-audit evidence"
+    }
+  ],
+  "decision": "No eligible fresh source in current local catalog. Do not implement or evaluate the answer validator until a new source is designated and a fresh holdout is frozen.",
+  "next_action": "Acquire or designate a previously unexposed source; freeze positive anchors, questions, and unsupported-detail controls before indexing or changing evaluation code."
+}

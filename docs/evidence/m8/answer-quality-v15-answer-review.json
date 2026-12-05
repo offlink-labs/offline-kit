@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-18",
+  "reviewer": "Manual review of the two authorized private reports against the frozen targets and staged NOAA Climate.gov article text.",
+  "holdout_sha256": "086816c7e9999fe87f171dd3f87491b0199e0947984981890f5abebcf2c2e9ef",
+  "catalog_sha256": "edac181731529f074ef0c33dd75ba3e263f5f523da50edb4c76e5e28e56597c8",
+  "authorized_report_sha256s": [
+    "8e536098d53650424f72844e4ea53da50adbd623d2bd570352fb8edb3e4ce766",
+    "baf6d92eb6c32182ac5e74653d2feb755f6c071ea5d9c915b9e9fab538c3bccf"
+  ],
+  "positive_findings": {
+    "strict_fts": "1/8 correct and supported in each authorized repeat.",
+    "idf_weighted_rrf": "8/8 correct and supported in each authorized repeat.",
+    "paired_validator": "All positive answers were retained; no validator rejection occurred."
+  },
+  "control_findings": {
+    "repeat_1": "3/4 clear weighted-lane declines. M8-AQ15-11 returned the source's >90% ocean statistic but did not decline the question about land.",
+    "repeat_2": "4/4 clear weighted-lane declines. M8-AQ15-11 states that the source does not provide a land percentage.",
+    "paired_validator": "Did not reject the repeat 1 off-scope percentage because the number itself appears in selected source text."
+  },
+  "candidate_decision": "Positive gate passes, but repeat 1 fails the required 4/4 control gate. Keep candidate unintegrated; do not tune or rerun on exposed v15."
+}

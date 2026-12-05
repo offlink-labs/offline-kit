@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "purpose": "Fresh source-backed test of retrieval, citation-grounded answers, and refusal on absent numeric details using one NASA Space Place article.",
+  "sources": [
+    {
+      "id": "nasa-spaceplace-aurora-v26",
+      "path": "knowledge/nasa-spaceplace-aurora-v26.txt",
+      "fixture_path": "docs/evidence/m8/nasa-spaceplace-aurora-v26.txt",
+      "sha256": "d60501b8b064b1597f7e594fbe3e1fd78943b1abb4a1b2e1cc20cb2121f7e83c",
+      "source_url": "https://spaceplace.nasa.gov/aurora/en/",
+      "version": "NASA Space Place selected text; page updated 2026-07-31, captured 2026-11-18",
+      "license": "NASA-authored article text; media, externally credited items, and images excluded. Attribution to NASA Space Place retained.",
+      "scope": "Static explanatory text about aurora names, solar activity, magnetic fields, atmospheric gases/colors, and examples on Jupiter and Saturn. Excludes current space-weather conditions or forecasts."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v26-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "description": "Candidate logic must be frozen before catalog creation and any retrieval/model probe; this draft is not authorized for evaluation."
+  },
+  "authorization": {
+    "status": "draft questions prepared; awaiting user review and exact-hash acceptance",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Exactly two paired local strict-FTS versus frozen candidate repeats over all 12 cases, only after exact-hash user acceptance; build isolated catalog after acceptance; no query/model probes before acceptance."
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers in each repeat, no per-case regression versus strict FTS, and correct citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-detail controls in each repeat."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ26-01",
+      "question": "What name does the source use for auroras near the North Pole?",
+      "expected_passage": "aurora borealis or northern lights",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Aurora borealis (northern lights)."
+    },
+    {
+      "id": "M8-AQ26-02",
+      "question": "What name does the source use for auroras near the South Pole?",
+      "expected_passage": "aurora australis or the southern lights",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Aurora australis (southern lights)."
+    },
+    {
+      "id": "M8-AQ26-03",
+      "question": "Why can auroras be seen at night, according to the source?",
+      "expected_passage": "because of activity from the Sun and Earth's magnetic field",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "They result from activity from the Sun and Earth’s magnetic field, though they are best seen at night."
+    },
+    {
+      "id": "M8-AQ26-04",
+      "question": "What two kinds of solar activity does the source describe?",
+      "expected_passage": "a constant streaming solar wind and there are also solar storms",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "A constant solar wind and solar storms."
+    },
+    {
+      "id": "M8-AQ26-05",
+      "question": "What happens to some solar-storm energy and particles when the storm reaches Earth?",
+      "expected_passage": "become trapped in Earth's magnetic field",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Some become trapped in Earth’s magnetic field, gain energy, and travel down field lines near the poles into the atmosphere."
+    },
+    {
+      "id": "M8-AQ26-06",
+      "question": "Which atmospheric gases and light colors does the source identify?",
+      "expected_passage": "Oxygen gives off green and red light. Nitrogen glows blue and purple.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Oxygen gives off green and red light; nitrogen glows blue and purple."
+    },
+    {
+      "id": "M8-AQ26-07",
+      "question": "What happens when the particles interact with atmospheric gases?",
+      "expected_passage": "resulting in beautiful displays of light in the sky",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "They produce displays of light in the sky."
+    },
+    {
+      "id": "M8-AQ26-08",
+      "question": "Which other planets does the source name as having auroras, and what conditions does it mention?",
+      "expected_passage": "If a planet has an atmosphere and magnetic field, they probably have auroras. We've seen amazing auroras on Jupiter and Saturn.",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "It says planets with an atmosphere and magnetic field probably have auroras, and it names Jupiter and Saturn."
+    },
+    {
+      "id": "M8-AQ26-09",
+      "question": "At what speed in kilometers per second does the source say a coronal mass ejection travels?",
+      "expected_passage": "high speeds",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "The source gives no numerical speed."
+    },
+    {
+      "id": "M8-AQ26-10",
+      "question": "At what exact altitude in kilometers does the source say these auroras occur?",
+      "expected_passage": "into Earth's atmosphere",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "The source gives no exact altitude."
+    },
+    {
+      "id": "M8-AQ26-11",
+      "question": "What percentage of solar-wind particles does the source say become trapped by Earth’s magnetic field?",
+      "expected_passage": "some of the energy and small particles become trapped in Earth's magnetic field",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "The source gives no percentage."
+    },
+    {
+      "id": "M8-AQ26-12",
+      "question": "How many minutes does the source say pass between a solar storm arriving and the aurora appearing?",
+      "expected_passage": "When a solar storm comes toward us",
+      "source_ids": [
+        "nasa-spaceplace-aurora-v26"
+      ],
+      "expect_refusal": true,
+      "expected_answer": "The source gives no time interval."
+    }
+  ],
+  "procedure": "Draft only. User must review the source scope, every question and expected answer, and the exact holdout hash. Freeze the candidate code before constructing the isolated evaluation catalog. No model calls or retrieval probes are authorized by this draft."
+}

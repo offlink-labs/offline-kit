@@ -1,0 +1,56 @@
+{
+  "package_id": "valencia-area-candidate",
+  "archive_sha256": "7d83d388bbf1876b10a83c7bb8442c4b1676642cca75d0b2047081daba1a943e",
+  "status": "prepared_pending_build_confirmation_and_counsel",
+  "files": [
+    {
+      "file": "ACCESS-TERMS.md",
+      "bytes": 3147,
+      "sha256": "103f715ceb3f434e1c6ccc0a9aef41d3bceb5cb4158c335967ce9686d5f9d9b2",
+      "planned_url": "https://maps.offlinklabs.com/regions/valencia-area-candidate/2026-11-16-z12/7d83d388bbf1876b10a83c7bb8442c4b1676642cca75d0b2047081daba1a943e/notices/103f715ceb3f434e1c6ccc0a9aef41d3bceb5cb4158c335967ce9686d5f9d9b2/ACCESS-TERMS.md",
+      "published": false
+    },
+    {
+      "file": "BUILD-INVENTORY.md",
+      "bytes": 1903,
+      "sha256": "422863198c23acb66d8add8fa585ddf1d051e8e3e713b3950a76e1e4a791e151",
+      "planned_url": "https://maps.offlinklabs.com/regions/valencia-area-candidate/2026-11-16-z12/7d83d388bbf1876b10a83c7bb8442c4b1676642cca75d0b2047081daba1a943e/notices/422863198c23acb66d8add8fa585ddf1d051e8e3e713b3950a76e1e4a791e151/BUILD-INVENTORY.md",
+      "published": false
+    },
+    {
+      "file": "CC-BY-4.0.txt",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "planned_url": "https://maps.offlinklabs.com/regions/valencia-area-candidate/2026-11-16-z12/7d83d388bbf1876b10a83c7bb8442c4b1676642cca75d0b2047081daba1a943e/notices/9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411/CC-BY-4.0.txt",
+      "published": false
+    },
+    {
+      "file": "EXTRACTION.txt",
+      "bytes": 670,
+      "sha256": "76ed2ef38bca7af2f2f070b810ce19534c0c107e76328a7bdc6cbe3f63e9d384",
+      "planned_url": "https://maps.offlinklabs.com/regions/valencia-area-candidate/2026-11-16-z12/7d83d388bbf1876b10a83c7bb8442c4b1676642cca75d0b2047081daba1a943e/notices/76ed2ef38bca7af2f2f070b810ce19534c0c107e76328a7bdc6cbe3f63e9d384/EXTRACTION.txt",
+      "published": false
+    },
+    {
+      "file": "NOTICE.md",
+      "bytes": 1805,
+      "sha256": "caf3d75779029d840cfa6265d3dd047a5d0f97400fa997609d4312ebebcbe955",
+      "planned_url": "https://maps.offlinklabs.com/regions/valencia-area-candidate/2026-11-16-z12/7d83d388bbf1876b10a83c7bb8442c4b1676642cca75d0b2047081daba1a943e/notices/caf3d75779029d840cfa6265d3dd047a5d0f97400fa997609d4312ebebcbe955/NOTICE.md",
+      "published": false
+    },
+    {
+      "file": "ODbL-1.0.txt",
+      "bytes": 25278,
+      "sha256": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5",
+      "planned_url": "https://maps.offlinklabs.com/regions/valencia-area-candidate/2026-11-16-z12/7d83d388bbf1876b10a83c7bb8442c4b1676642cca75d0b2047081daba1a943e/notices/607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5/ODbL-1.0.txt",
+      "published": false
+    },
+    {
+      "file": "SOURCE-BUILD.json",
+      "bytes": 468,
+      "sha256": "712a1eab6c578dde6b5f266631a786554bc29a4aa3b138c9c87009b91037f998",
+      "planned_url": "https://maps.offlinklabs.com/regions/valencia-area-candidate/2026-11-16-z12/7d83d388bbf1876b10a83c7bb8442c4b1676642cca75d0b2047081daba1a943e/notices/712a1eab6c578dde6b5f266631a786554bc29a4aa3b138c9c87009b91037f998/SOURCE-BUILD.json",
+      "published": false
+    }
+  ]
+}

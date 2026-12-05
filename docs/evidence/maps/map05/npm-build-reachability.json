@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-21",
+  "npm": "11.21.2",
+  "node": "22.23.5",
+  "frontend_inputs_sha256": {
+    "package.json": "1f0b1acb4612b472c3d16f96f517eb8a4c5105d52324eb1aa6b1e400743aa071",
+    "package-lock.json": "602fcbb761f9ceefd91404ca71eb3436c891c532767fd0d4fc3f2512ef2facd0"
+  },
+  "limits": [
+    "CommonJS glob/minimatch entry points only; exact ci/build commands on Darwin, not all npm commands or hosted Linux",
+    "Offline run uses npm --offline; external network is not OS-blocked in this instrumented build run. Browser offline evidence is separate."
+  ],
+  "executions": {
+    "online": {
+      "fresh_empty_cache": true,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "observed_glob_minimatch_module_loads": 8,
+      "observed_instrumented_calls": [],
+      "positive_control_kinds": [
+        "Minimatch",
+        "glob.glob",
+        "minimatch.minimatch"
+      ]
+    },
+    "offline": {
+      "fresh_empty_cache": false,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--offline",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "observed_glob_minimatch_module_loads": 8,
+      "observed_instrumented_calls": [],
+      "positive_control_kinds": [
+        "Minimatch",
+        "glob.glob",
+        "minimatch.minimatch"
+      ]
+    }
+  },
+  "static_callpath_review": "The only package and lockfile change declares the already locked MapLibre style-spec dependency directly. The npm artifact, build command and non-workspace configuration match the prior review. The hook observed module loads in each install/build and API calls in each positive control."
+}

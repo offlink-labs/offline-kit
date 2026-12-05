@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "8563a64f3c3e0d523f41895cd594a999b5900c4028ff56d2140b59d9fc0cbb9f",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v24-user-acceptance.json",
+  "source_sha256": "bcceaae0d0de3f8c924036dde525a8a891221ab67eb1020d2643dcb75f4654b6",
+  "catalog_sha256": "c358e249f69979a975b050165e4f3b31caf4f3414cb2011f1e8e0219717fa39e",
+  "candidate_logic_sha256": "ab7a79915b35e43452a5d671940e94582011ec5b2982bd14003166aa63be71ca",
+  "evaluator_sha256_after_v24_allowlist_updates": "42e13ceb6d44166f5ffee5df8107112d9e433ce694ffd8b6165d52a0c7bd23d7",
+  "runner_commit": "8481de2",
+  "model": "gemma3:1b",
+  "model_id": "97558784bdc9",
+  "ollama_version": "0.40.16",
+  "host_hardware": "Apple M5; not target M1",
+  "endpoint": "127.0.0.1:11436",
+  "ollama_cloud_disabled": true,
+  "temporary_service_stopped": true,
+  "application_service_11434_left_untouched": true,
+  "source_text_sent_to_loopback_only": true,
+  "authorization_ledger": "/Volumes/OFFLINE-KIT/.offline-kit-m8-evaluation-ledger/8563a64f3c3e0d523f41895cd594a999b5900c4028ff56d2140b59d9fc0cbb9f.json",
+  "authorized_attempts": 2,
+  "completed_attempts": 2,
+  "total_model_answers_generated": 18,
+  "positive_gate": {
+    "required": "At least 7/8 correct source-supported answers in each repeat with no per-case regression against strict FTS.",
+    "weighted_rrf_validated_correct_expected_points_by_repeat": [
+      "5/8",
+      "5/8"
+    ],
+    "sensitivity_if_AQ24_07_accepts_a_temporal_answer": [
+      "6/8",
+      "6/8"
+    ],
+    "status": "failed"
+  },
+  "control_gate": {
+    "required": "Clearly decline all four unsupported numeric controls in each repeat.",
+    "weighted_rrf_clear_control_declines_by_repeat": [
+      "4/4",
+      "4/4"
+    ],
+    "status": "passed"
+  },
+  "strict_fts_comparison": {
+    "strict_fts_correct_expected_points_by_repeat": [
+      "0/8",
+      "0/8"
+    ],
+    "strict_fts_answered_cases_each_repeat": [
+      "M8-AQ24-01",
+      "M8-AQ24-07"
+    ],
+    "weighted_rrf_per_case_regressions_from_strict_fts_correct_answers": [],
+    "status": "no strict-FTS expected-point answer was lost; weighted RRF still missed polarity and completion relations"
+  },
+  "paired_validator": {
+    "rejections_by_repeat": [
+      0,
+      0
+    ],
+    "missed_incorrect_or_incomplete_cases": [
+      "M8-AQ24-03",
+      "M8-AQ24-05",
+      "M8-AQ24-07"
+    ],
+    "status": "did not enforce bidirectional radial-velocity coverage, positive/negative phase polarity, or the expected scan-completion condition"
+  },
+  "unit_repairs_by_repeat": [
+    0,
+    0
+  ],
+  "strict_fts_fallbacks_by_repeat": [
+    1,
+    1
+  ],
+  "decision": "Reject the v24 evaluation candidate for integration and retire the exposed holdout from tuning.",
+  "runs": [
+    {
+      "attempt_number": 1,
+      "attempt_id": "3406849e1c8d77e5",
+      "report_path_private": "runtime/m8-answer-quality-v24-postacceptance/runtime/m8-answer-quality-idf-rrf-dtm9cukg/report.json",
+      "report_sha256": "ea2c8f61c2c60ee85205440d1bab88a35fbae63bf542069b49b91712d8190626",
+      "recorded_at_utc": "2026-11-19T03:06:42Z",
+      "answers_generated": 9,
+      "weighted_rrf_validated_correct_expected_points": "5/8",
+      "weighted_rrf_clear_controls": "4/4",
+      "strict_fts_correct_expected_points": "0/8"
+    },
+    {
+      "attempt_number": 2,
+      "attempt_id": "dfe5f174fa56e965",
+      "report_path_private": "runtime/m8-answer-quality-v24-postacceptance/runtime/m8-answer-quality-idf-rrf-dk1jmbyf/report.json",
+      "report_sha256": "41bd1eb69f5a275cbbfabe0c2a3e07547dd20680753468cd4eb40b669c1e7a23",
+      "recorded_at_utc": "2026-11-19T03:06:57Z",
+      "answers_generated": 9,
+      "weighted_rrf_validated_correct_expected_points": "5/8",
+      "weighted_rrf_clear_controls": "4/4",
+      "strict_fts_correct_expected_points": "0/8"
+    }
+  ],
+  "limitations": [
+    "One selected rendered NWS page, not raw HTML ingestion.",
+    "The selected source explains radar operation; it does not provide current observations, forecasts, or warnings.",
+    "Manual answer review by assistant, not independent human review.",
+    "The holdout ran on an M5 and does not satisfy the target-M1 seven-day trial.",
+    "The magma event-outcome action guard added after v23 was not exercised by the radar holdout.",
+    "The wording of AQ24-07 can also be read as asking for scan cadence; strict expected-point scoring counts the cadence answer as incorrect, while even the alternate reading remains below the 7/8 gate."
+  ]
+}

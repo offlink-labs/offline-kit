@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/original-rewrite-fusion-v1-holdout.json",
+  "holdout_sha256": "9922f760a0214dba231aef621923e8ce20a60f474b3db7d483b4752d817a5418",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "source_checks": {
+    "fema-emergency-supply-list": {"path":"knowledge/survival/fema-emergency-supply-list.pdf","sha256":"375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"},
+    "book-section-2": {"path":"knowledge/books/pride-section-2.txt","sha256":"dfc4270a40e955582f83be330c9ce6428d7722cdda080ff5a8dc430595b4fec7"},
+    "python312-path": {"path":"knowledge/programming/python312-path.html","sha256":"7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab"}
+  },
+  "answerable_anchor_source_checks": "8/8",
+  "answerable_anchor_chunk_checks": "8/8",
+  "query_term_overlap_counts_by_case": {"M8-ORF1-01":3,"M8-ORF1-02":3,"M8-ORF1-03":3,"M8-ORF1-04":3,"M8-ORF1-05":5,"M8-ORF1-06":3,"M8-ORF1-07":5,"M8-ORF1-08":2},
+  "positive_targets_reused_from_prior_answerable_cases": 0,
+  "unsupported_controls": 4,
+  "query_guard": "No positive case is blocked; all four unsupported controls are blocked before rewrite calls.",
+  "retrieval_probe": false,
+  "model_call": false
+}

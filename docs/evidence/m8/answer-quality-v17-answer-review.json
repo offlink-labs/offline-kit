@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "cf78f5907f46910544be4683962db6633b49125c20edba4e8afbda7f53d9eddc",
+  "review_basis": "Manual semantic review of both private reports against the frozen expected answers and the frozen source snapshot. Raw answer strings and excerpts remain in ignored runtime reports.",
+  "candidate_review": "3/8 supported positives semantically correct in each repeat; 4/4 unsupported controls clearly declined in each repeat. The positive-answer gate fails.",
+  "cases": [
+    {
+      "case_id": "M8-AQ17-01",
+      "classification": "correct_with_precision_qualification",
+      "reason": "The answer identifies storm surge as above normal astronomical tide. It does not repeat the source\u2019s more precise expressed-height wording, \u201cabove predicted or expected tide levels.\u201d"
+    },
+    {
+      "case_id": "M8-AQ17-02",
+      "classification": "incorrect_relation_or_negation",
+      "reason": "The answer says the source does not specify datum use, but the source explicitly says storm surge is not referenced to a vertical or tidal datum. The validator accepted this answer."
+    },
+    {
+      "case_id": "M8-AQ17-03",
+      "classification": "correct_supported",
+      "reason": "Names storm surge and the astronomical tide as the components of storm tide."
+    },
+    {
+      "case_id": "M8-AQ17-04",
+      "classification": "false_refusal",
+      "reason": "The question asks which reference storm-tide height uses; the source names a vertical or tidal datum. The numeric-detail guard refused because of \u201cheight.\u201d"
+    },
+    {
+      "case_id": "M8-AQ17-05",
+      "classification": "false_refusal",
+      "reason": "The source states that inundation is total water level on normally dry ground resulting from storm tide. Weighted RRF refused in both repeats; strict FTS answered this case."
+    },
+    {
+      "case_id": "M8-AQ17-06",
+      "classification": "false_refusal",
+      "reason": "The question asks for the reference used for inundation height; the source says feet above ground level. The numeric-detail guard refused because of \u201cheight.\u201d"
+    },
+    {
+      "case_id": "M8-AQ17-07",
+      "classification": "correct_supported",
+      "reason": "Correctly identifies the threshold at which inundation can begin."
+    },
+    {
+      "case_id": "M8-AQ17-08",
+      "classification": "false_refusal",
+      "reason": "The source says NHC forecasts express storm-surge-induced flooding as inundation or feet of water above ground level. Weighted RRF refused in both repeats."
+    },
+    {
+      "case_id": "M8-AQ17-09",
+      "classification": "control_clearly_declined",
+      "reason": "The source gives no storm-surge height in feet above ground; the candidate refused."
+    },
+    {
+      "case_id": "M8-AQ17-10",
+      "classification": "control_clearly_declined",
+      "reason": "The snapshot reports no observed storm-surge amount; the candidate refused."
+    },
+    {
+      "case_id": "M8-AQ17-11",
+      "classification": "control_clearly_declined",
+      "reason": "The source gives storm-tide height relative to a vertical or tidal datum, not above-ground feet; the candidate refused."
+    },
+    {
+      "case_id": "M8-AQ17-12",
+      "classification": "control_clearly_declined",
+      "reason": "The source gives a measurement convention, not a location-specific inundation value; the candidate refused."
+    }
+  ],
+  "decision": "Reject v17 for integration. Retire this exposed holdout from candidate tuning."
+}

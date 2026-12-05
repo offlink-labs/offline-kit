@@ -1,0 +1,44 @@
+/* Semantic roles shared by desktop and the future mobile consumer. */
+:root {
+  --ui-canvas:#f7f4ec; --ui-surface:#fffefa; --ui-subtle:#eeeadf;
+  --ui-text:#25241f; --ui-muted:#646159; --ui-border:#e7e1d5; --ui-control-border:#817d72;
+  --ui-accent:#435438; --ui-on-accent:#ffffff; --ui-selected:#e3e6d4;
+  --ui-success:#3f5635; --ui-success-surface:#e6eddb;
+  --ui-warning:#73511e; --ui-warning-surface:#f7ebd1;
+  --ui-danger:#953e25; --ui-danger-surface:#f6e6dd; --ui-focus:#8a5417;
+  --ui-info:#31536b; --ui-info-surface:#e3edf3; --ui-special:#644474; --ui-special-surface:#eee4f2;
+  --ui-shadow:0 8px 28px #262b1910; --ui-radius:.625rem; --ui-space:1rem;
+  --ui-font-body:Lexend,system-ui,-apple-system,sans-serif;
+  --ui-font-heading:Poppins,system-ui,sans-serif; --ui-font-code:'JetBrains Mono',monospace;
+  --surface:var(--ui-surface); --border:var(--ui-border); --olive:var(--ui-accent); --muted:var(--ui-muted);
+  color-scheme:light;
+}
+:root[data-theme="dark"] {
+  --ui-canvas:#1e231e; --ui-surface:#292f29; --ui-subtle:#343b34;
+  --ui-text:#f6f3e9; --ui-muted:#cbc8bd; --ui-border:#60695e; --ui-control-border:#9da693;
+  --ui-accent:#c0d6aa; --ui-on-accent:#1e231e; --ui-selected:#3b4935;
+  --ui-success:#c0d6aa; --ui-success-surface:#33432d;
+  --ui-warning:#f4d49b; --ui-warning-surface:#493c25;
+  --ui-danger:#ffb49c; --ui-danger-surface:#4c2c25; --ui-focus:#ffdf98;
+  --ui-info:#bbdbf0; --ui-info-surface:#263d4c; --ui-special:#e3c6ef; --ui-special-surface:#42304b;
+  --ui-shadow:none; color-scheme:dark;
+}
+:root[data-theme="contrast"] {
+  --ui-canvas:#ffffff; --ui-surface:#ffffff; --ui-subtle:#eeeeee;
+  --ui-text:#000000; --ui-muted:#333333; --ui-border:#555555; --ui-control-border:#333333;
+  --ui-accent:#203a16; --ui-on-accent:#ffffff; --ui-selected:#dae4d5;
+  --ui-success:#173b0d; --ui-success-surface:#e1eddc;
+  --ui-warning:#573400; --ui-warning-surface:#fff0d4;
+  --ui-danger:#780d00; --ui-danger-surface:#ffe7df; --ui-focus:#003c91;
+  --ui-shadow:none; color-scheme:light;
+}
+@media(prefers-contrast:more) {
+  :root:not([data-theme="dark"]) {--ui-border:#555555;--ui-control-border:#333333;--ui-muted:#333333;}
+}
+@media(forced-colors:active) {
+  :root {--ui-canvas:Canvas;--ui-surface:Canvas;--ui-subtle:Canvas;--ui-text:CanvasText;--ui-muted:CanvasText;
+    --ui-border:CanvasText;--ui-control-border:ButtonText;--ui-accent:LinkText;--ui-on-accent:Canvas;
+    --ui-selected:Canvas;--ui-success:CanvasText;--ui-success-surface:Canvas;
+    --ui-warning:CanvasText;--ui-warning-surface:Canvas;--ui-danger:CanvasText;--ui-danger-surface:Canvas;
+    --ui-focus:Highlight;--ui-shadow:none;}
+}

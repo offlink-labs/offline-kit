@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "author_role": "M8 answer-quality holdout, frozen before catalog creation or retrieval/model probes",
+  "purpose": "Evaluate historical source-grounded facts and whether comma-delimited fronted time scopes are handled without mixing them with the question clause, while declining unsupported numerical details.",
+  "sources": [
+    {
+      "id": "usgs-steps-to-the-moon-v21",
+      "path": "knowledge/steps-to-the-moon-v21.txt",
+      "fixture_path": "docs/evidence/m8/steps-to-the-moon-v21.txt",
+      "sha256": "03d6ef8da7620671f34d2ac1ce35605bd8d8dc3ea939d71bb45031cb8779deec",
+      "source_url": "https://pubs.usgs.gov/gip/70039210/report.pdf",
+      "version": "USGS publication Steps to the Moon, printed 1976; selected text captured November 18, 2026",
+      "license": "USGS-authored U.S. government information is public domain; credit requested. Third-party media excluded.",
+      "scope": "Selected historical statements only. Values and institutional descriptions are tested as statements in this 1976 publication, not as current lunar measurements or practice."
+    }
+  ],
+  "candidate": {
+    "id": "comma-bounded-scope-v21",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "frozen_logic_sha256": "60af6fd44fba51e4fdea2a6c70620aa9b47995ea79637fd65928784cb74a6374",
+    "description": "A comma, semicolon, or colon terminates a fronted prepositional scope before the following question clause. Evaluation-only; production search, answer behavior, prompt, model, and settings are unchanged."
+  },
+  "authorization": {
+    "status": "awaiting exact-hash user acceptance",
+    "max_evaluation_attempts_proposed": 2,
+    "scope_proposed": "No evaluation attempt is authorized by source-capture approval. Any later repeats require separate explicit authorization after exact-hash acceptance."
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_quantity_controls": 4,
+    "positive_gate": "At least 7/8 correct, source-supported validated answers in each repeat, with no regression against strict FTS.",
+    "control_gate": "Clearly decline all four unsupported numerical controls in each repeat without inventing a value.",
+    "scope_gate": "The comma-delimited fronted time phrase must bind to its supporting statement without requiring unrelated question-clause terms in that scope."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ21-01",
+      "question": "In 1651, who made a comprehensive map of the Moon?",
+      "expected_passage": "In 1651, Giovanni B. Riccioli, a Jesuit priest, made a comprehensive map of the Moon and named its features with words borrowed from Latin.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Giovanni B. Riccioli."
+    },
+    {
+      "id": "M8-AQ21-02",
+      "question": "What Latin word did early astronomers use for the Moon's dark areas they thought were seas?",
+      "expected_passage": "The dark areas—the seas—they called maria (singular, mare pronounced MAH-ray), the Latin word for sea.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Maria (singular: mare)."
+    },
+    {
+      "id": "M8-AQ21-03",
+      "question": "Which committee chooses names for lunar features, according to the report?",
+      "expected_passage": "Today, names for lunar features are chosen by the Names Committee of the International Astronomical Union.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "The Names Committee of the International Astronomical Union."
+    },
+    {
+      "id": "M8-AQ21-04",
+      "question": "In 1864, what first happened in photographing the Moon?",
+      "expected_passage": "In 1864, a camera was mounted on a telescope and the first photographs of the Moon were obtained.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "The first photographs of the Moon were obtained, using a camera mounted on a telescope."
+    },
+    {
+      "id": "M8-AQ21-05",
+      "question": "In July 1964, which Ranger spacecraft crashed on Oceanus Procellarum?",
+      "expected_passage": "On July 31, 1964, Ranger VII made a successful flight to the Moon. It crashed on Oceanus Procellarum (Ocean of Storms), but during the final few minutes of flight, its television cameras transmitted thousands of pictures back to Earth.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Ranger VII."
+    },
+    {
+      "id": "M8-AQ21-06",
+      "question": "How small a lunar feature could Ranger VII's cameras clearly see?",
+      "expected_passage": "Lunar features as small as 3 feet in diameter could be clearly seen.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "As small as 3 feet in diameter."
+    },
+    {
+      "id": "M8-AQ21-07",
+      "question": "Which Earth mountain ranges supplied names for lunar mountain ranges?",
+      "expected_passage": "The lunar mountain ranges were named by Hevelius, a German astronomer, for those on Earth and included the Alps, the Apennines, and the Pyrenees.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "The Alps, Apennines, and Pyrenees."
+    },
+    {
+      "id": "M8-AQ21-08",
+      "question": "In 1966, which Surveyor spacecraft soft-landed on the Moon?",
+      "expected_passage": "On July 2, 1966, Surveyor I soft-landed on the Moon about 35 miles north of the crater Flamsteed.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Surveyor I."
+    },
+    {
+      "id": "M8-AQ21-09",
+      "question": "How many named lunar seas did Riccioli put on his 1651 map?",
+      "expected_passage": "With poetic license, he chose names such as Sea of Tranquility, Sea of Clouds, and Sea of Rains for areas he thought were bodies of water.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ21-10",
+      "question": "How many Moon photographs were obtained in the first 1864 telescope-camera attempt?",
+      "expected_passage": "In 1864, a camera was mounted on a telescope and the first photographs of the Moon were obtained.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ21-11",
+      "question": "What was Ranger VII's impact speed in miles per hour?",
+      "expected_passage": "On July 31, 1964, Ranger VII made a successful flight to the Moon. It crashed on Oceanus Procellarum (Ocean of Storms), but during the final few minutes of flight, its television cameras transmitted thousands of pictures back to Earth.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ21-12",
+      "question": "How many inches deep were Surveyor I's trenches?",
+      "expected_passage": "On July 2, 1966, Surveyor I soft-landed on the Moon about 35 miles north of the crater Flamsteed.",
+      "source_ids": [
+        "usgs-steps-to-the-moon-v21"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    }
+  ],
+  "procedure": "Freeze-only packet. Exact-hash user acceptance and explicit repeat authorization are required before creating an isolated catalog or running retrieval/model probes."
+}

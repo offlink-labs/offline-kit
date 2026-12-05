@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-23",
+  "python": {
+    "platform": "darwin",
+    "python": "3.12.16",
+    "tests_run": 677,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "frontend": [
+    {
+      "check": "frontend-online",
+      "exit_code": 0,
+      "seconds": 13.0
+    },
+    {
+      "check": "frontend-offline",
+      "exit_code": 0,
+      "seconds": 7.2
+    },
+    {
+      "check": "installed-release",
+      "exit_code": 0,
+      "seconds": 0.3
+    },
+    {
+      "check": "product-contracts",
+      "exit_code": 0,
+      "seconds": 1.1
+    },
+    {
+      "check": "ui-foundations",
+      "exit_code": 0,
+      "seconds": 1.2
+    },
+    {
+      "check": "dependency-audit",
+      "exit_code": 0,
+      "seconds": 3.5
+    }
+  ],
+  "browser": [
+    {
+      "check": "responsive",
+      "exit_code": 0
+    },
+    {
+      "check": "responsive-p2",
+      "exit_code": 0
+    }
+  ],
+  "additional": [
+    {
+      "check": "shell-syntax",
+      "exit_code": 0,
+      "seconds": 0.0
+    },
+    {
+      "check": "plan",
+      "exit_code": 0,
+      "seconds": 0.0
+    },
+    {
+      "check": "content-plan",
+      "exit_code": 0,
+      "seconds": 0.0
+    },
+    {
+      "check": "map-js-tests",
+      "exit_code": 0,
+      "seconds": 2.2
+    },
+    {
+      "check": "rollback",
+      "exit_code": 0,
+      "seconds": 1.8
+    },
+    {
+      "check": "pwa-build",
+      "exit_code": 0,
+      "seconds": 0.5
+    }
+  ],
+  "advisories": {
+    "status": "no_applicable_advisories_with_verified_build_mitigation",
+    "advisory_matches": 2,
+    "blocking_matches": 0,
+    "mitigation_expires": "2026-12-13"
+  },
+  "scope": "Reconciled source in a disposable checkout. No new physical-device acceptance claim."
+}

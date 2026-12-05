@@ -1,0 +1,9 @@
+The `shutil` module offers high-level operations on files and collections of files, including copying and removal. The functions `copy()` and `copy2()` cannot copy all file metadata. On POSIX systems, file owner, group, and ACLs are lost. On Mac OS, the resource fork and other metadata are not used. On Windows, file owners, ACLs, and alternate data streams are not copied.
+
+`copyfile()` copies file contents without metadata. Its destination must be the complete target filename; `copy()` accepts a target directory. If source and destination are the same file, `SameFileError` is raised. An existing destination is replaced. If `follow_symlinks` is false and the source is a symbolic link, a new symbolic link is created instead of copying its target.
+
+`copy()` copies data and permission mode, but does not preserve other metadata such as creation and modification times. `copy2()` also attempts to preserve file metadata. When metadata cannot be preserved on a platform, `copy2()` preserves what it can and does not raise an exception for that limitation.
+
+For `copytree()`, when `symlinks` is true, source links are represented as links in the new tree. When false or omitted, the linked files' contents and metadata are copied. If the destination already exists, `dirs_exist_ok` is false by default and raises `FileExistsError`; when true, copying continues and corresponding destination files are overwritten.
+
+`move()` prefers `os.rename()` when source and destination are on the same filesystem. If that fails with `OSError`, it falls back to the copy function, then removes the source.

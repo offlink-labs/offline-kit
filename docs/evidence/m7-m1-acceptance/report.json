@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "host": {
+    "chip": "Apple M1",
+    "memory_bytes": 8589934592,
+    "macos": "27.2"
+  },
+  "target_m1": true,
+  "recorded_at_utc": "2026-11-14T18:24:01.376435+00:00",
+  "network_disconnected": "operator confirmation, not independently verified",
+  "status": "captured",
+  "scope": "Synthetic Safari UI; one Search, first observed Chat and three warm-following Chats",
+  "limitations": [
+    "One-second sampled group peaks, not absolute peaks",
+    "Safari/shared WebKit group may include other tabs and apps; close those before running",
+    "Group physical footprints can double-count shared memory; system pressure/swap are reported separately",
+    "First Chat is first observed; not a certified cold-start measurement",
+    "Fetch timing includes body read/JSON inspection; rendered timing includes UI polling (50 ms)",
+    "No automatic performance threshold or milestone sign-off"
+  ],
+  "input_sha256": {
+    "scripts/ai.py": "7b18589cabcb592f5fb67260bfc237e135de6d8784d6c55a2698e8dae68238a7",
+    "scripts/audit_dependencies.py": "15e385e97d529a8f16d3b342fbfa318e9dc3938aed9605d6ce2c763f18091227",
+    "scripts/check_build_toolchain.py": "f96ff18303f208ba18b9d180c4f663c67e555aa3bc579a19a43d487a6c205404",
+    "scripts/check_release.py": "952e621d8b31caea30b08df03bd14fb3e7aa9061dc3bcfe00462db0ff850488a",
+    "scripts/content.py": "2243e7c553b0e51de2ba1f9a8e3ca99e285e89b631580e79e2f039203bc71d88",
+    "scripts/eject_offline.sh": "dbc08aa1b6c14c90bf8590f9cfa3b82bf6053f0f1b4cb7c384086e5dbd688279",
+    "scripts/index.py": "efb3def74f6a8cbee837c1d3e19da3215b65597fd9678d4b563f9fb309fe3757",
+    "scripts/install_ollama_offline.py": "08481a094da7c25034adbadf223114bd17fae325d651805790b8c6dc30d2b690",
+    "scripts/kiwix.py": "ea9a312dc35ace69cfd3b64ffe3355aa831a0e4909566f54b1586d1b68523b6b",
+    "scripts/library.py": "28db3c748af5081b1bf6e174127cc786ad1fbe0f8f9a0843cacae1ff398350bc",
+    "scripts/manifest.py": "4059b915446a9521532e281e3589fac79d6054e19d54ce462a752d2bce8afd87",
+    "scripts/maps.py": "d1fbf8acd3aab7bfbbeb1b03f5f3e81252ac11c2f8fc2c4aeed613a3a0125ce9",
+    "scripts/measure_m1.py": "796b811ef5398ea660e392cda1002b22284173bf603dffa5d6ffa0a0625443bd",
+    "scripts/measure_m1.sh": "2d96250226ff57424f28b430614bedcca32cc60b9ffd42dff46272652329175d",
+    "scripts/measure_m1_browser.js": "d1f58ea30febc5f814bd03f55a2ba1270369f8b55ce850c4e7b450c9ffd48006",
+    "scripts/package_python_runtime.py": "529c8322a436f1ee368dd6fb336a05879b45cc206a3c4e41163828263e096cb9",
+    "scripts/package_ui_bundle.py": "350059eb8f552f2ce8d2b80183dd6293ecc1634c790113a05b7bc3ca8336e187",
+    "scripts/prepare_npm_ci.py": "d5db985c4a59673156cafc90fefbc30173f14d1dc7fa86dc5fc4f18e4c0c2ce9",
+    "scripts/provision.py": "e531a41d914932a642d021518af7e994c922fd8a35847157eedf0ef5cc1c2ff5",
+    "scripts/recovery.py": "93a2974c6399b956f72d10cfbd0a469e7a3abf9663b0b39d579228dfa670efdc",
+    "scripts/repos.py": "2c0a0d5d8a65f876d56415cd53b0fff58cd9d2f99b3cf0a644c8164a8351dba3",
+    "scripts/run_ci_tests.py": "cdc49a1bd38ca6ef1db663390cfc090cc1bb466fded142e6e8ada85e242d7d65",
+    "scripts/serve_ui_offline.sh": "af0d2b62e50b2d2bef7446c942e5fc10ba519a5cc67baa6725585b6bb5615a48",
+    "scripts/ssd_mount.sh": "d8f253f57575c855ca081d64e584d4fbbfc9c02fb5f7e17ec772f3b53d3713ed",
+    "scripts/staged_developer_tools.py": "5ec07c0b36b4810e9268b049d85eef92984e4f94e4c43360f7065d229e25e70c",
+    "scripts/storage.py": "7bee8254c1a95bb77832d7e1e701e16631017a944aa420f585c854f5fae761aa",
+    "scripts/travel.py": "4a001e92d53de1fd67b5d18613ac08b8b5e44aab3e194be7df3e59216ed56c47",
+    "scripts/validate_release_rollback.py": "94f440b9eba338e7327f1382177d5f4a7c4aa53490f479cef60c0346fd428ba6",
+    "src/offline_kit/__init__.py": "4f5ef7ac71775ee3201d64c9d5a12141b1de1b59d27e4b6f854305e310888b20",
+    "src/offline_kit/ui_memory.py": "2d63b0236416dca673bac9165ca5980bb37aa750d82656f1809e4e642e570636",
+    "src/offline_kit/web.py": "bc354328a3306f25d143e26e86ec9f99529efb9d4a3b15e48374295b08e08863",
+    "frontend/dist/assets/JetBrainsMono-variable--VKQJH3W.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+    "frontend/dist/assets/Lexend-variable-C2zszbBe.ttf": "3add53e641fbc81da64da4bb254285e2831b52b029527bc0714e2b9610832ee6",
+    "frontend/dist/assets/Poppins-Medium-1iPSBYoM.ttf": "90373e7d838d32468438fc3e152dca0bdb12edcab99ea639f158790b1ba1fd05",
+    "frontend/dist/assets/Poppins-SemiBold-DVCj-rhG.ttf": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+    "frontend/dist/assets/index-BXPm9IeI.js": "4b76039baef29d30c3b3059e4d4150122c695fe53d79c098701cc39eedbd0441",
+    "frontend/dist/assets/index-CXkIV_tZ.css": "ce2b48c21d047f514e79a7b8148316378022a2a095c622e80b71f4defa32fdb8",
+    "frontend/dist/assets/licenses/JetBrainsMono-OFL.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+    "frontend/dist/assets/licenses/Lexend-OFL.txt": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd",
+    "frontend/dist/assets/licenses/Poppins-OFL.txt": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
+    "frontend/dist/index.html": "90ee90b0858fdc48b3c5fb3086b772a3d10a27883a98f3b9474c2bff6cd4ac51",
+    "config/ai.json": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4"
+  },
+  "browser": {
+    "passed": true,
+    "safari": true,
+    "safari_version": "27.2",
+    "results": [
+      {
+        "phase": "search",
+        "status": 200,
+        "valid": true,
+        "no_store": true,
+        "seconds": 0.015
+      },
+      {
+        "phase": "chat_0",
+        "status": 200,
+        "valid": true,
+        "no_store": true,
+        "seconds": 1.075,
+        "rendered_seconds": 1.089
+      },
+      {
+        "phase": "chat_1",
+        "status": 200,
+        "valid": true,
+        "no_store": true,
+        "seconds": 0.109,
+        "rendered_seconds": 0.16
+      },
+      {
+        "phase": "chat_2",
+        "status": 200,
+        "valid": true,
+        "no_store": true,
+        "seconds": 0.105,
+        "rendered_seconds": 0.159
+      },
+      {
+        "phase": "chat_3",
+        "status": 200,
+        "valid": true,
+        "no_store": true,
+        "seconds": 0.15,
+        "rendered_seconds": 0.159
+      }
+    ]
+  },
+  "memory": {
+    "interval_target_seconds": 1,
+    "sample_errors": 0,
+    "samples": [
+      {
+        "swap_used_bytes": 114032640,
+        "pressure_level": 1,
+        "elapsed_seconds": 0.007,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 96092160,
+            "physical_footprint_bytes": 1287973664,
+            "processes": 9,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 31440896,
+            "physical_footprint_bytes": 12993328,
+            "processes": 1,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 65650688,
+            "physical_footprint_bytes": 53314088,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 114032640,
+        "pressure_level": 1,
+        "elapsed_seconds": 1.026,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 96157696,
+            "physical_footprint_bytes": 1287990048,
+            "processes": 9,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 31440896,
+            "physical_footprint_bytes": 12993328,
+            "processes": 1,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 65650688,
+            "physical_footprint_bytes": 53314088,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 114032640,
+        "pressure_level": 1,
+        "elapsed_seconds": 2.026,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 96157696,
+            "physical_footprint_bytes": 1288071968,
+            "processes": 9,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 31440896,
+            "physical_footprint_bytes": 12993328,
+            "processes": 1,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 65650688,
+            "physical_footprint_bytes": 53314088,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 114032640,
+        "pressure_level": 1,
+        "elapsed_seconds": 3.027,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 281411584,
+            "physical_footprint_bytes": 1381789528,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 26165248,
+            "physical_footprint_bytes": 12550960,
+            "processes": 1,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 61259776,
+            "physical_footprint_bytes": 54592064,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 114032640,
+        "pressure_level": 1,
+        "elapsed_seconds": 4.043,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 281821184,
+            "physical_footprint_bytes": 1357328240,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 26165248,
+            "physical_footprint_bytes": 12550960,
+            "processes": 1,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 61259776,
+            "physical_footprint_bytes": 54592064,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 114032640,
+        "pressure_level": 1,
+        "elapsed_seconds": 5.043,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 287096832,
+            "physical_footprint_bytes": 1409708032,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 26607616,
+            "physical_footprint_bytes": 12583728,
+            "processes": 1,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 60178432,
+            "physical_footprint_bytes": 54641216,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 114032640,
+        "pressure_level": 1,
+        "elapsed_seconds": 6.041,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 276234240,
+            "physical_footprint_bytes": 1381412864,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 974635008,
+            "physical_footprint_bytes": 140347576,
+            "processes": 2,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 61784064,
+            "physical_footprint_bytes": 55870016,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 114032640,
+        "pressure_level": 1,
+        "elapsed_seconds": 7.052,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 277954560,
+            "physical_footprint_bytes": 1368633344,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 982745088,
+            "physical_footprint_bytes": 146131128,
+            "processes": 2,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 61964288,
+            "physical_footprint_bytes": 55886400,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 164039229,
+        "pressure_level": 2,
+        "elapsed_seconds": 8.06,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 242237440,
+            "physical_footprint_bytes": 1370763264,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 961216512,
+            "physical_footprint_bytes": 149047480,
+            "processes": 2,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 29425664,
+            "physical_footprint_bytes": 55935552,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 374016573,
+        "pressure_level": 2,
+        "elapsed_seconds": 9.05,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 182124544,
+            "physical_footprint_bytes": 1349464064,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 968835072,
+            "physical_footprint_bytes": 146229432,
+            "processes": 2,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 38912000,
+            "physical_footprint_bytes": 50790976,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 551949435,
+        "pressure_level": 2,
+        "elapsed_seconds": 10.073,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 168738816,
+            "physical_footprint_bytes": 1345122304,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 910458880,
+            "physical_footprint_bytes": 143100088,
+            "processes": 2,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 31096832,
+            "physical_footprint_bytes": 50790976,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 782111867,
+        "pressure_level": 2,
+        "elapsed_seconds": 11.074,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 111312896,
+            "physical_footprint_bytes": 1368141824,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 893927424,
+            "physical_footprint_bytes": 146081976,
+            "processes": 2,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 31916032,
+            "physical_footprint_bytes": 51102272,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 782111867,
+        "pressure_level": 2,
+        "elapsed_seconds": 12.081,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 108904448,
+            "physical_footprint_bytes": 1345302528,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 891043840,
+            "physical_footprint_bytes": 143214776,
+            "processes": 2,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 32915456,
+            "physical_footprint_bytes": 51102272,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 782111867,
+        "pressure_level": 2,
+        "elapsed_seconds": 13.082,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 123994112,
+            "physical_footprint_bytes": 1309421568,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 885473280,
+            "physical_footprint_bytes": 136333496,
+            "processes": 2,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 32915456,
+            "physical_footprint_bytes": 51102272,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      },
+      {
+        "swap_used_bytes": 773723259,
+        "pressure_level": 2,
+        "elapsed_seconds": 14.098,
+        "groups": {
+          "safari_and_shared_webkit": {
+            "rss_bytes": 113000448,
+            "physical_footprint_bytes": 1316728832,
+            "processes": 10,
+            "footprint_unavailable": 0
+          },
+          "ollama_with_runner": {
+            "rss_bytes": 877314048,
+            "physical_footprint_bytes": 136333496,
+            "processes": 2,
+            "footprint_unavailable": 0
+          },
+          "ui_python": {
+            "rss_bytes": 23543808,
+            "physical_footprint_bytes": 51102272,
+            "processes": 1,
+            "footprint_unavailable": 0
+          }
+        }
+      }
+    ],
+    "group_sampled_peaks": {
+      "safari_and_shared_webkit": {
+        "rss_bytes": 287096832,
+        "physical_footprint_bytes": 1409708032
+      },
+      "ollama_with_runner": {
+        "rss_bytes": 982745088,
+        "physical_footprint_bytes": 149047480
+      },
+      "ui_python": {
+        "rss_bytes": 65650688,
+        "physical_footprint_bytes": 55935552
+      }
+    },
+    "before": {
+      "swap_used_bytes": 114032640,
+      "pressure_level": 1,
+      "elapsed_seconds": 0.007,
+      "groups": {
+        "safari_and_shared_webkit": {
+          "rss_bytes": 96092160,
+          "physical_footprint_bytes": 1287973664,
+          "processes": 9,
+          "footprint_unavailable": 0
+        },
+        "ollama_with_runner": {
+          "rss_bytes": 31440896,
+          "physical_footprint_bytes": 12993328,
+          "processes": 1,
+          "footprint_unavailable": 0
+        },
+        "ui_python": {
+          "rss_bytes": 65650688,
+          "physical_footprint_bytes": 53314088,
+          "processes": 1,
+          "footprint_unavailable": 0
+        }
+      }
+    },
+    "after": {
+      "swap_used_bytes": 773723259,
+      "pressure_level": 2,
+      "elapsed_seconds": 14.098,
+      "groups": {
+        "safari_and_shared_webkit": {
+          "rss_bytes": 113000448,
+          "physical_footprint_bytes": 1316728832,
+          "processes": 10,
+          "footprint_unavailable": 0
+        },
+        "ollama_with_runner": {
+          "rss_bytes": 877314048,
+          "physical_footprint_bytes": 136333496,
+          "processes": 2,
+          "footprint_unavailable": 0
+        },
+        "ui_python": {
+          "rss_bytes": 23543808,
+          "physical_footprint_bytes": 51102272,
+          "processes": 1,
+          "footprint_unavailable": 0
+        }
+      }
+    }
+  },
+  "cleanup_errors": 0,
+  "owned_services_stopped": true
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checks": [
+    "Paired query/item recovery, readiness, provenance, cancellation and dialog keyboard focus",
+    "Paired layouts: light/dark/high-contrast at 320\u20131440 px and 100/150/200% text size",
+    "Versioned presentation persists across reload; storage contains only four allowed fields",
+    "Desktop Delete memory preview cancels without deleting fixture memory",
+    "Failed deletion keeps an actionable error inside the modal and permits cancellation",
+    "Production search retries retain query/detail after 503; readiness requires a fresh detail check",
+    "All six production screens: 320\u20131440 px reflow at 100\u2013200% text size",
+    "Forced colors and system reduced motion remain usable in narrow desktop library",
+    "Denied browser storage preserves session appearance and announces persistence failure"
+  ],
+  "console_errors": [],
+  "external_requests": [],
+  "limits": "Chromium fixture evidence only; no mobile production build, real file grants, VoiceOver or physical-device acceptance."
+}

@@ -1,0 +1,38 @@
+{
+  "browser": "151.0.7922.34",
+  "checks": [
+    "six navigation destinations",
+    "Home search handoff",
+    "selection and local preview",
+    "recent update",
+    "filtered maps shortcut",
+    "existing chat/download/settings views",
+    "auto-save off preserves history without new records",
+    "keyboard navigation and heading focus",
+    "mobile menu closes and Escape restores focus",
+    "Home failure and retry",
+    "no browser history storage",
+    "loopback-only requests",
+    "no JS errors",
+    "forced colors and reduced motion",
+    "2x CSS zoom reflow proxy"
+  ],
+  "no_overflow_widths": [
+    1536,
+    1024,
+    780,
+    640,
+    390,
+    320
+  ],
+  "storage": {
+    "local": [],
+    "session": [],
+    "indexedDB": [],
+    "caches": []
+  },
+  "limitations": [
+    "Native VoiceOver and actual browser zoom require manual review.",
+    "All content/model responses are disposable fixtures; no target-M1 sign-off."
+  ]
+}

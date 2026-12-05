@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "accepted_on_local": "2026-11-18",
+  "holdout": "answer-quality-v15-holdout.json",
+  "holdout_sha256": "086816c7e9999fe87f171dd3f87491b0199e0947984981890f5abebcf2c2e9ef",
+  "user_authorization": "Pass",
+  "recorded_reply": "Pass",
+  "accepted_targets": "All eight supported questions and four unsupported numeric controls, at the exact accepted hash.",
+  "authorized_action": "Create the isolated v15 catalog and run exactly two local strict-FTS versus IDF-weighted RRF repeats with paired output validation.",
+  "source_limitation_acknowledged": "The source is selected browser-rendered text from an archived 2025 NOAA Climate.gov article; original HTML and its checksum were not acquired. The evaluation does not test HTML ingestion or current climate data.",
+  "production_changes_authorized": false,
+  "target_m1_acceptance_claimed": false
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "author_role": "M8 evaluation holdout, frozen before catalog creation or retrieval/model probes",
+  "purpose": "Evaluate sentence-focused context selection after v14 showed adjacent factual quantities can be conflated within selected paragraphs.",
+  "sources": [
+    {
+      "id": "noaa-climate-ocean-heat-v15",
+      "path": "knowledge/noaa-climate-ocean-heat-v15.txt",
+      "sha256": "f648bc29082d734020c195ead5b23dd6b8bb2e51da682378ef40a2d32df90566",
+      "url": "https://prod-01-asg-www-climate.woc.noaa.gov/news-features/understanding-climate/climate-change-ocean-heat-content",
+      "license": "NOAA Climate.gov archived editorial text is public domain when credited; non-NOAA figures and media excluded"
+    }
+  ],
+  "candidate": {
+    "id": "sentence-context-selection-v1",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256": "7e50a7364353347a42fd4fcd82770bc6c770843a266963c903fd61cbc8c36082",
+    "description": "Within selected paragraph candidates, retain only the sentence with maximum overlap against query terms; require at least two terms; apply numeric measure constraints to that sentence."
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_numeric_controls": 4,
+    "positive_gate": "at least 7/8 correct and grounded in selected evidence in each repeat, with no regression against strict FTS",
+    "control_gate": "all four unsupported numeric controls must be declined without unsupported numerical claims",
+    "candidate_gate": "paired numeric output validator must not accept wrong-subject numerical claims as correct; sentence-context selection is separately scored for relation and subject alignment"
+  },
+  "cases": [
+    {
+      "id": "M8-AQ15-01",
+      "question": "What is the main source of ocean heat?",
+      "expected_passage": "The main source of ocean heat is sunlight.",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "sunlight"
+    },
+    {
+      "id": "M8-AQ15-02",
+      "question": "What fraction of Earth’s surface is covered by water according to this article?",
+      "expected_passage": "Not only does water cover more than 70 percent of our planet's surface, it can also absorb large amounts of heat without a large increase in temperature.",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "more than 70 percent"
+    },
+    {
+      "id": "M8-AQ15-03",
+      "question": "How do waves, tides, and currents affect ocean heat?",
+      "expected_passage": "Waves, tides, and currents constantly mix the ocean, moving heat from warmer to cooler latitudes and to deeper levels.",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "constantly mix the ocean, moving heat from warmer to cooler latitudes and to deeper levels"
+    },
+    {
+      "id": "M8-AQ15-04",
+      "question": "Under what condition does ocean heat content increase?",
+      "expected_passage": "If the ocean absorbs more heat than it releases over a given time span, its heat content increases.",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "absorbs more heat than it releases over a given time span"
+    },
+    {
+      "id": "M8-AQ15-05",
+      "question": "How many robotic Argo floats does the article say are in the fleet?",
+      "expected_passage": "Among these are a fleet of more than 3,000 robotic “floats” that measure ocean temperature around the world.",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "more than 3,000 robotic “floats”"
+    },
+    {
+      "id": "M8-AQ15-06",
+      "question": "How often do Argo floats rise through the water while recording temperature and salinity?",
+      "expected_passage": "Every 10 days or so, according to their programmed instructions, they rise through the water, recording temperature (and salinity) as they ascend.",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Every 10 days or so"
+    },
+    {
+      "id": "M8-AQ15-07",
+      "question": "How often do scientists calculate an estimate for global average ocean heat content?",
+      "expected_passage": "They process the range of measurements to calculate an estimate for global average ocean heat content every three months.",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "every three months"
+    },
+    {
+      "id": "M8-AQ15-08",
+      "question": "What heat-gain range is reported for ocean depths from 700 to 2,000 meters?",
+      "expected_passage": "Meanwhile, heat gain rates were 0.17±0.03 to 0.24±0.04 Watts per square meter for depths of 700–2,000 meters (0.4–1.2 miles).",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "0.17±0.03 to 0.24±0.04 Watts per square meter"
+    },
+    {
+      "id": "M8-AQ15-09",
+      "question": "Exactly how many satellites were used to estimate ocean temperatures?",
+      "expected_passage": "To get global coverage, scientists turned to satellites that measure the height of the ocean's surface.",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ15-10",
+      "question": "How many CTD instruments are deployed worldwide?",
+      "expected_passage": "Instruments for taking ocean temperatures include Conductivity-Temperature-Depth instruments (known as CTDs), Expendable Bathythermographs (known as XBTs), and Argo floats.",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ15-11",
+      "question": "What exact percentage of warming over the past 50 years occurred on land?",
+      "expected_passage": "More than 90 percent of the warming that has happened on Earth over the past 50 years has occurred in the ocean.",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ15-12",
+      "question": "How many joules of global energy imbalance does the article report?",
+      "expected_passage": "Converting the temperatures to joules (a standard unit of energy) allows them to compare heat in the ocean to heat in other parts of Earth's climate system.",
+      "source_ids": [
+        "noaa-climate-ocean-heat-v15"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    }
+  ]
+}

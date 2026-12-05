@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "recorded_local_date": "2026-11-14",
+  "decision": "rejected for M8 acceptance; experimental retrieval change not integrated",
+  "candidate": "bounded simultaneous direct WordNet-synonym expansion for up to three query terms, preserving every term and requiring one supporting passage",
+  "candidate_ai_source_sha256": "599a64179a2044581301c178edd5c0d1fabee9f3347002b6389b2eac69a7669b",
+  "prechange_ai_source_sha256": "b43cfd9dae3eefe6a9efa7699f07f4d9b27db5a78d6281d8383195730b25be07",
+  "holdout_file": "retrieval-recovery-holdout.json",
+  "holdout_sha256": "4e106b07f564a28efd6bd47a0b645d537e3329c4a78a307dbb456a3bb4435da0",
+  "evaluation_workspace": "private ignored M8 evaluation workspace; reports contain source excerpts and remain untracked",
+  "model_inference": "not run",
+  "network_requests": 0,
+  "results": {
+    "fresh_recovery_set": {
+      "answerable": 8,
+      "supporting_contexts": 3,
+      "passing_ids": [
+        "M8-RR02",
+        "M8-RR05",
+        "M8-RR07"
+      ],
+      "miss_ids": [
+        "M8-RR01",
+        "M8-RR03",
+        "M8-RR04",
+        "M8-RR06",
+        "M8-RR08"
+      ],
+      "unsupported_controls": 4,
+      "controls_with_any_context": []
+    },
+    "original_24_case_set": [
+      {
+        "supporting_contexts": 19,
+        "answerable": 19,
+        "intended_refusals": 5,
+        "refusal_cases_with_any_context": []
+      },
+      {
+        "supporting_contexts": 19,
+        "answerable": 19,
+        "intended_refusals": 5,
+        "refusal_cases_with_any_context": []
+      }
+    ],
+    "previously_exposed_regressions": {
+      "quality_round": [
+        {
+          "supporting_contexts": 0,
+          "answerable": 8,
+          "intended_refusals": 4,
+          "negative_cases_with_any_context": [
+            "M8-QR09"
+          ]
+        }
+      ],
+      "broad_retrieval": [
+        {
+          "supporting_contexts": 0,
+          "answerable": 8,
+          "intended_refusals": 3,
+          "negative_cases_with_any_context": [
+            "M8-BR09",
+            "M8-BR10",
+            "M8-BR11"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "supporting_contexts": 3,
+          "answerable": 5,
+          "intended_refusals": 1,
+          "negative_cases_with_any_context": []
+        }
+      ],
+      "additional": [
+        {
+          "supporting_contexts": 6,
+          "answerable": 6,
+          "intended_refusals": 2,
+          "negative_cases_with_any_context": []
+        }
+      ]
+    }
+  },
+  "verification": {
+    "python3 -m unittest tests.test_lexicon -q": "11 passed (candidate)",
+    "python3 -m unittest discover -s tests -q": "427 passed",
+    "bash -n bootstrap.sh": "passed",
+    "make plan": "passed; read-only plan",
+    "make content-plan PROFILE=starter": "passed; read-only plan",
+    "git diff --check": "passed"
+  },
+  "limitations": [
+    "The fresh-set result is below the 90% M8 retrieval target.",
+    "The exposed broad-retrieval set remains 0/8; this experiment did not improve it.",
+    "A context hit for unsupported controls is not automatically a false answer; it requires completeness and refusal review.",
+    "No generated answers, human answer review, M1 measurements, or hosted CI were evaluated."
+  ],
+  "post_revert_validation": {
+    "ai_source_sha256": "b43cfd9dae3eefe6a9efa7699f07f4d9b27db5a78d6281d8383195730b25be07",
+    "python3 -m unittest tests.test_lexicon -q": "9 passed",
+    "python3 -m unittest discover -s tests -q": "425 passed",
+    "scope": "Tests rerun after reverting the rejected candidate; shared LibreOffice handoff edits remained present and untouched."
+  }
+}

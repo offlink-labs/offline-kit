@@ -1,0 +1,11 @@
+This module creates temporary files and directories. `TemporaryFile`, `NamedTemporaryFile`, `TemporaryDirectory`, and `SpooledTemporaryFile` provide automatic cleanup and can be used as context managers. The lower-level `mkstemp()` and `mkdtemp()` functions require manual cleanup.
+
+A `TemporaryFile` is destroyed as soon as it is closed. On Unix its directory entry is either never created or is removed immediately; on other platforms, code should not rely on the temporary file having or not having a visible name. When used as a context manager, the file is removed when the context ends.
+
+`NamedTemporaryFile` behaves like `TemporaryFile` but guarantees a visible filesystem name, available from the returned object's `name` attribute. By default, `delete` and `delete_on_close` are true, so the file is deleted when closed. If `delete` is true and `delete_on_close` is false, deletion occurs on context-manager exit or finalization. If `delete` is false, `delete_on_close` is ignored.
+
+`SpooledTemporaryFile` keeps data in memory until its size exceeds `max_size`, or until `fileno()` is called; then it rolls the contents onto disk.
+
+A `TemporaryDirectory` and all its contents are removed when its context ends or the object is destroyed. Its `cleanup()` method can be called explicitly. With `ignore_cleanup_errors` true, cleanup exceptions are ignored and remaining removable items are deleted on a best-effort basis.
+
+`mkstemp()` creates a temporary file securely, with no race in creation when the platform correctly implements `O_EXCL`. Its file descriptor is not inherited by child processes. The caller is responsible for closing the descriptor and deleting the file. `mkdtemp()` securely creates a temporary directory readable, writable, and searchable only by the creating user; the caller is responsible for deleting it and its contents.

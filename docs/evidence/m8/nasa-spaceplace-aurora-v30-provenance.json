@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_id": "nasa-spaceplace-aurora-v30",
+  "title": "What Is an Aurora?",
+  "publisher": "NASA Space Place / NASA Science for Kids",
+  "source_url": "https://spaceplace.nasa.gov/aurora/en/",
+  "captured_on_local_date": "2026-11-19",
+  "source_page_updated": "2026-07-31",
+  "capture_authorization": "User approved a sub-2 KB text capture from this NASA Space Place article, excluding third-party media descriptions.",
+  "capture_method": "Selected article text transcribed from the official NASA Space Place page rendered over HTTPS. Image descriptions, photo captions and credits, video, and external resources excluded.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/nasa-spaceplace-aurora-v30.txt",
+  "snapshot_bytes": 1579,
+  "snapshot_sha256": "0b545a601ce64eec04ca5cb6170bce9d76a48ecf31146785581fdc412298038c",
+  "credit": "NASA Space Place, “What Is an Aurora?”",
+  "scope": "Aurora names and causes, Earth’s magnetic field, solar storms, particle paths, gas colors, and the article’s statement about auroras on other planets.",
+  "reuse_note": "Only selected NASA Space Place article text was captured. All image descriptions, photo captions and credits, videos, and externally credited material were excluded.",
+  "limitations": [
+    "Selected article text, not a full-page archive.",
+    "Raw HTML and page-level checksum were not captured.",
+    "Unsupported numeric controls target details absent from this selected capture, including details excluded with image captions."
+  ]
+}

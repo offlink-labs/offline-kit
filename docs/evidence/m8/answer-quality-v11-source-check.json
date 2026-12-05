@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-18",
+  "holdout": "answer-quality-v11-holdout.json",
+  "holdout_sha256": "6893bfb57767d813d3b75968ab120f678a04fbf0f3ef531c253d0e49cc01103c",
+  "source_id": "nist-csf-2.0",
+  "source_staging_path": "runtime/m8-source-staging/nist-csf2/nist-csf-2.0.pdf",
+  "evaluation_source_path": "knowledge/nist-csf-2.0.txt",
+  "source_sha256": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+  "source_bytes": 1518858,
+  "extracted_text_sha256": "2faaf58f3efa3b19b636866ee36117ad61a80d8e9b02027ded2cb2364f408d42",
+  "extracted_text_characters": 68723,
+  "extraction_adapter": "pypdf-7.1.0-layout-normalized-to-plaintext-v1",
+  "answerable": 8,
+  "unsupported_controls": 4,
+  "positive_anchors_exact_in_extracted_source": 8,
+  "positive_anchors_within_200_character_chunk": 8,
+  "positive_anchors_with_at_least_two_question_terms_in_same_chunk": 8,
+  "positive_anchor_checks": [
+    {
+      "case_id": "M8-AQ11-01",
+      "anchor": "There are six CSF Functions: Govern, Identify, Protect, Detect, Respond, and Recover.",
+      "exact_in_extracted_text": true,
+      "page": 31,
+      "anchor_characters": 85,
+      "same_chunk_question_terms": [
+        "csf",
+        "functions"
+      ],
+      "same_chunk_term_count": 2
+    },
+    {
+      "case_id": "M8-AQ11-02",
+      "anchor": "The CSF Core components are a hierarchy of Functions",
+      "exact_in_extracted_text": true,
+      "page": 6,
+      "anchor_characters": 52,
+      "same_chunk_question_terms": [
+        "core",
+        "csf",
+        "hierarchy"
+      ],
+      "same_chunk_term_count": 3
+    },
+    {
+      "case_id": "M8-AQ11-03",
+      "anchor": "CSF Organizational Profile describes",
+      "exact_in_extracted_text": true,
+      "page": 11,
+      "anchor_characters": 36,
+      "same_chunk_question_terms": [
+        "csf",
+        "organizational",
+        "profile"
+      ],
+      "same_chunk_term_count": 3
+    },
+    {
+      "case_id": "M8-AQ11-04",
+      "anchor": "A Current Profile specifies the Core outcomes",
+      "exact_in_extracted_text": true,
+      "page": 11,
+      "anchor_characters": 45,
+      "same_chunk_question_terms": [
+        "current",
+        "outcomes",
+        "profile"
+      ],
+      "same_chunk_term_count": 3
+    },
+    {
+      "case_id": "M8-AQ11-05",
+      "anchor": "A Target Profile specifies the desired outcomes",
+      "exact_in_extracted_text": true,
+      "page": 11,
+      "anchor_characters": 47,
+      "same_chunk_question_terms": [
+        "outcomes",
+        "profile",
+        "target"
+      ],
+      "same_chunk_term_count": 3
+    },
+    {
+      "case_id": "M8-AQ11-06",
+      "anchor": "A Community Profile is a baseline of CSF outcomes",
+      "exact_in_extracted_text": true,
+      "page": 11,
+      "anchor_characters": 49,
+      "same_chunk_question_terms": [
+        "community",
+        "profile",
+        "shared"
+      ],
+      "same_chunk_term_count": 3
+    },
+    {
+      "case_id": "M8-AQ11-07",
+      "anchor": "Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4).",
+      "exact_in_extracted_text": true,
+      "page": 12,
+      "anchor_characters": 85,
+      "same_chunk_question_terms": [
+        "risk",
+        "tiers"
+      ],
+      "same_chunk_term_count": 2
+    },
+    {
+      "case_id": "M8-AQ11-08",
+      "anchor": "cybersecurity risk management strategy",
+      "exact_in_extracted_text": true,
+      "page": 8,
+      "anchor_characters": 38,
+      "same_chunk_question_terms": [
+        "cybersecurity",
+        "risk",
+        "strategy"
+      ],
+      "same_chunk_term_count": 3
+    }
+  ],
+  "question_term_overlap_method": "scripts.ai.query_terms(question), intersected with word tokens in 200-character chunks with 40-character overlap that contain the exact anchor.",
+  "positive_anchor_duplicates_in_prior_holdouts": 0,
+  "duplicate_questions_in_prior_holdouts": 0,
+  "duplicate_case_ids_in_prior_holdouts": 0,
+  "source_id_seen_in_prior_holdouts": false,
+  "prior_holdout_files_checked": 34,
+  "prior_holdout_case_records_checked": 385,
+  "control_scope_review": {
+    "M8-AQ11-09": "No document-defined day count for completing Profile gap analysis; the steps describe process only.",
+    "M8-AQ11-10": "No exact percentage reduction or guaranteed quantitative impact is stated.",
+    "M8-AQ11-11": "No maximum hours-to-report deadline is stated.",
+    "M8-AQ11-12": "The publication defines Core categories but no minimum category count for a conformance claim."
+  },
+  "trial_catalog_created_before_acceptance": false,
+  "retrieval_or_model_probes_before_freeze": 0,
+  "decision": "All eight positive anchors are exact in the extracted-text derivative, occur within a 200-character chunk, and have at least two matching question terms in that chunk. The new source ID, case IDs, and exact questions do not duplicate prior holdouts. Frozen before any catalog or retrieval/model probe. Await user acceptance.",
+  "known_scope": "Targets ask only what NIST CSWP 29 (2024) states. This is not an evaluation of current regulatory obligations or implementation requirements. The source PDF exceeds the product indexer 512 KB file limit; this holdout uses its private extracted-text derivative and does not validate PDF ingestion."
+}

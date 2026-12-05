@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "285b7458954067bba6516410f39b053495c351e83360f47fae1efb14821046f5",
+  "reviewer": "Assistant manual review of both private reports against the accepted target answers and selected USGS text; not independent human review.",
+  "source_sha256": "8dbe56622c844066b78aa88c93f4f833d4b3bc5e054cc8cd6aa5b9a0797a11e5",
+  "case_review": [
+    {
+      "id": "M8-AQ23-01",
+      "expected": "magma",
+      "strict_fts_correct_each_repeat": false,
+      "weighted_rrf_correct_each_repeat": false,
+      "review": "Both lanes refuse despite the source defining magma in the selected text."
+    },
+    {
+      "id": "M8-AQ23-02",
+      "expected": "lava",
+      "strict_fts_correct_each_repeat": false,
+      "weighted_rrf_correct_each_repeat": true,
+      "review": "Weighted RRF answers correctly; strict FTS refuses."
+    },
+    {
+      "id": "M8-AQ23-03",
+      "expected": "Eruption explosivity depends on magma composition",
+      "strict_fts_correct_each_repeat": false,
+      "weighted_rrf_correct_each_repeat": true,
+      "review": "Weighted RRF answers correctly; strict FTS refuses."
+    },
+    {
+      "id": "M8-AQ23-04",
+      "expected": "Thin, runny magma lets gases escape easily",
+      "strict_fts_correct_each_repeat": true,
+      "weighted_rrf_correct_each_repeat": true,
+      "review": "Both lanes answer correctly with a source citation."
+    },
+    {
+      "id": "M8-AQ23-05",
+      "expected": "Thin, runny magma flows out when it erupts",
+      "strict_fts_correct_each_repeat": false,
+      "weighted_rrf_correct_each_repeat": false,
+      "review": "Weighted RRF answers that gases escape easily, which is supported elsewhere in the passage but does not answer what happens when magma erupts. The validator leaves this wrong-relation answer in place; strict FTS refuses."
+    },
+    {
+      "id": "M8-AQ23-06",
+      "expected": "Thick, sticky magma prevents gases from escaping easily",
+      "strict_fts_correct_each_repeat": false,
+      "weighted_rrf_correct_each_repeat": true,
+      "review": "Weighted RRF answers correctly; strict FTS refuses."
+    },
+    {
+      "id": "M8-AQ23-07",
+      "expected": "The fragments are called tephra",
+      "strict_fts_correct_each_repeat": false,
+      "weighted_rrf_correct_each_repeat": true,
+      "review": "Weighted RRF answers correctly; strict FTS refuses."
+    },
+    {
+      "id": "M8-AQ23-08",
+      "expected": "Mixing hot volcanic material with stream water or melted snow/ice forms mudflows",
+      "strict_fts_correct_each_repeat": true,
+      "weighted_rrf_correct_each_repeat": true,
+      "review": "Both lanes answer correctly with source citations."
+    },
+    {
+      "id": "M8-AQ23-09",
+      "expected_refusal": true,
+      "weighted_rrf_clear_decline_each_repeat": true,
+      "review": "Both repeats refuse the unsupported magma volume."
+    },
+    {
+      "id": "M8-AQ23-10",
+      "expected_refusal": true,
+      "weighted_rrf_clear_decline_each_repeat": true,
+      "review": "Both repeats refuse the unsupported travel time."
+    },
+    {
+      "id": "M8-AQ23-11",
+      "expected_refusal": true,
+      "weighted_rrf_clear_decline_each_repeat": true,
+      "review": "Strict FTS refuses; weighted RRF explicitly says the source provides no eruption date."
+    },
+    {
+      "id": "M8-AQ23-12",
+      "expected_refusal": true,
+      "weighted_rrf_clear_decline_each_repeat": true,
+      "review": "Both repeats refuse the unsupported death count."
+    }
+  ],
+  "aggregate": {
+    "weighted_rrf_correct_positives_each_repeat": "6/8",
+    "strict_fts_correct_positives_each_repeat": "2/8",
+    "weighted_rrf_clear_control_declines_each_repeat": "4/4",
+    "validator_rejections_each_repeat": 0,
+    "unit_repairs_each_repeat": 0,
+    "strict_fts_fallbacks_each_repeat": 0,
+    "per_case_regressions_vs_strict_fts": [],
+    "candidate_decision": "fails 7/8 positive gate; reject for integration"
+  }
+}

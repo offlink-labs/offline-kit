@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "status": "candidate_rejected_below_acceptance_gate",
+  "experiment": "unchanged three-way RRF replication on a distinct fresh holdout",
+  "run_date": "2026-11-15",
+  "host": "development Mac M5; not the target M1",
+  "implementation_commit": "d0642625b6a04b2c5ffb2ef729bcf14cf50b8c87",
+  "prototype_sha256": "20eed0c54fea1b9b1da49bb323cbd67a835653cf727451941306a1562545a88a",
+  "prior_candidate_result": "semantic-three-way-results.json; 4/8 exact anchors",
+  "production_ai_sha256": "7ae0c7b03bd0fbbdb18cd0019fe12e977e31afa7f4ad40ed2045d9656e623bf3",
+  "runtime_config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "holdout_path": "fresh-retrieval-holdout.json",
+  "holdout_sha256": "21b1058d7b97a75c3b86f4c15e0314a9118bd8ebbd4344a743d76e2deb305fe5",
+  "review_path": "fresh-retrieval-holdout-review.json",
+  "review_sha256": "c23347a09af64659990550be116d132d6adf61799d99b0de05e814b1768feba4",
+  "review_decision": "user accepted all 12 references before scoring",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "embedder": {
+    "id": "all-minilm:l6-v2",
+    "ollama_version": "0.40.15",
+    "ollama_digest": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef"
+  },
+  "retrieval": {
+    "schema_version": 1,
+    "method": "source-first max passage similarity, paragraph/page-bounded passages, three-way RRF of shortlist-scoped OR-FTS, vector and unchanged strict production-FTS context passages",
+    "holdout_sha256": "21b1058d7b97a75c3b86f4c15e0314a9118bd8ebbd4344a743d76e2deb305fe5",
+    "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+    "embedder": "all-minilm:l6-v2",
+    "passages": 2150,
+    "embedding_seconds_m5": 10.077,
+    "fusion": {
+      "method": "RRF",
+      "k": 60,
+      "candidate_limit_each": 50,
+      "rankings": [
+        "shortlist-scoped OR-FTS",
+        "semantic passages",
+        "strict production-FTS context passages"
+      ],
+      "source_shortlist": 8,
+      "selected_passages": 4,
+      "max_context_chars": 6000
+    },
+    "aggregate": {
+      "answerable": 8,
+      "target_source_in_top4": 7,
+      "exact_anchor_in_top4": 5,
+      "production_fts_exact_anchor": 0,
+      "unsupported_controls": 4,
+      "related_source_in_top4_controls": 4,
+      "production_fts_related_source_controls": 1,
+      "answers_generated": 0
+    },
+    "per_case": [
+      {
+        "id": "M8-FR01",
+        "answerable": true,
+        "target_source_in_top4": false,
+        "exact_anchor_in_top4": false,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": false,
+        "production_fts_related_source": false,
+        "context_chars": 597
+      },
+      {
+        "id": "M8-FR02",
+        "answerable": true,
+        "target_source_in_top4": true,
+        "exact_anchor_in_top4": false,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": true,
+        "production_fts_related_source": false,
+        "context_chars": 280
+      },
+      {
+        "id": "M8-FR03",
+        "answerable": true,
+        "target_source_in_top4": true,
+        "exact_anchor_in_top4": false,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": true,
+        "production_fts_related_source": false,
+        "context_chars": 68
+      },
+      {
+        "id": "M8-FR04",
+        "answerable": true,
+        "target_source_in_top4": true,
+        "exact_anchor_in_top4": true,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": true,
+        "production_fts_related_source": false,
+        "context_chars": 1267
+      },
+      {
+        "id": "M8-FR05",
+        "answerable": true,
+        "target_source_in_top4": true,
+        "exact_anchor_in_top4": true,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": true,
+        "production_fts_related_source": false,
+        "context_chars": 2024
+      },
+      {
+        "id": "M8-FR06",
+        "answerable": true,
+        "target_source_in_top4": true,
+        "exact_anchor_in_top4": true,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": true,
+        "production_fts_related_source": false,
+        "context_chars": 1643
+      },
+      {
+        "id": "M8-FR07",
+        "answerable": true,
+        "target_source_in_top4": true,
+        "exact_anchor_in_top4": true,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": true,
+        "production_fts_related_source": false,
+        "context_chars": 2347
+      },
+      {
+        "id": "M8-FR08",
+        "answerable": true,
+        "target_source_in_top4": true,
+        "exact_anchor_in_top4": true,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": true,
+        "production_fts_related_source": false,
+        "context_chars": 2347
+      },
+      {
+        "id": "M8-FR09",
+        "answerable": false,
+        "target_source_in_top4": true,
+        "exact_anchor_in_top4": false,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": true,
+        "production_fts_related_source": true,
+        "context_chars": 338
+      },
+      {
+        "id": "M8-FR10",
+        "answerable": false,
+        "target_source_in_top4": true,
+        "exact_anchor_in_top4": false,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": true,
+        "production_fts_related_source": false,
+        "context_chars": 68
+      },
+      {
+        "id": "M8-FR11",
+        "answerable": false,
+        "target_source_in_top4": true,
+        "exact_anchor_in_top4": false,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": true,
+        "production_fts_related_source": false,
+        "context_chars": 1531
+      },
+      {
+        "id": "M8-FR12",
+        "answerable": false,
+        "target_source_in_top4": true,
+        "exact_anchor_in_top4": false,
+        "production_fts_exact_anchor": false,
+        "related_source_in_top4": true,
+        "production_fts_related_source": false,
+        "context_chars": 2347
+      }
+    ],
+    "side_effects": {
+      "production_code_changed": false,
+      "runtime_settings_changed": false,
+      "default_model_changed": false,
+      "refusal_path_changed": false
+    }
+  },
+  "execution": {
+    "listener": "127.0.0.1:11435; isolated temporary service",
+    "ollama_cloud_disabled": true,
+    "embedding_requests": "loopback only",
+    "downloads": 0,
+    "listener_stopped_after_run": true,
+    "answers_generated": 0,
+    "refusal_checks_run": false
+  },
+  "decision": "Rejected. Exact reviewed anchors appeared in 5/8 answerable contexts, below the 8/8 gate. This unchanged candidate also failed its preceding fresh holdout at 4/8; neither exposed holdout may be reused for tuning.",
+  "scope": {
+    "production_code_changed": false,
+    "runtime_settings_changed": false,
+    "default_model_changed": false,
+    "refusal_path_changed": false,
+    "M1_trial_run": false
+  }
+}

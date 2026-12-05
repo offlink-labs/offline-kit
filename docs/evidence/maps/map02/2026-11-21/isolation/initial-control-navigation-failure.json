@@ -1,0 +1,49 @@
+{
+  "startedAt": "2026-11-21T13:33:58.005Z",
+  "origin": "http://127.0.0.1:8778",
+  "isolation": "Browser context denies every HTTP(S) origin except the exact disposable loopback origin; service workers blocked; WebSockets blocked. Host remains online.",
+  "blocked": [
+    {
+      "phase": "control",
+      "url": "https://map02-network-control.invalid/",
+      "kind": "http"
+    }
+  ],
+  "requests": [
+    {
+      "phase": "control",
+      "url": "https://map02-network-control.invalid/",
+      "method": "GET",
+      "range": null
+    },
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/",
+      "method": "GET",
+      "range": null
+    }
+  ],
+  "responses": [
+    {
+      "phase": "application",
+      "url": "http://127.0.0.1:8778/",
+      "status": 200,
+      "contentRange": null
+    }
+  ],
+  "failures": [
+    {
+      "phase": "control",
+      "url": "https://map02-network-control.invalid/",
+      "reason": "net::ERR_BLOCKED_BY_CLIENT"
+    }
+  ],
+  "consoleErrors": [],
+  "cases": [],
+  "passed": false,
+  "browser": "157.0.8103.79",
+  "controlError": "Error: page.goto: net::ERR_BLOCKED_BY_CLIENT at https://map02-network-control.invalid/",
+  "blockingControlPassed": true,
+  "error": "Error: page.goto: Navigation to \"http://127.0.0.1:8778/\" is interrupted by another navigation to \"chrome-error://chromewebdata/\"\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:8778/\", waiting until \"domcontentloaded\"\u001b[22m\n",
+  "finishedAt": "2026-11-21T13:33:58.543Z"
+}

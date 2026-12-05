@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "holdout": "docs/evidence/m8/semantic-retrieval-holdout.json",
+  "holdout_sha256": "6088dec48d169912c4fdb80331632f451599dff1813123d8a64bff040078b1a4",
+  "review_record": "docs/evidence/m8/semantic-retrieval-holdout-review.json",
+  "reviewed_cases": 12,
+  "model": "gemma3:1b",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "runs": [
+    {
+      "run_id": "m8-retrieval-diagnostic-if8j33mv",
+      "recorded_at_utc": "2026-11-15T23:39:02Z",
+      "strict_fts_support": "0/8",
+      "valid_rewrites": "1/8",
+      "invalid_rewrites": "7/8",
+      "invalid_reason": "term_contains_whitespace",
+      "rewrite_supported_contexts": "0/8",
+      "unsupported_controls_blocked": "4/4"
+    },
+    {
+      "run_id": "m8-retrieval-diagnostic-1_swt3y4",
+      "recorded_at_utc": "2026-11-15T23:39:49Z",
+      "strict_fts_support": "0/8",
+      "valid_rewrites": "2/8",
+      "invalid_rewrites": "6/8",
+      "invalid_reason": "term_contains_whitespace",
+      "rewrite_supported_contexts": "0/8",
+      "unsupported_controls_blocked": "4/4"
+    }
+  ],
+  "network": "Loopback Ollama only; no source text sent.",
+  "answer_generation": false,
+  "production_retrieval_changed": false,
+  "holdout_status": "exposed; do not reuse for tuning or candidate selection",
+  "diagnostic_status": "rewrite candidate failed output validation and retrieval support"
+}

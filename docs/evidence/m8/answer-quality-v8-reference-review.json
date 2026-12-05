@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-17",
+  "holdout": "answer-quality-v8-holdout.json",
+  "holdout_sha256": "f3892a6c5ae0d0b3c3927150ee3c3624729ff67c3da82a027eb5a71235584f28",
+  "source": "runtime/m8-source-staging/nara/nara-constitution-transcript.html",
+  "source_sha256": "4d1f47f0f027078e0b1d0ab1fe9fa8f5b020c2b9e029bce16106f9d04ccdf1a2",
+  "reviewer": "assistant source review before retrieval or model probes",
+  "positive_claims": "8/8 source-backed by exact anchors in the NARA HTML extraction",
+  "unsupported_controls": "4/4 request maximum ages or numeric thresholds not set in the transcription",
+  "duplicates": "No exact question, case-ID, or positive-anchor duplicates among 349 prior frozen M8 holdout cases; the NARA source ID has not appeared in prior holdouts.",
+  "limitations": [
+    "This is a public-domain National Archives transcription, not legal advice or a current constitutional-law interpretation.",
+    "The assistant source review is not independent human review.",
+    "M8-AQ8-05 asks about the Senate selection rule without specifying that it means the original parchment text. The NARA page notes that linked text indicates subsequent amendments; distinguish the original 1787 transcription from current constitutional law.",
+    "The source is indexed only in the isolated ignored v8 trial workspace; the production index was not changed."
+  ],
+  "decision": "The eight positive anchors are present in the transcription, but M8-AQ8-05 needs explicit historical scope. A trial catalog and two model runs predated the recorded user acceptance; retire this exposed set from evaluation."
+}

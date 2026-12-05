@@ -1,0 +1,42 @@
+[
+  {
+    "id": "book-section-0",
+    "parent_sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+    "sha256": "06b230faf263d6c12f68a006cd10c895d3ffe052fc76ba00be69f6e463ae5a28",
+    "bytes": 36365,
+    "first_line_1based": 1,
+    "last_line_1based": 700,
+    "method": "Exact contiguous UTF-8 source bytes; no source text rewritten",
+    "version": "Gutenberg #1342; 2026-09-01 text; section 0 (0=front matter, 1\u20133=chapters I\u2013III)"
+  },
+  {
+    "id": "book-section-1",
+    "parent_sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+    "sha256": "2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c",
+    "bytes": 5036,
+    "first_line_1based": 701,
+    "last_line_1based": 837,
+    "method": "Exact contiguous UTF-8 source bytes; no source text rewritten",
+    "version": "Gutenberg #1342; 2026-09-01 text; section 1 (0=front matter, 1\u20133=chapters I\u2013III)"
+  },
+  {
+    "id": "book-section-2",
+    "parent_sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+    "sha256": "dfc4270a40e955582f83be330c9ce6428d7722cdda080ff5a8dc430595b4fec7",
+    "bytes": 4697,
+    "first_line_1based": 838,
+    "last_line_1based": 958,
+    "method": "Exact contiguous UTF-8 source bytes; no source text rewritten",
+    "version": "Gutenberg #1342; 2026-09-01 text; section 2 (0=front matter, 1\u20133=chapters I\u2013III)"
+  },
+  {
+    "id": "book-section-3",
+    "parent_sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+    "sha256": "4e62857890230ef86f46b5131c310b205e03d1342764e093f4f98d8a53495387",
+    "bytes": 10065,
+    "first_line_1based": 959,
+    "last_line_1based": 1149,
+    "method": "Exact contiguous UTF-8 source bytes; no source text rewritten",
+    "version": "Gutenberg #1342; 2026-09-01 text; section 3 (0=front matter, 1\u20133=chapters I\u2013III)"
+  }
+]

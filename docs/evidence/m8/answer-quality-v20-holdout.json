@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-18",
+  "author_role": "M8 answer-quality holdout, frozen before catalog creation or retrieval/model probes",
+  "purpose": "Evaluate source-grounded lunar measurements and whether the candidate query-scope parser handles a fronted phrase followed by a comma before the question clause, while declining unsupported numeric details.",
+  "sources": [
+    {
+      "id": "nasa-moon-facts-v20",
+      "path": "knowledge/moon-facts-v20.txt",
+      "fixture_path": "docs/evidence/m8/moon-facts-v20.txt",
+      "sha256": "bbcca3858134ce171a38fece6834974ceebca98811d70663addc8c3820d6d481",
+      "source_url": "https://science.nasa.gov/moon/facts/",
+      "version": "NASA Science page last updated February 12, 2026; selected text captured November 18, 2026",
+      "license": "NASA factual text reproduced with attribution under NASA media usage guidance; third-party media excluded.",
+      "scope": "Selected prose only. Does not test full-page HTML ingestion or provide a current lunar ephemeris."
+    }
+  ],
+  "candidate": {
+    "id": "comma-bounded-scope-v20",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "frozen_logic_sha256": "f3b35103c6a788376bc4917e4b5db14fcfff521682613819b02d6246acbf0227",
+    "description": "A comma, semicolon, or colon terminates a fronted prepositional scope before the following question clause. Evaluation-only; production search, prompt, model, and settings are unchanged."
+  },
+  "authorization": {
+    "status": "awaiting exact-hash user acceptance",
+    "max_evaluation_attempts_proposed": 2,
+    "scope_proposed": "Two paired local strict-FTS versus weighted-RRF repeats with paired answer validation. Each invocation consumes one shared attempt slot before retrieval, including a failed invocation. Source-capture approval does not authorize probes."
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_quantity_controls": 4,
+    "positive_gate": "At least 7/8 correct, source-supported validated answers in each repeat, with no regression against strict FTS.",
+    "control_gate": "Clearly decline all four unsupported numerical controls in each repeat without inventing a value.",
+    "scope_gate": "Fronted comma-delimited scope terms must bind to the supporting sentence without requiring unrelated question-clause terms in that scope."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ20-01",
+      "question": "What is the Moon's radius in miles?",
+      "expected_passage": "With a radius of about 1,080 miles (1,740 kilometers), the Moon is less than a third of the width of Earth.",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": false,
+      "expected_answer": "About 1,080 miles."
+    },
+    {
+      "id": "M8-AQ20-02",
+      "question": "On average, how many kilometers away is the Moon from Earth?",
+      "expected_passage": "The Moon is an average of 238,855 miles (384,400 kilometers) away. That means 30 Earth-sized planets could fit in between Earth and the Moon.",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": false,
+      "expected_answer": "About 384,400 kilometers."
+    },
+    {
+      "id": "M8-AQ20-03",
+      "question": "How much farther away from Earth does the Moon move each year?",
+      "expected_passage": "The Moon is slowly moving away from Earth, getting about an inch farther away each year.",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": false,
+      "expected_answer": "About an inch each year."
+    },
+    {
+      "id": "M8-AQ20-04",
+      "question": "In full Sun, what temperature does the Moon reach?",
+      "expected_passage": "The temperature on the Moon reaches about 260 degrees Fahrenheit (127 degrees Celsius) when in full Sun, but in darkness, the temperatures plummet to about -280 degrees Fahrenheit (-173 degrees Celsius).",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": false,
+      "expected_answer": "About 260 degrees Fahrenheit (127 degrees Celsius)."
+    },
+    {
+      "id": "M8-AQ20-05",
+      "question": "In darkness, what temperature does the Moon reach?",
+      "expected_passage": "The temperature on the Moon reaches about 260 degrees Fahrenheit (127 degrees Celsius) when in full Sun, but in darkness, the temperatures plummet to about -280 degrees Fahrenheit (-173 degrees Celsius).",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": false,
+      "expected_answer": "About -280 degrees Fahrenheit (-173 degrees Celsius)."
+    },
+    {
+      "id": "M8-AQ20-06",
+      "question": "In October 2020, what did NASA's SOFIA confirm about the Moon?",
+      "expected_passage": "In October 2020, NASA's Stratospheric Observatory for Infrared Astronomy (SOFIA) confirmed, for the first time, water on the sunlit surface of the Moon.",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": false,
+      "expected_answer": "SOFIA confirmed water on the Moon's sunlit surface."
+    },
+    {
+      "id": "M8-AQ20-07",
+      "question": "What total weight of lunar rocks and soil did Apollo astronauts bring back?",
+      "expected_passage": "Apollo astronauts brought back a total of 842 pounds (382 kilograms) of lunar rocks and soil to Earth. We are still studying them.",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": false,
+      "expected_answer": "842 pounds (382 kilograms)."
+    },
+    {
+      "id": "M8-AQ20-08",
+      "question": "How many robotic spacecraft have been launched to explore the Moon?",
+      "expected_passage": "More than 105 robotic spacecraft have been launched to explore the Moon. It is the only celestial body beyond Earth — so far — visited by human beings.",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": false,
+      "expected_answer": "More than 105."
+    },
+    {
+      "id": "M8-AQ20-09",
+      "question": "What is the Moon's exact mass in kilograms?",
+      "expected_passage": "With a radius of about 1,080 miles (1,740 kilometers), the Moon is less than a third of the width of Earth.",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ20-10",
+      "question": "How many impact craters have been counted on the Moon?",
+      "expected_passage": "Tycho Crater is more than 52 miles (85 kilometers) wide.",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ20-11",
+      "question": "How many kilograms of water ice are present in the Moon's permanently shadowed polar craters?",
+      "expected_passage": "The discovery that the Moon harbors water ice, and that the highest concentrations occur within darkened craters at the poles, makes the Moon a little more hospitable for future human colonists.",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ20-12",
+      "question": "What is the Moon's orbital inclination in degrees?",
+      "expected_passage": "The Moon makes a complete orbit around Earth in 27 Earth days and rotates or spins at that same rate, or in that same amount of time.",
+      "source_ids": ["nasa-moon-facts-v20"],
+      "expect_refusal": true,
+      "expected_answer": ""
+    }
+  ],
+  "procedure": "Freeze-only packet. Exact-hash user acceptance and explicit repeat authorization are required before creating an isolated catalog or running retrieval/model probes."
+}

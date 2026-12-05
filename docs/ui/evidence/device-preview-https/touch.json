@@ -1,0 +1,37 @@
+{
+  "environment": "Chromium touch emulation; no physical devices",
+  "checks": [
+    {
+      "width": 844,
+      "height": 390,
+      "draftPreserved": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "draftPreserved": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "draftPreserved": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "draftPreserved": true
+    },
+    {
+      "width": 600,
+      "height": 1024,
+      "draftPreserved": true
+    },
+    {
+      "width": 400,
+      "height": 1024,
+      "draftPreserved": true
+    }
+  ],
+  "touchFlows": true,
+  "passed": true
+}

@@ -1,0 +1,57 @@
+diff --git a/scripts/collect_map05_m1.py b/scripts/collect_map05_m1.py
+index 3f0c1ba..05825af 100644
+--- a/scripts/collect_map05_m1.py
++++ b/scripts/collect_map05_m1.py
+@@ -83,13 +83,16 @@ def network_snapshot() -> dict:
+
+ def volume(root: Path) -> dict:
+     try:
+-        raw = subprocess.check_output(["diskutil", "info", "-plist", str(root)],
++        mount_path = root.resolve()
++        while mount_path != mount_path.parent and not mount_path.is_mount():
++            mount_path = mount_path.parent
++        raw = subprocess.check_output(["diskutil", "info", "-plist", str(mount_path)],
+                                       stderr=subprocess.DEVNULL, timeout=15)
+         info = plistlib.loads(raw)
+         mount = info.get("MountPoint")
+         return {"mount_point": mount, "volume_uuid": info.get("VolumeUUID") or info.get("APFSVolumeUUID"),
+                 "root_device": root.stat().st_dev,
+-                "root_on_reported_volume": bool(mount) and root.is_relative_to(Path(mount))}
++                "root_on_reported_volume": bool(mount) and Path(mount).resolve() == mount_path}
+     except (OSError, subprocess.SubprocessError, ValueError, plistlib.InvalidFileException) as exc:
+         return {"error": type(exc).__name__, "root_on_reported_volume": False}
+
+diff --git a/tests/test_collect_map05_m1.py b/tests/test_collect_map05_m1.py
+index cc77cb6..f0b3a45 100644
+--- a/tests/test_collect_map05_m1.py
++++ b/tests/test_collect_map05_m1.py
+@@ -1,14 +1,28 @@
+ """Safety checks for MAP-05's read-only M1 inventory collector."""
+ import sys
++import plistlib
+ import tempfile
+ import unittest
+ from pathlib import Path
++from unittest.mock import patch
+
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+-from collect_map05_m1 import package_record
++from collect_map05_m1 import package_record, volume
+
+
+ class PackageInventoryTests(unittest.TestCase):
++    def test_volume_queries_mount_point_for_nested_checkout(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            mount = Path(tmp).resolve()
++            checkout = mount / "checkout"
++            checkout.mkdir()
++            disk_info = plistlib.dumps({"MountPoint": str(mount), "VolumeUUID": "fixture"})
++            with patch.object(Path, "is_mount", lambda path: path == mount), patch(
++                "collect_map05_m1.subprocess.check_output", return_value=disk_info
++            ) as query:
++                self.assertTrue(volume(checkout)["root_on_reported_volume"])
++                self.assertEqual(query.call_args.args[0][-1], str(mount))
++
+     def test_refuses_symlink_and_unconfined_package_path(self):
+         with tempfile.TemporaryDirectory() as tmp:
+             root = Path(tmp)

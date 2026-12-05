@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_id": "nasa-spaceplace-planet-years-v28",
+  "title": "How Long Is a Year on Other Planets?",
+  "publisher": "NASA Space Place / NASA Science for Kids",
+  "source_url": "https://spaceplace.nasa.gov/years-on-other-planets/sp/",
+  "captured_on_local_date": "2026-11-19",
+  "source_page_updated": "2026-07-31",
+  "capture_authorization": "User directed continuation of M8; selected text is under 2 KB and evaluation remains gated on exact-hash review.",
+  "capture_method": "Selected main-article text transcribed from the official NASA Space Place page rendered over HTTPS. Image descriptions, credits, video, and external resources were excluded; raw HTML was not saved.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/nasa-spaceplace-planet-years-v28.txt",
+  "snapshot_bytes": 1398,
+  "snapshot_sha256": "7bbe13e5e9b014731b33cf5c25ba5ca08f85530c0ae8230480d513c110f05634",
+  "credit": "NASA Space Place, “How Long Is a Year on Other Planets?”",
+  "scope": "Static planetary year lengths and qualitative explanations of orbital period. Excludes planetary distances from the article's later sections and any real-time orbital position claims.",
+  "reuse_note": "Only selected NASA Space Place article text was captured. Image/video descriptions, captions, and externally credited material were excluded.",
+  "limitations": [
+    "Selected article text, not a full-page archive.",
+    "Raw HTML and page-level checksum were not captured.",
+    "NASA article last updated July 31, 2026; values are from the selected article edition and not ephemeris data."
+  ]
+}

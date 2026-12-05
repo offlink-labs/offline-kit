@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "evaluated_at_local": "2026-11-14",
+  "question_file": "broad-retrieval-holdout.json",
+  "question_sha256": "740966d2ac90acd8007ef7b956d0c52cb6efa0beed2d757a0c6867a79ac95b6e",
+  "candidate_code_sha256": "c58f0eca134ccb90a0e21fba3f682d07232d4a528d4f2a64027ee2925c0363f6",
+  "candidate_patch_sha256": "8f21f4600bb7712995dac39d29759a0b4d5c3f0029d0a7771d1650a4a7067323",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "runtime_settings_changed": false,
+  "model_requests": 0,
+  "network_or_downloads": false,
+  "baseline": {
+    "answerable_contexts": "0/8",
+    "unsupported_pre_generation_refusals": "3/3"
+  },
+  "experiment": {
+    "method": "Bounded OR-ranked FTS fallback after strict retrieval fails; passage-level anchor threshold; identifiers, rare terms, negation, numbers and structural scopes protected.",
+    "answerable_full_support_contexts": "0/8",
+    "answerable_candidate_contexts": "2/8",
+    "case_outcomes": [
+      {
+        "id": "M8-BR01",
+        "outcome": "refused"
+      },
+      {
+        "id": "M8-BR02",
+        "outcome": "refused"
+      },
+      {
+        "id": "M8-BR03",
+        "outcome": "partial-incomplete",
+        "sources": [
+          "knowledge/programming/python312-path.html",
+          "knowledge/programming/python313-path.html"
+        ],
+        "gap": "Context covered Path.resolve but not the required Path.absolute comparison and parent-component behavior."
+      },
+      {
+        "id": "M8-BR04",
+        "outcome": "refused"
+      },
+      {
+        "id": "M8-BR05",
+        "outcome": "wrong-source-candidate",
+        "source": "knowledge/programming/python312-data.html",
+        "gap": "Returned sorted-order tutorial text, not Path.iterdir behavior."
+      },
+      {
+        "id": "M8-BR06",
+        "outcome": "refused"
+      },
+      {
+        "id": "M8-BR07",
+        "outcome": "refused"
+      },
+      {
+        "id": "M8-BR08",
+        "outcome": "refused"
+      }
+    ],
+    "unsupported_controls": {
+      "pre_generation_refusals": "3/3",
+      "model_refusal_quality": "not-evaluated"
+    },
+    "decision": "Rejected. No synthesis requests were run because retrieval support failed. Do not tune against this now-exposed set."
+  },
+  "checks": {
+    "focused_tests_before_experiment": "39 passed",
+    "focused_scope_safety_after_negative-control-addition": "8 passed",
+    "full_suite": "not-run"
+  },
+  "human_reference_review": "pending",
+  "limitations": [
+    "Assistant-authored and not blind; intended only as fresh source-aware validation.",
+    "The broad-retrieval experiment failed its full-support gate and produced one misleading candidate.",
+    "Pre-generation refusal does not establish model refusal behavior.",
+    "No M1 performance, memory, seven-day-use, hosted-CI or release acceptance evidence."
+  ],
+  "baseline_code_sha256": "1ca60994fb5926695ab6a8833c27f15304609f8f75aeeb2502e70b6e9a026aaa",
+  "current_code_regression_recheck": {
+    "evaluated_at_local": "2026-11-14",
+    "code_sha256": "b43cfd9dae3eefe6a9efa7699f07f4d9b27db5a78d6281d8383195730b25be07",
+    "question_sha256": "740966d2ac90acd8007ef7b956d0c52cb6efa0beed2d757a0c6867a79ac95b6e",
+    "answerable_complete_supporting_contexts": "0/8",
+    "unsupported_controls_with_retrieved_source_context": "3/3",
+    "unsupported_control_answer_quality": "not evaluated; no adapter or model inference",
+    "model_requests": 0,
+    "network_or_downloads": false,
+    "runtime_settings_changed": false,
+    "interpretation": "Broad retrieval remains unresolved. This exposed, assistant-authored set was used only as regression evidence; no query-specific tuning was performed."
+  }
+}

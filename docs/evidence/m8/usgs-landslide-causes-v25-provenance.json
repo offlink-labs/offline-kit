@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source_id": "usgs-landslide-causes-v25",
+  "title": "What is a landslide and what causes one?",
+  "publisher": "U.S. Geological Survey",
+  "source_url": "https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one?page=0",
+  "captured_on_utc_date": "2026-11-18",
+  "capture_authorization": "User approved one fresh official public-domain source capture capped at 20 KB, with HTTPS, checksum, attribution, and reuse provenance.",
+  "capture_method": "Selected main FAQ text transcribed from the official USGS page rendered over HTTPS. Wording and paragraph structure retained; raw HTML was not downloaded or checksummed. Related FAQ answers, media, captions, and images were excluded.",
+  "transport_https_verified": true,
+  "snapshot_path": "docs/evidence/m8/usgs-landslide-causes-v25.txt",
+  "snapshot_bytes": 1168,
+  "approved_capture_limit_bytes": 20480,
+  "snapshot_sha256": "299c4bc174ec3da6761cd22f20e96daaf3596a68d691621765df3ad5241b9163",
+  "source_reuse_review": {
+    "status": "USGS-authored selected text suitable for attributed reuse",
+    "basis": "USGS says USGS-authored or produced information is public domain in the United States and asks that USGS be acknowledged; third-party photographs and illustrations may have restrictions and are excluded from this selected-text capture.",
+    "official_policy_url": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+    "credit": "U.S. Geological Survey, “What is a landslide and what causes one?”"
+  },
+  "scope": "Explanatory definition, movement modes, gravity and material strength, possible triggers, submarine landslides, and tsunami impacts; not current hazard or emergency guidance.",
+  "limitations": [
+    "Selected rendered text, not a full-page archive.",
+    "Raw HTML and page-level checksum were not captured.",
+    "The capture excludes related FAQ answers and third-party media."
+  ]
+}

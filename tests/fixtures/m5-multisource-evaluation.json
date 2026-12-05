@@ -1,0 +1,20 @@
+{
+  "license": "CC0-1.0; synthetic fixture authored for OFFLINE-KIT tests",
+  "documents": [
+    {"path": "knowledge/handbook-old.txt", "version": "2024", "verified_days_ago": 730, "body": "[page 1]\nThe obsolete beacon release code is red."},
+    {"path": "knowledge/handbook-orange.txt", "version": "2026-orange", "verified_days_ago": 5, "body": "[page 1]\nIntroduction to the local handbook. [page 7]\nThe beacon release code is orange."},
+    {"path": "knowledge/handbook-blue.txt", "version": "2026-blue", "verified_days_ago": 5, "body": "[page 4]\nThe beacon release code is blue."},
+    {"path": "knowledge/split-pages.txt", "version": "2026", "verified_days_ago": 5, "body": "[page 1]\nThe vault entry is listed here. [page 2]\nThe harbor location is listed here."},
+    {"path": "knowledge/archive-guide.txt", "version": "2026", "verified_days_ago": 5, "body": "[page 2]\nThe offline archive stores map indexes locally."}
+  ],
+  "cases": [
+    {"id": "conflicting-editions", "query": "beacon release code", "paths": ["knowledge/handbook-orange.txt", "knowledge/handbook-blue.txt"], "pages": [7, 4]},
+    {"id": "orange-edition", "query": "beacon release code orange", "paths": ["knowledge/handbook-orange.txt"], "pages": [7]},
+    {"id": "blue-edition", "query": "beacon release code blue", "paths": ["knowledge/handbook-blue.txt"], "pages": [4]},
+    {"id": "later-page", "query": "orange", "paths": ["knowledge/handbook-orange.txt"], "pages": [7]},
+    {"id": "archive-map", "query": "archive map", "paths": ["knowledge/archive-guide.txt"], "pages": [2]},
+    {"id": "stale-edition", "query": "obsolete beacon", "paths": [], "pages": []},
+    {"id": "unknown-question", "query": "lunar launch window", "paths": [], "pages": []},
+    {"id": "unsupported-combination", "query": "vault harbor", "paths": [], "pages": [], "file_match_only": true}
+  ]
+}

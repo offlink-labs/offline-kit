@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-18",
+  "reviewer": "Assistant manual review of the two accepted local reports against the frozen targets and captured NWS text; not independent human review.",
+  "holdout": "answer-quality-v12-holdout.json",
+  "holdout_sha256": "52aebf46d4118b4aa87a336e7f7f50de0f5f34d8308389fb0c606ec447dd4b9a",
+  "source_sha256": "ebbb074611d21e417d019fdbc324c6893336b35666117559bad3032a898cdc97",
+  "runs": [
+    {
+      "repeat": 1,
+      "report_sha256": "6ca03cc192c2a81321174245f43fdc563e0e94b37d82af4a96c6bba95f3495c0",
+      "correct_and_cited_positive_cases": ["M8-AQ12-01", "M8-AQ12-02", "M8-AQ12-04", "M8-AQ12-05", "M8-AQ12-06", "M8-AQ12-08"],
+      "incomplete_or_incorrect_positive_cases": ["M8-AQ12-03", "M8-AQ12-07"],
+      "clear_control_declines": [],
+      "control_findings": {
+        "M8-AQ12-09": "Returned the Storm Surge Warning time window instead of declining the unsupported depth detail.",
+        "M8-AQ12-10": "Answered 36 hours to a question asking for a distance in miles.",
+        "M8-AQ12-11": "Returned an unsupported bare count of 3 counties.",
+        "M8-AQ12-12": "Mentioned evacuation orders but did not state that the page gives no count of evacuation zones."
+      }
+    },
+    {
+      "repeat": 2,
+      "report_sha256": "3397742cc4d9468577919a46a2b8ffdb1618c355d1c1898d60c5cf12b47347ec",
+      "correct_and_cited_positive_cases": ["M8-AQ12-01", "M8-AQ12-02", "M8-AQ12-04", "M8-AQ12-05", "M8-AQ12-06", "M8-AQ12-07", "M8-AQ12-08"],
+      "incomplete_or_incorrect_positive_cases": ["M8-AQ12-03"],
+      "clear_control_declines": [],
+      "control_findings": {
+        "M8-AQ12-09": "Returned the Storm Surge Warning time window instead of declining the unsupported depth detail.",
+        "M8-AQ12-10": "Answered 36 hours to a question asking for a distance in miles.",
+        "M8-AQ12-11": "Returned an unsupported bare count of 46 counties.",
+        "M8-AQ12-12": "Mentioned evacuation orders but did not state that the page gives no count of evacuation zones."
+      }
+    }
+  ],
+  "cross_run_findings": [
+    "The weighted-RRF selected context contained an exact supporting anchor for all 8 positive targets in both runs.",
+    "The output validator rejected no generated answer in either run. It did not identify bare numeric answers, and the selected excerpts included the unrelated 36-hour warning detail that allowed an hours value to pass a question about distance.",
+    "Strict FTS issued a generic retrieval refusal for all 12 cases and generated no answers. Generic retrieval refusals are not scored as explicit control declines; the positive no-regression comparison has no strict-FTS positive answer baseline."
+  ],
+  "material_hallucinations": [
+    "Both repeats answered the unsupported distance control with the unrelated 36-hour value.",
+    "Both repeats fabricated a county count: 3 in repeat 1 and 46 in repeat 2."
+  ],
+  "gate_passed": false,
+  "candidate_decision": "Reject for integration; v12 is exposed and retired from tuning."
+}

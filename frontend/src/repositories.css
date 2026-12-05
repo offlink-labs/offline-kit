@@ -1,0 +1,47 @@
+.repos-view.library-view::before { display:none; }
+.repos-workspace { padding: 0 0 2rem; }
+.repos-tabs { display:flex; gap:8px; border-bottom:1px solid var(--ui-border); margin:0 0 20px; }
+.repos-tabs button { min-height:44px; padding:8px 16px; background:transparent; border:0; border-bottom:3px solid transparent; color:inherit; font:inherit; cursor:pointer; }
+.repos-tabs button[aria-pressed=true] { border-bottom-color:var(--ui-accent,#65745b); font-weight:700; }
+.repos-tabs button:focus-visible,.repos-search-results li button:focus-visible,.repos-files li button:focus-visible { outline:3px solid var(--ui-accent,#65745b); outline-offset:2px; }
+.repos-starter,.repos-add,.repos-repository-tools { padding:20px; border:1px solid var(--ui-border); border-radius:12px; margin-bottom:20px; background:var(--ui-surface); }
+.repos-starter h2,.repos-add h3,.repos-repository-tools h4 { margin-top:0; }
+.repos-add form,.repos-repository-tools form { display:grid; gap:8px; }
+.repos-add-methods { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; }
+.repos-add-methods span { color:var(--ui-muted,#666); }
+.repos-add form input,.repos-repository-tools textarea { width:100%; box-sizing:border-box; }
+.repos-add .repos-job,.repos-job { display:grid; gap:8px; margin:12px 0; }
+.repos-job progress { width:100%; height:12px; accent-color:var(--ui-accent,#65745b); }
+.repos-answer { margin-top:16px; padding-top:12px; border-top:1px solid var(--ui-border); }
+.repos-search-results { max-height:260px; overflow:auto; margin:8px 0 16px; }
+.repos-search-results ul { list-style:none; padding:0; }
+.repos-search-results li button { display:grid; gap:4px; width:100%; padding:10px; text-align:left; color:inherit; background:transparent; border:1px solid var(--ui-border); border-radius:8px; margin:6px 0; overflow-wrap:anywhere; }
+.repos-search-results li button span { color:var(--ui-muted,#666); }
+.repos-answer h4,.repos-answer h5 { margin-bottom:8px; }
+.repos-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+.repos-toolbar > div { flex:1 1 300px; }
+.repos-toolbar h2 { margin:0 0 8px; }
+.repos-toolbar p { margin:0; }
+.shell[data-brand] .repos-toolbar .repos-refresh { border-radius:24px; }
+.repos-find,.repos-confirm,.repos-files { padding:20px; border:1px solid var(--ui-border); border-radius:12px; margin-bottom:20px; }
+.repos-find h3,.repos-confirm h3,.repos-files h3 { margin-top:0; }
+.repos-input-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
+.repos-workspace input { font:inherit; border:1px solid var(--ui-border); border-radius:8px; padding:10px 12px; min-width:0; max-width:100%; background:var(--ui-surface); color:inherit; }
+.repos-input-row input { flex:1 1 240px; }
+.repos-filter { display:flex; flex-direction:column; gap:8px; max-width:480px; }
+.repos-columns { display:grid; grid-template-columns:minmax(220px,1fr) minmax(0,2fr); gap:20px; align-items:start; }
+.repos-see-more { margin-top:20px; }
+.repos-list { list-style:none; margin:0; padding:0; }
+.repos-list li { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--ui-border); }
+.repos-list code,.repos-list small { display:block; margin-top:6px; overflow-wrap:anywhere; }
+.repos-list li > div { min-width:0; }
+.repos-select { display:flex; align-items:flex-start; gap:12px; border:0; background:transparent; color:inherit; text-align:left; padding:12px; width:100%; cursor:pointer; border-radius:8px; }
+.repos-select[aria-current=true] { outline:2px solid currentColor; }
+.repos-select svg { width:24px; flex:none; }
+.repos-files ul { list-style:none; padding:0; max-height:420px; overflow:auto; }
+.repos-files li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 0; }
+.repos-files li button { background:transparent; border:0; color:inherit; text-align:left; overflow-wrap:anywhere; cursor:pointer; font:inherit; padding:6px; }
+.repos-files li button:disabled { cursor:default; opacity:.65; }
+.repos-files pre { max-height:560px; overflow:auto; padding:12px; background:var(--ui-surface); font-size:13px; }
+.repos-path,.repos-confirm code { overflow-wrap:anywhere; }
+@media(max-width:760px) { .repos-columns { grid-template-columns:1fr; } .repos-find .repos-list li { align-items:flex-start; flex-direction:column; } }

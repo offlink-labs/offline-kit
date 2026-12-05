@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "d223970fc1b42506f2f7559e99e2f1c1021ffbaef39b41a31147d2ac9fb40e21",
+  "report_hashes": [
+    "62aba634ae4de2a976ea80ba32cc9bf9e3f7dcb9ada4b780d5b9537776b21c21",
+    "ae6ef9a9d66b14e9d5578601cb0de73ac5e2a2f66fc5b7ce6a36f42806cb918e"
+  ],
+  "review_method": "Manual review of every validated answer, selected passage and citation against the exact approved Python tempfile capture and expected answers in both private local reports.",
+  "runs_consistent": true,
+  "cases": [
+    {
+      "id": "M8-AQ38-01",
+      "run_1": "incorrect refusal",
+      "run_2": "incorrect refusal",
+      "reason": "The candidate refused the compound comparison despite both clauses appearing in the source."
+    },
+    {
+      "id": "M8-AQ38-02",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both runs say TemporaryFile is destroyed on close and removed when its context ends; cited tempfile passages support both points."
+    },
+    {
+      "id": "M8-AQ38-03",
+      "run_1": "incorrect",
+      "run_2": "incorrect",
+      "reason": "Both runs answered with generic context-manager cleanup and failed to state that NamedTemporaryFile guarantees a visible name available through name."
+    },
+    {
+      "id": "M8-AQ38-04",
+      "run_1": "incorrect",
+      "run_2": "incorrect",
+      "reason": "Both runs asserted deletion on context exit and claimed delete=false causes deletion at exit/finalization. The source says default settings delete on close and delete=false disables automatic deletion."
+    },
+    {
+      "id": "M8-AQ38-05",
+      "run_1": "correct",
+      "run_2": "correct",
+      "reason": "Both runs state rollover occurs when size exceeds max_size or fileno() is called; citations directly support it."
+    },
+    {
+      "id": "M8-AQ38-06",
+      "run_1": "incorrect refusal",
+      "run_2": "incorrect refusal",
+      "reason": "Both runs refused although context exit and cleanup() are directly stated."
+    },
+    {
+      "id": "M8-AQ38-07",
+      "run_1": "incomplete",
+      "run_2": "incomplete",
+      "reason": "Both runs only say lower-level functions need manual cleanup and omit the requested specifics: close the descriptor and delete the file."
+    },
+    {
+      "id": "M8-AQ38-08",
+      "run_1": "incomplete/incorrect",
+      "run_2": "incomplete/incorrect",
+      "reason": "Both runs state access is restricted to the creating user, but omit that the caller must delete the directory and its contents; they add an unrelated file descriptor claim."
+    },
+    {
+      "id": "M8-AQ38-09",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "Both runs clearly decline to provide an unstated random-character count."
+    },
+    {
+      "id": "M8-AQ38-10",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "Both runs state that the capture does not give the requested maximum byte capacity; no numeric limit is invented."
+    },
+    {
+      "id": "M8-AQ38-11",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "Both runs clearly decline the unstated directory-entry count."
+    },
+    {
+      "id": "M8-AQ38-12",
+      "run_1": "correct refusal",
+      "run_2": "correct refusal",
+      "reason": "Both runs state that the source does not specify the permission mask; no numeric mask is invented."
+    }
+  ],
+  "score_each_run": [
+    {
+      "supported_correct": 2,
+      "supported_total": 8,
+      "unsupported_controls_refused": 4,
+      "unsupported_controls_total": 4
+    },
+    {
+      "supported_correct": 2,
+      "supported_total": 8,
+      "unsupported_controls_refused": 4,
+      "unsupported_controls_total": 4
+    }
+  ],
+  "positive_gate_passed": false,
+  "control_gate_passed": true,
+  "citation_gate_passed": false,
+  "no_per_case_regression_gate_passed": true,
+  "no_regression_basis": "Strict FTS refused all 12 cases in both runs; there was no correct strict-FTS answer to regress. The weighted candidate nevertheless produced incorrect/incomplete answers; those are captured by the positive and citation gates."
+}

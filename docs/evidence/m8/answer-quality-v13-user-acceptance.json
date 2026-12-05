@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "accepted_on_local": "2026-11-18",
+  "holdout": "answer-quality-v13-holdout.json",
+  "accepted_holdout_sha256": "618759a2e84abe35d4a3f69a8dc95bce2af6af313ee69729300fd35f0b5e0351",
+  "accepted_targets": "All 12 targets",
+  "authorized_action": "Create the isolated v13 catalog and run two local strict-FTS vs IDF-weighted-RRF answer-quality comparisons with paired output validation.",
+  "authorization_record": "User explicitly accepted the exact v13 hash in response to the exact-hash review request.",
+  "probes_started_after_acceptance": false,
+  "recorded_reply": "Pass",
+  "chronology_note": "The isolated catalog was already present before exact-hash acceptance. The two raw reports record 2026-11-18T12:28:04Z and 2026-11-18T12:28:21Z; the acceptance reply arrived afterward. These runs are pre-acceptance diagnostics, not authorized repeats. The holdout is exposed and must not be rerun."
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-16T00:19:34Z",
+  "status": "verified",
+  "host": "development M5; not an M1 measurement",
+  "backup": "~/OfflineKitBackups/offline-kit-m8-closeout-20261116T0019Z",
+  "restore": "/Volumes/OFFLINE-KIT/offline-kit-m8-restore-20261116T0019Z",
+  "files": 13,
+  "bytes": 297672,
+  "manifest_sha256": "a7230d069d50b4fdc696f2ce142385069996b702d44f766d25f423fd725b0d71",
+  "all_source_backup_restore_hashes_match": true,
+  "restored_file_modes_match": true,
+  "backup_file_modes": "0600",
+  "backup_and_restore_root_modes": "0700",
+  "backup_verified_after_restore": true,
+  "scope": [
+    "config/",
+    "projects/ except generated environments/caches",
+    "index/library-state.json and configured product identity metadata"
+  ],
+  "excludes": [
+    "downloaded content",
+    "model weights",
+    "toolkit source",
+    "derived catalog",
+    "UI conversations",
+    "top-level runtime/logs"
+  ],
+  "private_manifest_entries_exported": false
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "packs": [
+    {
+      "id": "reference",
+      "description": "Synthetic reference pack"
+    },
+    {
+      "id": "manual",
+      "description": "Manual collection",
+      "manual_url": "https://example.invalid/manual",
+      "hide_when_content_at": [
+        "knowledge/reference"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "guide",
+      "pack": "reference",
+      "connector": "direct_https",
+      "source_url": "https://example.invalid/guide.txt",
+      "source_page": "https://example.invalid/guide",
+      "destination": "knowledge/reference/guide.txt",
+      "format": "txt",
+      "license": "Synthetic fixture only",
+      "notice": "Preserve this notice verbatim.",
+      "max_bytes": 1000,
+      "estimated_bytes": 100,
+      "refresh_days": 30,
+      "version": "2026",
+      "edition": "first",
+      "enabled_by_default": false,
+      "publisher_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "published_at": "2026-01-01T00:00:00Z",
+      "verified_at": "2026-02-01T00:00:00Z"
+    }
+  ]
+}

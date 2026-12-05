@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "accepted_at_utc": "2026-11-19T04:23:57Z",
+  "accepted_by_user": true,
+  "recorded_reply": "Approve exact set and two runs (Recommended)",
+  "accepted_holdout_sha256": "1131837fd24ad552a916a3cf95495992a4f97c5b36e10e2c0453f636066d3cbf",
+  "source_snapshot_sha256": "d60501b8b064b1597f7e594fbe3e1fd78943b1abb4a1b2e1cc20cb2121f7e83c",
+  "candidate_script": "scripts/m8_answer_quality_idf_rrf.py",
+  "candidate_sha256_at_freeze": "9b7fba6f06cb6d34ee2a595eaafd1c29c38b6b0263c49a2da5c9a0daf64743ad",
+  "authorized_scope": "Up to two paired local evaluation runs on the exact approved 8 answerable and 4 numeric refusal control cases, after freezing candidate code.",
+  "max_attempts": 2,
+  "probes_started_after_acceptance": true,
+  "acceptance_basis": "User approved this exact holdout SHA-256 and authorized up to two paired local evaluation runs after candidate freeze."
+}

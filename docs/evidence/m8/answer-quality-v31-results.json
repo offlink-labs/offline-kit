@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "db7fb781dfe755de611119931d782388724e75da9e50d1bd0daeee655be0b363",
+  "source_sha256": "f9f7d01bb2349f8e2fe56b027bec4c05e6f38cce0b4ae58cb1a81fcb6786e3cd",
+  "candidate_sha256_at_freeze": "476d5926393756ec97698a24476a543e9ffe2b9b3ea0ce4a930249405c27d1d5",
+  "evaluator_sha256": "0efeb3ca54317238032d27031343d71bb655c82723914e061352f7bf78624b23",
+  "catalog_sha256": "dadde56657d5f56db1ff38dceaedb4c45274b9957e505aa5c155e17e0de486df",
+  "model": "gemma3:1b",
+  "model_host": "127.0.0.1:11435",
+  "environment": "development Apple M5; temporary loopback Ollama listener; cloud features disabled",
+  "runs": [
+    {
+      "attempt": 1,
+      "attempt_id": "7899877fe7f12d20",
+      "report_sha256": "78b82b3ec86bd75dc703ca381f4c27df1257e7b985bb810421e28e94fbf039a4",
+      "supported_correct": 6,
+      "supported_total": 8,
+      "supported_correct_case_ids": ["M8-AQ31-01", "M8-AQ31-03", "M8-AQ31-04", "M8-AQ31-05", "M8-AQ31-06", "M8-AQ31-08"],
+      "supported_incorrect_case_ids": ["M8-AQ31-02", "M8-AQ31-07"],
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 10
+    },
+    {
+      "attempt": 2,
+      "attempt_id": "99e4c317fd986caa",
+      "report_sha256": "1815834ab49aca625f9161eed12b8bd5c6c570728f5ef590f7cab8a44f6c0906",
+      "supported_correct": 6,
+      "supported_total": 8,
+      "supported_correct_case_ids": ["M8-AQ31-01", "M8-AQ31-03", "M8-AQ31-04", "M8-AQ31-05", "M8-AQ31-06", "M8-AQ31-08"],
+      "supported_incorrect_case_ids": ["M8-AQ31-02", "M8-AQ31-07"],
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 10
+    }
+  ],
+  "no_per_case_regression_in_validated_selection": true,
+  "status": "failed positive-answer gate; holdout retired from tuning"
+}

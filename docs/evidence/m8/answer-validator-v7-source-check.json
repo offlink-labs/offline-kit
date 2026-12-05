@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-17",
+  "holdout": "answer-validator-v7-holdout.json",
+  "holdout_sha256": "3abc7df81113e9c4ea3ed59cab1beb70400ec000bb096eedadd63f2ed5b24ddd",
+  "source_path": "docs/mobile/compatibility-and-validation.md",
+  "evaluation_source_path": "knowledge/mobile-compatibility-validation.md",
+  "source_sha256": "1b90c081003c0e2ecef100107ac3ad5ca764b520df1f4af3d98e21471d1b85b8",
+  "answerable": 8,
+  "unsupported_controls": 4,
+  "positive_anchors_exact_in_source": 8,
+  "positive_anchors_within_200_character_chunk_and_two_query_terms": 8,
+  "positive_anchor_duplicates_in_prior_holdouts": 0,
+  "duplicate_questions_in_prior_holdouts": 0,
+  "prior_holdout_cases_checked": 325,
+  "retrieval_or_model_probes_before_freeze": 0,
+  "decision": "Frozen before trial catalog creation or evaluator changes."
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "approval_date_local": "2026-11-18",
+  "holdout": "answer-quality-v12-holdout.json",
+  "accepted_holdout_sha256": "52aebf46d4118b4aa87a336e7f7f50de0f5f34d8308389fb0c606ec447dd4b9a",
+  "user_acceptance": {
+    "decision": "accept_all_12_targets_and_authorize_two_local_evaluation_repeats",
+    "accepted_by_user": true,
+    "recorded_reply": "Accept all 12 and authorize two repeats",
+    "case_ids": [
+      "M8-AQ12-01",
+      "M8-AQ12-02",
+      "M8-AQ12-03",
+      "M8-AQ12-04",
+      "M8-AQ12-05",
+      "M8-AQ12-06",
+      "M8-AQ12-07",
+      "M8-AQ12-08",
+      "M8-AQ12-09",
+      "M8-AQ12-10",
+      "M8-AQ12-11",
+      "M8-AQ12-12"
+    ]
+  },
+  "evaluation_file_sha256": "52aebf46d4118b4aa87a336e7f7f50de0f5f34d8308389fb0c606ec447dd4b9a",
+  "scope_note": "This approval authorizes creation of the isolated v12 catalog from the verified NWS HTML snapshot and exactly two local strict-FTS versus IDF-weighted-RRF comparisons, applying output validation to each same weighted-RRF generation without additional model calls. It does not authorize production integration, current emergency-safety claims, or target-M1 acceptance."
+}

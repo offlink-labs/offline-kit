@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "docs/evidence/m8/tokenwise-vector-fusion-holdout.json",
+  "holdout_sha256": "106409c95bf1348f37b42fa51cbf573d69c263a98b73178e0b46324705c94161",
+  "user_review": {
+    "case_ids": ["M8-VF01"],
+    "decision": "pass"
+  },
+  "assistant_review": {
+    "requested_by_user": true,
+    "case_ids": ["M8-VF02", "M8-VF03", "M8-VF04", "M8-VF05", "M8-VF06", "M8-VF07", "M8-VF08", "M8-VF09", "M8-VF10", "M8-VF11", "M8-VF12"],
+    "answerable_anchors_found": "7/7",
+    "unsupported_controls_checked": "4/4",
+    "decision": "references and stored-source scope are accurate as written"
+  },
+  "case_review": {
+    "M8-VF01": "user pass; stack uses last-in, first-out",
+    "M8-VF02": "append adds an item at the top of the stack",
+    "M8-VF03": "queue uses first-in, first-out",
+    "M8-VF04": "front insert/pop shifts the other list elements",
+    "M8-VF05": "collections.deque is designed for fast appends and pops at both ends",
+    "M8-VF06": "list comprehension evaluates its expression in the following for/if clauses and produces a new list",
+    "M8-VF07": "nested comprehension example transposes rows and columns",
+    "M8-VF08": "tuple expressions in a list comprehension must be parenthesized",
+    "M8-VF09": "source provides no exact maximum list or stack capacity",
+    "M8-VF10": "source provides qualitative performance only, not exact nanoseconds",
+    "M8-VF11": "source provides no guaranteed deque byte size",
+    "M8-VF12": "source gives no maximum nesting-depth guarantee"
+  },
+  "limitations": [
+    "Only M8-VF01 is explicitly passed by the user; VF02–VF12 are assistant-reviewed at the user's request.",
+    "Review covers reference targets and stored-source scope only, not retrieval results or generated answers."
+  ],
+  "retrieval_or_model_probes_before_review": false
+}

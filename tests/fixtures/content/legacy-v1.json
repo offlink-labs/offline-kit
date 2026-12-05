@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "packs": [
+    {
+      "id": "reference",
+      "description": "Synthetic reference pack",
+      "files": [
+        {
+          "id": "guide",
+          "url": "https://example.invalid/guide.txt",
+          "path": "knowledge/reference/guide.txt",
+          "format": "txt",
+          "license": "Synthetic fixture only",
+          "max_mb": 1.5,
+          "estimated_mb": 0.5,
+          "refresh_days": 30,
+          "version": "2026"
+        }
+      ]
+    }
+  ]
+}

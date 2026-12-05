@@ -1,0 +1,37 @@
+{
+  "platform": "darwin",
+  "python": "3.12.16",
+  "tests_run": 364,
+  "failures": 0,
+  "errors": 0,
+  "allowed_platform_skips": 0,
+  "unexpected_skips": [],
+  "status": "passed",
+  "date": "2026-11-14",
+  "seconds": 37.135,
+  "network": "macOS deny network*",
+  "host": "Development M5",
+  "required_checks": {
+    "bootstrap_shell_syntax": "passed",
+    "make_plan": "passed",
+    "make_content_plan_starter": "passed",
+    "release_license_guard": "passed: 231 dependency/data records; three font notices; no issues"
+  },
+  "hosted_ci": "not run for this uncommitted work",
+  "code_sha256": {
+    "scripts/ai.py": "f2354ac167bece92ae7381c564ec630d1f58372fbe0397a824700e65da095676",
+    "scripts/index.py": "4696c8ce0b14962da3766b80b0060cca57f50fceec54d95fc2ae23d2e7f4feb6",
+    "scripts/evaluate_m8.py": "a52338b83c720c3851a2321b635dbddb9afd9ba2bc719cc9285c47f6146dbf5b",
+    "scripts/m8_trial.py": "c60ef83b88c64e3ecd32773fd053ba34aad5ca28b7d27a7c74fcd570403293a3",
+    "src/offline_kit/ui_memory.py": "6cf8005c20d099ab00ce11dfd8798c3bb955096e8766f1da35fff5d8dfd8295b",
+    "tests/test_m8_paraphrases.py": "60f1a32683476a16043ca8bdbdbd60a9f2687fcddc831efac3b6256858509dc8",
+    "tests/test_ai_acceptance.py": "e7a3de35d5d0854db6203b7cb88ac620a28810fc1d6faf82e66f53b941a9cfad",
+    "scripts/lexicon.py": "c314b7d02933b754bd7f4eedb2a15e566b921cd7408bc7697a6ff41a0857d56d",
+    "scripts/stage_lexicon.py": "da9afd045bdfcbeff27a0dbea46c1e5c3a22bb0be5358ca069c1c11027e6dd2a",
+    "scripts/check_release.py": "c51a1a53b841f0cf755d26c56fd30d2039e5cf9b193a155c880fcb86ed4051b9"
+  },
+  "document_links_checked": 108,
+  "git_diff_check": "passed",
+  "sampler_smoke": "passed in normal local mode: four samples, zero errors; development M5 only; see sampler-smoke.json",
+  "code_stable_during_full_suite": true
+}

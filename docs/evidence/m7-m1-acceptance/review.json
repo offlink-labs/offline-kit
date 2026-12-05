@@ -1,0 +1,27 @@
+{
+  "reviewed_on": "2026-11-14",
+  "report_sha256": "94d1d8f642ab3f594c173606f4ceda88d627f40e7f4c4ca131c9ddc531429fcb",
+  "assessment": "M7 acceptance complete for the recorded synthetic workload, with memory-pressure caveat",
+  "input_hashes_verified": 42,
+  "input_hash_mismatches": [],
+  "request_checks_passed": 5,
+  "memory_samples": 15,
+  "sample_errors": 0,
+  "missing_footprint_counters": 0,
+  "peaks_recomputed_from_samples": true,
+  "before_after_match_samples": true,
+  "pressure_sample_counts": {
+    "1": 8,
+    "2": 7
+  },
+  "pressure_at_end": 2,
+  "pressure_recovery_after_run": "not measured",
+  "swap_before_bytes": 114032640,
+  "swap_after_bytes": 773723259,
+  "swap_increase_bytes": 659690619,
+  "swap_max_bytes": 782111867,
+  "warm_chat_median_seconds": 0.109,
+  "network_evidence": "operator-confirmed disconnection; no independent physical link check",
+  "decision_basis": "All requests and cleanup passed; no critical pressure or recorded unusable workflow. Warning pressure and swap growth are retained; no retrospective numerical performance cutoff.",
+  "delivery": "Implementation merged in PR #25; measurement helper, launcher regression and acceptance follow-up remain local until separately committed/reviewed."
+}

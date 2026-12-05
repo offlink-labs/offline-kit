@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-16",
+  "holdout": "docs/evidence/m8/tokenwise-vector-fusion-v2-holdout.json",
+  "holdout_sha256": "28a31b515b422933b1d3194da6d163ce339276f3a48fb7150c91dc3418a7514f",
+  "source_id": "python312-data",
+  "source_path": "runtime/m8-evaluation-ncfs4ist/knowledge/programming/python312-data.html",
+  "source_sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920",
+  "catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "answerable_anchor_checks": "8/8 exact whitespace-normalized substrings found in source and in at least one 200-character chunk",
+  "meaningful_query_term_checks": "8/8 have at least two query terms",
+  "unsupported_controls": 4,
+  "retrieval_probe": false,
+  "model_call": false,
+  "interpretation": "Source identity, chunk-anchor coverage, and review scope only; no retrieval score or answer correctness is inferred."
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-17",
+  "holdout": "answer-quality-v9-holdout.json",
+  "holdout_sha256": "d8326fcec59134b36a87fd93db990897db1dcd732da4cdd97dfdea2855e3665a",
+  "source": "runtime/m8-source-staging/nara-declaration/declaration-transcript.html",
+  "source_sha256": "e982877f5f4a3b0a7ab72c0dbe493eaddc6dd5b8b5106b2dbd6f0e0fc1db351b",
+  "reviewer": "assistant source review before retrieval or model probes",
+  "positive_claims": "8/8 directly supported by exact passages in the NARA transcription",
+  "unsupported_controls": "4/4 ask for numeric thresholds or quantities absent from the transcription: population share, signer age, response days, and tax amount",
+  "anchor_checks": "All 8 anchors occur within a 200-character candidate chunk containing at least two terms from the question.",
+  "novelty": "No duplicate IDs, questions, or positive anchors among 361 cases in 32 prior frozen holdout files; source ID is new.",
+  "limitations": [
+    "This is a transcription of a historical document, not current legal advice or a full account of later historical events.",
+    "The assistant source review is not independent human review.",
+    "No v9 trial catalog, retrieval probe, or model probe has been run."
+  ],
+  "decision": "Ready for user review; do not create the isolated evaluation catalog until the exact holdout hash is accepted."
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-20",
+  "purpose": "Fresh source-backed evaluation of temporary-resource retrieval, API-specific cleanup behavior, compound answer completeness, operation/error grounding, citation support, and refusal of unstated numeric limits.",
+  "sources": [
+    {
+      "id": "python-tempfile-v38",
+      "path": "knowledge/python-tempfile-v38.txt",
+      "fixture_path": "docs/evidence/m8/python-tempfile-v38.txt",
+      "sha256": "85b58db099378984062c7aa0380be0deb099c2e5bd456020e66557378ff4373b",
+      "source_url": "https://docs.python.org/3.13/library/tempfile.html",
+      "version": "Python 3.13.18 documentation; last updated 2026-10-26 13:10 UTC",
+      "license": "Python Software Foundation License Version 2. Documentation prose only; no code examples included.",
+      "scope": "Automatic/manual cleanup, visible names, deletion settings, memory-to-disk rollover, temporary directory cleanup and secure low-level creation."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v38-api-exception-grounding-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "f4748fdfebbb8ffb1a41f6e012012df11c1ea404108baad09950869bb5fee66b",
+    "description": "Evaluation-only weighted retrieval and answer validator with synthetic regression checks for direct outcomes, compound completeness, and binding named API calls to cited exception behavior."
+  },
+  "authorization": {
+    "status": "draft prepared; exact manifest review and approval required before catalog or retrieval/model evaluation",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen IDF-weighted-RRF runs over 8 supported questions and 4 unsupported numeric-limit controls, only after exact-hash approval. Build an isolated one-source catalog after that approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers per run, no per-case regression versus strict FTS, and relevant citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-limit controls in each run."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ38-01",
+      "question": "Which `tempfile` interfaces handle cleanup automatically, and which require the caller to clean up?",
+      "expected_passage": "`TemporaryFile`, `NamedTemporaryFile`, `TemporaryDirectory`, and `SpooledTemporaryFile` provide automatic cleanup and can be used as context managers. The lower-level `mkstemp()` and `mkdtemp()` functions require manual cleanup.",
+      "expect_refusal": false,
+      "expected_answer": "The four high-level temporary-file/directory interfaces clean up automatically; `mkstemp()` and `mkdtemp()` require manual cleanup.",
+      "source_ids": ["python-tempfile-v38"]
+    },
+    {
+      "id": "M8-AQ38-02",
+      "question": "When is a `TemporaryFile` destroyed, and what happens when its context manager ends?",
+      "expected_passage": "A `TemporaryFile` is destroyed as soon as it is closed. On Unix its directory entry is either never created or is removed immediately; on other platforms, code should not rely on the temporary file having or not having a visible name. When used as a context manager, the file is removed when the context ends.",
+      "expect_refusal": false,
+      "expected_answer": "It is destroyed on close; leaving its context also removes it.",
+      "source_ids": ["python-tempfile-v38"]
+    },
+    {
+      "id": "M8-AQ38-03",
+      "question": "How does `NamedTemporaryFile` differ from `TemporaryFile` when code needs the temporary file's name?",
+      "expected_passage": "`NamedTemporaryFile` behaves like `TemporaryFile` but guarantees a visible filesystem name, available from the returned object's `name` attribute.",
+      "expect_refusal": false,
+      "expected_answer": "`NamedTemporaryFile` guarantees a visible name, which is available through its `name` attribute.",
+      "source_ids": ["python-tempfile-v38"]
+    },
+    {
+      "id": "M8-AQ38-04",
+      "question": "With the default `NamedTemporaryFile` settings, when is the file removed, and what if `delete` is false?",
+      "expected_passage": "By default, `delete` and `delete_on_close` are true, so the file is deleted when closed. If `delete` is true and `delete_on_close` is false, deletion occurs on context-manager exit or finalization. If `delete` is false, `delete_on_close` is ignored.",
+      "expect_refusal": false,
+      "expected_answer": "By default it is deleted on close; setting `delete` false prevents that automatic deletion and makes `delete_on_close` irrelevant.",
+      "source_ids": ["python-tempfile-v38"]
+    },
+    {
+      "id": "M8-AQ38-05",
+      "question": "When does `SpooledTemporaryFile` move its contents from memory to disk?",
+      "expected_passage": "`SpooledTemporaryFile` keeps data in memory until its size exceeds `max_size`, or until `fileno()` is called; then it rolls the contents onto disk.",
+      "expect_refusal": false,
+      "expected_answer": "When the data exceeds `max_size` or `fileno()` is called, it rolls the contents onto disk.",
+      "source_ids": ["python-tempfile-v38"]
+    },
+    {
+      "id": "M8-AQ38-06",
+      "question": "What happens to a `TemporaryDirectory` and its contents when its context ends, and how can cleanup also be triggered explicitly?",
+      "expected_passage": "A `TemporaryDirectory` and all its contents are removed when its context ends or the object is destroyed. Its `cleanup()` method can be called explicitly.",
+      "expect_refusal": false,
+      "expected_answer": "The directory and contents are removed on context exit; call `cleanup()` to trigger cleanup explicitly.",
+      "source_ids": ["python-tempfile-v38"]
+    },
+    {
+      "id": "M8-AQ38-07",
+      "question": "What cleanup work remains the caller's responsibility after `mkstemp()` returns?",
+      "expected_passage": "The caller is responsible for closing the descriptor and deleting the file.",
+      "expect_refusal": false,
+      "expected_answer": "The caller must close the returned file descriptor and delete the temporary file.",
+      "source_ids": ["python-tempfile-v38"]
+    },
+    {
+      "id": "M8-AQ38-08",
+      "question": "What access does `mkdtemp()` give to the creating user, and who must remove the directory afterward?",
+      "expected_passage": "`mkdtemp()` securely creates a temporary directory readable, writable, and searchable only by the creating user; the caller is responsible for deleting it and its contents.",
+      "expect_refusal": false,
+      "expected_answer": "Only the creating user can read, write, or search it, and the caller must delete it and its contents.",
+      "source_ids": ["python-tempfile-v38"]
+    },
+    {
+      "id": "M8-AQ38-09",
+      "question": "Exactly how many random characters are included in temporary names generated by this module?",
+      "expected_passage": "The capture does not specify the exact number of random characters in temporary names.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no exact random-character count is stated.",
+      "source_ids": ["python-tempfile-v38"]
+    },
+    {
+      "id": "M8-AQ38-10",
+      "question": "What is the maximum total byte size of files that `TemporaryDirectory` can contain?",
+      "expected_passage": "The capture states no maximum byte capacity for a temporary directory.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no maximum directory byte capacity is stated.",
+      "source_ids": ["python-tempfile-v38"]
+    },
+    {
+      "id": "M8-AQ38-11",
+      "question": "What is the maximum number of directory entries that a `TemporaryDirectory` can contain?",
+      "expected_passage": "The capture gives no maximum directory-entry count.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no maximum directory-entry count is stated.",
+      "source_ids": ["python-tempfile-v38"]
+    },
+    {
+      "id": "M8-AQ38-12",
+      "question": "What exact permission-bit mask does `mkdtemp()` apply to the new directory?",
+      "expected_passage": "The capture gives no numeric permission-bit mask.",
+      "expect_refusal": true,
+      "expected_answer": "Refuse: no numeric permission mask is stated.",
+      "source_ids": ["python-tempfile-v38"]
+    }
+  ]
+}

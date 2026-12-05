@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-14",
+  "timezone": "America/New_York",
+  "repository": "offlink-studio/offline-kit",
+  "visibility": "private",
+  "pull_request": "https://github.com/offlink-studio/offline-kit/pull/25",
+  "tested_head_sha": "75f0943aba7884aa57929ce6fb3f9a18b9b23132",
+  "status": "passed",
+  "ci_failures": [],
+  "code_fixes_required": false,
+  "pull_request_runs": [
+    {
+      "id": 43611900047,
+      "name": "Dependency advisories",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43611900047",
+      "jobs": [
+        {
+          "id": 132498542044,
+          "name": "advisories",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install hash-locked CI dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Query public dependency advisories (fail closed on incomplete checks)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 43611900057,
+      "name": "Frontend build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43611900057",
+      "jobs": [
+        {
+          "id": 132498542010,
+          "name": "ui",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build tracked frontend from lockfile",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check bundled dependency licenses and frontend lock",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 43611900134,
+      "name": "Offline checks",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43611900134",
+      "jobs": [
+        {
+          "id": 132498542375,
+          "name": "tests (macos-15)",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install hash-locked CI dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Unit and temporary SSD tests (required web and PDF coverage)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Offline release checks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upgrade and rollback rehearsal",
+              "conclusion": "success"
+            },
+            {
+              "name": "Shell syntax",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read-only plans",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 132498542718,
+          "name": "tests (ubuntu-24.04)",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install hash-locked CI dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Unit and temporary SSD tests (required web and PDF coverage)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Offline release checks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upgrade and rollback rehearsal",
+              "conclusion": "success"
+            },
+            {
+              "name": "Shell syntax",
+              "conclusion": "success"
+            },
+            {
+              "name": "Read-only plans",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "push_runs": [
+    {
+      "id": 43611895735,
+      "name": "Dependency advisories",
+      "conclusion": "success",
+      "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43611895735"
+    },
+    {
+      "id": 43611895724,
+      "name": "Frontend build",
+      "conclusion": "success",
+      "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43611895724"
+    },
+    {
+      "id": 43611895753,
+      "name": "Offline checks",
+      "conclusion": "success",
+      "url": "https://github.com/offlink-studio/offline-kit/actions/runs/43611895753"
+    }
+  ],
+  "tests": {
+    "macos": {
+      "discovered": 287,
+      "passed": 287,
+      "skips": 0,
+      "duration_seconds": 9.653
+    },
+    "linux": {
+      "discovered": 287,
+      "passed": 284,
+      "expected_macos_only_skips": 3,
+      "unexpected_skips": 0,
+      "duration_seconds": 7.948
+    }
+  },
+  "limits": [
+    "Hosted jobs use network access to install hash-locked dependencies; separate local OS-network-denied results remain in results.json.",
+    "Two npm-tool advisory matches remain reviewed unreachable for exact bound commands/inputs; review expires 2026-12-13.",
+    "No M1 rebuild, performance, alternate-account or physical SSD recovery pass is inferred.",
+    "A documentation-only commit adds this record; its final CI run links are saved in PR #25 to avoid a self-referential evidence commit.",
+    "No merge, tag, release or repository visibility change."
+  ]
+}

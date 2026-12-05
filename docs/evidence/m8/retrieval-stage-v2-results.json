@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-15",
+  "status": "failed_candidate_not_integrated",
+  "holdout": "retrieval-stage-v2-holdout.json",
+  "holdout_sha256": "6dd1cb4efec3d00222ee31644c9f5c64c1fe5fcf6baad6665e05560f015538b6",
+  "reference_review": {
+    "decision": "accept_all_12",
+    "review_order": "before diagnostic model run",
+    "evidence": "retrieval-stage-v2-reference-review.json"
+  },
+  "source": {
+    "id": "fema-emergency-supply-list",
+    "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+    "matches_catalog": true
+  },
+  "model": {
+    "name": "gemma3:1b",
+    "digest_prefix": "97558784bdc9",
+    "already_present_on_ssd": true,
+    "downloaded_this_run": false
+  },
+  "final_diagnostic": {
+    "report_path": "runtime/m8-retrieval-diagnostic-approved/runtime/m8-retrieval-diagnostic-zl_qw2z4/report.json",
+    "answerable_cases": 8,
+    "baseline_support": 0,
+    "rewrite_attempts": 8,
+    "valid_rewrites": 8,
+    "invalid_rewrites": 0,
+    "candidate_support": 0,
+    "unsupported_controls": 4,
+    "control_rewrite_calls": 0,
+    "source_text_sent": false,
+    "one_candidate_had_original_anchors": 5,
+    "one_candidate_expected_passage_match": false
+  },
+  "iterations": [
+    {
+      "description": "Initial prompt/schema; diagnostic scoring before fixes",
+      "valid_rewrites": 1,
+      "invalid_rewrites": 7,
+      "common_validation_error": "term_contains_whitespace",
+      "candidate_support": 0
+    },
+    {
+      "description": "Aligned single-token prompt/schema and candidate-context selection",
+      "valid_rewrites": 8,
+      "invalid_rewrites": 0,
+      "candidate_support": 0
+    }
+  ],
+  "side_effects": {
+    "temporary_server": "127.0.0.1:11435; cloud disabled; stopped after run",
+    "desktop_ollama_service_stopped": false,
+    "production_retrieval_code_changed": false,
+    "production_runtime_settings_changed": false,
+    "model_or_content_downloaded": false
+  },
+  "validation": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_m8_retrieval_diagnostic -v",
+    "result": "10 passed"
+  },
+  "decision": "The diagnostic runner's query validation and candidate scoring defects were corrected, but the frozen reviewed set still yields 0/8 supported answerable cases. Do not integrate a retrieval change based only on this exposed diagnostic. Investigate broad retrieval separately, then validate on a new untouched acceptance holdout."
+}

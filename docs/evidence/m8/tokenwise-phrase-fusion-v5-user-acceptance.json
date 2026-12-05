@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "approval_date_local": "2026-11-15",
+  "holdout": "tokenwise-phrase-fusion-v5-holdout.json",
+  "holdout_sha256": "7cf8c356ef969405607010226b3eab306dc9ee750830cba669878bef69ecf5bb",
+  "user_acceptance": {
+    "decision": "accept_all_12_targets",
+    "accepted_by_user": true,
+    "case_ids": ["M8-PF5-01", "M8-PF5-02", "M8-PF5-03", "M8-PF5-04", "M8-PF5-05", "M8-PF5-06", "M8-PF5-07", "M8-PF5-08", "M8-PF5-09", "M8-PF5-10", "M8-PF5-11", "M8-PF5-12"]
+  },
+  "evaluation_verification": {
+    "result_record": "tokenwise-phrase-fusion-v5-results.json",
+    "existing_private_runs_verified_after_acceptance": true,
+    "user_approved_repeats": [
+      {"private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-phrase-fusion-95ej0tl6/report.json", "report_sha256": "27369540c565a360bab906ade34409bca874f0d924f7ad91c6595c5e0dc69059", "recorded_at_utc": "2026-11-16T02:13:59Z", "fused_support": "8/8", "control_false_supports": 0},
+      {"private_report": "runtime/m8-evaluation-ncfs4ist/runtime/m8-tokenwise-phrase-fusion-rgj9vx67/report.json", "report_sha256": "af6eb5e382612c9b139bb3516fa3826f2400f55da2a15a430971e96de56b0836", "recorded_at_utc": "2026-11-16T02:14:08Z", "fused_support": "8/8", "control_false_supports": 0}
+    ],
+    "runs": [
+      {"report_sha256": "584e241ed2703406ccbc2fade443744982d3c850269b3e710e28745603a635ff", "fused_support": "8/8", "control_false_supports": 0},
+      {"report_sha256": "600efdca2a58be1e490b61cccb60887909555b5557fd0678ed8807dd5dfb9869", "fused_support": "8/8", "control_false_supports": 0}
+    ],
+    "answers_generated": 0,
+    "additional_embedding_runs_needed": false
+  },
+  "interpretation": "The phrase-fusion gate passed on this holdout, but the phrase lane did not improve over tokenwise BM25; production integration is not justified.",
+  "limitations": ["The holdout is exposed and must not be reused for tuning.", "Generated-answer quality and the broader M8 acceptance gate remain unproven.", "The M1 seven-day trial remains open."]
+}

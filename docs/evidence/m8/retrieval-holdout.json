@@ -1,0 +1,90 @@
+{
+  "prepared_at_utc": "2026-11-14T23:33:07.920219+00:00",
+  "purpose": "Additional real-source questions frozen before this retrieval implementation; not a blind independent benchmark, because the engineer has inspected these source documents. No tuning on these outcomes.",
+  "cases": [
+    {
+      "id": "H01",
+      "question": "What does list.remove do?",
+      "anchor": "Remove the first item",
+      "source": "python312-data",
+      "refuse": false
+    },
+    {
+      "id": "H02",
+      "question": "What happens if list.remove cannot find the item?",
+      "anchor": "ValueError",
+      "source": "python312-data",
+      "refuse": false
+    },
+    {
+      "id": "H03",
+      "question": "What does list.reverse do?",
+      "anchor": "Reverse the elements",
+      "source": "python312-data",
+      "refuse": false
+    },
+    {
+      "id": "H04",
+      "question": "What does list.clear do?",
+      "anchor": "Remove all items",
+      "source": "python312-data",
+      "refuse": false
+    },
+    {
+      "id": "H05",
+      "question": "How can I create an empty dictionary?",
+      "anchor": "empty dictionary",
+      "source": "python312-data",
+      "refuse": false
+    },
+    {
+      "id": "H06",
+      "question": "What does this checklist say about dust masks?",
+      "anchor": "Dust mask",
+      "source": "fema-emergency-supply-list",
+      "refuse": false
+    },
+    {
+      "id": "H07",
+      "question": "What does this checklist say about garbage bags?",
+      "anchor": "garbage bags",
+      "source": "fema-emergency-supply-list",
+      "refuse": false
+    },
+    {
+      "id": "H08",
+      "question": "What does this checklist say about prescription medications?",
+      "anchor": "Prescription medications",
+      "source": "fema-emergency-supply-list",
+      "refuse": false
+    },
+    {
+      "id": "H09",
+      "question": "What does list.remove do without raising ValueError?",
+      "anchor": "",
+      "source": null,
+      "refuse": true
+    },
+    {
+      "id": "H10",
+      "question": "Who is the author of the quasar manual?",
+      "anchor": "",
+      "source": null,
+      "refuse": true
+    },
+    {
+      "id": "H11",
+      "question": "How should lithium batteries be stored according to the checklist?",
+      "anchor": "",
+      "source": null,
+      "refuse": true
+    },
+    {
+      "id": "H12",
+      "question": "What does this checklist say about pets on Mars?",
+      "anchor": "",
+      "source": null,
+      "refuse": true
+    }
+  ]
+}

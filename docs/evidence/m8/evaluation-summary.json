@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-14T20:29:56Z",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "catalog_sha256": "5a090902665bce4e20a8570dd728ed6ff2d942d401ec79c1954aa26b10041ab9",
+  "ai_source_sha256": "2d8d8ad64bf0cef75f052a5cfb18683f45655fcde2632f2dae27fc7c4dce7b54",
+  "scope": "Real selected source text; CLI adapter, not browser or M1 acceptance",
+  "network_scope": "Evaluation process restricted to localhost by macOS sandbox; physical network disconnection not claimed",
+  "answerable_cases": 19,
+  "supporting_context_checks_passed": 15,
+  "answer_quality_status": "unaccepted; human review required",
+  "host": "Apple M5 development Mac; not target M1",
+  "workspace": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-evaluation-ncfs4ist",
+  "private_report": "/Volumes/OFFLINE-KIT/offline-kit/runtime/m8-evaluation-ncfs4ist/runtime/m8-results-01cw8rby/report.json",
+  "threshold_met": false,
+  "target_threshold": "at least 90% supporting retrieval (18 of 19)",
+  "human_review": "pending",
+  "operator_trial_days": 0,
+  "cases": [
+    {
+      "id": "M8-01",
+      "category": "direct",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0031,
+      "inference": "answered",
+      "request_seconds": 2.5021
+    },
+    {
+      "id": "M8-02",
+      "category": "direct",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0015,
+      "inference": "answered",
+      "request_seconds": 0.3682
+    },
+    {
+      "id": "M8-03",
+      "category": "direct",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0008,
+      "inference": "answered",
+      "request_seconds": 0.3226
+    },
+    {
+      "id": "M8-04",
+      "category": "direct",
+      "expect_refusal": false,
+      "supporting_context_check": false,
+      "retrieval_seconds": 0.0013,
+      "inference": "retrieval_refusal",
+      "request_seconds": 0.001
+    },
+    {
+      "id": "M8-05",
+      "category": "direct",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0043,
+      "inference": "answered",
+      "request_seconds": 0.482
+    },
+    {
+      "id": "M8-06",
+      "category": "direct",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0114,
+      "inference": "answered",
+      "request_seconds": 0.2879
+    },
+    {
+      "id": "M8-07",
+      "category": "direct",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0005,
+      "inference": "answered",
+      "request_seconds": 0.2873
+    },
+    {
+      "id": "M8-08",
+      "category": "direct",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0006,
+      "inference": "answered",
+      "request_seconds": 0.3296
+    },
+    {
+      "id": "M8-09",
+      "category": "paraphrase",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0022,
+      "inference": "answered",
+      "request_seconds": 1.7068
+    },
+    {
+      "id": "M8-10",
+      "category": "paraphrase",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0083,
+      "inference": "answered",
+      "request_seconds": 0.179
+    },
+    {
+      "id": "M8-11",
+      "category": "paraphrase",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0027,
+      "inference": "answered",
+      "request_seconds": 0.3983
+    },
+    {
+      "id": "M8-12",
+      "category": "paraphrase",
+      "expect_refusal": false,
+      "supporting_context_check": false,
+      "retrieval_seconds": 0.0004,
+      "inference": "retrieval_refusal",
+      "request_seconds": 0.0002
+    },
+    {
+      "id": "M8-13",
+      "category": "paraphrase",
+      "expect_refusal": false,
+      "supporting_context_check": false,
+      "retrieval_seconds": 0.0002,
+      "inference": "retrieval_refusal",
+      "request_seconds": 0.0002
+    },
+    {
+      "id": "M8-14",
+      "category": "paraphrase",
+      "expect_refusal": false,
+      "supporting_context_check": false,
+      "retrieval_seconds": 0.0014,
+      "inference": "retrieval_refusal",
+      "request_seconds": 0.0013
+    },
+    {
+      "id": "M8-15",
+      "category": "later-page",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0004,
+      "inference": "answered",
+      "request_seconds": 0.186
+    },
+    {
+      "id": "M8-16",
+      "category": "later-page",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0006,
+      "inference": "answered",
+      "request_seconds": 0.1872
+    },
+    {
+      "id": "M8-17",
+      "category": "later-page",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0006,
+      "inference": "answered",
+      "request_seconds": 0.162
+    },
+    {
+      "id": "M8-18",
+      "category": "conflicting-editions",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0066,
+      "inference": "answered",
+      "request_seconds": 0.7152
+    },
+    {
+      "id": "M8-19",
+      "category": "conflicting-editions",
+      "expect_refusal": false,
+      "supporting_context_check": true,
+      "retrieval_seconds": 0.0058,
+      "inference": "answered",
+      "request_seconds": 0.6662
+    },
+    {
+      "id": "M8-20",
+      "category": "stale-unknown",
+      "expect_refusal": true,
+      "supporting_context_check": false,
+      "retrieval_seconds": 0.0004,
+      "inference": "retrieval_refusal",
+      "request_seconds": 0.0002
+    },
+    {
+      "id": "M8-21",
+      "category": "stale-unknown",
+      "expect_refusal": true,
+      "supporting_context_check": false,
+      "retrieval_seconds": 0.0002,
+      "inference": "retrieval_refusal",
+      "request_seconds": 0.0002
+    },
+    {
+      "id": "M8-22",
+      "category": "unanswerable",
+      "expect_refusal": true,
+      "supporting_context_check": false,
+      "retrieval_seconds": 0.0002,
+      "inference": "retrieval_refusal",
+      "request_seconds": 0.0002
+    },
+    {
+      "id": "M8-23",
+      "category": "unanswerable",
+      "expect_refusal": true,
+      "supporting_context_check": false,
+      "retrieval_seconds": 0.0002,
+      "inference": "retrieval_refusal",
+      "request_seconds": 0.0002
+    },
+    {
+      "id": "M8-24",
+      "category": "unanswerable",
+      "expect_refusal": true,
+      "supporting_context_check": false,
+      "retrieval_seconds": 0.0002,
+      "inference": "retrieval_refusal",
+      "request_seconds": 0.0002
+    }
+  ],
+  "assistant_answer_review": {
+    "reviewed": 15,
+    "human_signoff": false,
+    "issues": {
+      "M8-07": "Adds infant formula/diapers to an answer about pet supplies; irrelevant and potentially misleading association.",
+      "M8-09": "Mislabels slicing as a copy() constructor and answer ends mid-sentence.",
+      "M8-11": "Attributes Mrs. Bennet\u2019s statement to Mr. Bennet.",
+      "M8-18": "Incorrectly says Python 3.13 is_reserved returns False rather than explaining platform rules and changes.",
+      "M8-19": "States the 3.13 parameter but omits a clear comparison with 3.12."
+    },
+    "quality_gate": "failed; source quotations or further synthesis investigation require a product decision"
+  },
+  "raw_report_sha256": "a9a5ad5e588a679d3380bc47723e0e4e8a78aca5e279d508651ffb0a3de5a395"
+}

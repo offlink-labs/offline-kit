@@ -1,0 +1,20 @@
+.music-extra-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
+.music-dock .music-extra-controls .music-icon-control,.music-dock .music-queue-toggle.music-icon-control{position:relative;display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;box-sizing:border-box;border-radius:50%}
+.music-icon-control svg{display:block;width:1.35rem;height:1.35rem}
+.music-extra-controls .music-icon-control[aria-pressed=true],.music-queue-toggle.music-icon-control[aria-pressed=true]{background:var(--ui-selected);color:var(--ui-selected-text)}
+.music-dock .music-extra-controls .music-mute-control[aria-pressed=true]{background:var(--ui-warning-surface);color:var(--ui-text);border-color:var(--ui-warning)}
+.music-volume-control{position:relative;flex:none}
+.music-volume-control .music-volume{position:absolute;z-index:15;left:50%;bottom:calc(100% + .55rem);transform:translateX(-50%);display:flex;align-items:center;gap:.65rem;width:min(15rem,calc(100vw - 2rem));padding:.7rem .85rem;border:1px solid var(--ui-border);border-radius:1.1rem;background:var(--ui-surface);box-shadow:0 6px 20px rgb(19 32 21 / 12%);font-size:.8rem}
+.music-volume-control .music-volume input{flex:1;min-width:0;width:100%;margin:0}
+.music-volume-control .music-volume-toggle[aria-expanded=true]::after{display:none}
+.music-icon-control[title]::after{content:attr(title);position:absolute;z-index:20;left:50%;bottom:calc(100% + .45rem);transform:translate(-50%,.2rem);padding:.35rem .55rem;border-radius:.35rem;background:#171717;color:#fff;font:500 .75rem/1.2 system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s ease,transform .12s ease}
+.music-icon-control[title]:hover::after,.music-icon-control[title]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.music-repeat-badge{position:absolute;right:.45rem;top:.32rem;font-size:.6rem;font-weight:700;line-height:1}
+.music-dock img.music-mini-art{object-fit:cover}
+.music-extra-controls [aria-pressed=true]{background:var(--ui-selected);color:var(--ui-selected-text)}
+@media(max-width:600px){
+  .music-dock .music-extra-controls{display:none}
+  .music-dock.is-expanded .music-extra-controls{display:flex}
+  .music-dock.is-expanded{max-height:70vh;overflow:auto}
+  .music-player-active:has(~ .music-dock.is-expanded){padding-bottom:min(70vh,23rem)}
+}

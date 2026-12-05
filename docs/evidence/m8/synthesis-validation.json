@@ -1,0 +1,38 @@
+{
+  "platform": "darwin",
+  "python": "3.12.16",
+  "tests_run": 351,
+  "failures": 0,
+  "errors": 0,
+  "allowed_platform_skips": 0,
+  "unexpected_skips": [],
+  "status": "passed",
+  "date": "2026-11-14",
+  "seconds": 25.548,
+  "host": "Development M5",
+  "scope": "Disposable b92941c checkout plus synthesis-slice files only; excludes concurrent lexical changes",
+  "isolated_checkout": "/private/tmp/offline-kit-synthesis-isolated-8r2cm0gm",
+  "network": "macOS deny network*",
+  "code_sha256": {
+    "scripts/ai.py": "83e24bc8c80f5b86a839bc75f986b1394281e21ff6862f3a54660c8d9cefd771",
+    "scripts/evaluate_m8.py": "a52338b83c720c3851a2321b635dbddb9afd9ba2bc719cc9285c47f6146dbf5b",
+    "tests/test_m8_evaluation.py": "905a4caf8391f5cdf9fd74d1e17494adcbc9e065d09062e9628eb976988d7b04",
+    "tests/test_m8_synthesis.py": "0bb8fc2dc690cf3523c1accfa40ed3309ec5a127f5f17e5436567e1c7b55b13e"
+  },
+  "checks": {
+    "bootstrap_shell_syntax": "passed",
+    "make_plan": "passed",
+    "make_content_plan_starter": "passed",
+    "release_license_guard": {
+      "status": "passed",
+      "source_files_checked": 311,
+      "dependency_records": 230,
+      "font_notices": 3,
+      "project_license": "AGPL-3.0-only",
+      "issues": [],
+      "scope": "Current release tree, high-confidence credential patterns and recorded license metadata; not full Git history or legal review"
+    }
+  },
+  "hosted_ci": "not run",
+  "shared_checkout_acceptance": "not claimed"
+}

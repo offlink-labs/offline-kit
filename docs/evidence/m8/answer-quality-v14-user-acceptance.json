@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "accepted_on_local": "2026-11-18",
+  "holdout_sha256": "b8fbd8d53bd6aa024bba2c88280d75bf957541e4c6063d9b42f8b7bea1383608",
+  "user_authorization": "Accept all 12 and authorize two local repeats",
+  "scope": "Create the isolated v14 catalog and run exactly two strict-FTS versus IDF-weighted RRF comparisons with paired output validation.",
+  "source_limitation_acknowledged": "Staged source is browser-rendered text; original HTML was not downloaded or checksum-verified.",
+  "accepted_before_catalog_creation": false,
+  "chronology_note": "The acceptance record was created at 08:01:12 EST, after the isolated catalog (07:58:06 EST) and both reports (12:59:12Z and 12:59:22Z). The user accepted the targets afterward, but this does not retroactively authorize those runs. The holdout is exposed and must not be rerun."
+}

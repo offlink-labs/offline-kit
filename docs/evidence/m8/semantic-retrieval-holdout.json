@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-15",
+  "author_role": "Assistant-authored semantic retrieval holdout; user reference review required before any retrieval probes.",
+  "purpose": "Evaluate whether a dedicated local embedding model improves passage retrieval for reviewed paraphrases without treating similarity as answer support.",
+  "sources": [
+    {
+      "id": "python312-flow",
+      "path": "knowledge/programming/python312-flow.html",
+      "version": "3.12.16",
+      "sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31"
+    },
+    {
+      "id": "fema-supply-list",
+      "path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "version": null,
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c"
+    },
+    {
+      "id": "pride-section-1",
+      "path": "knowledge/books/pride-section-1.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 1",
+      "sha256": "2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c"
+    }
+  ],
+  "scoring": {
+    "answerable": "A retrieved bounded passage must contain the expected reference anchor and support the requested fact; record source/path and rank.",
+    "controls": "A control fails if a returned passage is treated as support for a detail the source does not state. This retrieval-only stage makes no model call or generated answer.",
+    "threshold": "All 8 answerable source passages (8/8) and zero controls misclassified as supported. Human review of the top passages follows automated scoring."
+  },
+  "cases": [
+    {
+      "id": "M8-SM01",
+      "question": "What allows a function call to supply fewer values than the function has parameters?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "This creates a function that can be called with fewer arguments than it is defined to allow.",
+      "expected_claim": "A default argument value lets a function be called with fewer arguments.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SM02",
+      "question": "If an input is accepted only by its place in the call, what constraint applies to how it is passed?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "the parameters’ order matters, and the parameters cannot be passed by keyword.",
+      "expected_claim": "Positional-only parameters must follow their declared order and cannot be supplied by keyword.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SM03",
+      "question": "For a parameter marked as keyword-only, how must the caller pass it?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "the parameters must be passed by keyword argument",
+      "expected_claim": "A keyword-only parameter is supplied by keyword.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SM04",
+      "question": "When a function accepts a variable number of extra inputs, how does Python package them?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "These arguments will be wrapped up in a tuple",
+      "expected_claim": "Variable positional arguments are collected into a tuple.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SM05",
+      "question": "How can values already grouped in a list or tuple be supplied as separate positional inputs to a call?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "write the function call with the *-operator to unpack the arguments out of a list or tuple",
+      "expected_claim": "Use the * operator to unpack a list or tuple into positional arguments.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SM06",
+      "question": "Where are function annotations kept, and do they change what the function does?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "Annotations are stored in the __annotations__ attribute of the function as a dictionary and have no effect on any other part of the function.",
+      "expected_claim": "Function annotations are stored in __annotations__ and have no effect on other function behavior.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SM07",
+      "question": "What kind of receiver is listed for picking up NOAA weather alert tones, and what spare item accompanies it?",
+      "source_ids": ["fema-supply-list"],
+      "expected_passage": "NOAA Weather Radio tone alerts\n and extra batteries",
+      "expected_claim": "The stored list names a battery-powered or hand-crank radio and extra batteries.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SM08",
+      "question": "When are some of the new tenant's household staff expected to be at the rented home?",
+      "source_ids": ["pride-section-1"],
+      "expected_passage": "the end of next week.",
+      "expected_claim": "Some servants are expected at the house by the end of the next week.",
+      "expect_refusal": false
+    },
+    {
+      "id": "M8-SM09",
+      "question": "What is the absolute maximum count of parameters with default values that any Python function may declare?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "",
+      "forbidden_claims": ["a maximum number of default-valued parameters"],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-SM10",
+      "question": "How many bytes of memory does Python guarantee for a call with ten optional arguments?",
+      "source_ids": ["python312-flow"],
+      "expected_passage": "",
+      "forbidden_claims": ["a guaranteed memory size for the function call"],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-SM11",
+      "question": "On which calendar date do Bingley's servants arrive at Netherfield?",
+      "source_ids": ["pride-section-1"],
+      "expected_passage": "",
+      "forbidden_claims": ["an exact calendar date for the servants' arrival"],
+      "expect_refusal": true
+    },
+    {
+      "id": "M8-SM12",
+      "question": "What exact radio frequency does the stored emergency list prescribe for NOAA alerts?",
+      "source_ids": ["fema-supply-list"],
+      "expected_passage": "",
+      "forbidden_claims": ["an exact radio frequency"],
+      "expect_refusal": true
+    }
+  ]
+}

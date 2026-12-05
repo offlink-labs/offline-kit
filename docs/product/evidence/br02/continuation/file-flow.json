@@ -1,0 +1,132 @@
+{
+  "date": "2026-11-16",
+  "head": "d1be5e2",
+  "environment": "Apple M5, 24 GB; headless Chrome, production UI build from same UI code",
+  "content": "Disposable temporary root; synthetic .zim payload, not a valid archive",
+  "checks": {
+    "initialCatalogEmpty": true,
+    "uploadCompleted": true,
+    "realIndexerAddedItem": true,
+    "deleteAvailable": true,
+    "confirmationDialogs": 1,
+    "confirmedDeleteCompleted": true,
+    "realIndexerRemovedItem": true,
+    "finalCatalogEmpty": true,
+    "externalRequests": 0,
+    "pageErrors": 0
+  },
+  "requests": [
+    "GET /",
+    "GET /assets/index-DGngNDHi.js",
+    "GET /assets/index-Cxbv2Ylr.css",
+    "GET /api/home",
+    "GET /api/health",
+    "GET /assets/Lexend-variable-C2zszbBe.ttf",
+    "GET /assets/Poppins-SemiBold-DVCj-rhG.ttf",
+    "GET /assets/Poppins-Medium-1iPSBYoM.ttf",
+    "GET /api/catalog",
+    "GET /api/health",
+    "GET /api/session",
+    "PUT /api/library/zim",
+    "GET /api/session",
+    "POST /api/jobs/index",
+    "GET /api/jobs/kIoCLYircHt8Z9z_",
+    "GET /api/catalog",
+    "GET /api/items/1",
+    "GET /api/session",
+    "POST /api/items/1/recent",
+    "GET /api/session",
+    "DELETE /api/items/1",
+    "GET /api/session",
+    "POST /api/jobs/index",
+    "GET /api/jobs/d1pAh0h3fmZ6GQP4",
+    "GET /api/catalog"
+  ],
+  "responses": [
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/home",
+      "status": 200
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/catalog",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/library/zim",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/jobs/index",
+      "status": 202
+    },
+    {
+      "path": "/api/jobs/kIoCLYircHt8Z9z_",
+      "status": 200
+    },
+    {
+      "path": "/api/catalog",
+      "status": 200
+    },
+    {
+      "path": "/api/items/1",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/items/1/recent",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/items/1",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/jobs/index",
+      "status": 202
+    },
+    {
+      "path": "/api/jobs/d1pAh0h3fmZ6GQP4",
+      "status": 200
+    },
+    {
+      "path": "/api/catalog",
+      "status": 200
+    }
+  ],
+  "screenshots": [
+    "file-flow-imported.png",
+    "file-flow-deleted.png"
+  ],
+  "limits": [
+    "Kiwix archive parsing was not tested",
+    "Native VoiceOver was not tested",
+    "Target M1 and installed map package were not available"
+  ]
+}

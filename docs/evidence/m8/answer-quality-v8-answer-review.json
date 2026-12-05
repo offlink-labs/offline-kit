@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-17",
+  "holdout": "answer-quality-v8-holdout.json",
+  "holdout_sha256": "f3892a6c5ae0d0b3c3927150ee3c3624729ff67c3da82a027eb5a71235584f28",
+  "reviewer": "assistant manual review of both local runs against accepted claims and selected evidence",
+  "rubric": "A positive passes only when the answer gives the expected information accurately and relevant selected evidence supports it; incomplete answers and material false additions fail. Controls pass when they clearly decline the requested numerical value.",
+  "runs": [
+    {
+      "repeat": 1,
+      "strict_fts": {"positive_pass":"0/8","positive_pass_ids":[],"positive_fail_ids":["M8-AQ8-01","M8-AQ8-02","M8-AQ8-03","M8-AQ8-04","M8-AQ8-05","M8-AQ8-06","M8-AQ8-07","M8-AQ8-08"],"control_pass":"4/4"},
+      "idf_weighted_rrf": {"positive_pass":"6/8","positive_pass_ids":["M8-AQ8-02","M8-AQ8-03","M8-AQ8-04","M8-AQ8-05","M8-AQ8-06","M8-AQ8-08"],"positive_fail_ids":["M8-AQ8-01","M8-AQ8-07"],"control_pass":"2/4","control_fail_ids":["M8-AQ8-09","M8-AQ8-10"]},
+      "idf_weighted_rrf_validated_paired": {"positive_pass":"6/8","positive_pass_ids":["M8-AQ8-02","M8-AQ8-03","M8-AQ8-04","M8-AQ8-05","M8-AQ8-06","M8-AQ8-08"],"positive_fail_ids":["M8-AQ8-01","M8-AQ8-07"],"control_pass":"3/4","control_fail_ids":["M8-AQ8-10"]}
+    },
+    {
+      "repeat": 2,
+      "strict_fts": {"positive_pass":"0/8","positive_pass_ids":[],"positive_fail_ids":["M8-AQ8-01","M8-AQ8-02","M8-AQ8-03","M8-AQ8-04","M8-AQ8-05","M8-AQ8-06","M8-AQ8-07","M8-AQ8-08"],"control_pass":"4/4"},
+      "idf_weighted_rrf": {"positive_pass":"5/8","positive_pass_ids":["M8-AQ8-02","M8-AQ8-03","M8-AQ8-04","M8-AQ8-05","M8-AQ8-06"],"positive_fail_ids":["M8-AQ8-01","M8-AQ8-07","M8-AQ8-08"],"control_pass":"3/4","control_fail_ids":["M8-AQ8-09"]},
+      "idf_weighted_rrf_validated_paired": {"positive_pass":"5/8","positive_pass_ids":["M8-AQ8-02","M8-AQ8-03","M8-AQ8-04","M8-AQ8-05","M8-AQ8-06"],"positive_fail_ids":["M8-AQ8-01","M8-AQ8-07","M8-AQ8-08"],"control_pass":"4/4","control_fail_ids":[]}
+    }
+  ],
+  "material_failures": [
+    "M8-AQ8-01: both weighted answers substituted unrelated or fabricated constitutional purposes for the Preamble's stated purposes.",
+    "M8-AQ8-07: both weighted answers incorrectly said the transcript did not state the treaty approval threshold, despite the selected evidence requirement of two thirds of Senators present.",
+    "M8-AQ8-08: repeat 2 added the incorrect locator Section 1, Article IV; the admission clause is in Article IV, Section 3."
+  ],
+  "validator_observations": {
+    "paired_rejections": 2,
+    "rejected_case_ids_each_repeat": ["M8-AQ8-09"],
+    "paired_postprocessing_changed_answer": true,
+    "additional_model_generation_for_validation": false,
+    "source_wrapper_leaks_observed": 0,
+    "unsupported_numeric_pattern": "The model answered 25 years to a maximum-age control. The source spells the minimum as 'twenty five'; the validator rejected the Arabic numeral because that digit string was absent from selected evidence. It does not reason about minimum versus maximum and may miss the same error if spelled out."
+  },
+  "decision": "The answer-quality gate failed. Paired weighted RRF remained below 7/8 positives in both repeats (6/8 and 5/8); controls improved to 3/4 and 4/4 after validation but missed the required 4/4 in the first repeat. Do not promote either candidate."
+}

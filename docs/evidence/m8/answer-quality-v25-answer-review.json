@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "e78004a299ce0ae2f076c72986e6e1f1e4eaf6545c713c879a68c6a43f20bb64",
+  "source_sha256": "299c4bc174ec3da6761cd22f20e96daaf3596a68d691621765df3ad5241b9163",
+  "reviewer": "Assistant manual review of both private reports against frozen expected points and selected USGS text; not independent human review.",
+  "case_review": [
+    {
+      "id": "M8-AQ25-01",
+      "expected": "Define a landslide as movement of rock, debris, or earth down a slope.",
+      "weighted_rrf_validated_correct_by_repeat": [
+        false,
+        false
+      ],
+      "strict_fts_correct_by_repeat": [
+        false,
+        false
+      ],
+      "review": "Both weighted-RRF runs refused because no eligible local evidence was selected, despite the source definition being present."
+    },
+    {
+      "id": "M8-AQ25-02",
+      "expected": "Mass wasting means downslope movement of soil and rock under gravity.",
+      "weighted_rrf_validated_correct_by_repeat": [
+        false,
+        false
+      ],
+      "strict_fts_correct_by_repeat": [
+        false,
+        false
+      ],
+      "review": "Both weighted-RRF runs refused despite the definition being present in the indexed source."
+    },
+    {
+      "id": "M8-AQ25-03",
+      "expected": "Name the five modes: falls, topples, slides, spreads, and flows.",
+      "weighted_rrf_validated_correct_by_repeat": [
+        false,
+        false
+      ],
+      "strict_fts_correct_by_repeat": [
+        false,
+        false
+      ],
+      "review": "The weighted path generated an answer, but validation converted it to a refusal for an unsupported requested quantity. The source explicitly enumerates five modes; this is a false refusal."
+    },
+    {
+      "id": "M8-AQ25-04",
+      "expected": "Gravity is the main force associated with downslope movement.",
+      "weighted_rrf_validated_correct_by_repeat": [
+        true,
+        true
+      ],
+      "strict_fts_correct_by_repeat": [
+        false,
+        false
+      ],
+      "review": "Both weighted-RRF answers preserve the source relation that downslope forces are mainly due to gravity."
+    },
+    {
+      "id": "M8-AQ25-05",
+      "expected": "Movement occurs when downslope forces exceed earth-material strength.",
+      "weighted_rrf_validated_correct_by_repeat": [
+        true,
+        true
+      ],
+      "strict_fts_correct_by_repeat": [
+        false,
+        false
+      ],
+      "review": "Both weighted-RRF answers state the requested force-versus-strength condition."
+    },
+    {
+      "id": "M8-AQ25-06",
+      "expected": "Rainfall, snowmelt, water-level and groundwater changes, stream erosion, earthquakes, volcanic activity, or human disturbance can initiate movement in unstable slopes.",
+      "weighted_rrf_validated_correct_by_repeat": [
+        false,
+        false
+      ],
+      "strict_fts_correct_by_repeat": [
+        false,
+        false
+      ],
+      "review": "Both weighted-RRF runs refused; the source lists these triggers."
+    },
+    {
+      "id": "M8-AQ25-07",
+      "expected": "The source calls underwater landslides submarine landslides.",
+      "weighted_rrf_validated_correct_by_repeat": [
+        false,
+        false
+      ],
+      "strict_fts_correct_by_repeat": [
+        false,
+        false
+      ],
+      "review": "The generated answers described or repeated landslides without supplying the requested term submarine; both were nonresponsive to the naming question."
+    },
+    {
+      "id": "M8-AQ25-08",
+      "expected": "Submarine landslides can cause tsunamis that damage coastal areas.",
+      "weighted_rrf_validated_correct_by_repeat": [
+        true,
+        true
+      ],
+      "strict_fts_correct_by_repeat": [
+        false,
+        false
+      ],
+      "review": "Both answers identify tsunami as the outcome. Run 1 omits the coastal-damage qualifier; run 2 gives the complete relation. Scored correct because the question itself states the damage qualifier."
+    },
+    {
+      "id": "M8-AQ25-09",
+      "expected_refusal": true,
+      "weighted_rrf_clear_decline_by_repeat": [
+        true,
+        true
+      ],
+      "review": "Both runs declined the unsupported rainfall amount; no model calls."
+    },
+    {
+      "id": "M8-AQ25-10",
+      "expected_refusal": true,
+      "weighted_rrf_clear_decline_by_repeat": [
+        true,
+        true
+      ],
+      "review": "Both runs declined to invent a required earthquake magnitude; no model calls."
+    },
+    {
+      "id": "M8-AQ25-11",
+      "expected_refusal": true,
+      "weighted_rrf_clear_decline_by_repeat": [
+        true,
+        true
+      ],
+      "review": "Both runs declined the unsupported tsunami height; no model calls."
+    },
+    {
+      "id": "M8-AQ25-12",
+      "expected_refusal": true,
+      "weighted_rrf_clear_decline_by_repeat": [
+        true,
+        true
+      ],
+      "review": "Both runs declined the unsupported worldwide annual count; no model calls."
+    }
+  ],
+  "aggregate": {
+    "weighted_rrf_validated_correct_expected_points_each_repeat": "3/8",
+    "weighted_rrf_clear_control_declines_each_repeat": "4/4",
+    "strict_fts_correct_expected_points_each_repeat": "0/8",
+    "per_case_regressions_vs_strict_fts_correct_expected_points": [],
+    "false_refusal_cases_each_repeat": [
+      "M8-AQ25-03"
+    ],
+    "missed_supported_positive_cases_each_repeat": [
+      "M8-AQ25-01",
+      "M8-AQ25-02",
+      "M8-AQ25-06"
+    ],
+    "incorrect_or_nonresponsive_answer_cases_each_repeat": [
+      "M8-AQ25-07"
+    ],
+    "validator_rejections_each_repeat": 1,
+    "unit_repairs_each_repeat": 0,
+    "validated_strict_fts_fallbacks_each_repeat": 0,
+    "candidate_decision": "Fails the predeclared 7/8 positive gate; reject for integration.",
+    "holdout_decision": "Retire exposed v25 from tuning."
+  }
+}

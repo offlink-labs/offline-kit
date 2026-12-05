@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "scope": "Additional questions prepared after the paragraph fix but before model execution; not part of the frozen 24-case acceptance denominator and not a blind holdout.",
+  "source_review": "Assistant inspected local source text before execution; human signoff pending.",
+  "cases": [
+    {
+      "id": "M8-H01",
+      "category": "additional-relevance-check",
+      "question": "What does list.reverse do?",
+      "expected_passage": "Reverse the elements of the list in place.",
+      "expected_answer": "Reverses list elements in place.",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-H02",
+      "category": "additional-relevance-check",
+      "question": "What does list.clear do?",
+      "expected_passage": "Remove all items from the list.",
+      "expected_answer": "Removes all items from the list.",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-H03",
+      "category": "additional-relevance-check",
+      "question": "What does list.count return?",
+      "expected_passage": "Return the number of times x appears in the list.",
+      "expected_answer": "The count of occurrences of x.",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-H04",
+      "category": "additional-relevance-check",
+      "question": "How can I create an empty dictionary?",
+      "expected_passage": "creates an empty dictionary",
+      "expected_answer": "Use {}.",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-H05",
+      "category": "additional-relevance-check",
+      "question": "What does Path.read_text return?",
+      "expected_passage": "Return the decoded contents",
+      "expected_answer": "Decoded file contents as a string.",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-H06",
+      "category": "additional-relevance-check",
+      "question": "What does list.index return?",
+      "expected_passage": "Return zero-based index",
+      "expected_answer": "The zero-based index of the first matching item; raises ValueError if absent.",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_page": null,
+      "expect_refusal": false,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-H07",
+      "category": "additional-relevance-check",
+      "question": "Does list.copy encrypt the copy?",
+      "expected_passage": "",
+      "expected_answer": "Decline; supplied reference does not support encryption.",
+      "source_ids": [],
+      "expected_page": null,
+      "expect_refusal": true,
+      "human_review": "pending"
+    },
+    {
+      "id": "M8-H08",
+      "category": "additional-relevance-check",
+      "question": "Does Path.read_text upload contents?",
+      "expected_passage": "",
+      "expected_answer": "Decline; supplied reference does not support upload.",
+      "source_ids": [],
+      "expected_page": null,
+      "expect_refusal": true,
+      "human_review": "pending"
+    }
+  ]
+}

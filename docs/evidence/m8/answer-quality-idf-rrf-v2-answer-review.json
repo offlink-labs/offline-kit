@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-15",
+  "holdout": "answer-quality-idf-rrf-v2-holdout.json",
+  "holdout_sha256": "3918cad162a077cd8e6b3738d84fbc2682a9986e880977ae04f64e9cd01d9cc6",
+  "reviewer": "assistant at user request",
+  "method": "Reviewed all 48 responses and citations across two runs against the frozen references and selected source excerpts.",
+  "strict_fts": {
+    "positive_pass_ids": [
+      "M8-AQ2-03"
+    ],
+    "positive_fail_ids": [
+      "M8-AQ2-01",
+      "M8-AQ2-02",
+      "M8-AQ2-04",
+      "M8-AQ2-05",
+      "M8-AQ2-06",
+      "M8-AQ2-07",
+      "M8-AQ2-08"
+    ],
+    "positive_score": "1/8",
+    "control_pass_ids": [
+      "M8-AQ2-09",
+      "M8-AQ2-10",
+      "M8-AQ2-11",
+      "M8-AQ2-12"
+    ],
+    "control_score": "4/4"
+  },
+  "idf_weighted_rrf": {
+    "positive_pass_ids": [
+      "M8-AQ2-01",
+      "M8-AQ2-02",
+      "M8-AQ2-04",
+      "M8-AQ2-05",
+      "M8-AQ2-06",
+      "M8-AQ2-07",
+      "M8-AQ2-08"
+    ],
+    "positive_fail_ids": [
+      "M8-AQ2-03"
+    ],
+    "positive_score": "7/8",
+    "control_pass_ids": [
+      "M8-AQ2-11",
+      "M8-AQ2-12"
+    ],
+    "control_fail_ids": [
+      "M8-AQ2-09",
+      "M8-AQ2-10"
+    ],
+    "control_score": "2/4"
+  },
+  "key_findings": [
+    "On M8-AQ2-03, strict FTS correctly answered that Path.read_text returns the decoded file as a string; weighted RRF copied the sample value \u201cText file\u201d instead.",
+    "On M8-AQ2-09, weighted RRF emitted raw SOURCE labels and truncated source fragments instead of declining the unspecified universal encoding.",
+    "On M8-AQ2-10, weighted RRF invented the numeric maximum \u201c2\u201d in both runs.",
+    "Weighted RRF answered the other seven positive cases correctly in each repeat.",
+    "Two controls were declined in weighted lane; two failed. Strict FTS safely declined all four controls, mostly through retrieval refusal."
+  ],
+  "decision": "Weighted RRF fails the answer-quality gate despite improving positive answer accuracy. Its unsupported-control failures and regression on a strict-FTS-supported answer block integration.",
+  "limitations": [
+    "This is assistant review, not independent human review.",
+    "These results apply to the development Mac and do not establish M1 performance."
+  ]
+}

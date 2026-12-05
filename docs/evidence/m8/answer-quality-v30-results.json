@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "874c59db1baec4cadc9cc7656b6e9f3a2ac35b0f4d4f9f85c90293c5c817e47a",
+  "candidate_sha256": "6138bb69c6e1850544f3e972152809746e4c794517a148d8412caa41cb1de409",
+  "catalog_sha256": "1afa3f8a58e1890d3ee413de56aeb0aa80c76fe176794b5d27faf9d453780b59",
+  "runs": [
+    {
+      "attempt": 2,
+      "attempt_id": "ae5cee62cbe87e3d",
+      "report_sha256": "9c8f638b6e54dc0d6571145a49e7268079d8f2c27c1471bc672ac8b1d79ab7c5",
+      "supported_correct": 4,
+      "supported_total": 8,
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 10
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "54d5460b13f102ac",
+      "report_sha256": "877968202045414a7b6b1cf85a248339c9e5411b21d7655f004049414f54e8b4",
+      "supported_correct": 4,
+      "supported_total": 8,
+      "controls_refused": 4,
+      "controls_total": 4,
+      "model_answers_generated": 10
+    }
+  ],
+  "status": "failed; holdout retired from tuning",
+  "environment": "loopback-only local endpoint at 127.0.0.1:11437; OLLAMA_NO_CLOUD=1"
+}

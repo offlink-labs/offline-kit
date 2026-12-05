@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "translation": {
+    "runtime": "argostranslate",
+    "bergamot": {
+      "node": "runtime/node-v22.23.5-darwin-arm64/bin/node",
+      "sidecar": "scripts/bergamot-sidecar.mjs",
+      "package": "runtime/bergamot/package",
+      "models": "models/translation/bergamot",
+      "manifest": "config/bergamot-assets.json",
+      "pairs": ["en-es", "es-en"]
+    },
+    "packages": [
+      {"from": "en", "to": "es", "path": "models/argos/en_es.argosmodel", "version": "manual", "license": "Argos Translate model license; record upstream details before provisioning"},
+      {"from": "es", "to": "en", "path": "models/argos/es_en.argosmodel", "version": "manual", "license": "Argos Translate model license; record upstream details before provisioning"},
+      {"from": "en", "to": "it", "path": "models/argos/en_it.argosmodel", "version": "manual", "license": "Argos Translate model license; record upstream details before provisioning"},
+      {"from": "it", "to": "en", "path": "models/argos/it_en.argosmodel", "version": "manual", "license": "Argos Translate model license; record upstream details before provisioning"},
+      {"from": "en", "to": "pt", "path": "models/argos/en_pt.argosmodel", "version": "manual", "license": "Argos Translate model license; record upstream details before provisioning"},
+      {"from": "pt", "to": "en", "path": "models/argos/pt_en.argosmodel", "version": "manual", "license": "Argos Translate model license; record upstream details before provisioning"}
+    ]
+  },
+  "semantic": {
+    "enabled": false,
+    "models": [],
+    "chunk_chars": 900,
+    "chunk_overlap": 120,
+    "max_chunks": 5000,
+    "max_index_mb": 128
+  },
+  "rag": {
+    "ollama_host": "127.0.0.1:11434",
+    "default_model": "gemma3:1b",
+    "max_context_chars": 6000,
+    "max_context_chunks": 4,
+    "max_tokens": 256,
+    "max_num_ctx": 2048,
+    "max_source_age_days": 365
+  },
+  "graphify": {
+    "enabled": false,
+    "max_documents": 1000,
+    "max_memory_mb": 256,
+    "min_recall_improvement": 0.05
+  }
+}

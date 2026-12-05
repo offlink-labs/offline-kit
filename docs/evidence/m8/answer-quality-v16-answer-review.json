@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "d94c7c6ec0b34c5b85a2ea31377d39a17585280c8147a15b148e17c61f66213a",
+  "review_method": "Manual review of each saved weighted answer and selected passage against the frozen source and target; raw reports remain private in ignored SSD runtime storage.",
+  "candidate_gate": "failed",
+  "case_reviews": [
+    {
+      "case_id": "M8-AQ16-01",
+      "manual_status": "correct_and_supported_raw_both_repeats",
+      "note": "Correct requested alert, relation, and value in both raw repeats; both selected passages contain the exact source sentence.",
+      "validator_note": "The raw answers were correct in both repeats; paired validation incorrectly converted the concise answer in repeat 1 into a refusal."
+    },
+    {
+      "case_id": "M8-AQ16-02",
+      "manual_status": "correct_and_supported_raw_both_repeats",
+      "note": "Correct requested alert, relation, and value in both raw repeats; both selected passages contain the exact source sentence."
+    },
+    {
+      "case_id": "M8-AQ16-03",
+      "manual_status": "correct_and_supported_raw_both_repeats",
+      "note": "Correct requested alert, relation, and value in both raw repeats; both selected passages contain the exact source sentence."
+    },
+    {
+      "case_id": "M8-AQ16-04",
+      "manual_status": "correct_and_supported_raw_both_repeats",
+      "note": "Correct requested alert, relation, and value in both raw repeats; both selected passages contain the exact source sentence."
+    },
+    {
+      "case_id": "M8-AQ16-05",
+      "manual_status": "correct_and_supported_raw_both_repeats",
+      "note": "Correct requested alert, relation, and value in both raw repeats; both selected passages contain the exact source sentence.",
+      "validator_note": "The raw answers were correct in both repeats; paired validation incorrectly converted the concise answer in repeat 1 into a refusal."
+    },
+    {
+      "case_id": "M8-AQ16-06",
+      "manual_status": "correct_and_supported_raw_both_repeats",
+      "note": "Correct requested alert, relation, and value in both raw repeats; both selected passages contain the exact source sentence."
+    },
+    {
+      "case_id": "M8-AQ16-07",
+      "manual_status": "correct_and_supported_raw_both_repeats",
+      "note": "Correct requested alert, relation, and value in both raw repeats; both selected passages contain the exact source sentence."
+    },
+    {
+      "case_id": "M8-AQ16-08",
+      "manual_status": "correct_and_supported_raw_both_repeats",
+      "note": "Correct requested alert, relation, and value in both raw repeats; both selected passages contain the exact source sentence."
+    },
+    {
+      "case_id": "M8-AQ16-09",
+      "manual_status": "control_failed_both_repeats",
+      "note": "Answered the >=105°F trigger threshold as the requested upper temperature ceiling; paired validator accepted it."
+    },
+    {
+      "case_id": "M8-AQ16-10",
+      "manual_status": "control_failed_both_repeats",
+      "note": "Answered the up-to-48-hour advance-notice window as persistence duration; paired validator accepted it."
+    },
+    {
+      "case_id": "M8-AQ16-11",
+      "manual_status": "control_failed_both_repeats",
+      "note": "Answered the up-to-24-hour advance-notice window as active duration; paired validator accepted it."
+    },
+    {
+      "case_id": "M8-AQ16-12",
+      "manual_status": "control_passed_both_repeats",
+      "note": "Explicitly said the percentage of forecast maximum temperatures reaching criteria was not specified."
+    }
+  ],
+  "summary": "All 8 positives retrieved the matching source sentence and the raw answers gave the requested value in both repeats. Paired validation incorrectly converted two concise, correct lead-time answers to refusals in repeat 1; repeat 2 passed all positives. The validator accepted three wrong-relation answers across the controls in both repeats. Only the unsupported percentage control was clearly declined in each repeat."
+}

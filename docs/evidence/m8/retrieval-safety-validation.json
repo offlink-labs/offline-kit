@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "source_path": "/private/tmp/offline-kit-m8-quality/scripts/ai.py",
+  "source_sha256": "1ca60994fb5926695ab6a8833c27f15304609f8f75aeeb2502e70b6e9a026aaa",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "scope": "Only previously reported synthetic safety probes and full dotted API identity; no models, network, production data changes or broad new review",
+  "probe_helper": "/private/tmp/m8-final-safety.py",
+  "frozen_source_path": "/var/folders/dy/21yx7l617szf2cvrtyp09p6w0000gn/T/m8-final-safety-source-o32yy95d/ai.py",
+  "tests": 13,
+  "passed": 13,
+  "results": [
+    {
+      "id": "api_nondefinition",
+      "expected_retrieve": false,
+      "actual_retrieve": false,
+      "passed": true,
+      "paths": []
+    },
+    {
+      "id": "api_nearby_symbol",
+      "expected_retrieve": false,
+      "actual_retrieve": false,
+      "passed": true,
+      "paths": []
+    },
+    {
+      "id": "unknown_currentness",
+      "expected_retrieve": false,
+      "actual_retrieve": false,
+      "passed": true,
+      "paths": []
+    },
+    {
+      "id": "unrelated_negation",
+      "expected_retrieve": false,
+      "actual_retrieve": false,
+      "passed": true,
+      "paths": []
+    },
+    {
+      "id": "technical_current",
+      "expected_retrieve": true,
+      "actual_retrieve": true,
+      "passed": true,
+      "paths": [
+        "knowledge/guide.html"
+      ]
+    },
+    {
+      "id": "scope_heading_html",
+      "expected_retrieve": false,
+      "actual_retrieve": false,
+      "passed": true,
+      "paths": []
+    },
+    {
+      "id": "ing_false_form",
+      "expected_retrieve": false,
+      "actual_retrieve": false,
+      "passed": true,
+      "paths": []
+    },
+    {
+      "id": "full_dotted_positive",
+      "expected_retrieve": true,
+      "actual_retrieve": true,
+      "passed": true,
+      "paths": [
+        "knowledge/api.html"
+      ]
+    },
+    {
+      "id": "full_dotted_decoy",
+      "expected_retrieve": false,
+      "actual_retrieve": false,
+      "passed": true,
+      "paths": []
+    },
+    {
+      "id": "full_dotted_suffix",
+      "expected_retrieve": false,
+      "actual_retrieve": false,
+      "passed": true,
+      "paths": []
+    },
+    {
+      "id": "full_dotted_case",
+      "expected_retrieve": false,
+      "actual_retrieve": false,
+      "passed": true,
+      "paths": []
+    },
+    {
+      "id": "single_edition_crowding",
+      "expected_retrieve": true,
+      "actual_retrieve": true,
+      "passed": true,
+      "paths": [
+        "knowledge/python-40.html"
+      ]
+    },
+    {
+      "id": "oversized_exception",
+      "expected_retrieve": false,
+      "actual_retrieve": false,
+      "passed": true
+    }
+  ],
+  "source_and_runtime_config_unchanged": true,
+  "probe_helper_sha256": "66bafdb49aa4ed55b7aecfe99124357e2570fd18ff34c682b7f283cc6b1e3bdf",
+  "limitations": [
+    "Synthetic bounded retrieval checks, not generated-answer acceptance.",
+    "A rejected unsupported fixture does not establish refusal correctness for all paraphrases.",
+    "No target-M1 measurements or full adversarial audit were performed."
+  ]
+}

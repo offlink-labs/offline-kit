@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-19T01:22:47.752204Z",
+  "workspace": "runtime/m8-answer-quality-v23-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v23-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "5fa078e6de340d5fb749130fd5363afcabc614dea654886cd21c313a8a75f7a0",
+  "source_scope": "One indexed selected-text source only: knowledge/usgs-how-do-volcanoes-erupt-v23.txt. Isolated catalog and config; production catalog and config untouched.",
+  "source_sha256": "8dbe56622c844066b78aa88c93f4f833d4b3bc5e054cc8cd6aa5b9a0797a11e5",
+  "source_manifest_sha256": "f59393174c4f1239516968107f4ee16809af53fb571fe2613e010142caf8d09d",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "candidate_sha256_at_holdout_freeze": "b510b4706b9778ad2ccbc352bb36aa187fdaefbcc9a353a6f0530c4be0fb414b",
+  "evaluator_sha256_after_v23_holdout_and_catalog_allowlist_updates": "e16b64e0b595dc50a7d68e28578e2a77c99e6dc5f5e3088c1b1647f0a692e8c8",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v23-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run": false
+  }
+}

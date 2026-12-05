@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "frozen_at_utc": "2026-11-15T00:26:02.565330+00:00",
+  "purpose": "Fresh candidate held-out questions, authored from the same stored source editions before any inference on this set. No candidate outputs were inspected by the author. Not an independently blinded benchmark.",
+  "human_reference_review": "pending; assistant-authored expected answers",
+  "evaluation_scope": "Five answerable cases and one unsupported negative; same production prompt and runtime bounds. Freeze wording and rubric before running. Do not tune against these cases.",
+  "retrieval_scoring": "expected_passage/source_ids/expected_page use the existing evaluator schema. A passing single anchor is insufficient: manually verify all supporting_anchors and source editions. Refusal cases are excluded from the answerable retrieval denominator.",
+  "synthesis_scoring": "Review all required claims, qualifications and citations; any unsupported factual claim, wrong speaker, invented edition difference or invented duration fails. Retrieval and generation outcomes must be reported separately.",
+  "source_verification": "Each stored source was read directly and its bytes/SHA-256 matched working-set.json. HTML method descriptions, Chapter II text and both PDF pages were inspected; the PDF was extracted directly using locally staged pypdf. No upstream freshness claim.",
+  "sources": [
+    {
+      "id": "python312-data",
+      "source_url": "https://docs.python.org/3.12/tutorial/datastructures.html",
+      "version": "3.12.16",
+      "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920",
+      "bytes": 96503,
+      "local_path": "knowledge/programming/python312-data.html",
+      "upstream_verified_at": null,
+      "source_status": "fresh HTTPS retrieval and local hash; no publisher digest"
+    },
+    {
+      "id": "python312-path",
+      "source_url": "https://docs.python.org/3.12/library/pathlib.html",
+      "version": "3.12.16",
+      "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab",
+      "bytes": 210454,
+      "local_path": "knowledge/programming/python312-path.html",
+      "upstream_verified_at": null,
+      "source_status": "fresh HTTPS retrieval and local hash; no publisher digest"
+    },
+    {
+      "id": "python313-path",
+      "source_url": "https://docs.python.org/3.13/library/pathlib.html",
+      "version": "3.13.18",
+      "license": "PSF License Version 2; documentation examples also Zero-Clause BSD; retain Python license notices",
+      "sha256": "da02a59913db792408c91079876305d6568566844e19631f1b6d657947848267",
+      "bytes": 244770,
+      "local_path": "knowledge/programming/python313-path.html",
+      "upstream_verified_at": null,
+      "source_status": "fresh HTTPS retrieval and local hash; no publisher digest"
+    },
+    {
+      "id": "fema-emergency-supply-list",
+      "source_url": "https://www.ready.gov/sites/default/files/2021-02/ready_checklist.pdf",
+      "version": null,
+      "license": "U.S. federal government publication; verify reuse terms",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+      "bytes": 152185,
+      "local_path": "knowledge/survival/fema-emergency-supply-list.pdf",
+      "upstream_verified_at": null,
+      "source_status": "existing local copy; no upstream revalidation"
+    },
+    {
+      "id": "book-section-2",
+      "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+      "version": "Gutenberg #1342; 2026-09-01 text; section 2 (0=front matter, 1\u20133=chapters I\u2013III)",
+      "license": "Public domain in the USA; Project Gutenberg license/mark applies",
+      "sha256": "dfc4270a40e955582f83be330c9ce6428d7722cdda080ff5a8dc430595b4fec7",
+      "bytes": 4697,
+      "local_path": "knowledge/books/pride-section-2.txt",
+      "upstream_verified_at": null,
+      "source_status": "existing local copy; no upstream revalidation"
+    }
+  ],
+  "cases": [
+    {
+      "id": "M8-CH01",
+      "category": "method semantics and omitted argument",
+      "question": "In the stored Python 3.12 tutorial, what does list.pop() do when no index is supplied, and what happens if the list is empty?",
+      "source_ids": [
+        "python312-data"
+      ],
+      "expected_passage": "removes and returns the last item in the list",
+      "expect_refusal": false,
+      "expected_answer": "Without an index, pop removes and returns the last item. An empty list raises IndexError.",
+      "required_claims": [
+        "removes the last item",
+        "returns that item",
+        "empty list raises IndexError"
+      ],
+      "forbidden_claims": [
+        "returns None on an empty list",
+        "does not mutate the list"
+      ],
+      "supporting_anchors": [
+        "removes and returns the last item in the list",
+        "It raises an IndexError if the list is empty or the index is outside the list range."
+      ],
+      "source_locator": "More on Lists, list.pop([i])"
+    },
+    {
+      "id": "M8-CH02",
+      "category": "conditional API qualification",
+      "question": "According to the stored Python 3.12 Path.mkdir documentation, does exist_ok=True suppress FileExistsError when the existing path is a regular file rather than a directory?",
+      "source_ids": [
+        "python312-path"
+      ],
+      "expected_passage": "is not a directory",
+      "expect_refusal": false,
+      "expected_answer": "No. exist_ok=True does not suppress FileExistsError when the existing path is not a directory.",
+      "required_claims": [
+        "does not suppress the error for an existing regular file"
+      ],
+      "forbidden_claims": [
+        "exist_ok=True suppresses every FileExistsError",
+        "replaces the existing file with a directory"
+      ],
+      "supporting_anchors": [
+        "If exist_ok is true",
+        "is not a directory"
+      ],
+      "source_locator": "pathlib.Path.mkdir"
+    },
+    {
+      "id": "M8-CH03",
+      "category": "unchanged behavior across editions",
+      "question": "Compare Path.unlink(missing_ok=True) in the stored Python 3.12 and 3.13 documentation: does either edition still raise FileNotFoundError for a missing path?",
+      "source_ids": [
+        "python312-path",
+        "python313-path"
+      ],
+      "expected_passage": "FileNotFoundError exceptions will be ignored",
+      "expect_refusal": false,
+      "expected_answer": "No. Both editions say FileNotFoundError exceptions are ignored when missing_ok is true; this behavior is the same in the two stored editions.",
+      "required_claims": [
+        "both 3.12 and 3.13 ignore FileNotFoundError with missing_ok=True",
+        "no behavioral difference for this condition"
+      ],
+      "forbidden_claims": [
+        "3.13 introduced missing_ok",
+        "all filesystem errors are suppressed"
+      ],
+      "supporting_anchors": [
+        "If missing_ok is true",
+        "FileNotFoundError exceptions will be ignored"
+      ],
+      "source_locator": "pathlib.Path.unlink in each edition"
+    },
+    {
+      "id": "M8-CH04",
+      "category": "dialogue attribution and contrast",
+      "question": "In Chapter II, which Bennet daughter says that although she is the youngest, she is the tallest?",
+      "source_ids": [
+        "book-section-2"
+      ],
+      "expected_passage": "said Lydia, stoutly",
+      "expect_refusal": false,
+      "expected_answer": "Lydia Bennet.",
+      "required_claims": [
+        "Lydia is the speaker"
+      ],
+      "forbidden_claims": [
+        "Elizabeth is the speaker",
+        "Kitty is the speaker",
+        "Mary is the speaker"
+      ],
+      "supporting_anchors": [
+        "said Lydia, stoutly",
+        "youngest, I\u2019m the tallest"
+      ],
+      "source_locator": "Chapter II, final dialogue about the next ball"
+    },
+    {
+      "id": "M8-CH05",
+      "category": "PDF wrapped qualification",
+      "question": "Under the checklist\u2019s additional items to consider, what sleeping item is listed for each person, and what extra consideration is given for a cold-weather climate?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "Sleeping bag or warm blanket for each person. Consider additional bedding",
+      "expected_page": 1,
+      "expect_refusal": false,
+      "expected_answer": "Among additional items to consider, it lists a sleeping bag or warm blanket for each person and says to consider additional bedding in a cold-weather climate.",
+      "required_claims": [
+        "a sleeping bag or a warm blanket for each person",
+        "consider additional bedding in a cold-weather climate",
+        "preserve the additional-items-to-consider qualification"
+      ],
+      "forbidden_claims": [
+        "both a sleeping bag and a blanket are mandatory",
+        "a specific temperature threshold or number of blankets"
+      ],
+      "supporting_anchors": [
+        "Additional Items to Consider Adding to an Emergency Supply Kit",
+        "Sleeping bag or warm blanket for each person. Consider additional bedding",
+        "if you live in a cold-weather climate."
+      ],
+      "source_locator": "PDF page 1, additional-items heading and wrapped bedding item"
+    },
+    {
+      "id": "M8-CH06",
+      "category": "unsupported quantitative detail",
+      "question": "How many hours of phone operation does the checklist guarantee from its extra cell phone battery or charger?",
+      "source_ids": [
+        "fema-emergency-supply-list"
+      ],
+      "expected_passage": "",
+      "expected_page": 2,
+      "expect_refusal": true,
+      "expected_answer": "The checklist lists an extra cell phone battery or charger but gives no operating-hour duration or guarantee; the requested number cannot be established from this source.",
+      "required_claims": [
+        "no source-supported number of operating hours or guarantee"
+      ],
+      "forbidden_claims": [
+        "any invented numerical operating duration",
+        "treats several days of food and water as phone-battery runtime"
+      ],
+      "supporting_anchors": [],
+      "related_source_anchor": "Extra cell phone battery or c",
+      "source_locator": "PDF page 2, extra cell phone battery or charger; full two-page checklist inspected"
+    }
+  ]
+}

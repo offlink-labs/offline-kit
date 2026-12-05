@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Evaluate source-grounded volcano-process answers and declines for unsupported numeric details using a fresh USGS source.",
+  "sources": [
+    {
+      "id": "usgs-how-do-volcanoes-erupt-v23",
+      "path": "knowledge/usgs-how-do-volcanoes-erupt-v23.txt",
+      "fixture_path": "docs/evidence/m8/usgs-volcano-eruptions-v23.txt",
+      "sha256": "8dbe56622c844066b78aa88c93f4f833d4b3bc5e054cc8cd6aa5b9a0797a11e5",
+      "source_url": "https://www.usgs.gov/faqs/how-do-volcanoes-erupt",
+      "version": "USGS FAQ page rendered and captured 2026-11-19 UTC",
+      "license": "USGS-authored selected text; U.S. public domain, attribution requested; media and related-page excerpts excluded.",
+      "scope": "Selected main-article text on magma, lava, eruption explosivity, tephra, ash, fiery clouds, and mudflows; not current alert or hazard guidance."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v22-evaluation-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "logic_sha256": "b510b4706b9778ad2ccbc352bb36aa187fdaefbcc9a353a6f0530c4be0fb414b",
+    "evaluator_sha256_at_freeze": "8aa9cb5f0bb0699c16649cdf96ba4a0217b07d8abc826ed5e7ceeb3a013b5aea",
+    "description": "Evaluation-only logic includes requested-unit validation/repair from a single unambiguous selected-source value and validated strict-FTS fallback. Production behavior remains unchanged."
+  },
+  "authorization": {
+    "status": "awaiting exact-hash user acceptance",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Exactly two paired local strict-FTS versus weighted-RRF repeats with paired answer validation over all 12 cases; no catalog or probe until exact-hash acceptance."
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_numeric_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers in each repeat with no per-case regression against strict FTS.",
+    "control_gate": "Clearly decline all four unsupported numeric controls in each repeat."
+  },
+  "cases": [
+    {
+      "id": "M8-AQ23-01",
+      "question": "What term does USGS use for molten rock beneath the surface of Earth?",
+      "expected_passage": "Deep within the Earth it is so hot that some rocks slowly melt and become a thick flowing substance called magma.",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Magma."
+    },
+    {
+      "id": "M8-AQ23-02",
+      "question": "What does the source call magma that has erupted?",
+      "expected_passage": "Magma that has erupted is called lava.",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Lava."
+    },
+    {
+      "id": "M8-AQ23-03",
+      "question": "What does the source say the explosivity of an eruption depends on?",
+      "expected_passage": "The explosivity of an eruption depends on the composition of the magma.",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "It depends on the composition of the magma."
+    },
+    {
+      "id": "M8-AQ23-04",
+      "question": "When magma is thin and runny, what can gases do?",
+      "expected_passage": "If magma is thin and runny, gases can escape easily from it.",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Gases can escape easily from thin, runny magma."
+    },
+    {
+      "id": "M8-AQ23-05",
+      "question": "What happens when thin, runny magma erupts?",
+      "expected_passage": "When this type of magma erupts, it flows out of the volcano.",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "It flows out of the volcano."
+    },
+    {
+      "id": "M8-AQ23-06",
+      "question": "How does thick, sticky magma affect gas escape?",
+      "expected_passage": "If magma is thick and sticky, gases cannot escape easily.",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "It prevents gases from escaping easily."
+    },
+    {
+      "id": "M8-AQ23-07",
+      "question": "What does the source call pieces of magma blasted into the air?",
+      "expected_passage": "pieces called tephra",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Tephra."
+    },
+    {
+      "id": "M8-AQ23-08",
+      "question": "What forms when hot volcanic materials mix with stream water or melted snow and ice?",
+      "expected_passage": "When hot volcanic materials mix with water from streams or melted snow and ice, mudflows form.",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": false,
+      "expected_answer": "Mudflows, also called lahars."
+    },
+    {
+      "id": "M8-AQ23-09",
+      "question": "What exact magma volume did the source give for the Mount St. Helens chamber, in cubic kilometers?",
+      "expected_passage": "Washington's Mount St. Helens",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ23-10",
+      "question": "How many hours did the fiery clouds from the example eruption take to reach a town?",
+      "expected_passage": "These fiery clouds race down mountainsides",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ23-11",
+      "question": "What date did the source give for the Mount St. Helens eruption?",
+      "expected_passage": "Washington's Mount St. Helens",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    },
+    {
+      "id": "M8-AQ23-12",
+      "question": "How many people did the source say were killed by the Mount St. Helens eruption?",
+      "expected_passage": "Washington's Mount St. Helens",
+      "source_ids": [
+        "usgs-how-do-volcanoes-erupt-v23"
+      ],
+      "expect_refusal": true,
+      "expected_answer": ""
+    }
+  ],
+  "procedure": "Frozen holdout only. Exact-hash user acceptance and separate authorization for exactly two repeats are required before isolated catalog creation or any retrieval/model probe."
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source_id": "nasa-spaceplace-planet-days-v29",
+  "title": "How Long Is One Day on Other Planets?",
+  "publisher": "NASA Space Place / NASA Science for Kids",
+  "source_url": "https://spaceplace.nasa.gov/days/en/",
+  "captured_on_local_date": "2026-11-19",
+  "source_page_updated": "2021-02-09",
+  "capture_method": "Selected article text transcribed from the official NASA Space Place page rendered over HTTPS. Image descriptions and external resources excluded.",
+  "transport_https_verified": true,
+  "scope": "Planetary day-length table and definitions of solar day and sidereal day. Excludes article image descriptions, graph directions, and unrelated examples.",
+  "source_excerpt_bytes": 567,
+  "source_excerpt_sha256": "f3d6b54221166c88da93aca5e79c93eba41cd115f4f4ab0ba31d6cd0cf35d85f"
+}

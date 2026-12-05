@@ -1,0 +1,47 @@
+[
+  {
+    "name": "tar",
+    "version": "8.1.2",
+    "url": "https://registry.npmjs.org/tar/-/tar-8.1.2.tgz",
+    "sha256": "d19d40243adde72d5d9b12a608c86fd541570c2f074f3f55815f13f889ac7574",
+    "integrity": "sha512-yzdgDKPqRFlEYBtTJVP91hT2zyTwadRzAALlGccmGhNYucV2iJyShQLTdSAh/YY9efLmjNjkktsvAwhVg6Sifw==",
+    "license": "BlueOak-1.0.0",
+    "location": "node_modules/tar"
+  },
+  {
+    "name": "glob",
+    "version": "15.0.0",
+    "url": "https://registry.npmjs.org/glob/-/glob-15.0.0.tgz",
+    "sha256": "61dfbc87602d1dfb1bfd165872cb8785ac4e495240d3d1a4c26d59f4e3231fb0",
+    "integrity": "sha512-tiRK5MxAsWTadBLU7T3r2hanLM785BdqH9cfQ9wSTQNU+yULR5gTNiHjB1jpp88qIbX1U+rdrCUXhNv9A2G91g==",
+    "license": "BlueOak-1.0.0",
+    "location": "node_modules/glob"
+  },
+  {
+    "name": "minimatch",
+    "version": "11.0.10",
+    "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+    "sha256": "d40cebf4cdc8685dc7d4dad80e9da37e37d40a182d23232a9468062a46304258",
+    "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+    "license": "BlueOak-1.0.0",
+    "location": "node_modules/minimatch"
+  },
+  {
+    "name": "path-scurry",
+    "version": "4.1.0",
+    "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.0.tgz",
+    "sha256": "f95af9989022a381c5929fdc31899fb93701971c60f1939cd5b41f0061755bd0",
+    "integrity": "sha512-V/lmmLwmIUkQzwMR7vAvmTfFH6Pq3QLJryRRO7QSEH5ZpjxpWXA5hGVH1fVnUaT8q8qb1J08NGaaTu501JLRnA==",
+    "license": "BlueOak-1.0.0",
+    "location": "node_modules/glob/node_modules/path-scurry"
+  },
+  {
+    "name": "@isaacs/nonrecursive-glob-match",
+    "version": "1.1.0",
+    "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+    "sha256": "d8eab172188bcaa83b950160fcd7c0b9dc68f44f7c470660e5d7f4c8a437d658",
+    "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+    "license": "BlueOak-1.0.0",
+    "location": "node_modules/@isaacs/nonrecursive-glob-match"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-19T04:30:00Z",
+  "workspace": "runtime/m8-answer-quality-v26-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v26-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "ff8ba8ae2ff7fa4e06d0205a7f9ccf5829c10f279638fc827b4c9728d48a0c73",
+  "source_scope": "One selected NASA Space Place text source only; isolated catalog and config; production catalog and config untouched.",
+  "source_id": "nasa-spaceplace-aurora-v26",
+  "source_sha256": "d60501b8b064b1597f7e594fbe3e1fd78943b1abb4a1b2e1cc20cb2121f7e83c",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v26-user-acceptance.json",
+  "candidate_sha256_at_freeze": "9b7fba6f06cb6d34ee2a595eaafd1c29c38b6b0263c49a2da5c9a0daf64743ad",
+  "evaluator_sha256_after_catalog_allowlist_update": "2176f91e83922d715e877c046a704354bea905c14b950ab13c7a9e12b50a1d9b",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run": false
+  }
+}

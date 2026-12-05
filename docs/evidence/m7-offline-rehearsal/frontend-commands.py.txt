@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Rebuild only reviewed staged frontend bytes in a new disposable directory."""
+import base64, hashlib, json, os, pathlib, shutil, subprocess, tarfile, time
+ROOT=pathlib.Path('/Volumes/OFFLINE-KIT/offline-kit')
+BASE=pathlib.Path(__file__).resolve().parent
+WORK=BASE/'work'
+WORK.mkdir()
+manifest=json.loads((ROOT/'config/provisioning-m1.json').read_text())
+items={a['id']:a for a in manifest['artifacts']}
+verified={}
+for id in ('node-host','npm-cli','npm-cache','ui-bundle'):
+    item=items[id]; p=ROOT/item['path']; content=p.read_bytes()
+    sha=hashlib.sha256(content).hexdigest(); assert sha==item['sha256_local'],id
+    if item.get('publisher_sha256'): assert sha==item['publisher_sha256'],id
+    if item.get('publisher_integrity'):
+        assert 'sha512-'+base64.b64encode(hashlib.sha512(content).digest()).decode()==item['publisher_integrity'],id
+    verified[id]={'sha256':sha,'bytes':len(content)}
+    dest=WORK/id;dest.mkdir()
+    with tarfile.open(p) as archive: archive.extractall(dest,filter='data')
+source=WORK/'source';source.mkdir()
+files=subprocess.check_output(['/usr/bin/git','ls-files','-z','frontend'],cwd=ROOT).decode().split('\0')
+source_hashes={}
+for rel in filter(None,files):
+    p=ROOT/rel;target=source/pathlib.Path(rel).relative_to('frontend');target.parent.mkdir(parents=True,exist_ok=True)
+    assert p.is_file() and not p.is_symlink(),rel
+    shutil.copyfile(p,target);source_hashes[str(target.relative_to(source))]=hashlib.sha256(p.read_bytes()).hexdigest()
+assert not (source/'node_modules').exists() and not (source/'dist').exists()
+node=WORK/'node-host/node-v22.12.0-darwin-arm64/bin/node'
+npm=WORK/'npm-cli/package/bin/npm-cli.js'
+for folder in ('home','tmp','config'):(WORK/folder).mkdir()
+for name in ('user.npmrc','global.npmrc'):(WORK/'config'/name).touch()
+profile=BASE/'deny-network.sb';profile.write_text('(version 1)\n(allow default)\n(deny network*)\n')
+env={'HOME':str(WORK/'home'),'TMPDIR':str(WORK/'tmp'),'PATH':str(node.parent)+':/usr/bin:/bin:/usr/sbin:/sbin','LANG':'en_US.UTF-8','LC_ALL':'en_US.UTF-8','npm_config_cache':str(WORK/'npm-cache'),'npm_config_userconfig':str(WORK/'config/user.npmrc'),'npm_config_globalconfig':str(WORK/'config/global.npmrc'),'npm_config_offline':'true','npm_config_audit':'false','npm_config_fund':'false','npm_config_update_notifier':'false','CI':'true'}
+commands=[]
+def run(args,label):
+    cmd=['/usr/bin/sandbox-exec','-f',str(profile),*map(str,args)]
+    start=time.monotonic();result=subprocess.run(cmd,cwd=source,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=240)
+    (BASE/(label+'.log')).write_text(result.stdout)
+    commands.append({'label':label,'argv':cmd,'exit_code':result.returncode,'seconds':round(time.monotonic()-start,3)})
+    print(label,result.returncode,result.stdout[-1500:],flush=True)
+    if result.returncode: raise RuntimeError(label+' failed')
+    return result.stdout.strip()
+try:
+    probe="const net=require('node:net');const s=net.connect({host:'198.51.100.1',port:9});s.on('error',e=>{console.log(e.code);process.exit(e.code==='EPERM'?0:1)});s.on('connect',()=>process.exit(2));setTimeout(()=>process.exit(3),2000)"
+    denied=run([node,'-e',probe],'network-denial')
+    nodeversion=run([node,'--version'],'node-version');npmversion=run([node,npm,'--version'],'npm-version')
+    run([node,npm,'ci','--offline','--no-audit','--no-fund'],'npm-ci')
+    run([node,npm,'run','build'],'npm-build')
+    built={str(p.relative_to(source/'dist')):hashlib.sha256(p.read_bytes()).hexdigest() for p in (source/'dist').rglob('*') if p.is_file()}
+    staged={str(p.relative_to(WORK/'ui-bundle/ui')):hashlib.sha256(p.read_bytes()).hexdigest() for p in (WORK/'ui-bundle/ui').rglob('*') if p.is_file()}
+    differences={'built_only':sorted(set(built)-set(staged)),'staged_only':sorted(set(staged)-set(built)),'changed':sorted(p for p in set(built)&set(staged) if built[p]!=staged[p])}
+    evidence={'status':'passed','host':'development M5 macOS26.4.1 arm64','verified_artifacts':verified,'node':nodeversion,'npm':npmversion,'network_denial':denied,'source_sha256':source_hashes,'built_sha256':built,'staged_sha256':staged,'differences':differences,'commands':commands,'source':str(source),'isolation':'new HOME/tmp/source/node_modules; cache restored only from staged archive; env stripped; network* denied for all Node/npm processes'}
+except Exception as exc:
+    evidence={'status':'failed','error':str(exc),'verified_artifacts':verified,'commands':commands}
+    raise
+finally:(BASE/'evidence.json').write_text(json.dumps(evidence,indent=2)+'\n')
+print(json.dumps(differences))

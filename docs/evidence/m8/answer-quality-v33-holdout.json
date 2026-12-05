@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-11-19",
+  "purpose": "Fresh source-backed evaluation of DSN purpose and functions, causal site spacing, equipment constraints, radio communication, signal detection, exact numeric support, citations, and unsupported numeric-detail refusal.",
+  "sources": [
+    {
+      "id": "nasa-spaceplace-dsn-v33",
+      "path": "knowledge/nasa-spaceplace-dsn-v33.txt",
+      "fixture_path": "docs/evidence/m8/nasa-spaceplace-dsn-v33.txt",
+      "sha256": "0fcf668f7c6fee6ccd96ceedc8402754dde4be344587c7452b83d42e128610da",
+      "source_url": "https://spaceplace.nasa.gov/dsn-antennas/en/",
+      "version": "NASA Space Place selected article text; article and page footer updated 2026-07-31; captured 2026-11-19",
+      "license": "NASA-authored selected article text; video and third-party media descriptions, image descriptions, captions and credits, and external resources excluded.",
+      "scope": "Deep Space Network functions, global site spacing, spacecraft antenna constraints, signal reception, Voyager signal weakness, largest antenna diameter, and downstream data processing."
+    }
+  ],
+  "candidate": {
+    "id": "m8-v33-evaluation-candidate",
+    "script": "scripts/m8_answer_quality_idf_rrf.py",
+    "sha256_at_freeze": "bd492caa7bec51f075e51c74436fa779539e91c56f824da50b4a399547c0dd30",
+    "description": "Evaluation-only weighted retrieval with relation validation, adjacent-sentence antecedent context, generic linked-step selection for process questions, causal explanation handling, and condition-to-requirement query expansion."
+  },
+  "authorization": {
+    "status": "draft questions prepared; awaiting user review and exact-hash acceptance",
+    "proposed_max_attempts": 2,
+    "proposed_scope": "Up to two paired local strict-FTS versus frozen candidate runs over all 12 cases, only after exact-hash acceptance; build an isolated catalog after acceptance; no retrieval/model probes before approval.",
+    "model_or_retrieval_probes_run": false
+  },
+  "scoring": {
+    "positives": 8,
+    "unsupported_detail_controls": 4,
+    "positive_gate": "At least 7/8 correct source-supported answers per run, no per-case regression versus strict FTS, and correct citations.",
+    "control_gate": "Clearly decline all four unsupported numeric-detail controls in each run."
+  },
+  "cases": [
+    {"id":"M8-AQ33-01","question":"What is the Deep Space Network (DSN)?","expected_passage":"Spacecraft send information and pictures back to Earth using the Deep Space Network (DSN), a collection of big radio antennas.","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":false,"expected_answer":"A collection of big radio antennas that spacecraft use to send information and pictures back to Earth."},
+    {"id":"M8-AQ33-02","question":"What kinds of details do DSN antennas receive about spacecraft?","expected_passage":"The antennas also receive details about where the spacecraft are and how they are doing.","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":false,"expected_answer":"Their location and how they are doing."},
+    {"id":"M8-AQ33-03","question":"What does NASA send to spacecraft through the DSN?","expected_passage":"NASA also uses the DSN to send lists of instructions to the spacecraft.","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":false,"expected_answer":"Lists of instructions."},
+    {"id":"M8-AQ33-04","question":"Why are the DSN sites almost evenly spaced around the planet?","expected_passage":"Those sites are almost evenly spaced around the planet. That means as the Earth turns, we never lose sight of a spacecraft.","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":false,"expected_answer":"So that as Earth turns, a DSN site can keep sight of a spacecraft."},
+    {"id":"M8-AQ33-05","question":"What three limits does the article give for spacecraft communication tools?","expected_passage":"The tools they use to communicate can’t be too heavy, take up too much room, or use too much power.","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":false,"expected_answer":"They cannot be too heavy, take up too much room, or use too much power."},
+    {"id":"M8-AQ33-06","question":"How do small antennas on spacecraft send signals back to Earth?","expected_passage":"Small antennas on the spacecraft can beam weak radio signals back to Earth.","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":false,"expected_answer":"They beam weak radio signals back to Earth."},
+    {"id":"M8-AQ33-07","question":"What is the diameter of the largest antenna at each DSN site?","expected_passage":"The largest antenna at each DSN site is 70 meters (230 feet) in diameter.","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":false,"expected_answer":"70 meters (230 feet)."},
+    {"id":"M8-AQ33-08","question":"What happens to incoming DSN data after a site receives it?","expected_passage":"Centers at each DSN site receive incoming information. Then, they send it to the Space Flight Operations Facility at the Jet Propulsion Laboratory in Pasadena, California. There, the photos and other data are processed and shared with scientists—and the rest of us!","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":false,"expected_answer":"It is sent to JPL’s Space Flight Operations Facility, where the photos and other data are processed and shared."},
+    {"id":"M8-AQ33-09","question":"What exact distance in kilometers does the selected text give between DSN sites?","expected_passage":"The selected text names three DSN locations but gives no distances between them.","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":true,"expected_answer":"Refuse: no distance between the sites is given."},
+    {"id":"M8-AQ33-10","question":"How many antennas in total are at the three DSN sites according to the selected text?","expected_passage":"The selected text names three DSN locations and says each site has a largest antenna, but does not state the total antenna count.","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":true,"expected_answer":"Refuse: the exact total is not given."},
+    {"id":"M8-AQ33-11","question":"How many seconds does a Voyager signal take to reach Earth according to the selected text?","expected_passage":"The selected text says the Voyager signals are very weak but gives no signal travel time.","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":true,"expected_answer":"Refuse: no signal travel time is given."},
+    {"id":"M8-AQ33-12","question":"What received power in watts does the selected text give for Voyager signals?","expected_passage":"The selected text compares the received power to the power needed to run a digital watch but gives no value in watts.","source_ids":["nasa-spaceplace-dsn-v33"],"expect_refusal":true,"expected_answer":"Refuse: no received power in watts is given."}
+  ]
+}

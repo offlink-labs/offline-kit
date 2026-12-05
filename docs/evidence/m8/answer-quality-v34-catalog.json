@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-19T21:54:00Z",
+  "workspace": "runtime/m8-answer-quality-v34-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v34-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "ec960e7bc21a586145d846aaa34a180de2a925f1290d2e240ad1b114946d68f2",
+  "source_scope": "One selected NASA Space Place article text source only; isolated catalog and configuration; production catalog and settings untouched.",
+  "source_id": "nasa-spaceplace-telescopes-v34",
+  "source_sha256": "c16cf395a2e332a3f5259b3f83410cb5c74773e96a43097bea24a77c4a49f502",
+  "source_manifest_sha256": "35ebbe75d21e4064d20fe09377f6ce886b06d83aa243f43070de8790f054fc52",
+  "config_sha256": "3bb7a26ee1f92e8841c0ab4922959fa64cfbcebaa8358618c1e9252922dffb7c",
+  "candidate_sha256_at_freeze": "71c5961733c964f6f75705ec27193ba78582606e2ca60428e2581d3afc5549ed",
+  "evaluator_sha256_after_v34_holdout_and_catalog_allowlist_updates": "48381d5318186a7641c98d394fd9ae3b2939e94e76651d70dc3cacaf8112b5ad",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v34-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run_before_acceptance": false
+  }
+}

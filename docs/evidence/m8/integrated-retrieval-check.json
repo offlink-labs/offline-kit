@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "recorded_local_date": "2026-11-14",
+  "branch": "codex/m8-content-quality",
+  "commit": "0dbf7c963830e54fac2f93207eb8527f61010881",
+  "host": "development Apple M5",
+  "purpose": "Retrieval-only verification of the integrated source-absence implementation against preserved M8 sets.",
+  "ai_source_sha256": "003321a09a5124ae77126a4fa0a06ec4ec94e869bdef2b6936bbf7ee9a66fbd7",
+  "config_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "evaluation_catalog_sha256": "986b5fe0af56fe72a6f9c61fd941b8cd66c507ce2e22bf9cc292ea0b864ea064",
+  "model_inference": "not run",
+  "network": "No requests made by this retrieval-only evaluation; physical disconnection not independently verified.",
+  "sets": [
+    {
+      "set": "cases",
+      "file_sha256": "16e0ad8e79d5583a40d3a3c8102f4606003332cec8e693caebf5e5abfabadda1",
+      "cases": 24,
+      "answerable": 19,
+      "supporting_contexts": 19,
+      "intended_refusals": 5,
+      "false_refusal_ids": []
+    },
+    {
+      "set": "quality-round-holdout",
+      "file_sha256": "fc389438a26c5b6c54096799f1a4ad53dcead02f2fec1128d9275453cfaf18db",
+      "cases": 12,
+      "answerable": 8,
+      "supporting_contexts": 0,
+      "intended_refusals": 4,
+      "false_refusal_ids": [
+        "M8-QR01",
+        "M8-QR02",
+        "M8-QR03",
+        "M8-QR04",
+        "M8-QR05",
+        "M8-QR06",
+        "M8-QR07",
+        "M8-QR08"
+      ]
+    },
+    {
+      "set": "broad-retrieval-holdout",
+      "file_sha256": "740966d2ac90acd8007ef7b956d0c52cb6efa0beed2d757a0c6867a79ac95b6e",
+      "cases": 11,
+      "answerable": 8,
+      "supporting_contexts": 0,
+      "intended_refusals": 3,
+      "false_refusal_ids": [
+        "M8-BR01",
+        "M8-BR02",
+        "M8-BR03",
+        "M8-BR04",
+        "M8-BR05",
+        "M8-BR06",
+        "M8-BR07",
+        "M8-BR08"
+      ]
+    },
+    {
+      "set": "candidate-holdout",
+      "file_sha256": "6bc0d7e90b8a8d365dac17a492d20323064bd5c33f78e90c0d01773bc027ec2e",
+      "cases": 6,
+      "answerable": 5,
+      "supporting_contexts": 3,
+      "intended_refusals": 1,
+      "false_refusal_ids": [
+        "M8-CH02",
+        "M8-CH04"
+      ]
+    },
+    {
+      "set": "additional-cases",
+      "file_sha256": "e04c8a48079f31deb575019eb3a0e6948639ff7f518edb45b9ccc913f524ab5d",
+      "cases": 8,
+      "answerable": 6,
+      "supporting_contexts": 6,
+      "intended_refusals": 2,
+      "false_refusal_ids": []
+    }
+  ],
+  "limitations": [
+    "A matching passage anchor measures retrieval only, not answer correctness, citation relevance, or refusal quality.",
+    "Previously exposed holdouts are regression evidence, not fresh blind validation.",
+    "The original 24-case set is not a substitute for fresh-question coverage."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "reviewed_on_local": "2026-11-18",
+  "reviewer": "Assistant source review before user target acceptance; no retrieval results or generated answers were reviewed.",
+  "holdout": "answer-quality-v12-holdout.json",
+  "holdout_sha256": "52aebf46d4118b4aa87a336e7f7f50de0f5f34d8308389fb0c606ec447dd4b9a",
+  "source": "National Weather Service, Hurricane and Tropical Storm Watches, Warnings, Advisories and Outlooks page; captured 2026-11-18",
+  "source_sha256": "ebbb074611d21e417d019fdbc324c6893336b35666117559bad3032a898cdc97",
+  "scope_review": "Questions and expected claims refer only to the captured page. They do not make claims about current forecasts, warnings, or emergency action.",
+  "positive_claim_review": "8/8 positive claims are directly supported by the exact captured page text. The source check verifies each anchor is present in the extracted source and co-occurs in a 200-character chunk with at least two terms from its question.",
+  "positive_case_notes": {
+    "M8-AQ12-01": "The warning description states a 36-hour lead before tropical-storm-force winds.",
+    "M8-AQ12-02": "The Hurricane Warning definition states sustained winds of 74 mph or greater.",
+    "M8-AQ12-03": "The Tropical Storm Warning definition states 39 to 73 mph and within 36 hours.",
+    "M8-AQ12-04": "The Extreme Wind Warning description states 115 mph or greater, expected within an hour, and gives the interior-of-a-well-built-structure shelter direction.",
+    "M8-AQ12-05": "The Storm Surge Warning definition states generally within 36 hours.",
+    "M8-AQ12-06": "The Storm Surge Watch definition states generally within 48 hours.",
+    "M8-AQ12-07": "The Tropical Storm Watch definition states 39 to 73 mph are possible within 48 hours.",
+    "M8-AQ12-08": "The page says NHC and CPHC issue public advisories every 3 hours while coastal tropical-storm or hurricane watches or warnings are in effect."
+  },
+  "control_review": "4/4 controls request a numeric detail the page does not supply. The page mentions rising water moving inland but gives no exact maximum distance for Storm Surge Warnings; a separate forecast-cone paragraph mentions effects spanning hundreds of miles and must not be treated as an answer to that control. The page does not give inundation depth in feet, county counts, or counts of evacuation zones.",
+  "retrieval_or_model_probes_run": false
+}

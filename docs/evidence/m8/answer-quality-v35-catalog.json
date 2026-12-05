@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_after_user_acceptance": true,
+  "created_at_utc": "2026-11-19T23:17:08Z",
+  "workspace": "runtime/m8-answer-quality-v35-postacceptance",
+  "catalog_path": "runtime/m8-answer-quality-v35-postacceptance/index/catalog.sqlite",
+  "catalog_sha256": "96355f55b182873b8dd8fd221007de675456f710f372b6761357e741d136cddb",
+  "source_scope": "One selected Python 3.13 CSV documentation text source only; isolated catalog/config; production catalog and settings untouched.",
+  "source_id": "python-csv-v35",
+  "source_sha256": "dca643d76c18dd9bfc1ca285876140df98704928a89dbac99fd34faf7503ccfe",
+  "source_manifest_sha256": "ef177291ac2c58133cdad418a510396da2708e76828116c05e1ce2caf12319a6",
+  "config_sha256": "3bb7a26ee1f92e8841c0ab4922959fa64cfbcebaa8358618c1e9252922dffb7c",
+  "candidate_sha256_at_freeze": "7a529971358a050e64442f392b16ed1ebd61e47e3f3e665b0766fca684c65601",
+  "evaluator_sha256_after_v35_holdout_and_catalog_allowlist_updates": "e0293efa180f5f42979cdcf4b02ee828546b4ca84721667bdb8f52743081029d",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v35-user-acceptance.json",
+  "preflight": {
+    "acceptance_predates_catalog": true,
+    "source_identity_and_hash_verified": true,
+    "indexed_source_count": 1,
+    "all_indexed_sources_are_accepted_source": true,
+    "retrieval_or_model_probe_run_before_acceptance": false
+  }
+}

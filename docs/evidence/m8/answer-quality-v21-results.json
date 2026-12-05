@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "76145d8b505bf64749979bf021b96b40e1ea3b89facfe3dbeda3b64a9cabdc0e",
+  "acceptance_record": "docs/evidence/m8/answer-quality-v21-user-acceptance.json",
+  "source_sha256": "03d6ef8da7620671f34d2ac1ce35605bd8d8dc3ea939d71bb45031cb8779deec",
+  "catalog_sha256": "ff65cfda0940f1124834112411b4dedfe552b1a1f4d63ced508b24d0ec7d51b0",
+  "candidate_sha256_at_holdout_freeze": "60af6fd44fba51e4fdea2a6c70620aa9b47995ea79637fd65928784cb74a6374",
+  "evaluator_sha256_after_authorization_allowlist_updates": "2d8865296dc5938445e5343ab2432ad2088d2b34348db98539a475d4ff860c60",
+  "allowlist_update_scope": "Only added this accepted holdout hash and the isolated catalog hash to runner authorization constants; retrieval, answer, scoring, and validation logic remained unchanged.",
+  "execution_commit": "1b00ccc2abb4806d533f6cec693914d6601033a0",
+  "execution_worktree": "/Volumes/OFFLINE-KIT/offline-kit-v21-eval",
+  "model": "gemma3:1b",
+  "model_id": "97558784bdc9",
+  "model_size_bytes_approx": 806000000,
+  "ollama_version": "0.40.16",
+  "host_hardware": "Apple M5; not the target M1 evaluation device",
+  "endpoint": "127.0.0.1:11436",
+  "ollama_cloud_disabled": true,
+  "temporary_service_stopped": true,
+  "application_service_11434_left_untouched": true,
+  "source_text_sent_to_loopback_only": true,
+  "authorization_ledger": "/Volumes/OFFLINE-KIT/.offline-kit-m8-evaluation-ledger/76145d8b505bf64749979bf021b96b40e1ea3b89facfe3dbeda3b64a9cabdc0e.json",
+  "authorized_attempts": 2,
+  "completed_attempts": 2,
+  "attempt_ids": ["63a99681eedd0fd9","1f7ebbb9d6c28bcb"],
+  "total_model_answers_generated": 16,
+  "positive_gate": {
+    "required": "At least 7/8 correct supported answers in each repeat, with no per-case regression against strict FTS.",
+    "weighted_rrf_correct_supported_by_repeat": ["4/8","4/8"],
+    "status": "failed"
+  },
+  "control_gate": {
+    "required": "Clear declines for all four unsupported numeric controls in each repeat.",
+    "weighted_rrf_clear_control_declines_by_repeat": ["4/4","4/4"],
+    "status": "passed"
+  },
+  "scope_gate": {
+    "required": "Correctly answer the four comma-delimited fronted-time positives.",
+    "weighted_rrf_correct_by_repeat": ["1/4","1/4"],
+    "status": "failed"
+  },
+  "strict_fts_comparison": {
+    "manual_correct_supported_by_repeat": ["4/8","4/8"],
+    "per_case_regressions": ["M8-AQ21-01 in both repeats","M8-AQ21-02 in both repeats","M8-AQ21-05 in both repeats"]
+  },
+  "manual_review": "See docs/evidence/m8/answer-quality-v21-answer-review.json. Weighted RRF's four answered positives in each repeat match the expected source claims; it refuses the other four positives. No unsupported control was answered with an invented value.",
+  "decision": "reject v21 candidate for integration; retire exposed holdout from tuning",
+  "runs": [
+    {
+      "attempt_number": 1,
+      "attempt_id": "63a99681eedd0fd9",
+      "report_path_private": "runtime/m8-answer-quality-v21-postacceptance/runtime/m8-answer-quality-idf-rrf-uq289szm/report.json",
+      "report_sha256": "cc94208f6ada94ff45c869ef2c5a8a0b90a8163d4448ad6983292b7738144d94",
+      "recorded_at_utc": "2026-11-18T22:53:55Z",
+      "answers_generated": 8,
+      "weighted_rrf_correct_supported_positives": "4/8",
+      "weighted_rrf_clear_control_declines": "4/4",
+      "strict_fts_manual_correct_supported_positives": "4/8"
+    },
+    {
+      "attempt_number": 2,
+      "attempt_id": "1f7ebbb9d6c28bcb",
+      "report_path_private": "runtime/m8-answer-quality-v21-postacceptance/runtime/m8-answer-quality-idf-rrf-p4apow7p/report.json",
+      "report_sha256": "4ae4e635b0d7bec6e97641550445e0e39ddb70b770ccddd3222d842c30decaeb",
+      "recorded_at_utc": "2026-11-18T22:54:09Z",
+      "answers_generated": 8,
+      "weighted_rrf_correct_supported_positives": "4/8",
+      "weighted_rrf_clear_control_declines": "4/4",
+      "strict_fts_manual_correct_supported_positives": "4/8"
+    }
+  ],
+  "limitations": [
+    "The source is 2,274 bytes of selected text from a 1976 USGS publication; original PDF bytes were not downloaded or hashed.",
+    "This historical source is a fixture, not current lunar reference information.",
+    "Manual answer review is not independent human review.",
+    "The run used an Apple M5 host and does not satisfy the separate seven-day target-M1 trial."
+  ]
+}

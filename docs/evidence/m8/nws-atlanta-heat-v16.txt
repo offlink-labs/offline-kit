@@ -1,0 +1,11 @@
+National Weather Service Atlanta/Peachtree City — Heat Page
+Source URL: https://www.weather.gov/ffc/heat
+Captured as browser-rendered page text on 2026-11-18 for a fixed-scope M8 evaluation. The thresholds below are the text currently presented on this page and may change; this snapshot is not operational weather guidance.
+
+The National Weather Service Atlanta office issues official heat related products based on the heat index forecast.
+
+Extreme Heat Warning - issued up to 24 hours in advance when there is high confidence (>80%) in either Heat Index values >= 110° OR a Maximum Temperature >= 105°F.
+
+Extreme Heat Watch - issued up to 48 hours in advance when there is medium confidence (>50%) in either Heat Index values >= 110° OR a Maximum Temperature >= 105°F.
+
+Heat Advisory - issued up to 24 hours in advance when there is high confidence (>80%) in either Heat Index values >= 105° OR a Maximum Temperature >= 103°F.

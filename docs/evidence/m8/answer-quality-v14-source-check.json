@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "checked_on_local": "2026-11-18",
+  "holdout_sha256": "b8fbd8d53bd6aa024bba2c88280d75bf957541e4c6063d9b42f8b7bea1383608",
+  "source_snapshot_sha256": "0ccd832941796ee3e67606c113cdad94e3e3b449bf1a0d7927d1b1b5f1fc09b9",
+  "source_id": "noaa-tsunami-inundation-v14",
+  "checks": {
+    "all_positive_expected_passages_exactly_present": true,
+    "all_eight_positive_anchors_have_two_query_terms_within_200_characters": true,
+    "exact_question_duplicates_in_prior_m8_holdouts": 0,
+    "prior_uses_of_source_id": 0,
+    "unsupported_numeric_controls": 4,
+    "control_claims_not_found_as_exact_claims_in_snapshot": true
+  },
+  "review_notes": [
+    "Manual source audit against the official NOAA page text captured on 2026-11-18.",
+    "Control 10 asks for an exact maximum in minutes; the page says 'less than one hour, sometimes in just minutes' but supplies no exact maximum number of minutes.",
+    "The remaining controls ask for an evacuation population, a percentage of all tsunamis, and a lead time before infrastructure damage; the page does not state these values.",
+    "This source check verifies target-to-source correspondence, not the correctness of future model answers."
+  ],
+  "probe_status": "The isolated catalog and two reports were created before exact-hash acceptance. They are pre-acceptance diagnostics, not authorized repeats; see answer-quality-v14-results.json."
+}

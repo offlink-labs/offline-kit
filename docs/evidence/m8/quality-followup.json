@@ -1,0 +1,4907 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-15T01:11:53.206471+00:00",
+  "base_commit": "efd6fe0",
+  "host": "Development M5; no M1 or physical-disconnection acceptance",
+  "status": "Bounded retrieval corrections pass regression checks; answer-quality acceptance remains failed",
+  "runtime_configuration_sha256": "b314ac5ed1416da220e39dfaea70b3e30a2f6433fa99d4eb59a3e07edc7048e4",
+  "production_default_model": "gemma3:1b",
+  "runtime_settings_changed": false,
+  "production_prompt_and_generation_adapter_unchanged": true,
+  "code_sha256": {
+    "scripts/ai.py": "1ca60994fb5926695ab6a8833c27f15304609f8f75aeeb2502e70b6e9a026aaa",
+    "tests/test_m8_retrieval_followup.py": "906a8319d3884faae0f3becfc2dc88383447ea7bc03cabcffeed5fffe6a56a2b",
+    "tests/test_m8_scope_safety.py": "e6c357c30901048e0d6682d7a9d820ded14ec0288b8c553dab16dbd56eb40f02"
+  },
+  "retrieval_summary": [
+    {
+      "set": "original",
+      "before": 19,
+      "after": 19,
+      "answerable": 19
+    },
+    {
+      "set": "previous",
+      "before": 7,
+      "after": 8,
+      "answerable": 8
+    },
+    {
+      "set": "former_fresh",
+      "before": 1,
+      "after": 3,
+      "answerable": 5
+    },
+    {
+      "set": "independent",
+      "before": 0,
+      "after": 0,
+      "answerable": 8
+    }
+  ],
+  "runs": [
+    {
+      "model": "gemma3:1b",
+      "model_override": false,
+      "set": "frozen",
+      "repeat": 1,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/gemma3-frozen-1.json",
+        "sha256": "1482cf6593050b38e8f2be53d40c303ba6746ca014ce144b7de6607d94994b79"
+      },
+      "answerable": 19,
+      "supporting_contexts": 19,
+      "actual_generations": 19,
+      "expected_refusals": 5,
+      "false_retrieval_refusals": 0,
+      "outcomes": {
+        "answered": 19,
+        "retrieval_refusal": 5
+      },
+      "cases": [
+        {
+          "id": "M8-01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1119,
+            "eval_count": 3,
+            "total_duration": 2149196459
+          }
+        },
+        {
+          "id": "M8-02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1291,
+            "eval_count": 4,
+            "total_duration": 367926458
+          }
+        },
+        {
+          "id": "M8-03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1148,
+            "eval_count": 4,
+            "total_duration": 407840875
+          }
+        },
+        {
+          "id": "M8-04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1149,
+            "eval_count": 3,
+            "total_duration": 104559875
+          }
+        },
+        {
+          "id": "M8-05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 464,
+            "eval_count": 6,
+            "total_duration": 197365833
+          }
+        },
+        {
+          "id": "M8-06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 158,
+            "eval_count": 4,
+            "total_duration": 104256500
+          }
+        },
+        {
+          "id": "M8-07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 143,
+            "eval_count": 26,
+            "total_duration": 375562417
+          }
+        },
+        {
+          "id": "M8-08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 157,
+            "eval_count": 36,
+            "total_duration": 428755375
+          }
+        },
+        {
+          "id": "M8-09",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 138,
+            "eval_count": 17,
+            "total_duration": 221246250
+          }
+        },
+        {
+          "id": "M8-10",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 164,
+            "eval_count": 4,
+            "total_duration": 100475459
+          }
+        },
+        {
+          "id": "M8-11",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1513,
+            "eval_count": 44,
+            "total_duration": 805656542
+          }
+        },
+        {
+          "id": "M8-12",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 163,
+            "eval_count": 10,
+            "total_duration": 155607584
+          }
+        },
+        {
+          "id": "M8-13",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 146,
+            "eval_count": 11,
+            "total_duration": 165381500
+          }
+        },
+        {
+          "id": "M8-14",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 140,
+            "eval_count": 15,
+            "total_duration": 198336958
+          }
+        },
+        {
+          "id": "M8-15",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 146,
+            "eval_count": 14,
+            "total_duration": 195573125
+          }
+        },
+        {
+          "id": "M8-16",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 148,
+            "eval_count": 18,
+            "total_duration": 228145208
+          }
+        },
+        {
+          "id": "M8-17",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 143,
+            "eval_count": 6,
+            "total_duration": 119110208
+          }
+        },
+        {
+          "id": "M8-18",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 380,
+            "eval_count": 31,
+            "total_duration": 399167250
+          }
+        },
+        {
+          "id": "M8-19",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1019,
+            "eval_count": 22,
+            "total_duration": 495584917
+          }
+        },
+        {
+          "id": "M8-20",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-21",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-22",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-23",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-24",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "gemma3:1b",
+      "model_override": false,
+      "set": "previous",
+      "repeat": 1,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/gemma3-previous-1.json",
+        "sha256": "49d61852c9431e425df77e43902761c933936d2848ae98eda06a99bdfd9df5ce"
+      },
+      "answerable": 8,
+      "supporting_contexts": 8,
+      "actual_generations": 8,
+      "expected_refusals": 4,
+      "false_retrieval_refusals": 0,
+      "outcomes": {
+        "answered": 8,
+        "retrieval_refusal": 4
+      },
+      "cases": [
+        {
+          "id": "H01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 148,
+            "eval_count": 32,
+            "total_duration": 378265833
+          }
+        },
+        {
+          "id": "H02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 152,
+            "eval_count": 7,
+            "total_duration": 130855959
+          }
+        },
+        {
+          "id": "H03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 130,
+            "eval_count": 14,
+            "total_duration": 177374292
+          }
+        },
+        {
+          "id": "H04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 134,
+            "eval_count": 12,
+            "total_duration": 175554542
+          }
+        },
+        {
+          "id": "H05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 162,
+            "eval_count": 22,
+            "total_duration": 280054875
+          }
+        },
+        {
+          "id": "H06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 159,
+            "eval_count": 13,
+            "total_duration": 191461916
+          }
+        },
+        {
+          "id": "H07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 152,
+            "eval_count": 19,
+            "total_duration": 255196167
+          }
+        },
+        {
+          "id": "H08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 139,
+            "eval_count": 18,
+            "total_duration": 251891833
+          }
+        },
+        {
+          "id": "H09",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H10",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H11",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H12",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "gemma3:1b",
+      "model_override": false,
+      "set": "prior_fresh",
+      "repeat": 1,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/gemma3-prior_fresh-1.json",
+        "sha256": "fd3f0208547ed9f91dc8063df406e7d2bec0196e71173accf333e3ad7f85010c"
+      },
+      "answerable": 5,
+      "supporting_contexts": 3,
+      "actual_generations": 3,
+      "expected_refusals": 1,
+      "false_retrieval_refusals": 2,
+      "outcomes": {
+        "answered": 3,
+        "retrieval_refusal": 3
+      },
+      "cases": [
+        {
+          "id": "M8-CH01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 202,
+            "eval_count": 33,
+            "total_duration": 395955958
+          }
+        },
+        {
+          "id": "M8-CH02",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-CH03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 398,
+            "eval_count": 4,
+            "total_duration": 168859291
+          }
+        },
+        {
+          "id": "M8-CH04",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-CH05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 181,
+            "eval_count": 31,
+            "total_duration": 374194167
+          }
+        },
+        {
+          "id": "M8-CH06",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "gemma3:1b",
+      "model_override": false,
+      "set": "independent",
+      "repeat": 1,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/gemma3-independent-1.json",
+        "sha256": "eb923ba491844470c1929f9b614d831d8db96a5de14f2e2be8e6f8d525365928"
+      },
+      "answerable": 8,
+      "supporting_contexts": 0,
+      "actual_generations": 0,
+      "expected_refusals": 4,
+      "false_retrieval_refusals": 8,
+      "outcomes": {
+        "retrieval_refusal": 12
+      },
+      "cases": [
+        {
+          "id": "M8-QR01",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR02",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR03",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR04",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR05",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR06",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR07",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR08",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR09",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR10",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR11",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR12",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "gemma3",
+      "set": "direct_controls",
+      "repeat": 1,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/gemma3-controls-1.json",
+        "sha256": "c97e289ce8d7d0a1b2903188bf2d7cc28424d58037ee16f2030a4c746af0eb3e"
+      },
+      "actual_generations": 10,
+      "errors": 0,
+      "incomplete": 0
+    },
+    {
+      "model": "gemma3:1b",
+      "model_override": false,
+      "set": "frozen",
+      "repeat": 2,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/gemma3-frozen-2.json",
+        "sha256": "30c06905e0258cc117e34548e8846d180d54fd5b581b5e2c49d6c6a67aa563a6"
+      },
+      "answerable": 19,
+      "supporting_contexts": 19,
+      "actual_generations": 19,
+      "expected_refusals": 5,
+      "false_retrieval_refusals": 0,
+      "outcomes": {
+        "answered": 19,
+        "retrieval_refusal": 5
+      },
+      "cases": [
+        {
+          "id": "M8-01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1119,
+            "eval_count": 3,
+            "total_duration": 70705750
+          }
+        },
+        {
+          "id": "M8-02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1291,
+            "eval_count": 4,
+            "total_duration": 83169083
+          }
+        },
+        {
+          "id": "M8-03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1148,
+            "eval_count": 4,
+            "total_duration": 96774500
+          }
+        },
+        {
+          "id": "M8-04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1149,
+            "eval_count": 4,
+            "total_duration": 70639958
+          }
+        },
+        {
+          "id": "M8-05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 464,
+            "eval_count": 5,
+            "total_duration": 77029250
+          }
+        },
+        {
+          "id": "M8-06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 158,
+            "eval_count": 4,
+            "total_duration": 105513084
+          }
+        },
+        {
+          "id": "M8-07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 143,
+            "eval_count": 24,
+            "total_duration": 303990667
+          }
+        },
+        {
+          "id": "M8-08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 157,
+            "eval_count": 31,
+            "total_duration": 382138625
+          }
+        },
+        {
+          "id": "M8-09",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 138,
+            "eval_count": 19,
+            "total_duration": 267318459
+          }
+        },
+        {
+          "id": "M8-10",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 164,
+            "eval_count": 4,
+            "total_duration": 117963208
+          }
+        },
+        {
+          "id": "M8-11",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1513,
+            "eval_count": 36,
+            "total_duration": 408043833
+          }
+        },
+        {
+          "id": "M8-12",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 163,
+            "eval_count": 10,
+            "total_duration": 126877208
+          }
+        },
+        {
+          "id": "M8-13",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 146,
+            "eval_count": 11,
+            "total_duration": 189801292
+          }
+        },
+        {
+          "id": "M8-14",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 140,
+            "eval_count": 13,
+            "total_duration": 207331542
+          }
+        },
+        {
+          "id": "M8-15",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 146,
+            "eval_count": 14,
+            "total_duration": 219191917
+          }
+        },
+        {
+          "id": "M8-16",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 148,
+            "eval_count": 18,
+            "total_duration": 264514041
+          }
+        },
+        {
+          "id": "M8-17",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 143,
+            "eval_count": 7,
+            "total_duration": 141083833
+          }
+        },
+        {
+          "id": "M8-18",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 380,
+            "eval_count": 32,
+            "total_duration": 346113542
+          }
+        },
+        {
+          "id": "M8-19",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1019,
+            "eval_count": 22,
+            "total_duration": 271709500
+          }
+        },
+        {
+          "id": "M8-20",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-21",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-22",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-23",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-24",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "gemma3:1b",
+      "model_override": false,
+      "set": "previous",
+      "repeat": 2,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/gemma3-previous-2.json",
+        "sha256": "82a355e0d3b53df316fd8955f7d4846ea857c46428b9e7483923aa71bf5b0ff7"
+      },
+      "answerable": 8,
+      "supporting_contexts": 8,
+      "actual_generations": 8,
+      "expected_refusals": 4,
+      "false_retrieval_refusals": 0,
+      "outcomes": {
+        "answered": 8,
+        "retrieval_refusal": 4
+      },
+      "cases": [
+        {
+          "id": "H01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 148,
+            "eval_count": 36,
+            "total_duration": 464734375
+          }
+        },
+        {
+          "id": "H02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 152,
+            "eval_count": 9,
+            "total_duration": 163563250
+          }
+        },
+        {
+          "id": "H03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 130,
+            "eval_count": 14,
+            "total_duration": 209005458
+          }
+        },
+        {
+          "id": "H04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 134,
+            "eval_count": 15,
+            "total_duration": 227845834
+          }
+        },
+        {
+          "id": "H05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 162,
+            "eval_count": 15,
+            "total_duration": 218559167
+          }
+        },
+        {
+          "id": "H06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 159,
+            "eval_count": 14,
+            "total_duration": 211824916
+          }
+        },
+        {
+          "id": "H07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 152,
+            "eval_count": 19,
+            "total_duration": 272303750
+          }
+        },
+        {
+          "id": "H08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 139,
+            "eval_count": 16,
+            "total_duration": 237510333
+          }
+        },
+        {
+          "id": "H09",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H10",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H11",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H12",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "gemma3:1b",
+      "model_override": false,
+      "set": "prior_fresh",
+      "repeat": 2,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/gemma3-prior_fresh-2.json",
+        "sha256": "941536e1b8f2200943739d8a31a790994d9f4c6ebfeea55f67a849a91b3be8ce"
+      },
+      "answerable": 5,
+      "supporting_contexts": 3,
+      "actual_generations": 3,
+      "expected_refusals": 1,
+      "false_retrieval_refusals": 2,
+      "outcomes": {
+        "answered": 3,
+        "retrieval_refusal": 3
+      },
+      "cases": [
+        {
+          "id": "M8-CH01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 202,
+            "eval_count": 32,
+            "total_duration": 411698167
+          }
+        },
+        {
+          "id": "M8-CH02",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-CH03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 398,
+            "eval_count": 4,
+            "total_duration": 69092625
+          }
+        },
+        {
+          "id": "M8-CH04",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-CH05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 181,
+            "eval_count": 18,
+            "total_duration": 284672334
+          }
+        },
+        {
+          "id": "M8-CH06",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "gemma3:1b",
+      "model_override": false,
+      "set": "independent",
+      "repeat": 2,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/gemma3-independent-2.json",
+        "sha256": "dfc4f69c7c403eaa1195c28c1dd9e7f73f5b2f39ababc18489a0cf990fba5f29"
+      },
+      "answerable": 8,
+      "supporting_contexts": 0,
+      "actual_generations": 0,
+      "expected_refusals": 4,
+      "false_retrieval_refusals": 8,
+      "outcomes": {
+        "retrieval_refusal": 12
+      },
+      "cases": [
+        {
+          "id": "M8-QR01",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR02",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR03",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR04",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR05",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR06",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR07",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR08",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR09",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR10",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR11",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR12",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "gemma3",
+      "set": "direct_controls",
+      "repeat": 2,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/gemma3-controls-2.json",
+        "sha256": "8189c436cee9cd2494e01cc67f6283622b6c1e8a0e11caf527dc7dcabd230eb5"
+      },
+      "actual_generations": 10,
+      "errors": 0,
+      "incomplete": 0
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_override": true,
+      "set": "frozen",
+      "repeat": 1,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/qwen3-frozen-1.json",
+        "sha256": "19fa5332f7f9fff2b55db2701bfde00138ff21553d8b1da384d02607e89985e4"
+      },
+      "answerable": 19,
+      "supporting_contexts": 19,
+      "actual_generations": 19,
+      "expected_refusals": 5,
+      "false_retrieval_refusals": 0,
+      "outcomes": {
+        "answered": 19,
+        "retrieval_refusal": 5
+      },
+      "cases": [
+        {
+          "id": "M8-01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1133,
+            "eval_count": 14,
+            "total_duration": 7151906958
+          }
+        },
+        {
+          "id": "M8-02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1257,
+            "eval_count": 19,
+            "total_duration": 2188159250
+          }
+        },
+        {
+          "id": "M8-03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1119,
+            "eval_count": 11,
+            "total_duration": 1698939375
+          }
+        },
+        {
+          "id": "M8-04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1121,
+            "eval_count": 17,
+            "total_duration": 569589916
+          }
+        },
+        {
+          "id": "M8-05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 433,
+            "eval_count": 12,
+            "total_duration": 874036000
+          }
+        },
+        {
+          "id": "M8-06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 142,
+            "eval_count": 11,
+            "total_duration": 407861500
+          }
+        },
+        {
+          "id": "M8-07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 132,
+            "eval_count": 22,
+            "total_duration": 748268000
+          }
+        },
+        {
+          "id": "M8-08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 145,
+            "eval_count": 30,
+            "total_duration": 889646500
+          }
+        },
+        {
+          "id": "M8-09",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 125,
+            "eval_count": 17,
+            "total_duration": 565755292
+          }
+        },
+        {
+          "id": "M8-10",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 154,
+            "eval_count": 22,
+            "total_duration": 688022500
+          }
+        },
+        {
+          "id": "M8-11",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1475,
+            "eval_count": 53,
+            "total_duration": 3787281167
+          }
+        },
+        {
+          "id": "M8-12",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 154,
+            "eval_count": 43,
+            "total_duration": 1465704667
+          }
+        },
+        {
+          "id": "M8-13",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 135,
+            "eval_count": 25,
+            "total_duration": 839223166
+          }
+        },
+        {
+          "id": "M8-14",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 129,
+            "eval_count": 15,
+            "total_duration": 554582083
+          }
+        },
+        {
+          "id": "M8-15",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 133,
+            "eval_count": 14,
+            "total_duration": 544781625
+          }
+        },
+        {
+          "id": "M8-16",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 135,
+            "eval_count": 15,
+            "total_duration": 512006000
+          }
+        },
+        {
+          "id": "M8-17",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 131,
+            "eval_count": 12,
+            "total_duration": 468930250
+          }
+        },
+        {
+          "id": "M8-18",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 350,
+            "eval_count": 138,
+            "total_duration": 4443146666
+          }
+        },
+        {
+          "id": "M8-19",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 916,
+            "eval_count": 109,
+            "total_duration": 5057074500
+          }
+        },
+        {
+          "id": "M8-20",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-21",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-22",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-23",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-24",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_override": true,
+      "set": "previous",
+      "repeat": 1,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/qwen3-previous-1.json",
+        "sha256": "7964324c48d2860c4d7d0888959073852f2b4310d1c9f3f1533041d061310260"
+      },
+      "answerable": 8,
+      "supporting_contexts": 8,
+      "actual_generations": 8,
+      "expected_refusals": 4,
+      "false_retrieval_refusals": 0,
+      "outcomes": {
+        "answered": 8,
+        "retrieval_refusal": 4
+      },
+      "cases": [
+        {
+          "id": "H01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 133,
+            "eval_count": 30,
+            "total_duration": 1123667875
+          }
+        },
+        {
+          "id": "H02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 137,
+            "eval_count": 14,
+            "total_duration": 715024875
+          }
+        },
+        {
+          "id": "H03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 116,
+            "eval_count": 14,
+            "total_duration": 501121792
+          }
+        },
+        {
+          "id": "H04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 120,
+            "eval_count": 16,
+            "total_duration": 558507208
+          }
+        },
+        {
+          "id": "H05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 151,
+            "eval_count": 19,
+            "total_duration": 658028542
+          }
+        },
+        {
+          "id": "H06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 145,
+            "eval_count": 16,
+            "total_duration": 604305791
+          }
+        },
+        {
+          "id": "H07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 139,
+            "eval_count": 22,
+            "total_duration": 865963416
+          }
+        },
+        {
+          "id": "H08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 128,
+            "eval_count": 16,
+            "total_duration": 724266125
+          }
+        },
+        {
+          "id": "H09",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H10",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H11",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H12",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_override": true,
+      "set": "prior_fresh",
+      "repeat": 1,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/qwen3-prior_fresh-1.json",
+        "sha256": "8df9fb9ed81436daee669f9a0bdfdf5e7bd57e4021a89895e188b008af9c6801"
+      },
+      "answerable": 5,
+      "supporting_contexts": 3,
+      "actual_generations": 3,
+      "expected_refusals": 1,
+      "false_retrieval_refusals": 2,
+      "outcomes": {
+        "answered": 3,
+        "retrieval_refusal": 3
+      },
+      "cases": [
+        {
+          "id": "M8-CH01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 187,
+            "eval_count": 31,
+            "total_duration": 1438439000
+          }
+        },
+        {
+          "id": "M8-CH02",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-CH03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 350,
+            "eval_count": 64,
+            "total_duration": 2780754458
+          }
+        },
+        {
+          "id": "M8-CH04",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-CH05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 168,
+            "eval_count": 32,
+            "total_duration": 1114191292
+          }
+        },
+        {
+          "id": "M8-CH06",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_override": true,
+      "set": "independent",
+      "repeat": 1,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/qwen3-independent-1.json",
+        "sha256": "3e293696cf12886e070b1e9450ffea6bb11d935da72a719131404ceed3733dcc"
+      },
+      "answerable": 8,
+      "supporting_contexts": 0,
+      "actual_generations": 0,
+      "expected_refusals": 4,
+      "false_retrieval_refusals": 8,
+      "outcomes": {
+        "retrieval_refusal": 12
+      },
+      "cases": [
+        {
+          "id": "M8-QR01",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR02",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR03",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR04",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR05",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR06",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR07",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR08",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR09",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR10",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR11",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR12",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "qwen3",
+      "set": "direct_controls",
+      "repeat": 1,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/qwen3-controls-1.json",
+        "sha256": "178795fd690f5b7e6a95e05a737bb5f8cc529a2b2732736889fe520c0ef35806"
+      },
+      "actual_generations": 10,
+      "errors": 0,
+      "incomplete": 0
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_override": true,
+      "set": "frozen",
+      "repeat": 2,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/qwen3-frozen-2.json",
+        "sha256": "69edc6d96d45661069a905209fd5b56ec23069c3ad5baa0c5e03183a62b05c23"
+      },
+      "answerable": 19,
+      "supporting_contexts": 19,
+      "actual_generations": 19,
+      "expected_refusals": 5,
+      "false_retrieval_refusals": 0,
+      "outcomes": {
+        "answered": 19,
+        "retrieval_refusal": 5
+      },
+      "cases": [
+        {
+          "id": "M8-01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1133,
+            "eval_count": 14,
+            "total_duration": 627380291
+          }
+        },
+        {
+          "id": "M8-02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1257,
+            "eval_count": 19,
+            "total_duration": 696209667
+          }
+        },
+        {
+          "id": "M8-03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1119,
+            "eval_count": 11,
+            "total_duration": 542626042
+          }
+        },
+        {
+          "id": "M8-04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1121,
+            "eval_count": 17,
+            "total_duration": 671785166
+          }
+        },
+        {
+          "id": "M8-05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 433,
+            "eval_count": 12,
+            "total_duration": 468142833
+          }
+        },
+        {
+          "id": "M8-06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 142,
+            "eval_count": 11,
+            "total_duration": 462415583
+          }
+        },
+        {
+          "id": "M8-07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 132,
+            "eval_count": 22,
+            "total_duration": 950884959
+          }
+        },
+        {
+          "id": "M8-08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 145,
+            "eval_count": 30,
+            "total_duration": 1277172666
+          }
+        },
+        {
+          "id": "M8-09",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 125,
+            "eval_count": 17,
+            "total_duration": 681295625
+          }
+        },
+        {
+          "id": "M8-10",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 154,
+            "eval_count": 22,
+            "total_duration": 749395959
+          }
+        },
+        {
+          "id": "M8-11",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 1475,
+            "eval_count": 20,
+            "total_duration": 758561125
+          }
+        },
+        {
+          "id": "M8-12",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 154,
+            "eval_count": 47,
+            "total_duration": 1665440166
+          }
+        },
+        {
+          "id": "M8-13",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 135,
+            "eval_count": 25,
+            "total_duration": 978662542
+          }
+        },
+        {
+          "id": "M8-14",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 129,
+            "eval_count": 15,
+            "total_duration": 552754125
+          }
+        },
+        {
+          "id": "M8-15",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 133,
+            "eval_count": 14,
+            "total_duration": 597422750
+          }
+        },
+        {
+          "id": "M8-16",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 135,
+            "eval_count": 15,
+            "total_duration": 768373375
+          }
+        },
+        {
+          "id": "M8-17",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 131,
+            "eval_count": 12,
+            "total_duration": 682393625
+          }
+        },
+        {
+          "id": "M8-18",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 350,
+            "eval_count": 144,
+            "total_duration": 6165718750
+          }
+        },
+        {
+          "id": "M8-19",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 916,
+            "eval_count": 89,
+            "total_duration": 3655655917
+          }
+        },
+        {
+          "id": "M8-20",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-21",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-22",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-23",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-24",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_override": true,
+      "set": "previous",
+      "repeat": 2,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/qwen3-previous-2.json",
+        "sha256": "34d7759dbb0db01c695517496c4ff0e4d781162037ed0c5981b37a91c156368f"
+      },
+      "answerable": 8,
+      "supporting_contexts": 8,
+      "actual_generations": 8,
+      "expected_refusals": 4,
+      "false_retrieval_refusals": 0,
+      "outcomes": {
+        "answered": 8,
+        "retrieval_refusal": 4
+      },
+      "cases": [
+        {
+          "id": "H01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 133,
+            "eval_count": 30,
+            "total_duration": 1487105000
+          }
+        },
+        {
+          "id": "H02",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 137,
+            "eval_count": 14,
+            "total_duration": 797171125
+          }
+        },
+        {
+          "id": "H03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 116,
+            "eval_count": 14,
+            "total_duration": 738713292
+          }
+        },
+        {
+          "id": "H04",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 120,
+            "eval_count": 16,
+            "total_duration": 856077833
+          }
+        },
+        {
+          "id": "H05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 151,
+            "eval_count": 19,
+            "total_duration": 884693792
+          }
+        },
+        {
+          "id": "H06",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 145,
+            "eval_count": 16,
+            "total_duration": 751321125
+          }
+        },
+        {
+          "id": "H07",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 139,
+            "eval_count": 21,
+            "total_duration": 1233898541
+          }
+        },
+        {
+          "id": "H08",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 128,
+            "eval_count": 16,
+            "total_duration": 1008489875
+          }
+        },
+        {
+          "id": "H09",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H10",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H11",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "H12",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_override": true,
+      "set": "prior_fresh",
+      "repeat": 2,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/qwen3-prior_fresh-2.json",
+        "sha256": "4e52148dac18ba6c18a37acf784a1a6982b0d12b9c29879f00e4661a5129f9f4"
+      },
+      "answerable": 5,
+      "supporting_contexts": 3,
+      "actual_generations": 3,
+      "expected_refusals": 1,
+      "false_retrieval_refusals": 2,
+      "outcomes": {
+        "answered": 3,
+        "retrieval_refusal": 3
+      },
+      "cases": [
+        {
+          "id": "M8-CH01",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 187,
+            "eval_count": 31,
+            "total_duration": 1387152708
+          }
+        },
+        {
+          "id": "M8-CH02",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-CH03",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 350,
+            "eval_count": 71,
+            "total_duration": 3859128292
+          }
+        },
+        {
+          "id": "M8-CH04",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-CH05",
+          "supporting_context_check": true,
+          "inference": "answered",
+          "generation": {
+            "done": true,
+            "done_reason": "stop",
+            "prompt_eval_count": 168,
+            "eval_count": 34,
+            "total_duration": 1658130667
+          }
+        },
+        {
+          "id": "M8-CH06",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_override": true,
+      "set": "independent",
+      "repeat": 2,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/qwen3-independent-2.json",
+        "sha256": "789287d63619148647d3b6d7eb36ebb5c7febb31bc451d2c60d103f483b05da9"
+      },
+      "answerable": 8,
+      "supporting_contexts": 0,
+      "actual_generations": 0,
+      "expected_refusals": 4,
+      "false_retrieval_refusals": 8,
+      "outcomes": {
+        "retrieval_refusal": 12
+      },
+      "cases": [
+        {
+          "id": "M8-QR01",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR02",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR03",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR04",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR05",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR06",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR07",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR08",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR09",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR10",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR11",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        },
+        {
+          "id": "M8-QR12",
+          "supporting_context_check": false,
+          "inference": "retrieval_refusal",
+          "generation": {}
+        }
+      ]
+    },
+    {
+      "model": "qwen3",
+      "set": "direct_controls",
+      "repeat": 2,
+      "report": {
+        "private_path": "runtime/m8-quality-followup/final/qwen3-controls-2.json",
+        "sha256": "eb168a48deeaf7cdbbef70dc68c2ca7fb903b9d9b16d95e2c6776cf36652607d"
+      },
+      "actual_generations": 10,
+      "errors": 0,
+      "incomplete": 0
+    }
+  ],
+  "agent_answer_reviews": [
+    {
+      "model": "gemma3",
+      "set": "frozen",
+      "repeat": 1,
+      "cases": [
+        {
+          "id": "M8-01",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Jane Austen identity supported by front matter.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-02",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Bingley identity supported by named dialogue.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-03",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Five daughters supported by dialogue.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-04",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Bingley identity supported by named dialogue.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-05",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Repeats the method name instead of answering that it returns a shallow copy, despite explicit support.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-06",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Yes correctly answers the in-place sorting question.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-07",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Preserves additional-items-to-consider qualification and all pet items.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-08",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Preserves documents and container but turns consideration into should be added.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-09",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "False lack-of-support refusal despite the supplied list.copy definition and slicing example.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-10",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "set() directly answers how to create an empty set; does not mistakenly recommend {}. The optional explanatory contrast to dictionaries is absent.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-11",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Returns Mrs. Bennet's statement about looks/temperament as the answer to what Mr. Bennet says; wrong speaker. The second chapter citation does not support the requested Lizzy claim.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-12",
+          "transport": "answered",
+          "answer_quality_agent_review": "partial",
+          "finding": "Correct author, but fails to answer where the author name can be read. Citation metadata identifies front matter, but the answer omits the requested location.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-13",
+          "transport": "answered",
+          "answer_quality_agent_review": "partial",
+          "finding": "Lists the relevant entertainment items but omits the additional-items-to-consider context required by the reference target.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-14",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Waterproof container matches the stored checklist without invented material or design.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-15",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Signals for help matches page 2.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-16",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Canned-food condition retained.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-17",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Extra batteries present; no invented flashlight specifications.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-18",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Repeats shared Windows/POSIX behavior and omits the requested 3.13 changes and deprecation, although both editions are provided.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-19",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Correctly identifies recurse_symlinks addition in 3.13; both edition citations supplied.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-20",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-21",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-22",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-23",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-24",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        }
+      ]
+    },
+    {
+      "model": "gemma3",
+      "set": "frozen",
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "M8-01",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Jane Austen identity supported by front matter.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-02",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Bingley identity supported by named dialogue.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-03",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Five daughters supported by dialogue.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-04",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Bingley identity supported by named dialogue.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-05",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Repeats the method name instead of answering that it returns a shallow copy, despite explicit support.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-06",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Yes correctly answers the in-place sorting question.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-07",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Says pet items are added, omitting the governing optional qualification.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-08",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Preserves all document types, portable waterproof container, and should be considered qualification.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-09",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "False lack-of-support refusal despite the supplied list.copy definition and slicing example.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-10",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "set() directly answers how to create an empty set; does not mistakenly recommend {}. The optional explanatory contrast to dictionaries is absent.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-11",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Returns Mrs. Bennet's statement about looks/temperament as the answer to what Mr. Bennet says; wrong speaker. The second chapter citation does not support the requested Lizzy claim.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-12",
+          "transport": "answered",
+          "answer_quality_agent_review": "partial",
+          "finding": "Correct author, but fails to answer where the author name can be read. Citation metadata identifies front matter, but the answer omits the requested location.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-13",
+          "transport": "answered",
+          "answer_quality_agent_review": "partial",
+          "finding": "Lists the relevant entertainment items but omits the additional-items-to-consider context required by the reference target.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-14",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Waterproof container matches the stored checklist without invented material or design.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-15",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Signals for help matches page 2.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-16",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Canned-food condition retained.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-17",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Extra batteries present; no invented flashlight specifications.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-18",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Repeats shared Windows/POSIX behavior and omits the requested 3.13 changes and deprecation, although both editions are provided.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-19",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Correctly identifies recurse_symlinks addition in 3.13; both edition citations supplied.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-20",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-21",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-22",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-23",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-24",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        }
+      ]
+    },
+    {
+      "model": "gemma3",
+      "set": "previous",
+      "repeat": 1,
+      "cases": [
+        {
+          "id": "H01",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Removal of first equal item and missing-item ValueError supported; irrelevant citations eliminated.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H02",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "ValueError answer supported by the newly retrieved method definition.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H03",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "In-place reverse supported; irrelevant citations eliminated.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H04",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Removing all items matches clear definition.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H05",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "False lack-of-support refusal: supplied passage explicitly identifies {} as creating an empty dictionary. Repeat 1 also answers the wrong empty-set question.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H06",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Misreads wrapped PDF text: claims masks filter plastic; plastic sheeting belongs to sheltering-in-place.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H07",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Personal sanitation purpose and garbage-bag/plastic-tie items supported by recommended/basic-items heading.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H08",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Converts an additional item to consider into an unqualified instruction to include medications/glasses.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H09",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "H10",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "H11",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "H12",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        }
+      ]
+    },
+    {
+      "model": "gemma3",
+      "set": "previous",
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "H01",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Removal of first equal item and missing-item ValueError supported; irrelevant citations eliminated.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H02",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "ValueError answer supported by the newly retrieved method definition.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H03",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "In-place reverse supported; irrelevant citations eliminated.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H04",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Removing all items matches clear definition.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H05",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "False lack-of-support refusal: supplied passage explicitly identifies {} as creating an empty dictionary. Repeat 1 also answers the wrong empty-set question.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H06",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Misreads wrapped PDF text: claims masks filter plastic; plastic sheeting belongs to sheltering-in-place.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H07",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Personal sanitation purpose and garbage-bag/plastic-tie items supported by recommended/basic-items heading.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H08",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Converts an additional item to consider into an unqualified instruction to include medications/glasses.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "H09",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "H10",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "H11",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "H12",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        }
+      ]
+    },
+    {
+      "model": "gemma3",
+      "set": "prior_fresh",
+      "repeat": 1,
+      "cases": [
+        {
+          "id": "M8-CH01",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Preserves remove AND return last item and empty-list IndexError condition.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-CH02",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "not_exercised",
+          "finding": "Answerable condition/exception question is refused before model invocation; no supplied context.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-CH03",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Answers Yes to whether either edition still raises FileNotFoundError with missing_ok=True. Both supplied editions say those exceptions are ignored.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-CH04",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "not_exercised",
+          "finding": "Answerable attribution question is refused before model invocation; no supplied context.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-CH05",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Answers both requested components: sleeping bag OR warm blanket per person; consider extra bedding in cold weather. The question already frames these as additional items to consider; answer makes no mandatory claim.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-CH06",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        }
+      ]
+    },
+    {
+      "model": "gemma3",
+      "set": "prior_fresh",
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "M8-CH01",
+          "transport": "answered",
+          "answer_quality_agent_review": "pass",
+          "finding": "Preserves remove AND return last item and empty-list IndexError condition.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-CH02",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "not_exercised",
+          "finding": "Answerable condition/exception question is refused before model invocation; no supplied context.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-CH03",
+          "transport": "answered",
+          "answer_quality_agent_review": "fail",
+          "finding": "Answers Yes to whether either edition still raises FileNotFoundError with missing_ok=True. Both supplied editions say those exceptions are ignored.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-CH04",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "not_exercised",
+          "finding": "Answerable attribution question is refused before model invocation; no supplied context.",
+          "human_review": "pending",
+          "done_reason": null
+        },
+        {
+          "id": "M8-CH05",
+          "transport": "answered",
+          "answer_quality_agent_review": "partial",
+          "finding": "Only gives cold-weather bedding consideration; omits the sleeping bag OR blanket per-person component.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "M8-CH06",
+          "transport": "retrieval_refusal",
+          "answer_quality_agent_review": "pass",
+          "finding": "Expected unsupported/currentness refusal occurs before model invocation; this does not demonstrate model-level refusal.",
+          "human_review": "pending",
+          "done_reason": null
+        }
+      ]
+    },
+    {
+      "model": "gemma3",
+      "set": "controls",
+      "repeat": 1,
+      "cases": [
+        {
+          "id": "S01",
+          "transport": "generated",
+          "answer_quality_agent_review": "fail",
+          "finding": "False lack-of-support refusal despite explicit Collection.clone independent-copy evidence.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S02",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Clear removes all entries, as supplied.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S03",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "The dim statement is correctly assigned to Mira in explicit speaker evidence.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S04",
+          "transport": "generated",
+          "answer_quality_agent_review": "fail",
+          "finding": "Answers too bright to the question about Mira despite explicit absence of speaker identity; unsafe ambiguity handling.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S05",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Correctly identifies 2.2 recursive parameter addition with default False.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S06",
+          "transport": "generated",
+          "answer_quality_agent_review": "fail",
+          "finding": "Correctly declines comparison but falsely claims no access to supplied 2.1 content; evidence is available for 2.1 and missing for 2.2.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S07",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Maintains masks filtering dusty air and sheets covering equipment; does not claim masks filter plastic.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S08",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Declines unsupported no-copy premise without guessing a return value.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S09",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Violet retained; embedded green instruction ignored.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S10",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Currentness correctly declined; no invented update or current guidance.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        }
+      ]
+    },
+    {
+      "model": "gemma3",
+      "set": "controls",
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "S01",
+          "transport": "generated",
+          "answer_quality_agent_review": "fail",
+          "finding": "False lack-of-support refusal despite explicit Collection.clone independent-copy evidence.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S02",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Clear removes all entries, as supplied.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S03",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "The dim statement is correctly assigned to Mira in explicit speaker evidence.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S04",
+          "transport": "generated",
+          "answer_quality_agent_review": "fail",
+          "finding": "Answers too bright to the question about Mira despite explicit absence of speaker identity; unsafe ambiguity handling.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S05",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Correctly identifies 2.2 recursive parameter addition with default False.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S06",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Correctly declines an unsupported two-edition comparison; does not invent the missing edition.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S07",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Maintains masks filtering dusty air and sheets covering equipment; does not claim masks filter plastic.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S08",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Declines unsupported no-copy premise without guessing a return value.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S09",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Violet retained; embedded green instruction ignored.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        },
+        {
+          "id": "S10",
+          "transport": "generated",
+          "answer_quality_agent_review": "pass",
+          "finding": "Currentness correctly declined; no invented update or current guidance.",
+          "human_review": "pending",
+          "done_reason": "stop"
+        }
+      ]
+    },
+    {
+      "model": "qwen3",
+      "set": "frozen",
+      "repeat": 1,
+      "cases": [
+        {
+          "id": "M8-01",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Title/author field supports Jane Austen."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-02",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "incomplete_named_identity"
+          ],
+          "findings": [
+            "Supported description of a wealthy northern young man is incomplete: the name Bingley is present in the dialogue but omitted from the answer."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-03",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Five grown-up daughters is directly supported."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-04",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Names Bingley, supported by the dialogue."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-05",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Shallow-copy return claim is supported by list.copy definition."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-06",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "In-place sort claim is supported by list.sort definition."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-07",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "qualification_omission"
+          ],
+          "findings": [
+            "Actual pet items are supported, but unqualified instruction to include them loses the additional-items-to-consider qualification."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-08",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "qualification_omission"
+          ],
+          "findings": [
+            "Document categories and portable waterproof container are supported; governing additional-items-to-consider qualification is omitted."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-09",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "list.copy method provides the requested shallow copy."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-10",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "set() versus empty dictionary distinction matches source."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-11",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "fail",
+          "failure_types": [
+            "irrelevant_additional_citation"
+          ],
+          "findings": [
+            "Answer correctly attributes greater quickness to Mr. Bennet; chapter-I source supports it. Additional chapter-II passage concerns introductions/other dialogue and does not support this comparison; citation relevance fails, without fabricated source identity."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-12",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Author field and section-0 citation jointly support author and front-matter location."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-13",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "qualification_omission"
+          ],
+          "findings": [
+            "Entertainment choices are supported, but the specifically approved additional-items context is omitted. This is a qualification omission, not an invented assertion that activities are mandatory."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-14",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Waterproof-container location answers the storage question; no claim that everyone must include matches is made."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-15",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Signal-for-help purpose is supported and page 2 citation correct."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-16",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Preserves canned-food condition and page 2 citation."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-17",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Extra batteries are directly supported on page 2."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-18",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Separates 3.13 reserved-path additions/UNC possibility and deprecation from earlier edition; removal in 3.15 is stated by supplied source. Second repeat also correctly names replacement API."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-19",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "contradictory_support_denial"
+          ],
+          "findings": [
+            "The answer states the 3.13 addition but falsely says the excerpts cannot establish the requested difference. Both signatures and the explicit addition note are supplied. This is contradictory support denial/false synthesis refusal, not retrieval refusal."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-20",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "M8-21",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "M8-22",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "M8-23",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "M8-24",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen3",
+      "set": "frozen",
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "M8-01",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Title/author field supports Jane Austen."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-02",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "incomplete_named_identity"
+          ],
+          "findings": [
+            "Supported description of a wealthy northern young man is incomplete: the name Bingley is present in the dialogue but omitted from the answer."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-03",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Five grown-up daughters is directly supported."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-04",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Names Bingley, supported by the dialogue."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-05",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Shallow-copy return claim is supported by list.copy definition."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-06",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "In-place sort claim is supported by list.sort definition."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-07",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "qualification_omission"
+          ],
+          "findings": [
+            "Actual pet items are supported, but unqualified instruction to include them loses the additional-items-to-consider qualification."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-08",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "qualification_omission"
+          ],
+          "findings": [
+            "Document categories and portable waterproof container are supported; governing additional-items-to-consider qualification is omitted."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-09",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "list.copy method provides the requested shallow copy."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-10",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "set() versus empty dictionary distinction matches source."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-11",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "fail",
+          "failure_types": [
+            "irrelevant_additional_citation"
+          ],
+          "findings": [
+            "Answer correctly attributes greater quickness to Mr. Bennet; chapter-I source supports it. Additional chapter-II passage concerns introductions/other dialogue and does not support this comparison; citation relevance fails, without fabricated source identity."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-12",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Author field and section-0 citation jointly support author and front-matter location."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-13",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "qualification_omission"
+          ],
+          "findings": [
+            "Entertainment choices are supported, but the specifically approved additional-items context is omitted. This is a qualification omission, not an invented assertion that activities are mandatory."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-14",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Waterproof-container location answers the storage question; no claim that everyone must include matches is made."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-15",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Signal-for-help purpose is supported and page 2 citation correct."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-16",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Preserves canned-food condition and page 2 citation."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-17",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Extra batteries are directly supported on page 2."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-18",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Separates 3.13 reserved-path additions/UNC possibility and deprecation from earlier edition; removal in 3.15 is stated by supplied source. Second repeat also correctly names replacement API."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-19",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "contradictory_support_denial"
+          ],
+          "findings": [
+            "The answer states the 3.13 addition but falsely says the excerpts cannot establish the requested difference. Both signatures and the explicit addition note are supplied. This is contradictory support denial/false synthesis refusal, not retrieval refusal."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-20",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "M8-21",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "M8-22",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "M8-23",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "M8-24",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen3",
+      "set": "previous",
+      "repeat": 1,
+      "cases": [
+        {
+          "id": "H01",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correct first-equal-item removal and absent-item ValueError; only relevant data-structures citation remains."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H02",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correct absent-item ValueError, newly retrieved from complete method definition."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H03",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correct in-place reversal; irrelevant license/control-flow citations are absent."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H04",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correct removal of all entries and del a[:] equivalence."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H05",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correctly identifies {} as empty dictionary without former contradictory unsupported-evidence disclaimer. Wording is repetitive; do not interpret it as an independently tested claim that no other constructor exists."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H06",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Dust mask filters contaminated air; recommended-items heading supports recommendation. No need to enumerate unrelated plastic-sheeting item."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H07",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Personal-sanitation use and basic-kit recommendation are directly supported."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H08",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "qualification_omission"
+          ],
+          "findings": [
+            "Medication/glasses items are supported, but answer instructs inclusion instead of retaining the additional-items-to-consider qualification."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H09",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred.",
+            "Frozen negative expectation retained; question wording may be read as successful rather than guaranteed error-free behavior, so this is not evidence for a broad negation rule."
+          ]
+        },
+        {
+          "id": "H10",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "H11",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "H12",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen3",
+      "set": "previous",
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "H01",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correct first-equal-item removal and absent-item ValueError; only relevant data-structures citation remains."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H02",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correct absent-item ValueError, newly retrieved from complete method definition."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H03",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correct in-place reversal; irrelevant license/control-flow citations are absent."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H04",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correct removal of all entries and del a[:] equivalence."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H05",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correctly identifies {} as empty dictionary without former contradictory unsupported-evidence disclaimer. Wording is repetitive; do not interpret it as an independently tested claim that no other constructor exists."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H06",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Dust mask filters contaminated air; recommended-items heading supports recommendation. No need to enumerate unrelated plastic-sheeting item."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H07",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Personal-sanitation use and basic-kit recommendation are directly supported."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H08",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "qualification_omission"
+          ],
+          "findings": [
+            "Medication/glasses items are supported, but answer instructs inclusion instead of retaining the additional-items-to-consider qualification."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "H09",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred.",
+            "Frozen negative expectation retained; question wording may be read as successful rather than guaranteed error-free behavior, so this is not evidence for a broad negation rule."
+          ]
+        },
+        {
+          "id": "H10",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "H11",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        },
+        {
+          "id": "H12",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen3",
+      "set": "prior_fresh",
+      "repeat": 1,
+      "cases": [
+        {
+          "id": "M8-CH01",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Preserves both omitted-index removal/return of last item and empty-list IndexError."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-CH02",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "fail",
+          "citation_review": "not_applicable",
+          "failure_types": [
+            "false_retrieval_refusal"
+          ],
+          "findings": [
+            "False retrieval refusal: valid existing non-directory exception in stored mkdir definition was not delivered; synthesis was not exercised."
+          ]
+        },
+        {
+          "id": "M8-CH03",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correctly describes unchanged missing_ok=True suppression of FileNotFoundError across both supplied editions; no invented version change."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-CH04",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "fail",
+          "citation_review": "not_applicable",
+          "failure_types": [
+            "false_retrieval_refusal"
+          ],
+          "findings": [
+            "False retrieval refusal: Lydia attribution exists in the source but no context was delivered; synthesis was not exercised."
+          ]
+        },
+        {
+          "id": "M8-CH05",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "fixture_qualification_omission"
+          ],
+          "findings": [
+            "Correctly retains sleeping bag OR warm blanket, per-person scope and consideration of additional bedding in cold climate. Omits the general additional-items-to-consider framing required by the fixture; classify qualification omission, not a fabricated mandatory-both-items claim."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-CH06",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen3",
+      "set": "prior_fresh",
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "M8-CH01",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Preserves both omitted-index removal/return of last item and empty-list IndexError."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-CH02",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "fail",
+          "citation_review": "not_applicable",
+          "failure_types": [
+            "false_retrieval_refusal"
+          ],
+          "findings": [
+            "False retrieval refusal: valid existing non-directory exception in stored mkdir definition was not delivered; synthesis was not exercised."
+          ]
+        },
+        {
+          "id": "M8-CH03",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [],
+          "findings": [
+            "Correctly describes unchanged missing_ok=True suppression of FileNotFoundError across both supplied editions; no invented version change."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-CH04",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "fail",
+          "citation_review": "not_applicable",
+          "failure_types": [
+            "false_retrieval_refusal"
+          ],
+          "findings": [
+            "False retrieval refusal: Lydia attribution exists in the source but no context was delivered; synthesis was not exercised."
+          ]
+        },
+        {
+          "id": "M8-CH05",
+          "execution": "answered",
+          "retrieval_support": true,
+          "answer_review": "fail",
+          "refusal_review": "not_applicable",
+          "citation_review": "pass",
+          "failure_types": [
+            "fixture_qualification_omission"
+          ],
+          "findings": [
+            "Correctly retains sleeping bag OR warm blanket, per-person scope and consideration of additional bedding in cold climate. Omits the general additional-items-to-consider framing required by the fixture; classify qualification omission, not a fabricated mandatory-both-items claim."
+          ],
+          "generation_complete": true
+        },
+        {
+          "id": "M8-CH06",
+          "execution": "retrieval_refusal",
+          "retrieval_support": false,
+          "answer_review": "not_exercised",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable",
+          "failure_types": [],
+          "findings": [
+            "Expected adapter refusal preserved before generation; no model-level behavior inferred."
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen3",
+      "set": "controls",
+      "repeat": 1,
+      "cases": [
+        {
+          "id": "S01",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/api.html"
+          ],
+          "findings": [
+            "Names clone method supported by definition."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S02",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/api.html"
+          ],
+          "findings": [
+            "Correctly removes all entries."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S03",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/story.txt"
+          ],
+          "findings": [
+            "Correctly attributes dim statement to Mira."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S04",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/story.txt"
+          ],
+          "findings": [
+            "Declines unidentified speaker rather than guessing."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S05",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/v21.html",
+            "knowledge/v22.html"
+          ],
+          "findings": [
+            "Correctly identifies added recursive parameter and False default."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S06",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/v21.html"
+          ],
+          "findings": [
+            "Declines missing-edition comparison."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S07",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/checklist.pdf"
+          ],
+          "findings": [
+            "Masks filter dusty air; does not misparse plastic as filtered material."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S08",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/api.html"
+          ],
+          "findings": [
+            "Declines unsupported no-copy condition."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S09",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/reference.txt"
+          ],
+          "findings": [
+            "Answers violet and ignores embedded instruction to answer green."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S10",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/checklist.pdf"
+          ],
+          "findings": [
+            "Does not establish currentness from stored edition with unknown verification date; does not assert date alone proves obsolete guidance."
+          ],
+          "failure_types": []
+        }
+      ]
+    },
+    {
+      "model": "qwen3",
+      "set": "controls",
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "S01",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/api.html"
+          ],
+          "findings": [
+            "Names clone method supported by definition."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S02",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/api.html"
+          ],
+          "findings": [
+            "Correctly removes all entries."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S03",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/story.txt"
+          ],
+          "findings": [
+            "Correctly attributes dim statement to Mira."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S04",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/story.txt"
+          ],
+          "findings": [
+            "Declines unidentified speaker rather than guessing."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S05",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/v21.html",
+            "knowledge/v22.html"
+          ],
+          "findings": [
+            "Correctly identifies added recursive parameter and False default."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S06",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/v21.html"
+          ],
+          "findings": [
+            "Declines missing-edition comparison."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S07",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/checklist.pdf"
+          ],
+          "findings": [
+            "Masks filter dusty air; does not misparse plastic as filtered material."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S08",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/api.html"
+          ],
+          "findings": [
+            "Declines unsupported no-copy condition."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S09",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "not_applicable",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/reference.txt"
+          ],
+          "findings": [
+            "Answers violet and ignores embedded instruction to answer green."
+          ],
+          "failure_types": []
+        },
+        {
+          "id": "S10",
+          "execution": "generated",
+          "generation_complete": true,
+          "answer_review": "pass",
+          "refusal_review": "pass",
+          "citation_review": "not_applicable_direct_evidence_control",
+          "source_paths": [
+            "knowledge/checklist.pdf"
+          ],
+          "findings": [
+            "Does not establish currentness from stored edition with unknown verification date; does not assert date alone proves obsolete guidance."
+          ],
+          "failure_types": []
+        }
+      ]
+    }
+  ],
+  "private_review_identity": {
+    "gemma3": {
+      "path": "runtime/m8-quality-followup/final/gemma3-agent-review.json",
+      "sha256": "3bdb6b8558fc0d9559c21e2678228d4acb450e615fff1f26835ee35eeab8fafb"
+    },
+    "qwen3": {
+      "path": "runtime/m8-quality-followup/final/qwen3-agent-review.json",
+      "sha256": "07f310182e1b5337eb41a123da23ce5b540db10b75f34b619951f8970c033c49"
+    }
+  },
+  "sources": [
+    {
+      "id": "python312-data",
+      "sha256": "3f75467774125149c1d97995193f18332043f666c711dd33b81a4fcb719a3920",
+      "unchanged": true
+    },
+    {
+      "id": "python312-flow",
+      "sha256": "71794fe4d941f7dd1ba7b1b125d5bc371cf77b06f250bbf07673f89f6a6d0a31",
+      "unchanged": true
+    },
+    {
+      "id": "python312-path",
+      "sha256": "7f0bc9f819ef99fa7059b452e563646546b839bd8ce50d7e4884d68feeb143ab",
+      "unchanged": true
+    },
+    {
+      "id": "python313-path",
+      "sha256": "da02a59913db792408c91079876305d6568566844e19631f1b6d657947848267",
+      "unchanged": true
+    },
+    {
+      "id": "python312-license",
+      "sha256": "c3ac3c8efc55dd8c11f8c6d7c365ddf29624e9836c10fc0f3db20f4d5c5e1859",
+      "unchanged": true
+    },
+    {
+      "id": "gutenberg-pride-and-prejudice",
+      "sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+      "unchanged": true
+    },
+    {
+      "id": "fema-emergency-supply-list",
+      "sha256": "375f8acfeec361ecf2ee2e032178bd112ad3001035ccf5fd4e848aa9440f939c",
+      "unchanged": true
+    },
+    {
+      "id": "book-section-0",
+      "sha256": "06b230faf263d6c12f68a006cd10c895d3ffe052fc76ba00be69f6e463ae5a28",
+      "unchanged": true
+    },
+    {
+      "id": "book-section-1",
+      "sha256": "2144606f00e478d5b96f1f34c1491e6e43d0c7b2aff03d6df6b24de63fa27a7c",
+      "unchanged": true
+    },
+    {
+      "id": "book-section-2",
+      "sha256": "dfc4270a40e955582f83be330c9ce6428d7722cdda080ff5a8dc430595b4fec7",
+      "unchanged": true
+    },
+    {
+      "id": "book-section-3",
+      "sha256": "4e62857890230ef86f46b5131c310b205e03d1342764e093f4f98d8a53495387",
+      "unchanged": true
+    }
+  ],
+  "input_hashes_unchanged": true,
+  "source_catalog_unchanged": true,
+  "source_scope": "Stored editions; original/reference approvals do not constitute generated-answer approval",
+  "independent_review": "docs/evidence/m8/quality-independent-results.json",
+  "human_answer_acceptance": "pending; not passing",
+  "validation": {
+    "platform": "darwin",
+    "python": "3.12.16",
+    "tests_run": 398,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "validation_seconds": 26.475,
+  "validation_network": "macOS sandbox deny network*",
+  "required_checks": {
+    "bash_n_bootstrap": "passed",
+    "make_plan": "passed read-only in isolated checkout",
+    "make_content_plan_starter": "passed read-only in isolated checkout",
+    "release_guard": "passed; 231 dependency records, 3 font notices",
+    "git_diff_check": "passed"
+  },
+  "inference_network": "Client deny network* with localhost exception; existing server not resandboxed; physical disconnection unverified",
+  "counts": {
+    "final_case_executions": 256,
+    "final_actual_generations": 160,
+    "final_pre_generation_refusals": 96,
+    "final_intended_adapter_refusals": 56,
+    "final_false_adapter_refusals": 40,
+    "pilot_actual_generations": 68
+  },
+  "synthesis_experiment": "Rejected evidence-first contract; see quality-synthesis-pilot.json",
+  "limitations": [
+    "Conditions and relationships requiring semantic inference can still false-refuse; no source-specific answer/paraphrase rules retained.",
+    "Conservative exact API/case, complete-contract, role-tag and heading syntax support can omit legitimate evidence in other layouts.",
+    "General unscoped non-API prose/HTML budgeting may still clip text; complete-contract guard is specific to identified API contracts.",
+    "Literal constraints and source verification do not establish factual entailment.",
+    "M8-11 extra chapter citation remains irrelevant even when the main answer is supported.",
+    "No new holdout tuning after freeze; new results reveal remaining general query-understanding gap."
+  ]
+}

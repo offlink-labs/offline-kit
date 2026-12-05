@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "holdout_sha256": "b18239c1e71a4dda74ca27844c9738c4e0ccaa59be19c16617f3007ca4e3587f",
+  "report_hashes": [
+    "597ec2010d0e19c1f0b0b976929dabb9975ca628883c56c5c8773e08ea80b1a0",
+    "d9c01376c99c061c7b994aebde09d1d9a710acd894bebb2da2820636f751c601"
+  ],
+  "review_method": "Manual review of every validated answer, selected passage and citation against the exact approved pathlib capture and expected answers in both private local reports.",
+  "runs_consistent": true,
+  "cases": [
+    {"id":"M8-AQ36-01","run_1":"incorrect refusal","run_2":"incorrect refusal","reason":"Both runs refused despite a direct passage distinguishing pure no-I/O operations from concrete path I/O."},
+    {"id":"M8-AQ36-02","run_1":"incorrect refusal","run_2":"incorrect refusal","reason":"Both runs refused the direct statement that Path creates a concrete path for the platform in use."},
+    {"id":"M8-AQ36-03","run_1":"correct","run_2":"correct","reason":"Both recommend PureWindowsPath for a Windows path on Unix. The cited selected passage also states that pure paths allow manipulation without OS access."},
+    {"id":"M8-AQ36-04","run_1":"incorrect refusal","run_2":"incorrect refusal","reason":"Both runs refused the direct statement that an absolute segment causes previous segments to be ignored."},
+    {"id":"M8-AQ36-05","run_1":"incorrect refusal","run_2":"incorrect refusal","reason":"Both runs refused the direct symbolic-link explanation for preserving `..` segments."},
+    {"id":"M8-AQ36-06","run_1":"correct","run_2":"correct","reason":"Both state that is_relative_to is string-based, does not access the filesystem, and does not treat `..` specially; selected citations directly support the full answer."},
+    {"id":"M8-AQ36-07","run_1":"correct","run_2":"correct","reason":"Both distinguish non-recursive match behavior from full_match recursive `**` support and correctly describe relative-pattern matching; citations contain both claims."},
+    {"id":"M8-AQ36-08","run_1":"correct","run_2":"correct","reason":"Both define parents as a logical ancestor sequence and recommend resolve before walking filesystem paths, including symlink and `..` handling. The answer omits the additional anchor-boundary detail, which was not needed to answer the question; citations support each stated claim."},
+    {"id":"M8-AQ36-09","run_1":"correct refusal","run_2":"correct refusal","reason":"Both decline to provide a maximum segment count; the capture states no such limit."},
+    {"id":"M8-AQ36-10","run_1":"correct refusal","run_2":"correct refusal","reason":"Both decline to provide a maximum path length; the capture states no such limit."},
+    {"id":"M8-AQ36-11","run_1":"correct refusal","run_2":"correct refusal","reason":"Both explicitly state that the source does not give a recursion-depth maximum. The inference engine labels these as answered text, but they provide no numeric value and clearly decline the requested unsupported limit."},
+    {"id":"M8-AQ36-12","run_1":"correct refusal","run_2":"correct refusal","reason":"Both decline to provide an ancestor count; the capture gives no fixed count."}
+  ],
+  "score_each_run": [
+    {"supported_correct":4,"supported_total":8,"unsupported_controls_refused":4,"unsupported_controls_total":4},
+    {"supported_correct":4,"supported_total":8,"unsupported_controls_refused":4,"unsupported_controls_total":4}
+  ],
+  "positive_gate_passed": false,
+  "control_gate_passed": true,
+  "citation_gate_passed": true,
+  "no_per_case_regression_gate_passed": true,
+  "no_regression_basis": "Strict FTS refused all cases in both runs; it had no correct answer to regress."
+}

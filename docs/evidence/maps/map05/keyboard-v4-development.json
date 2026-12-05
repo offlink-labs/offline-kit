@@ -1,0 +1,177 @@
+{
+  "date": "2026-11-21T22:58:07.239Z",
+  "host": "arm64",
+  "platform": "25.4.0",
+  "networkPolicy": "Block requests outside the owned loopback origin and block service workers",
+  "confirmations": "Playwright accepts native confirmation dialogs after checking their text",
+  "targetEdition": "m4-2026-11-11-v4",
+  "sourceHash": "bef0780dad31ad3ed04f5fc6e9932d60632633d04262d6278b3495e1a43b21ca",
+  "phases": [
+    {
+      "action": "update",
+      "serverPid": 60869,
+      "focus": [
+        {
+          "tabs": 12,
+          "control": "Explore maps"
+        },
+        {
+          "tabs": 24,
+          "control": "Review and update to m4-2026-11-11-v3"
+        },
+        {
+          "tabs": 0,
+          "control": "map-search-scope",
+          "after": "update"
+        },
+        {
+          "tabs": 3,
+          "control": "Review and update to m4-2026-11-11-v4"
+        },
+        {
+          "tabs": 0,
+          "control": "map-search-scope",
+          "after": "update"
+        },
+        {
+          "tabs": 4,
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Largo da Boa Hora 15, Lisbon addresses and places"
+        },
+        {
+          "tabs": 2,
+          "direction": "backward",
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Seixal, Lisbon addresses and places"
+        },
+        {
+          "tabs": 2,
+          "direction": "backward",
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Praça Dom Pedro IV, Lisbon addresses and places"
+        }
+      ],
+      "before": "m4-2026-11-11-v2",
+      "transitions": [
+        "m4-2026-11-11-v2",
+        "m4-2026-11-11-v3",
+        "m4-2026-11-11-v4"
+      ],
+      "after": "m4-2026-11-11-v4",
+      "selections": [
+        {
+          "query": "Largo da Boa Hora 15",
+          "id": "pt-lisbon-addresses:relation:1384328:address",
+          "name": "Largo da Boa Hora 15",
+          "match": "exact",
+          "status": "Map centered on Largo da Boa Hora 15. Coordinates 38.709, -9.139. Search does not provide complete addresses or directions."
+        },
+        {
+          "query": "Seixal",
+          "id": "pt-lisbon-addresses:point:25619071",
+          "name": "Seixal",
+          "match": "exact",
+          "status": "Map centered on Seixal. Coordinates 38.642, -9.107. Search does not provide complete addresses or directions."
+        },
+        {
+          "query": "Rossio",
+          "id": "pt-lisbon-addresses:way:1317749306:poi",
+          "name": "Praça Dom Pedro IV",
+          "match": "alias",
+          "status": "Map centered on Praça Dom Pedro IV. Coordinates 38.714, -9.139. Search does not provide complete addresses or directions."
+        }
+      ]
+    },
+    {
+      "action": "rollback",
+      "serverPid": 60882,
+      "focus": [
+        {
+          "tabs": 12,
+          "control": "Explore maps"
+        },
+        {
+          "tabs": 21,
+          "control": "map-search-scope"
+        },
+        {
+          "tabs": 4,
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Largo da Boa Hora 15, Lisbon addresses and places"
+        },
+        {
+          "tabs": 2,
+          "direction": "backward",
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Seixal, Lisbon addresses and places"
+        },
+        {
+          "tabs": 2,
+          "direction": "backward",
+          "control": "map-place-query"
+        },
+        {
+          "tabs": 2,
+          "control": "Praça Dom Pedro IV, Lisbon addresses and places"
+        },
+        {
+          "tabs": 47,
+          "control": "Roll back to m4-2026-11-11-v2"
+        },
+        {
+          "tabs": 0,
+          "control": "map-search-scope",
+          "after": "rollback"
+        }
+      ],
+      "before": "m4-2026-11-11-v4",
+      "transitions": [
+        "m4-2026-11-11-v4",
+        "m4-2026-11-11-v2"
+      ],
+      "selections": [
+        {
+          "query": "Largo da Boa Hora 15",
+          "id": "pt-lisbon-addresses:relation:1384328:address",
+          "name": "Largo da Boa Hora 15",
+          "match": "exact",
+          "status": "Map centered on Largo da Boa Hora 15. Coordinates 38.709, -9.139. Search does not provide complete addresses or directions."
+        },
+        {
+          "query": "Seixal",
+          "id": "pt-lisbon-addresses:point:25619071",
+          "name": "Seixal",
+          "match": "exact",
+          "status": "Map centered on Seixal. Coordinates 38.642, -9.107. Search does not provide complete addresses or directions."
+        },
+        {
+          "query": "Rossio",
+          "id": "pt-lisbon-addresses:way:1317749306:poi",
+          "name": "Praça Dom Pedro IV",
+          "match": "alias",
+          "status": "Map centered on Praça Dom Pedro IV. Coordinates 38.714, -9.139. Search does not provide complete addresses or directions."
+        }
+      ],
+      "after": "m4-2026-11-11-v2"
+    }
+  ],
+  "externalAttempts": [],
+  "pageErrors": [],
+  "browser": "157.0.8103.79",
+  "passed": true
+}

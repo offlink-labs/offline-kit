@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "library_id": "fixture-beta",
+  "revision": "1",
+  "generated_at": "2026-11-14T00:00:00Z",
+  "items": [
+    {
+      "id": "notes",
+      "revision": "1",
+      "title": "FIELD NOTES",
+      "path": "notes.txt",
+      "mime_type": "text/plain",
+      "size_bytes": 20,
+      "sha256": "e3565bfb58af2b4c3d1ba389db72ea77c3363ec6b21590f427466e94d04475a5",
+      "tags": [
+        "inland",
+        "field"
+      ],
+      "source_kind": "personal",
+      "integrity_verified_at": "2026-11-14T00:00:00Z",
+      "publisher_sha256_verified": false
+    }
+  ],
+  "packs": [
+    {
+      "id": "all",
+      "title": "Synthetic pack",
+      "item_ids": [
+        "notes"
+      ]
+    }
+  ]
+}

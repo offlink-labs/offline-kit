@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-16",
+  "holdout": "docs/evidence/m8/tokenwise-vector-fusion-v3-holdout.json",
+  "holdout_sha256": "05f04082ab7a8c23238fc33f314bf756112b18766911bc07efdf670ba5f41c26",
+  "reviewer": "assistant at user's prior request",
+  "assistant_reviewed_cases": ["M8-VF3-01","M8-VF3-02","M8-VF3-03","M8-VF3-04","M8-VF3-05","M8-VF3-06","M8-VF3-07","M8-VF3-08","M8-VF3-09","M8-VF3-10","M8-VF3-11","M8-VF3-12"],
+  "answerable_anchors_found": "8/8",
+  "answerable_same_chunk_query_overlap": "8/8, at least two terms in each anchor-containing chunk",
+  "unsupported_controls_checked": "4/4",
+  "decision": "Reference targets and stored-source scope are accurate as written.",
+  "retrieval_or_model_probes_before_review": false,
+  "limitations": ["This is an assistant source review requested by the user, not an independent human review.", "It does not validate retrieval behavior or generated answers."]
+}

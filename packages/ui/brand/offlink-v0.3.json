@@ -1,0 +1,155 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "OFFLINK Industrial Precision v0.3",
+  "status": "approved-direction / interim wordmark vectors",
+  "color": {
+    "brand": {
+      "black": {
+        "$value": "#0B0B0C",
+        "$type": "color"
+      },
+      "charcoal": {
+        "$value": "#2B2F34",
+        "$type": "color"
+      },
+      "coolGray": {
+        "$value": "#D6D8DC",
+        "$type": "color"
+      },
+      "white": {
+        "$value": "#FFFFFF",
+        "$type": "color"
+      },
+      "highlighterYellow": {
+        "$value": "#F5E500",
+        "$type": "color"
+      },
+      "lime": {
+        "$value": "#D2EF8A",
+        "$type": "color"
+      },
+      "paleGreen": {
+        "$value": "#E8F2DD",
+        "$type": "color"
+      }
+    },
+    "interface": {
+      "background": {
+        "$value": "#FFFFFF",
+        "$type": "color"
+      },
+      "foreground": {
+        "$value": "#0B0B0C",
+        "$type": "color"
+      },
+      "surface": {
+        "$value": "#F6F6F7",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "#D6D8DC",
+        "$type": "color"
+      },
+      "mutedText": {
+        "$value": "#54575E",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "#F5E500",
+        "$type": "color"
+      },
+      "accentText": {
+        "$value": "#0B0B0C",
+        "$type": "color"
+      },
+      "signatureBackground": {
+        "$value": "#0B0B0C",
+        "$type": "color"
+      },
+      "signatureText": {
+        "$value": "#FFFFFF",
+        "$type": "color"
+      },
+      "signatureAccent": {
+        "$value": "#D2EF8A",
+        "$type": "color"
+      },
+      "selected": {
+        "$value": "#D2EF8A",
+        "$type": "color"
+      },
+      "selectedText": {
+        "$value": "#0B0B0C",
+        "$type": "color"
+      },
+      "tint": {
+        "$value": "#E8F2DD",
+        "$type": "color"
+      }
+    }
+  },
+  "radius": {
+    "sm": {
+      "$value": "6px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "button": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "input": {
+      "$value": "10px",
+      "$type": "dimension"
+    },
+    "card": {
+      "$value": "20px",
+      "$type": "dimension"
+    },
+    "panel": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "signature": {
+      "$value": "999px",
+      "$type": "dimension"
+    }
+  },
+  "spacing": {
+    "1": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "2": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "3": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "4": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
+    "6": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "8": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "12": {
+      "$value": "48px",
+      "$type": "dimension"
+    }
+  }
+}
