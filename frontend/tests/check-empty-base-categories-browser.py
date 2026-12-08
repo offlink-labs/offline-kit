@@ -69,6 +69,8 @@ with sync_playwright() as p:
             if rule.get('hide_when_empty'):
                 expect(chips.get_by_role('button', name=subject, exact=True)).to_have_count(0)
         chips.get_by_role('button', name=category, exact=True).click()
+        if category == 'Maps':
+            page.get_by_role('button', name='View regional files on this SSD').click()
         table = page.get_by_role('table', name='Library items', exact=True)
         expect(table).to_be_visible()
         expect(table.get_by_role('columnheader')).to_have_text(['Name','Type','Size','Format','Source','Readiness'])

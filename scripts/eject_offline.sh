@@ -63,6 +63,8 @@ processes="$(ps -axo pid=,uid=,command=)" || { echo 'Cannot inspect running serv
 while read -r pid owner command; do
   [[ "$owner" == "$(id -u)" ]] || continue
   prefix="$ROOT/projects/offline-lab/.venv/bin/python -m uvicorn offline_kit.web:app --host 127.0.0.1 --port "
+  cli_prefix="$ROOT/projects/offline-lab/.venv/bin/python -m offline_kit.cli_server --port "
+  [[ "$command" != "$cli_prefix"* ]] || prefix="$cli_prefix"
   if [[ "$command" == "$prefix"* ]]; then
     port="${command#"$prefix"}"
     [[ "$port" =~ ^[0-9]+$ ]] || continue

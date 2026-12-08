@@ -1,3 +1,5 @@
+import {Button} from '../../packages/ui/src/primitives';
+import {useConfirmation} from '../../packages/ui/src/confirm';
 import React, {useEffect, useRef, useState} from 'react';
 import './settings.css';
 
@@ -15,9 +17,11 @@ async function runtimeRequest<T>(path:string,method='GET',body?:unknown):Promise
   if(!response.ok){let message='App settings unavailable. Check the SSD and retry.';try{message=(await response.json()).detail||message;}catch{/* no response body */}throw new Error(message);}
   return response.json();
 }
-const bundleNames:Record<string,string>={kiwix:'Kiwix.app',vscode:'Visual Studio Code.app',word:'Microsoft Word.app',excel:'Microsoft Excel.app',powerpoint:'Microsoft PowerPoint.app',onlyoffice:'ONLYOFFICE.app',libreoffice:'LibreOffice.app',vlc:'VLC.app',calibre:'calibre.app/Contents/ebook-viewer.app',preview:'Preview.app'};
+const bundleNames:Record<string,string>={kiwix:'Kiwix.app',vscode:'Visual Studio Code.app',opencode:'OpenCode.app',zed:'Zed.app',word:'Microsoft Word.app',excel:'Microsoft Excel.app',powerpoint:'Microsoft PowerPoint.app',onlyoffice:'ONLYOFFICE.app',libreoffice:'LibreOffice.app',vlc:'VLC.app',calibre:'calibre.app/Contents/ebook-viewer.app',preview:'Preview.app'};
 
 export function AppsManager({appId,setup=false,onClose,onSaved}:{appId:string;setup?:boolean;onClose:()=>void;onSaved:()=>void}){
+  const confirmAction = useConfirmation();
+
   const [app,setApp]=useState<RuntimeApp|null>(null),[path,setPath]=useState(''),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const [setupInfo,setSetupInfo]=useState<{name:string;description?:string;license?:string;website_url?:string;license_url?:string;download_url:string|null;installers:{id:string;path:string;ready_action:string}[];warnings:string[]}|null>(null);
   const [notice,setNotice]=useState('');
@@ -55,7 +59,7 @@ export function AppsManager({appId,setup=false,onClose,onSaved}:{appId:string;se
   },[appId]);
   async function saveApp(event:React.FormEvent){
     event.preventDefault();
-    if(!app||!window.confirm(`Use this local application for ${app.name}?\n${path}\nThis saves its path only. It does not install or launch the app.`))return;
+    if(!app||!(await confirmAction("Save app path", `Use this local application for ${app.name}?\n${path}\nThis saves its path only. It does not install or launch the app.`)))return;
     setBusy(true);setError('');
     try{
       await runtimeRequest<Runtime>('/api/runtime','PUT',{confirm:true,app_paths:{[app.id]:path}});
@@ -87,15 +91,17 @@ export function AppsManager({appId,setup=false,onClose,onSaved}:{appId:string;se
       {setupInfo?.warnings.map(warning=><p key={warning} role="status">{warning}</p>)}
       {setupInfo?.download_url?<a href={setupInfo.download_url} target="_blank" rel="noopener noreferrer">Download app — official website (internet required)</a>:setupInfo&&<p>No separate download is registered. For apps included with macOS, check the system Applications folder.</p>}
       <p>After installation, select <strong>Check again</strong>. Use the path field below if the app was installed in another location.</p>
-      <button type="button" className="secondary-button" disabled={busy} onClick={()=>void checkAgain()}>Check again</button>
-    <button type="button" className="text-button" disabled={busy} onClick={onClose}>Close</button>
+      <div className="app-path-actions app-setup-actions">
+        <button type="button" className="secondary-button" disabled={busy} onClick={()=>void checkAgain()}>Check again</button>
+        <button type="button" className="secondary-button" disabled={busy} onClick={onClose}>Close</button>
+      </div>
     </section>}
     {app&&<details open={setup?undefined:true}><summary>{setup?'Already installed? Find the app':'Application path'}</summary><form onSubmit={event=>void saveApp(event)}>
       <label htmlFor={`app-path-${app.id}`}>Application path for {app.name}</label>
-      <div className="app-path-picker"><input id={`app-path-${app.id}`} value={path} required disabled={busy} onChange={event=>setPath(event.target.value)}/><button type="button" className="secondary-button" disabled={busy} onClick={()=>void browseFiles()}>Browse files</button></div>
+      <div className="app-path-picker"><input id={`app-path-${app.id}`} value={path} required disabled={busy} onChange={event=>setPath(event.target.value)}/><Button type="button" disabled={busy} onClick={()=>void browseFiles()}>Browse files</Button></div>
       <p className="settings-help">Choose the installed {bundleNames[app.id]||app.name} folder. Saving a path does not install or launch the app.</p>
-      <div className="app-path-actions"><button type="submit" className="secondary-button" disabled={busy}>Save app path</button><button type="button" className="text-button" disabled={busy} onClick={onClose}>Cancel</button></div>
+      <div className="app-path-actions"><Button type="submit" disabled={busy}>Save app path</Button><Button variant="quiet" type="button" disabled={busy} onClick={onClose}>Cancel</Button></div>
     </form></details>}
-    {!app&&!loading&&<button type="button" className="text-button" onClick={onClose}>Close</button>}
+    {!app&&!loading&&<Button variant="quiet" type="button" onClick={onClose}>Close</Button>}
   </div>;
 }

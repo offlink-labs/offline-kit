@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Export specific application manifests and the two synthetic search indexes.
 CODE_PATHS = ('scripts', 'src', 'schemas', 'bootstrap.sh', 'Makefile',
               'config/map-regions.json', 'config/app-metadata.json', 'packages/contracts/category-formats.json', 'config/map-viewer.json',
+              'config/bergamot-assets.json', 'packages/contracts/library-lookups.json',
               'config/map-gazetteer.json', 'config/map-places.json', 'config/map-package-catalog.json',
               'config/maps/fixtures/atlanta-demo-v1.mapindex', 'config/maps/fixtures/atlanta-demo-v2.mapindex')
 
@@ -232,7 +233,7 @@ def rehearse(root, baseline, parent=None, python=sys.executable):
             (workspace / folder).mkdir(parents=True, exist_ok=True)
         (workspace / 'knowledge/reference.txt').write_text('Rollback reference: synthetic original source.\n')
         (workspace / 'projects/demo/note.txt').write_text('Rollback project: preserve this original.\n')
-        (workspace / 'config/ai.json').write_text(json.dumps({'rag': {'default_model': 'fixture:1b', 'ollama_host': '127.0.0.1:11434'}}))
+        (workspace / 'config/ai.json').write_text(json.dumps({'rag': {'default_model': 'fixture:1b', 'ollama_host': '127.0.0.1:11435'}}))
         (workspace / 'index/library-state.json').write_text('{"state_schema_version": 2, "assets": {}}\n')
         protected = {name: digest(workspace / name) for name in (
             'knowledge/reference.txt', 'projects/demo/note.txt', 'config/ai.json', 'index/library-state.json')}

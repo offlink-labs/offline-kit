@@ -299,6 +299,19 @@ class ContentInstallTests(unittest.TestCase):
             self.assertEqual(library.main(),0)
         self.assertFalse(library.MANIFEST.exists())
 
+    def test_saved_plan_respects_new_reviewed_digest_when_registry_is_available(self):
+        plan = self.plan()
+        with self.store.locked():
+            self.store.save_plan(plan)
+        catalog = copy.deepcopy(self.old_manifest)
+        catalog['sources'][0]['reviewed_sha256'] = hashlib.sha256(self.bodies['https://example.invalid/one']).hexdigest()
+        library.MANIFEST.parent.mkdir()
+        library.MANIFEST.write_text(json.dumps(catalog))
+        with patch('sys.argv', ['library.py', 'download', '--plan-id', plan['id']]), \
+                patch.object(library, 'WorkspaceGuard', return_value=self.guard):
+            self.assertEqual(library.main(), 1)
+        self.assertEqual(self.calls, [])
+
     def test_pack_edition_cannot_change_across_catalog_releases(self):
         self.install();changed=copy.deepcopy(self.catalog)
         changed['release']['id']='another-release';changed['documents'][0]['notice']='new metadata'

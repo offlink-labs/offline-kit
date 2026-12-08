@@ -81,7 +81,7 @@ class WebMemoryTests(unittest.TestCase):
         config = self.root / 'config'
         config.mkdir()
         (config / 'ai.json').write_text(json.dumps({'rag': {
-            'ollama_host': '127.0.0.1:11434', 'default_model': 'fixture:1b'}}))
+            'ollama_host': '127.0.0.1:11435', 'default_model': 'fixture:1b'}}))
         client = TestClient(create_app(self.root, login_password='fixture-only', answer_responder=lambda *_: ('ok', []),
                                        model_probe=lambda model: model == 'fixture:1b'),
                             base_url='http://127.0.0.1', headers={'Authorization': 'Basic a2l0OmZpeHR1cmUtb25seQ=='})
@@ -98,6 +98,10 @@ class WebMemoryTests(unittest.TestCase):
             self.assertGreater(status['free_bytes'], 0)
         finally:
             client.close()
+        from scripts import index
+        (self.root / 'knowledge').mkdir(exist_ok=True)
+        (self.root / 'knowledge/fixture.txt').write_text('Synthetic readiness fixture')
+        index.scan(root=self.root)
         missing_model = TestClient(create_app(self.root, login_password='fixture-only', model_probe=lambda _: False),
                                    base_url='http://127.0.0.1', headers={'Authorization': 'Basic a2l0OmZpeHR1cmUtb25seQ=='})
         try:

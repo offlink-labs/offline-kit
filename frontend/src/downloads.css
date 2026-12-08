@@ -98,7 +98,17 @@
 .downloads-view .download-pack-facts{border-top:1px solid var(--ui-border);padding-top:.7rem;gap:.25rem .8rem}
 .downloads-view .download-pack-copy>button{border-radius:50px;margin-left:0;display:inline-flex;width:fit-content}
 .shell .downloads-view .download-plan{background:color-mix(in srgb,var(--ui-tint) 26%,var(--ui-subtle));border-radius:1.55rem;padding:1.4rem}
-.downloads-view .download-plan>h2{font-size:1.48rem;letter-spacing:-.05em}
+.downloads-view .download-plan > h2 {
+  margin-bottom:.4rem;
+  color:var(--ui-muted);
+  font-size:.75rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.downloads-view .download-plan > h3 {
+  font-size:1.48rem;
+  letter-spacing:-.05em;
+}
 .downloads-view .download-plan-summary{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:1rem;padding:0 .8rem}
 .downloads-view .download-plan-summary :is(dt,dd):nth-child(-n+2){border-top:none}
 .downloads-view .download-steps{border-radius:1rem}
@@ -125,7 +135,8 @@
 }
 .shell[data-brand] .downloads-view .download-pack-copy > button.secondary-button {border-radius:50px}
 .shell[data-brand] .downloads-view .download-plan .download-start {
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:1rem;
+  width:fit-content;max-width:100%;
   min-height:48px;padding:.375rem .45rem .375rem 1.2rem;
   border:1px solid #344135;border-radius:50px;background:#152017;color:#fff;
   font-weight:550;text-align:left;

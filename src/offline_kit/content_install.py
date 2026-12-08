@@ -361,6 +361,7 @@ def install_plan(store, plan, library, *, max_bytes=None, enable_kiwix=False, ca
                             'path':staging,'max_mb':asset['max_bytes']/1_000_000,'_managed_staging':True,
                             'max_bytes':asset['max_bytes'], 'expected_bytes':asset['bytes'],
                             'expected_sha256':asset['sha256'] or (publisher or {}).get('sha256'),
+                            'mirror_urls':[mirror['url'] for mirror in asset['mirrors']],
                             'refresh_days':asset['refresh_days'], 'license':docs[0]['rights']['license'],
                             'version':asset['version']}
                         if publisher and publisher['evidence']: downloader['sha256'] = publisher['sha256']

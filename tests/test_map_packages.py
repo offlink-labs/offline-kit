@@ -140,7 +140,7 @@ class RegionPackageTests(unittest.TestCase):
         stage = self.root / 'stage.part'
         stage.symlink_to(outside)
         try:
-            with mock.patch('offline_kit.map_packages.urllib.request.urlopen', return_value=Response()):
+            with mock.patch('offline_kit.map_packages.open_https', return_value=Response()):
                 with self.assertRaises(OSError):
                     RegionPackages._fetch('https://example.invalid/package.pmtiles', stage, 16)
             self.assertEqual(outside.read_bytes(), b'preserve')
@@ -263,7 +263,8 @@ class RegionPackageTests(unittest.TestCase):
         catalog_path.write_text(json.dumps({'schema_version':1,'packages':self.catalog}))
         app = FastAPI()
         register_region_packages(app, self.root, catalog_path=catalog_path,
-                                 fetch=lambda _url, output, _size: Path(output).write_bytes(self.data))
+                                 fetch=lambda _url, output, _size: Path(output).write_bytes(self.data),
+                                 require_write=lambda _request: None)
         client = TestClient(app)
         preview = client.get('/api/maps/regions')
         self.assertEqual(preview.status_code, 200)
@@ -299,7 +300,8 @@ class RegionPackageTests(unittest.TestCase):
         app = FastAPI()
         register_region_packages(app, self.root, catalog_path=catalog_path,
                                  fetch=lambda _url, output, _size: Path(output).write_bytes(self.data),
-                                 identity=(1, 1), open_file=open_file)
+                                 identity=(1, 1), open_file=open_file,
+                                 require_write=lambda _request: None)
         client = TestClient(app)
         self.assertEqual(client.get('/api/maps/regions/atlanta-demo/region.pmtiles').status_code, 404)
         self.assertEqual(client.post('/api/maps/regions/atlanta-demo/install',
@@ -327,7 +329,8 @@ class RegionPackageTests(unittest.TestCase):
         catalog_path = self.root / 'catalog.json'
         catalog_path.write_text(json.dumps({'schema_version':1,'packages':self.catalog}))
         app = FastAPI()
-        register_region_packages(app, self.root, catalog_path=catalog_path, fetch=slow_fetch)
+        register_region_packages(app, self.root, catalog_path=catalog_path, fetch=slow_fetch,
+                                 require_write=lambda _request: None)
         client = TestClient(app)
         started = client.post('/api/maps/regions/atlanta-demo/install', json={'consent':True})
         self.assertEqual(started.status_code, 202)
@@ -353,7 +356,7 @@ class RegionPackageTests(unittest.TestCase):
         stage = self.root / 'progress.part'
         stage.write_bytes(b'')
         updates = []
-        with mock.patch('offline_kit.map_packages.urllib.request.urlopen', return_value=Response()):
+        with mock.patch('offline_kit.map_packages.open_https', return_value=Response()):
             RegionPackages._fetch('https://example.invalid/package.pmtiles', stage, 15,
                                   lambda done,total: updates.append((done,total)))
         self.assertEqual(updates[-1], (15,15))

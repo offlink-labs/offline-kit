@@ -1,7 +1,25 @@
 {
   "version": 1,
+  "chat_discovery": {
+    "inventory": [
+      "what(?:'s| is) (?:in (?:my|the|our) (?:offline |local )?library|on (?:my|the|this) (?:offline )?drive)",
+      "(?:what|which) (?:local sources|(?:local )?content)(?: do (?:i|we|you) have(?: access to)?| is on (?:my|the|this) (?:offline )?drive)?"
+    ],
+    "place": [
+      "find (.+?) on (?:the |my |a )?map",
+      "where(?: is|'s) (?!.*\\b(?:defined|stored|mentioned|documented|implemented|in (?:my|the|this) (?:code|repo|file|library|document))\\b)(.{1,80})"
+    ],
+    "activity": {
+      "Read": "(?:(?:i (?:want|would like)|i'd like) to read(?: (.+))?|what(?: (.+?))? do (?:i|we) have to read)",
+      "Movies": "(?:i (?:want|would like)|i'd like) to watch(?: (.+))?",
+      "Music": "(?:(?:i (?:want|would like)|i'd like) to|(?:what )?can i) listen to(?: (.+))?",
+      "Repos": "(?:show(?: me)?|find) (?:my|the) (?:code|repo(?:sitory)?)(?: (.+))?"
+    },
+    "browse": "(?:what|which) (?:local )?(?:{aliases})(?: (?:do (?:i|we|you) have(?: access to)?|(?:are )?(?:in (?:my|the|our) library|on (?:my|the|this) drive)|(?:about|on|for) (.+)))?|(?:show(?: me)?|list|find) (?:(?:my|the|local) )?(?:{aliases})(?: (.+))?"
+  },
   "categories": {
     "Docs": {
+      "chat_aliases": ["docs", "documents", "files"],
       "directory": "knowledge/docs",
       "extensions": [
         ".txt",
@@ -27,6 +45,7 @@
       "filenames": []
     },
     "Repos": {
+      "chat_aliases": ["repos", "repositories", "code"],
       "directory": "knowledge/repos",
       "extensions": [
         ".asm",
@@ -133,6 +152,7 @@
       ]
     },
     "Maps": {
+      "chat_aliases": ["maps", "map files"],
       "directory": "knowledge/maps",
       "extensions": [
         ".pmtiles",
@@ -167,6 +187,7 @@
       "filenames": []
     },
     "Kiwix": {
+      "chat_aliases": ["kiwix", "zim archives"],
       "directory": "knowledge/kiwix",
       "extensions": [
         ".zim"
@@ -174,6 +195,7 @@
       "filenames": []
     },
     "Read": {
+      "chat_aliases": ["reading", "books to read"],
       "directory": "knowledge/read",
       "extensions": [
         ".txt",
@@ -191,6 +213,7 @@
       "filenames": []
     },
     "Music": {
+      "chat_aliases": ["music", "songs", "tracks"],
       "directory": "knowledge/music",
       "extensions": [
         ".mp3",
@@ -205,6 +228,7 @@
       "filenames": []
     },
     "Movies": {
+      "chat_aliases": ["movies", "films", "videos"],
       "directory": "knowledge/movies",
       "extensions": [
         ".mp4",
@@ -430,7 +454,7 @@
       ],
       "filenames": [],
       "pack_ids": [
-        "global-info"
+        "travel-official"
       ],
       "hide_when_empty": true
     }

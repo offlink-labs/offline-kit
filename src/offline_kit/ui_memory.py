@@ -83,6 +83,9 @@ class UIMemory:
             CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY CHECK(id=1),
                 auto_save INTEGER NOT NULL, retention_days INTEGER NOT NULL,
                 display_name TEXT, updated_at TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS saved_translations (
+                id TEXT PRIMARY KEY, pair TEXT NOT NULL, source TEXT NOT NULL,
+                translated TEXT NOT NULL, created_at TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS reading_state (version TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS runtime_preferences (key TEXT PRIMARY KEY, value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS conversations (id TEXT PRIMARY KEY,
@@ -93,6 +96,10 @@ class UIMemory:
                 conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
                 role TEXT NOT NULL, text TEXT NOT NULL, citations TEXT NOT NULL,
                 model TEXT NOT NULL, created_at TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS message_evidence_records (message_id TEXT PRIMARY KEY
+                REFERENCES messages(id) ON DELETE CASCADE, value TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS conversation_context (conversation_id TEXT PRIMARY KEY
+                REFERENCES conversations(id) ON DELETE CASCADE, value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS conversation_artifacts (id TEXT PRIMARY KEY,
                 conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
                 relative_path TEXT NOT NULL, kind TEXT NOT NULL, created_at TEXT NOT NULL);
@@ -105,6 +112,33 @@ class UIMemory:
         ''')
         return con
 
+    def list_translations(self):
+        with self._lock, closing(self._connect()) as con:
+            self._cleanup(con)
+            return [dict(row) for row in con.execute(
+                'SELECT * FROM saved_translations ORDER BY created_at DESC,id')]
+
+    def save_translation(self, pair, source, translated):
+        if pair not in ('en-es', 'es-en') or not source.strip() or not translated.strip():
+            raise ValueError('Choose a language direction and translate text before saving')
+        if len(source) > 4000 or len(translated) > 16000:
+            raise ValueError('Translation exceeds the saved text limit')
+        key = hashlib.sha256(json.dumps([pair, source, translated], ensure_ascii=False).encode()).hexdigest()
+        with self._lock, closing(self._connect()) as con:
+            self._cleanup(con)
+            with con:
+                if con.execute('SELECT count(*) FROM saved_translations').fetchone()[0] >= 1000 and not con.execute(
+                        'SELECT 1 FROM saved_translations WHERE id=?', (key,)).fetchone():
+                    raise ValueError('Saved translations are full. Remove an entry before saving.')
+                con.execute('INSERT OR REPLACE INTO saved_translations VALUES (?,?,?,?,?)',
+                            (key, pair, source, translated, _stamp(self._now())))
+        return {'id': key}
+
+    def delete_translation(self, key):
+        with self._lock, closing(self._connect()) as con:
+            with con:
+                con.execute('DELETE FROM saved_translations WHERE id=?', (key,))
+
     def reading_state(self, version):
         with self._lock, closing(self._connect()) as con:
             self._cleanup(con)
@@ -116,6 +150,18 @@ class UIMemory:
             with con:
                 con.execute('INSERT OR REPLACE INTO reading_state VALUES (?,?,?)',
                             (version, json.dumps(value), _stamp(self._now())))
+
+    def reading_progress(self):
+        with self._lock, closing(self._connect()) as con:
+            self._cleanup(con)
+            return [tuple(row) for row in con.execute('''
+                SELECT version, json_extract(value, '$.book_path'),
+                       json_extract(value, '$.chapter'), json_extract(value, '$.fraction')
+                FROM reading_state
+                WHERE length(json_extract(value, '$.location')) > 0
+                  AND coalesce(json_extract(value, '$.fraction'), 0) < 1
+                ORDER BY updated_at DESC, rowid DESC
+            ''')]
 
     def settings(self):
         with self._lock, closing(self._connect()) as con:
@@ -190,7 +236,7 @@ class UIMemory:
                 'SELECT id,item_id,created_at FROM recent_activity ORDER BY created_at DESC, rowid DESC LIMIT 24')]
 
     def save_exchange(self, prompt: str, answer: str, citations: list, model: str,
-                      conversation_id: str | None = None):
+                      conversation_id: str | None = None, *, context=None, requirement_records=None):
         with self._lock, closing(self._connect()) as con:
             if not self.settings()['auto_save']:
                 return {'conversation_id': None, 'saved': False}
@@ -209,9 +255,17 @@ class UIMemory:
                                  _stamp(now), _stamp(now + timedelta(days=settings['retention_days']))))
                 con.execute('UPDATE conversations SET updated_at=?,expires_at=? WHERE id=?',
                             (_stamp(now), _stamp(now + timedelta(days=settings['retention_days'])), cid))
+                if context is not None:
+                    con.execute('INSERT OR REPLACE INTO conversation_context VALUES (?,?)', (cid, json.dumps(context)))
                 for role, body, refs in (('user', prompt, []), ('assistant', answer, citations)):
+                    mid = secrets.token_urlsafe(18)
                     con.execute('INSERT INTO messages VALUES (?,?,?,?,?,?,?)',
-                                (secrets.token_urlsafe(18), cid, role, body, json.dumps(refs), model, _stamp(now)))
+                                (mid, cid, role, body, json.dumps(refs), model, _stamp(now)))
+                    if role == 'assistant' and requirement_records:
+                        encoded = json.dumps(requirement_records)
+                        if len(requirement_records) > 4 or len(encoded.encode()) > 128_000:
+                            raise ValueError('Requirement records exceed storage bounds')
+                        con.execute('INSERT INTO message_evidence_records VALUES (?,?)', (mid, encoded))
             return {'conversation_id': cid, 'saved': True}
 
     def list_conversations(self):
@@ -231,7 +285,12 @@ class UIMemory:
             messages = con.execute('SELECT id,role,text,citations,model,created_at FROM messages '
                                    'WHERE conversation_id=? ORDER BY rowid', (cid,)).fetchall()
             result = dict(row)
+            context = con.execute('SELECT value FROM conversation_context WHERE conversation_id=?', (cid,)).fetchone()
+            result['context'] = json.loads(context[0]) if context else None
             result['messages'] = [{**dict(msg), 'citations': json.loads(msg['citations'])} for msg in messages]
+            for message in result['messages']:
+                evidence = con.execute('SELECT value FROM message_evidence_records WHERE message_id=?', (message['id'],)).fetchone()
+                message['requirement_records'] = json.loads(evidence['value']) if evidence else []
             return result
 
     @staticmethod
@@ -257,6 +316,7 @@ class UIMemory:
                 con.execute('DELETE FROM recent_activity')
                 con.execute('DELETE FROM user_activity')
                 con.execute('DELETE FROM reading_state')
+                con.execute('DELETE FROM saved_translations')
             self._finish_deletions(con)
 
     def reset_settings(self):
@@ -282,6 +342,7 @@ class UIMemory:
             con.execute('DELETE FROM recent_activity WHERE created_at<=?', (limit,))
             con.execute('DELETE FROM user_activity WHERE created_at<=?', (limit,))
             con.execute('DELETE FROM reading_state WHERE updated_at<=?', (limit,))
+            con.execute('DELETE FROM saved_translations WHERE created_at<=?', (limit,))
         self._finish_deletions(con)
 
     def _finish_deletions(self, con):
@@ -313,7 +374,7 @@ class UIMemory:
                 con.execute('DELETE FROM pending_deletions WHERE conversation_id=?', (cid,))
 
 
-def local_answer(root: Path, prompt: str, model: str | None = None, responder=None, *, path_scope=None):
+def local_answer(root: Path, prompt: str, model: str | None = None, responder=None, *, path_scope=None, file_paths=None, followup=None, evidence_sink=None, requirement_mode=False):
     """Use the existing grounded M5 adapter with a root-scoped catalog.
 
     `responder` is an injectable function for temporary-root tests. The default
@@ -322,9 +383,9 @@ def local_answer(root: Path, prompt: str, model: str | None = None, responder=No
     if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 2000:
         raise ValueError('Prompt must contain 1 to 2000 characters')
     if responder is not None:
-        if path_scope:
+        if path_scope or file_paths:
             raise MemoryErrorSafe('Repository-scoped local chat is unavailable with the configured test adapter')
-        return responder(prompt, model)
+        return responder((followup + ": " + prompt) if followup else prompt, model)
     if path_scope and (not isinstance(path_scope, str) or path_scope.startswith('/') or
                        '..' in Path(path_scope).parts or not path_scope.endswith('/')):
         raise ValueError('Repository chat scope is invalid')
@@ -339,7 +400,8 @@ def local_answer(root: Path, prompt: str, model: str | None = None, responder=No
     module.DB = root / 'index' / 'catalog.sqlite'
     module.CONFIG = root / 'config' / 'ai.json'
     try:
-        return module.ask(prompt, model=model, structured=True, path_scope=path_scope)
+        return module.ask(prompt, model=model, structured=True, path_scope=path_scope,
+                          file_paths=file_paths, followup=followup, evidence_sink=evidence_sink, requirement_mode=requirement_mode)
     except module.NoMatchingContent as exc:
         raise MemoryErrorSafe(
             'No matching catalog content found. Search the library for relevant text, '

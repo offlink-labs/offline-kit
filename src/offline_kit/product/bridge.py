@@ -133,7 +133,7 @@ def export_catalog(root, content_root, selected_paths, *, write_identities=False
     """
     root = Path(root)
     safe_path(content_root)
-    if content_root.split('/')[0] not in ('knowledge', 'maps', 'media', 'datasets'):
+    if content_root.split('/')[0] not in ('knowledge', 'maps', 'datasets'):
         fail()
     if not isinstance(selected_paths, list) or not 1 <= len(selected_paths) <= 10000:
         fail()

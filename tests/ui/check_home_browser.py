@@ -34,7 +34,7 @@ with sync_playwright() as p:
     nav.get_by_role('button',name='Home',exact=True).click()
     expect(page.get_by_role('heading',name='Your offline workspace')).to_be_focused()
     expect(page.locator('[aria-labelledby="recent-title"] .home-card').first).to_contain_text('Field reference')
-    page.get_by_role('button',name='Explore maps',exact=True).click()
+    page.get_by_role('button',name='Explore',exact=True).click()
     expect(page.get_by_role('group',name='Library categories').get_by_role('button',name='Maps',exact=True)).to_have_attribute('aria-pressed','true')
     expect(page.locator('.library-card')).to_have_count(1)
     expect(page.locator('.library-card')).to_contain_text('Regional atlas')

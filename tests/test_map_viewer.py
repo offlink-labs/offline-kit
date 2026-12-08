@@ -84,18 +84,11 @@ class MapViewerTests(unittest.TestCase):
         self.root.rename(moved)
         self.root.mkdir()
         try:
-            # Browser authentication fails closed when its SSD-backed key is gone.
+            # A valid browser password must not authorize a replacement volume.
             response = self.client.get('/api/maps/status')
             self.assertEqual(response.status_code, 503)
-            self.assertIn('sign-in storage', response.json()['detail'])
+            self.assertIn('SSD mount changed', response.json()['detail'])
             self.assertEqual(self.client.get(self.url).status_code,503)
-            # Isolate the map handler from that earlier authentication failure:
-            # the pinned root identity must still reject the replacement tree.
-            with patch('offline_kit.web.BrowserSessions.key', return_value=b'k' * 32):
-                response = self.client.get('/api/maps/status')
-                self.assertEqual(response.status_code, 200)
-                self.assertFalse(response.json()['ready'])
-                self.assertEqual(self.client.get(self.url).status_code, 503)
         finally:
             self.root.rmdir();moved.rename(self.root)
 

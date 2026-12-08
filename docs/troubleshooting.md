@@ -1,16 +1,18 @@
 # Troubleshooting
 
+For installation and first-run failures, start with [common onboarding issues](onboarding/TROUBLESHOOTING.md).
+
 First verify the SSD is mounted and you are using the **actual checkout directory**. The canonical `/Volumes/OFFLINE-KIT/offline-kit` is only an example; the project can live at the volume root.
 
 | Symptom | Check | Recommended action |
 | --- | --- | --- |
 | `No such file or directory` | SSD mount / checkout path | Find `bootstrap.sh`; don't reformat the disk |
-| Browser asks for credentials / returns 401 | Current server login | Sign in as `kit` with the password printed in the launch terminal; use the new password after restart |
+| Browser reports that the session ended | Local UI session has ended | Restart the launcher and open its printed home URL on the same Mac |
 | Chat reports no matching catalog content | No eligible retrieved passage | Search for matching text, index permitted sources if needed, then ask a supported question; `make chat` is the separate ordinary CLI chat path |
 | UI bundle missing | `frontend/dist/index.html` absent | Stage verified frontend bundle or build on a provisioned development Mac |
 | Python runtime missing | `projects/offline-lab/.venv/bin/python` absent | Read [offline rebuild](OFFLINE_REBUILD.md); clone alone is insufficient |
 | Chat unavailable, search works | Managed Ollama or model missing | See [Ollama setup](OLLAMA_OFFLINE_SETUP.md) and [models](ai/models.md) |
-| Ollama port already occupied | Unrelated process on `127.0.0.1:11434` | Stop your unrelated Ollama instance normally; don't kill arbitrary processes |
+| Ollama port already occupied | Unrelated process on `127.0.0.1:11435` | Inspect the listener; do not kill arbitrary processes. Host Ollama on 11434 can stay running |
 | Search returns nothing | No content, stale catalog or format excluded | `make index-stats`, then `make index`; inspect [coverage](knowledge/search.md) |
 | File listed but no text | Metadata-only binary, PDF lacking extractable text, extraction cap | Review [search limits](knowledge/search.md) |
 | Semantic search unavailable | Disabled by default / embedding model missing | Review [opt-in model steps](ai/models.md) |
@@ -31,7 +33,7 @@ make semantic-status
 
 On a Mac without Command Line Tools, `make` may trigger an installer prompt. Follow [Command Line Tools guidance](COMMAND_LINE_TOOLS.md) rather than expecting any `make` command to install them silently.
 
-Launch the UI with `bash scripts/serve_ui_offline.sh` and browse `http://127.0.0.1:8011/`. Sign in as `kit` with the current password printed in that terminal. If the port is busy, identify the owning service; do not forcefully kill unknown processes.
+Launch the UI with `bash scripts/serve_ui_offline.sh` and browse `http://127.0.0.1:8011/`. The default launcher opens the app directly on the same Mac. If the port is busy, identify the owning service; do not forcefully kill unknown processes.
 
 ## Make a good bug report
 

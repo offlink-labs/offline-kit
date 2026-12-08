@@ -21,7 +21,7 @@ from fastapi.responses import HTMLResponse, Response
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO), str(REPO / 'src')]
-from offline_kit.browser_session import BrowserSessions, COOKIE_NAME
+from offline_kit.browser_session import BrowserLogin
 from offline_kit.web import create_app
 
 
@@ -77,24 +77,25 @@ def serve(app, port=0):
 
 
 def fixture(root):
-    real = create_app(root, app_paths={}, login_password=secrets.token_urlsafe(32),
+    password = secrets.token_urlsafe(24)
+    login = BrowserLogin(password)
+    real = create_app(root, app_paths={}, login_password=password,
                       model_probe=lambda _: False, model_list_probe=lambda: [])
     host = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     done, report = Event(), {}
     nonce = secrets.token_urlsafe(24)
     prefix = '/measure/' + nonce
-    assets = HTMLResponse('''<!doctype html><html lang="en"><meta charset="utf-8"><title>Music codec check</title>
+    assets = HTMLResponse(f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>Music codec check</title>
         <button disabled>Start playback checks</button><p role="status">Scanning the fixture library.</p>
-        <audio preload="none" playsinline></audio><script src="probe.js"></script></html>''',
+        <audio preload="none" playsinline></audio><script src="{prefix}/probe.js"></script></html>''',
         headers={'Cache-Control': 'no-store', 'Content-Security-Policy':
                  "default-src 'none'; script-src 'self'; connect-src 'self'; media-src 'self'; frame-ancestors 'none'"})
 
-    @host.get(prefix + '/')
-    def page():
-        sessions = BrowserSessions(root)
-        response = Response(assets.body, headers=dict(assets.headers))
-        response.set_cookie(COOKIE_NAME, sessions.issue(sessions.key()), httponly=True, samesite='strict')
-        return response
+    @host.get('/')
+    def page(request: Request):
+        if not login.valid(request.headers.get('authorization', '')):
+            raise HTTPException(401, headers={'WWW-Authenticate': 'Basic realm="OFFLINE-KIT"'})
+        return assets
 
     @host.get(prefix + '/probe.js')
     def script():
@@ -112,18 +113,19 @@ def fixture(root):
         return {'ok': True}
 
     host.mount('/', real)
-    return host, prefix + '/', done, report
+    return host, '/', password, done, report
 
 
 def measure(browser, root, wait):
     folder = generate(root)
     before = digests(folder)
-    app, path, done, report = fixture(root)
+    app, path, password, done, report = fixture(root)
     external_requests = []
     with serve(app) as origin:
         url = origin + path
         if browser == 'safari':
             print('Open the Safari fixture and press Start playback checks:', url, flush=True)
+            print('Fixture login: username kit, password', password, flush=True)
             if not done.wait(wait):
                 raise RuntimeError('Safari fixture timed out without a result')
         else:
@@ -131,7 +133,8 @@ def measure(browser, root, wait):
             with sync_playwright() as playwright:
                 engine = playwright.chromium.launch(channel='chrome' if browser == 'chrome' else None)
                 try:
-                    context = engine.new_context(service_workers='block')
+                    context = engine.new_context(service_workers='block',
+                                                 http_credentials={'username':'kit', 'password':password, 'origin':origin})
                     def route(req):
                         if req.request.url.startswith(origin + '/'):
                             req.continue_()

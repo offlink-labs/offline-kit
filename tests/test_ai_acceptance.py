@@ -40,7 +40,7 @@ class MultiSourceAcceptance(unittest.TestCase):
         self.config = {'rag': {'max_source_age_days': 365, 'max_context_chunks': 8,
                                'max_context_chars': 3000, 'default_model': 'fixture',
                                'max_tokens': 32, 'max_num_ctx': 512,
-                               'ollama_host': '127.0.0.1:11434'}}
+                               'ollama_host': '127.0.0.1:11435'}}
 
     def tearDown(self):
         ai.DB = self.original_db
@@ -57,7 +57,7 @@ class MultiSourceAcceptance(unittest.TestCase):
                 calls = []
                 def opener(request, timeout):
                     calls.append(json.loads(request.data)['prompt'])
-                    return type('Response', (), {'read': lambda self: b'{"response":"fixture answer"}'})()
+                    return type('Response', (), {'read': lambda self: json.dumps({'response':json.dumps({key:'fixture answer' for key in json.loads(request.data)['format']['required']})}).encode()})()
                 if not case['paths']:
                     with self.assertRaisesRegex(ai.AIError, 'cannot answer'):
                         ai.ask(case['query'], config=self.config, opener=opener)
@@ -71,9 +71,13 @@ class MultiSourceAcceptance(unittest.TestCase):
                                             f"version {versions[path]}" in citation
                                             for citation in citations))
                     self.assertTrue(all('source verified' in citation for citation in citations))
-                    self.assertTrue(all(citation in calls[0] for citation in citations))
+                    self.assertTrue(all(citation not in calls[0] for citation in citations))
+                    self.assertIn('LOCAL EVIDENCE', calls[0])
+                    for passage in ai.context_passages(rows, case['query'], self.config['rag']['max_context_chars']):
+                        self.assertIn(passage['excerpt'], calls[0])
                     if case['id'] == 'conflicting-editions':
-                        self.assertIn('report the conflict', calls[0])
+                        self.assertIn('Do not merge conflicting values', calls[0])
+                        self.assertIn('Never choose one source over another', calls[0])
                         self.assertIn('orange', calls[0])
                         self.assertIn('blue', calls[0])
                 passed += 1

@@ -64,10 +64,9 @@ class RecoveryFixtureTests(unittest.TestCase):
         original = self.fixture.root.stat()
         cid = self.chat().json()['conversation_id']
         self.fixture.set_mode('missing-ssd')
-        response = self.client.get('/api/health')
-        self.assertEqual(response.status_code, 503)
-        self.assertIn('Local sign-in storage is unavailable', response.json()['detail'])
-        self.assertNotIn('set-cookie', response.headers)
+        health = self.client.get('/api/health')
+        self.assertEqual(health.status_code, 503)
+        self.assertIn('SSD mount unavailable', health.json()['detail'])
         for path in ('/api/runtime', '/api/settings', '/api/catalog', '/api/search?q=recovery',
                      '/api/items/1/preview', '/api/conversations', '/api/packs'):
             result = self.client.get(path)

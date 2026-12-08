@@ -99,7 +99,7 @@ class LexiconTests(unittest.TestCase):
         self.assertFalse(ai.fts_retrieve('widget apprentices',self.config))
         self.add('Widgets for apprentices.','knowledge/literal.html')
         rows=ai.fts_retrieve('widget apprentices',self.config)
-        self.assertEqual(len(rows[0]),9)
+        self.assertIn('source_sha256', rows[0][9])
         self.assertEqual(rows[0][0],'knowledge/literal.html')
 
 

@@ -9,7 +9,7 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
-from fastapi import HTTPException
+from fastapi import Depends, HTTPException, Request
 
 from .map_index_lifecycle import (
     IncompatibleIndex, IndexLifecycle, require_supported_schema, supported_schema,
@@ -121,7 +121,14 @@ class VerifiedIndex:
             raise
 
 
-def register_map_search(app, root, identity, open_file, *, global_manifest=None, regional_manifest=None):
+def register_map_search(app, root, identity, open_file, *, global_manifest=None,
+                        regional_manifest=None, require_write=None):
+    def require_index_write(request: Request):
+        if require_write is None:
+            raise HTTPException(503, 'Map index write confirmation is not configured')
+        require_write(request)
+
+    index_write = [Depends(require_index_write)]
     manifest_path = Path(__file__).resolve().parents[2] / 'config' / 'map-gazetteer.json'
     manifest = global_manifest if global_manifest is not None else json.loads(manifest_path.read_text())
     relative = manifest['path']
@@ -271,23 +278,23 @@ def register_map_search(app, root, identity, open_file, *, global_manifest=None,
                                                                           recovery == 'incompatible_schema'))]})
         return {'indexes': results}
 
-    @app.post('/api/maps/search/regions/{region}/migrate')
+    @app.post('/api/maps/search/regions/{region}/migrate', dependencies=index_write)
     def migrate_region_index(region: str, body: dict):
         return lifecycle.migrate(region, body.get('consent'), body.get('sha256'))
 
-    @app.post('/api/maps/search/regions/{region}/install')
+    @app.post('/api/maps/search/regions/{region}/install', dependencies=index_write)
     def install_region_index(region: str, body: dict):
         return lifecycle.install(region, body.get('consent'), body.get('sha256'))
 
-    @app.post('/api/maps/search/regions/{region}/remove')
+    @app.post('/api/maps/search/regions/{region}/remove', dependencies=index_write)
     def remove_region_index(region: str, body: dict):
         return lifecycle.remove(region, body.get('consent'))
 
-    @app.post('/api/maps/search/regions/{region}/update')
+    @app.post('/api/maps/search/regions/{region}/update', dependencies=index_write)
     def update_region_index(region: str, body: dict):
         return lifecycle.update(region, body.get('edition'), body.get('consent'), body.get('sha256'))
 
-    @app.post('/api/maps/search/regions/{region}/rollback')
+    @app.post('/api/maps/search/regions/{region}/rollback', dependencies=index_write)
     def rollback_region_index(region: str, body: dict):
         return lifecycle.rollback(region, body.get('consent'))
 
@@ -352,3 +359,5 @@ def register_map_search(app, root, identity, open_file, *, global_manifest=None,
                 'coverage': item['coverage'], 'attribution': item['attribution'], 'recovery': recovery, 'snapshot': item.get('source_snapshot_date'),
                 'results': [{'id': r[0], 'kind': r[2], 'name': r[1], 'country': '', 'admin1': (r[6] if len(r)>6 and r[6] else item.get('name', region)),
                              'lon': r[3], 'lat': r[4], 'match': r[5]} for r in rows]}
+
+    return search

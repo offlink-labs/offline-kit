@@ -51,13 +51,41 @@ class LibrarySafetyTests(unittest.TestCase):
             with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
                 return library.main(), output.getvalue()
 
+    def test_standard_ebooks_follows_only_same_file_refresh(self):
+        path = '/ebooks/author/book/downloads/author_book.epub'
+        url = 'https://standardebooks.org' + path
+        token = '123.' + 'a' * 64
+        for target in (path, '/another-file', 'https://other.example' + path):
+            html = f'<meta http-equiv="refresh" content="0; url={target}?download-token={token}" />'
+            page = io.BytesIO(html.encode())
+            page.headers = {'Content-Type': 'application/xhtml+xml'}
+            payload = object()
+            with self.subTest(target=target), mock.patch.object(library, 'open_https', side_effect=[page, payload]) as fetch:
+                if target == path:
+                    response = library._request(self.asset(url=url, expected_sha256='a' * 64), {})
+                    self.assertIs(response, payload)
+                    self.assertEqual(fetch.call_args.args[0].full_url, url + '?download-token=' + token)
+                else:
+                    with self.assertRaisesRegex(RuntimeError, 'Unrecognized'):
+                        library._request(self.asset(url=url, expected_sha256='a' * 64), {})
+                    self.assertEqual(fetch.call_count, 1)
+                self.assertTrue(page.closed)
+
+    def test_pro_git_release_cdn_requires_pinned_book(self):
+        url = 'https://github.com/progit/progit2/releases/download/2.1.450/progit.pdf'
+        for source, pin, allowed in ((url, None, False), (url, 'a' * 64, True),
+                                     (url.replace('progit.pdf', 'other.pdf'), 'a' * 64, False)):
+            with self.subTest(source=source, pin=pin), mock.patch.object(library, 'open_https') as fetch:
+                library._request(self.asset(url=source, expected_sha256=pin), {})
+                self.assertEqual(bool(fetch.call_args.kwargs['mirror_urls']), allowed)
+
     def test_cached_tampering_preserves_file_and_clears_authentication(self):
         destination = library.path_of(self.asset())
         destination.parent.mkdir(parents=True)
         destination.write_bytes(b'tampered')
         state = {'assets': {'asset': {'local_sha256': hashlib.sha256(b'original').hexdigest(),
                                       'publisher_sha256_verified': True}}}
-        with mock.patch.object(library, 'urlopen', side_effect=AssertionError('network attempted')):
+        with mock.patch.object(library, 'open_https', side_effect=AssertionError('network attempted')):
             with self.assertRaisesRegex(RuntimeError, 'SHA256 mismatch'):
                 library.download(self.asset(), state, retries=0)
         self.assertEqual(destination.read_bytes(), b'tampered')
@@ -70,13 +98,30 @@ class LibrarySafetyTests(unittest.TestCase):
         destination.write_bytes(b'cached')
         state = {'assets': {}}
         digest = hashlib.sha256(b'cached').hexdigest()
-        with mock.patch.object(library, 'urlopen', side_effect=AssertionError('network attempted')):
+        with mock.patch.object(library, 'open_https', side_effect=AssertionError('network attempted')):
             library.download(self.asset(sha256=digest), state, retries=0)
             self.assertTrue(state['assets']['asset']['publisher_sha256_verified'])
             library.download(self.asset(), state, retries=0)
             self.assertFalse(state['assets']['asset']['publisher_sha256_verified'])
             with self.assertRaisesRegex(RuntimeError, 'SHA256 mismatch'):
                 library.download(self.asset(sha256='0' * 64), state, retries=0)
+
+    def test_offline_verify_enforces_reviewed_digest_after_registry_upgrade(self):
+        from offline_kit.content_manifest_legacy import normalize
+
+        destination = library.path_of(self.asset())
+        destination.parent.mkdir(parents=True)
+        destination.write_bytes(b'previously recorded')
+        previous = hashlib.sha256(destination.read_bytes()).hexdigest()
+        library.save({'assets': {'asset': {'local_sha256': previous}}})
+        catalog = normalize(json.loads(self.manifest.read_text()))
+        catalog['sources'][0]['reviewed_sha256'] = hashlib.sha256(b'reviewed edition').hexdigest()
+        self.manifest.write_text(json.dumps(catalog))
+        for cli_args in ((), ('--catalog', str(self.manifest))):
+            code, output = self.invoke('verify', '--pack', 'safe', *cli_args)
+            self.assertEqual(code, 1)
+            self.assertIn('SHA256 mismatch', output)
+        self.assertEqual(destination.read_bytes(), b'previously recorded')
 
     def test_304_does_not_revalidate_corrupt_cached_bytes(self):
         destination = library.path_of(self.asset())
@@ -85,7 +130,7 @@ class LibrarySafetyTests(unittest.TestCase):
         state = {'assets': {'asset': {'local_sha256': hashlib.sha256(b'original').hexdigest(),
                                      'etag': 'v1', 'publisher_sha256_verified': True}}}
         error = HTTPError(self.asset()['url'], 304, 'Not Modified', {}, None)
-        with mock.patch.object(library, 'urlopen', side_effect=error):
+        with mock.patch.object(library, 'open_https', side_effect=error):
             with self.assertRaisesRegex(RuntimeError, 'SHA256 mismatch'):
                 library.download(self.asset(), state, refresh=True, retries=0)
         self.assertFalse(state['assets']['asset']['publisher_sha256_verified'])
@@ -102,7 +147,7 @@ class LibrarySafetyTests(unittest.TestCase):
             destination.parent.rename(destination.parent.with_name('original'))
             destination.parent.symlink_to(outside, target_is_directory=True)
             return FakeResponse([b'new data'])
-        with mock.patch.object(library, 'urlopen', side_effect=swap):
+        with mock.patch.object(library, 'open_https', side_effect=swap):
             with self.assertRaisesRegex(RuntimeError, 'directory changed'):
                 library.download(self.asset(), {'assets': {}}, retries=0)
         self.assertEqual(sentinel.read_bytes(), b'untouched')
@@ -121,14 +166,14 @@ class LibrarySafetyTests(unittest.TestCase):
             destination.parent.rename(destination.parent.with_name('original'))
             destination.parent.symlink_to(outside, target_is_directory=True)
             return result
-        with mock.patch.object(library, 'urlopen', return_value=FakeResponse([b'new data'])), \
+        with mock.patch.object(library, 'open_https', return_value=FakeResponse([b'new data'])), \
              mock.patch.object(library, '_hash_file', side_effect=swap):
             with self.assertRaisesRegex(RuntimeError, 'directory changed'):
                 library.download(self.asset(), {'assets': {}}, retries=0)
         self.assertEqual(sentinel.read_bytes(), b'untouched')
 
     def test_plan_is_read_only_and_does_not_open_network(self):
-        with mock.patch.object(library, "urlopen", side_effect=AssertionError("network attempted")):
+        with mock.patch.object(library, "open_https", side_effect=AssertionError("network attempted")):
             code, output = self.invoke("plan", "--pack", "safe")
         self.assertEqual(code, 0, output)
         self.assertIn("MISSING asset", output)
@@ -175,7 +220,7 @@ class LibrarySafetyTests(unittest.TestCase):
 
     def test_malformed_manifest_fails_without_network(self):
         self.manifest.write_text("{not json")
-        with mock.patch.object(library, "urlopen", side_effect=AssertionError("network attempted")):
+        with mock.patch.object(library, "open_https", side_effect=AssertionError("network attempted")):
             code, output = self.invoke("plan", "--pack", "safe")
         self.assertEqual(code, 1)
         self.assertIn("ERROR:", output)
@@ -189,7 +234,7 @@ class LibrarySafetyTests(unittest.TestCase):
                          "format": "zim", "edition": "2026-10", "max_bytes": 1000,
                          "refresh_days": 90, "license": "fixture", "index_policy": "kiwix_native"}],
         }))
-        with mock.patch.object(library, "urlopen", side_effect=AssertionError("network attempted")):
+        with mock.patch.object(library, "open_https", side_effect=AssertionError("network attempted")):
             code, output = self.invoke("download", "--pack", "kiwix")
         self.assertEqual(code, 1)
         self.assertIn("require --enable-kiwix-download", output)
@@ -197,7 +242,7 @@ class LibrarySafetyTests(unittest.TestCase):
     def test_low_space_refuses_before_network(self):
         usage = mock.Mock(free=1)
         with mock.patch.object(library.shutil, "disk_usage", return_value=usage), \
-             mock.patch.object(library, "urlopen", side_effect=AssertionError("network attempted")):
+             mock.patch.object(library, "open_https", side_effect=AssertionError("network attempted")):
             with self.assertRaisesRegex(RuntimeError, "Not enough free space"):
                 library.download(self.asset(), {"assets": {}})
 
@@ -205,7 +250,7 @@ class LibrarySafetyTests(unittest.TestCase):
         destination = library.path_of(self.asset())
         destination.parent.mkdir(parents=True)
         destination.write_bytes(b"known good")
-        with mock.patch.object(library, "urlopen", return_value=FakeResponse([b"partial", OSError("interrupted")])):
+        with mock.patch.object(library, "open_https", return_value=FakeResponse([b"partial", OSError("interrupted")])):
             with self.assertRaisesRegex(OSError, "interrupted"):
                 library.download(self.asset(refresh_days=1), {"assets": {}}, refresh=True, retries=0)
         self.assertEqual(destination.read_bytes(), b"known good")
@@ -217,7 +262,7 @@ class LibrarySafetyTests(unittest.TestCase):
         destination.write_bytes(b"known good zim")
         asset = self.asset(id="fixture-zim", path="knowledge/kiwix/fixture.zim",
                            connector="kiwix_zim", edition="2026-10", index_policy="kiwix_native")
-        with mock.patch.object(library, "urlopen", side_effect=AssertionError("network attempted")), \
+        with mock.patch.object(library, "open_https", side_effect=AssertionError("network attempted")), \
              io.StringIO() as output, contextlib.redirect_stdout(output):
             self.assertEqual(library.download(asset, {"assets": {}}, retries=0), 0)
             text = output.getvalue()
@@ -232,7 +277,7 @@ class LibrarySafetyTests(unittest.TestCase):
         state = {"assets": {"asset": {"partial_etag": '"v1"', "bytes": 4}}}
         response = FakeResponse([b"new"], status=206, headers={
             "Content-Range": "bytes 4-6/7", "ETag": '"v1"', "Content-Length": "3"})
-        with mock.patch.object(library, "urlopen", return_value=response) as request:
+        with mock.patch.object(library, "open_https", return_value=response) as request:
             library.download(self.asset(), state, retries=0)
         self.assertEqual(destination.read_bytes(), payload)
         self.assertEqual(request.call_args.args[0].get_header("If-range"), '"v1"')
@@ -245,7 +290,7 @@ class LibrarySafetyTests(unittest.TestCase):
         state = {'assets': {'asset': {'partial_etag': '"v1"'}}}
         response = FakeResponse([b'def'], status=206, headers={
             'Content-Range': 'bytes 3-5/100', 'Content-Length': '3', 'ETag': '"v1"'})
-        with mock.patch.object(library, 'urlopen', return_value=response):
+        with mock.patch.object(library, 'open_https', return_value=response):
             with self.assertRaisesRegex(RuntimeError, 'Incomplete download'):
                 library.download(self.asset(), state, retries=0)
         self.assertFalse(destination.exists())
@@ -256,7 +301,7 @@ class LibrarySafetyTests(unittest.TestCase):
         outside = self.root / 'unrelated.txt'
         outside.write_bytes(b'original')
         destination.with_name(destination.name + '.part').symlink_to(outside)
-        with mock.patch.object(library, 'urlopen', side_effect=AssertionError('network attempted')):
+        with mock.patch.object(library, 'open_https', side_effect=AssertionError('network attempted')):
             with self.assertRaisesRegex(RuntimeError, 'symlinked'):
                 library.download(self.asset(), {'assets': {}}, retries=0)
         self.assertEqual(outside.read_bytes(), b'original')
@@ -266,7 +311,7 @@ class LibrarySafetyTests(unittest.TestCase):
         destination.parent.mkdir(parents=True)
         destination.write_bytes(b'cached')
         state = {'assets': {'asset': {'checked_at': 1000}}}
-        with mock.patch.object(library.time, 'time', return_value=2000), mock.patch.object(library, 'urlopen') as network:
+        with mock.patch.object(library.time, 'time', return_value=2000), mock.patch.object(library, 'open_https') as network:
             library.download(self.asset(), state, refresh=True, retries=0)
         self.assertEqual(network.call_count, 0)
         self.assertEqual(state['assets']['asset']['checked_at'], 1000)
@@ -278,18 +323,18 @@ class LibrarySafetyTests(unittest.TestCase):
         state = {"assets": {"asset": {"partial_etag": '"v1"', "bytes": 4}}}
         mismatch = FakeResponse([], status=206, headers={"Content-Range": "bytes 4-4/7", "ETag": '"v2"'})
         replacement = FakeResponse([b"new-file"], headers={"Content-Length": "8", "ETag": '"v2"'})
-        with mock.patch.object(library, "urlopen", side_effect=[mismatch, replacement]):
+        with mock.patch.object(library, "open_https", side_effect=[mismatch, replacement]):
             library.download(self.asset(), state, retries=0)
         self.assertEqual(destination.read_bytes(), b"new-file")
 
     def test_retry_recovers_from_transient_network_error(self):
         response = FakeResponse([b"recovered"], headers={"Content-Length": "9"})
-        with mock.patch.object(library, "urlopen", side_effect=[library.URLError("offline"), response]):
+        with mock.patch.object(library, "open_https", side_effect=[library.URLError("offline"), response]):
             library.download(self.asset(), {"assets": {}}, retries=1)
         self.assertEqual(library.path_of(self.asset()).read_bytes(), b"recovered")
 
     def test_request_uses_verified_tls_context_when_certifi_is_available(self):
-        with mock.patch.object(library, "urlopen") as open_url:
+        with mock.patch.object(library, "open_https") as open_url:
             library._request(self.asset(), {})
         self.assertIn("context", open_url.call_args.kwargs)
 
@@ -298,7 +343,7 @@ class LibrarySafetyTests(unittest.TestCase):
         destination.parent.mkdir(parents=True)
         destination.write_bytes(b"known good")
         response = FakeResponse([b"abc", b"def"], headers={})
-        with mock.patch.object(library, "urlopen", return_value=response):
+        with mock.patch.object(library, "open_https", return_value=response):
             with self.assertRaisesRegex(RuntimeError, "job transfer budget"):
                 library.download(self.asset(refresh_days=1), {"assets": {}}, refresh=True,
                                  budget={"remaining": 4}, retries=0)
@@ -309,7 +354,7 @@ class LibrarySafetyTests(unittest.TestCase):
         destination.parent.mkdir(parents=True)
         destination.write_bytes(b"known good")
         response = FakeResponse([b"short"], headers={"Content-Length": "10"})
-        with mock.patch.object(library, "urlopen", return_value=response):
+        with mock.patch.object(library, "open_https", return_value=response):
             with self.assertRaisesRegex(RuntimeError, "Incomplete download"):
                 library.download(self.asset(refresh_days=1), {"assets": {}}, refresh=True, retries=0)
         self.assertEqual(destination.read_bytes(), b"known good")
@@ -318,7 +363,7 @@ class LibrarySafetyTests(unittest.TestCase):
         destination = library.path_of(self.asset())
         destination.parent.mkdir(parents=True)
         destination.write_bytes(b"already present")
-        with mock.patch.object(library, "urlopen", side_effect=AssertionError("network attempted")), \
+        with mock.patch.object(library, "open_https", side_effect=AssertionError("network attempted")), \
              io.StringIO() as output, contextlib.redirect_stdout(output):
             self.assertEqual(library.download(self.asset(), {"assets": {}}, retries=0), 0)
             result = output.getvalue()
@@ -349,7 +394,7 @@ class LibrarySafetyTests(unittest.TestCase):
         destination.parent.mkdir(parents=True)
         destination.write_bytes(b"known good")
         redirected = FakeResponse([b"unsafe"], url="http://example.invalid/asset.txt")
-        with mock.patch.object(library, "urlopen", return_value=redirected):
+        with mock.patch.object(library, "open_https", return_value=redirected):
             with self.assertRaisesRegex(RuntimeError, "Unsafe redirect"):
                 library.download(self.asset(refresh_days=1), {"assets": {}}, refresh=True, retries=0)
         self.assertEqual(destination.read_bytes(), b"known good")
@@ -360,14 +405,14 @@ class LibrarySafetyTests(unittest.TestCase):
         destination.write_bytes(b"known good")
         state = {"assets": {}}
         response = FakeResponse([KeyboardInterrupt()])
-        with mock.patch.object(library, "urlopen", return_value=response):
+        with mock.patch.object(library, "open_https", return_value=response):
             with self.assertRaises(KeyboardInterrupt):
                 library.download(self.asset(refresh_days=1), state, refresh=True, retries=0)
         self.assertEqual(destination.read_bytes(), b"known good")
         self.assertEqual(state["assets"]["asset"]["error_text"], "Cancelled")
 
     def test_status_is_offline_and_reports_missing_asset(self):
-        with mock.patch.object(library, "urlopen", side_effect=AssertionError("network attempted")):
+        with mock.patch.object(library, "open_https", side_effect=AssertionError("network attempted")):
             with io.StringIO() as output, contextlib.redirect_stdout(output):
                 library.status(self.asset(), {"assets": {}})
                 result = output.getvalue()
@@ -382,7 +427,7 @@ class LibrarySafetyTests(unittest.TestCase):
         asset = self.asset(sha256=hashlib.sha256(payload).hexdigest())
         # A 200 response to a Range request must discard the old partial bytes.
         response = FakeResponse([payload], status=200, headers={"Content-Length": str(len(payload))})
-        with mock.patch.object(library, "urlopen", return_value=response):
+        with mock.patch.object(library, "open_https", return_value=response):
             library.download(asset, {"assets": {}})
         self.assertEqual(destination.read_bytes(), payload)
         self.assertFalse(partial.exists())
@@ -394,7 +439,7 @@ class LibrarySafetyTests(unittest.TestCase):
         destination.write_bytes(old)
         state = {"assets": {"asset": {"etag": '"old"', "checked_at": 0}}}
         response = FakeResponse([new], headers={"Content-Length": str(len(new)), "ETag": '"new"'})
-        with mock.patch.object(library, "urlopen", return_value=response) as open_url:
+        with mock.patch.object(library, "open_https", return_value=response) as open_url:
             library.download(self.asset(refresh_days=1), state, refresh=True)
         self.assertEqual(destination.read_bytes(), new)
         self.assertEqual(state["assets"]["asset"]["etag"], '"new"')
@@ -406,7 +451,7 @@ class LibrarySafetyTests(unittest.TestCase):
         destination.write_bytes(b"known good")
         state = {"assets": {"asset": {"etag": '"stable"', "checked_at": 0}}}
         unchanged = HTTPError("https://example.invalid/asset.txt", 304, "Not Modified", {}, None)
-        with mock.patch.object(library, "urlopen", side_effect=unchanged):
+        with mock.patch.object(library, "open_https", side_effect=unchanged):
             library.download(self.asset(refresh_days=1), state, refresh=True, retries=0)
         self.assertEqual(destination.read_bytes(), b"known good")
         self.assertEqual(state["assets"]["asset"]["download_status"], "VERIFIED")
@@ -417,7 +462,7 @@ class LibrarySafetyTests(unittest.TestCase):
         destination.write_bytes(b"known good")
         state = {"assets": {}}
         missing = HTTPError("https://example.invalid/asset.txt", 404, "Not Found", {}, None)
-        with mock.patch.object(library, "urlopen", side_effect=missing):
+        with mock.patch.object(library, "open_https", side_effect=missing):
             with self.assertRaises(HTTPError):
                 library.download(self.asset(refresh_days=1), state, refresh=True, retries=0)
         self.assertEqual(destination.read_bytes(), b"known good")
@@ -427,7 +472,7 @@ class LibrarySafetyTests(unittest.TestCase):
         destination = library.path_of(self.asset())
         destination.parent.mkdir(parents=True)
         destination.write_bytes(b"known good")
-        with mock.patch.object(library, "urlopen", return_value=FakeResponse([b"not a zip"])):
+        with mock.patch.object(library, "open_https", return_value=FakeResponse([b"not a zip"])):
             with self.assertRaisesRegex(RuntimeError, "SHA256 mismatch"):
                 library.download(self.asset(format="zip", sha256="0" * 64, refresh_days=1), {"assets": {}}, refresh=True)
         self.assertEqual(destination.read_bytes(), b"known good")

@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-import {Button} from '../../../packages/ui/src/primitives';
+import {Button, SearchInput} from '../../../packages/ui/src/primitives';
 import {Dropdown} from '../../../packages/ui/src/Dropdown';
 import {canPlayTrack,type Track} from './api';
 import {usePlayer} from './Player';
@@ -44,7 +44,7 @@ function MusicFilter({kind,selected,onChange,revision,hideSearch=false}:{kind:Fi
     <summary>{label}{selected.length>0&&<span aria-label={`${selected.length} selected`}> · {selected.length}</span>}</summary>
     <div className="music-multiselect-panel">
       {!hideSearch&&<label className="music-multiselect-search"><span className="sr-only">Search {label.toLowerCase()}s</span>
-        <input type="search" value={query} maxLength={200} placeholder={`Search ${label.toLowerCase()}s`} aria-label={`Search ${label.toLowerCase()}s`} onChange={event=>setQuery(event.target.value)}/>
+        <SearchInput value={query} maxLength={200} placeholder={`Search ${label.toLowerCase()}s`} aria-label={`Search ${label.toLowerCase()}s`} onChange={event=>setQuery(event.target.value)}/>
       </label>}
       {options.busy&&!options.data&&<p role="status">Loading {label.toLowerCase()}s…</p>}
       <div className="music-multiselect-options" role="group" aria-label={`${label} options`}>
@@ -88,10 +88,10 @@ export function Collections({kind,query,artistId,filters,revision,onSelect}:{kin
         const album='album_id' in data;
         const item:Collection={kind:album?'album':'artist',id:album?data.album_id:data.artist_id,name:album?data.album:data.artist,
           credit:album?data.album_artist:undefined,count:data.track_count,artwork:data.artwork_id};
-        return <li key={item.id}><button data-music-target={`collection-${item.id}`} className="music-album" onClick={()=>onSelect(item)}>
+        return <li key={item.id}><Button variant="unstyled" data-music-target={`collection-${item.id}`} className="music-album" onClick={()=>onSelect(item)}>
           <Cover id={item.artwork}/><strong>{item.name}</strong>
           <small>{item.credit&&<>{item.credit} · </>}{trackCount(item.count)}</small>
-        </button></li>;
+        </Button></li>;
       })}</ul>
       <Paging offset={offset} limit={PAGE_SIZE} next={page.data.next_offset} onChange={setOffset}/>
     </>}

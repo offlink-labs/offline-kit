@@ -200,10 +200,17 @@ def login_headers():
 
 
 def http_json(method: str, path: str, body: dict | None = None, timeout: int = 10) -> tuple[int, dict]:
+    origin = f"http://{ORIGIN_HOST}:{PORT}"
+    headers = {**login_headers(), "Content-Type": "application/json", "Connection": "close"}
+    if method == "POST":
+        status, session = http_json("GET", "/api/session", timeout=timeout)
+        token = session.get("csrf_token") if isinstance(session, dict) else None
+        if status != 200 or not isinstance(token, str) or not token:
+            raise AcceptanceError("Local write confirmation is unavailable")
+        headers.update({"Origin": origin, "X-CSRF-Token": token})
     data = json.dumps(body).encode() if body is not None else None
     request = urllib.request.Request(
-        f"http://{ORIGIN_HOST}:{PORT}{path}", data=data, method=method,
-        headers={**login_headers(), "Content-Type": "application/json", "Connection": "close"})
+        f"{origin}{path}", data=data, method=method, headers=headers)
     try:
         with LOOPBACK_HTTP.open(request, timeout=timeout) as response:
             raw = response.read(2_000_001)

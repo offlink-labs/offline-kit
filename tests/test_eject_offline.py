@@ -141,6 +141,13 @@ esac'''}
                   "-t -a -d cwd "*) echo 999991;;
                   "-nP -a -p 999991 -Ffn "*) printf '%s\\n' '{references}';;
                 esac'''
+            if helper == 'cli_server':
+                command = f'{root}/projects/offline-lab/.venv/bin/python -m offline_kit.cli_server --port 8011'
+                mocks['ps'] = f'''case "$*" in
+                  "-axo pid=,uid=,command=") echo '999991 {os.getuid()} {command}';;
+                  "-p 999991 -o command=") echo '{command}';;
+                esac'''
+                mocks['lsof'] = 'exit 0'
             if helper in ('map_server', 'unrelated_map_server'):
                 checkout = volume / 'offline-kit-main' if helper == 'map_server' else base
                 maps = checkout / 'apps/pwa/maps'
@@ -237,6 +244,11 @@ esac'''
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(events, ['stop', 'eject'])
         self.assertIn('Safe to unplug', result.stdout)
+
+    def test_eject_stops_the_process_that_owns_both_ui_listeners(self):
+        result, events = self.run_fixture(helper='cli_server')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(events, ['term 999991', 'stop', 'eject'])
 
     def test_stop_failure_prevents_helper_cleanup_and_eject(self):
         result, events = self.run_fixture(helper='shell_idle', stop_fails=True)

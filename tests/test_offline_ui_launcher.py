@@ -29,7 +29,10 @@ class OfflineUILauncherTests(unittest.TestCase):
         self.log = Path(self.temp.name) / 'launch.log'
         self.start_log = Path(self.temp.name) / 'start.log'
         (self.root / 'bootstrap.sh').write_text(
-            '#!/bin/bash\nprintf "%s" "$1" > "$FAKE_START_LOG"\nexit "${FAKE_START_EXIT:-0}"\n')
+            '#!/bin/bash\n'
+            'if [ "$1" = "storage-check" ]; then exit "${FAKE_STORAGE_EXIT:-0}"; fi\n'
+            'printf "%s" "$1" > "$FAKE_START_LOG"\n'
+            'exit "${FAKE_START_EXIT:-0}"\n')
 
     def tearDown(self):
         self.temp.cleanup()
@@ -48,8 +51,7 @@ class OfflineUILauncherTests(unittest.TestCase):
         self.assertEqual(self.start_log.read_text(), 'start')
         self.assertIn('http://127.0.0.1:8123/', result.stdout)
         self.assertEqual(self.log.read_text().splitlines(), [
-            str(self.root.resolve()), str((self.root / 'src').resolve()), '-m', 'uvicorn',
-            'offline_kit.web:app', '--host', '127.0.0.1', '--port', '8123'])
+            str(self.root.resolve()), str((self.root / 'src').resolve()), '-m', 'offline_kit.cli_server', '--port', '8123'])
 
     def test_missing_bundle_or_runtime_fails_before_start(self):
         (self.root / 'frontend/dist/index.html').unlink()
@@ -62,6 +64,13 @@ class OfflineUILauncherTests(unittest.TestCase):
         result = self.run_launcher()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('SSD Python environment is missing', result.stderr)
+        self.assertFalse(self.log.exists())
+
+    def test_storage_failure_stops_before_ollama_or_ui(self):
+        result = self.run_launcher(FAKE_STORAGE_EXIT='1')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Storage compatibility check failed', result.stderr)
+        self.assertFalse(self.start_log.exists())
         self.assertFalse(self.log.exists())
 
     def test_ollama_start_failure_still_launches_ui(self):

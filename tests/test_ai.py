@@ -26,7 +26,7 @@ def config():
                                          {"from": "es", "to": "en", "path": "models/argos/es_en.argosmodel"}]},
         "semantic": {"enabled": True, "models": [], "chunk_chars": 40, "chunk_overlap": 5,
                      "max_chunks": 20, "max_index_mb": 1},
-        "rag": {"ollama_host": "127.0.0.1:11434", "default_model": "local-test",
+        "rag": {"ollama_host": "127.0.0.1:11435", "default_model": "local-test",
                 "max_context_chars": 240, "max_context_chunks": 2, "max_tokens": 32,
                 "max_num_ctx": 256, "max_source_age_days": 365},
         "graphify": {"enabled": False, "max_documents": 100, "max_memory_mb": 64,
@@ -65,6 +65,11 @@ class AITests(unittest.TestCase):
     def tearDown(self):
         ai.ROOT, ai.DB, ai.VECTORS = self.old_root, self.old_db, self.old_vectors
         self.tmp.cleanup()
+
+    def test_color_questions_retrieve_by_the_qualified_subject(self):
+        self.assertEqual(ai.query_terms("What color is the Marigold beacon?"), ["marigold", "beacon"])
+        self.assertEqual(ai.query_terms("Which colour are the northern beacons?"), ["northern", "beacons"])
+        self.assertEqual(ai.query_terms("How does the color sensor work?"), ["color", "sensor", "work"])
 
     def test_translation_uses_only_an_installed_registered_local_pair(self):
         class Translation:
@@ -183,7 +188,7 @@ class AITests(unittest.TestCase):
             con.execute('UPDATE files_fts SET body=? WHERE rowid=1', (body,))
         seen = {}
         class Response:
-            def read(self): return b'{"response":"A local answer"}'
+            def read(self): return json.dumps({'response': json.dumps({'answer':'A local answer'})}).encode()
         def opener(req, timeout):
             seen.update(json.loads(req.data))
             return Response()
@@ -203,13 +208,13 @@ class AITests(unittest.TestCase):
     def test_ask_uses_loopback_bounded_context_and_returns_citations(self):
         seen = {}
         class Response:
-            def read(self): return b'{"response":"A local answer"}'
+            def read(self): return json.dumps({'response': json.dumps({'answer':'A local answer'})}).encode()
         def opener(req, timeout):
             seen["url"], seen["timeout"], seen["payload"] = req.full_url, timeout, json.loads(req.data)
             return Response()
         answer, sources = ai.ask("offline guide", config=config(), opener=opener)
         self.assertEqual(answer, "A local answer")
-        self.assertEqual(seen["url"], "http://127.0.0.1:11434/api/generate")
+        self.assertEqual(seen["url"], "http://127.0.0.1:11435/api/generate")
         self.assertLessEqual(seen["payload"]["options"]["num_predict"], 32)
         self.assertLessEqual(seen["payload"]["options"]["num_ctx"], 256)
         self.assertIn("knowledge/guide.txt", sources[0])
@@ -219,7 +224,7 @@ class AITests(unittest.TestCase):
 
     def test_default_model_opener_refuses_redirects(self):
         class Response:
-            def read(self): return b'{"response":"A local answer"}'
+            def read(self): return json.dumps({'response': json.dumps({'answer':'A local answer'})}).encode()
         fake_opener = mock.Mock()
         fake_opener.open.return_value = Response()
         with mock.patch.object(ai.request, 'build_opener', return_value=fake_opener) as build:
@@ -230,7 +235,7 @@ class AITests(unittest.TestCase):
         with self.assertRaisesRegex(ai.AIError, 'refusing non-local fallback'):
             handler.redirect_request(None, None, 302, 'redirect', {}, 'https://example.invalid/')
         self.assertEqual(fake_opener.open.call_args.args[0].full_url,
-                         'http://127.0.0.1:11434/api/generate')
+                         'http://127.0.0.1:11435/api/generate')
 
     def test_no_current_source_refuses_without_inference(self):
         called = False

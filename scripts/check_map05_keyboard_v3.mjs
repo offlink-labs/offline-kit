@@ -27,7 +27,7 @@ const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'map05-keyboard-'));
 const endpoint = '/api/maps/search/regions/' + region;
 const report = {date: new Date().toISOString(), host: os.machine(), platform: os.release(),
   networkPolicy: 'Block requests outside the owned loopback origin and block service workers',
-  confirmations: 'Playwright accepts native confirmation dialogs after checking their text',
+  confirmations: 'Playwright checks the dialog text and confirms with the keyboard',
   targetEdition:target, sourceHash: update.sha256, phases: [], externalAttempts: [], pageErrors: []};
 
 async function tabTo(page, locator, phase, backwards = false) {
@@ -88,15 +88,14 @@ try {
         const label = action==='update'?'Review and update to '+candidate.edition:'Roll back to '+v2;
         await tabTo(page,button(label),phase);
         const changed = page.waitForResponse(r=>r.url()===origin+endpoint+'/'+action && r.request().method()==='POST');
-        const dialogEvent = page.waitForEvent('dialog');
-        const press = page.keyboard.press('Enter');
-        const dialog = await dialogEvent;
-        assert.equal(dialog.type(),'confirm');
-        const expected = action==='update'?'Update ':'Roll back ';
-        if (!dialog.message().startsWith(expected+region) || (action==='update'&&!dialog.message().includes(candidate.sha256))) {
-          await dialog.dismiss(); throw Error('Unexpected confirmation');
-        }
-        await dialog.accept(); await press;
+        await page.keyboard.press('Enter');
+        const verb = action==='update'?'Update':'Roll back';
+        const dialog = page.getByRole('dialog',{name:verb,exact:true});
+        const message = await dialog.locator('p').innerText();
+        assert.ok(message.startsWith(verb+' '+region));
+        if(action==='update') assert.ok(message.includes(candidate.sha256));
+        await tabTo(page,dialog.getByRole('button',{name:verb,exact:true}),phase);
+        await page.keyboard.press('Enter');
         assert.equal((await changed).status(),200);
         const next = action==='update'?'Roll back to '+v2:'Review and update to '+target;
         await button(next).waitFor({state:'visible'});

@@ -20,10 +20,24 @@ class FixtureLifecycle(unittest.TestCase):
             index = client.get(prefix).json()['indexes'][0]
             url = prefix + '/' + index['region']
             query = lambda text: client.get(url, params={'q': text})
-            change = lambda action, **body: client.post(url+'/'+action, json={'consent': True, **body})
+            def write(action, **body):
+                token = client.get('/api/session').json()['csrf_token']
+                return client.post(url+'/'+action, json=body,
+                                   headers={'Origin': 'http://localhost', 'X-CSRF-Token': token})
+
+            def change(action, **body):
+                return write(action, **{'consent': True, **body})
+
             self.assertEqual(index['state'], 'missing')
             self.assertEqual(query('Library').status_code, 503)
-            self.assertEqual(client.post(url+'/install', json={'sha256':index['sha256']}).status_code, 400)
+            for action in ('install', 'migrate', 'remove', 'rollback', 'update'):
+                with self.subTest(action=action):
+                    body = {'consent': True, 'sha256': index['sha256']}
+                    self.assertEqual(client.post(url+'/'+action, json=body).status_code, 403)
+                    self.assertEqual(client.post(url+'/'+action, json=body, headers={
+                        'Origin': 'http://localhost', 'X-CSRF-Token': 'incorrect'
+                    }).status_code, 403)
+            self.assertEqual(write('install', sha256=index['sha256']).status_code, 400)
             self.assertEqual(change('install', sha256=index['sha256']).status_code, 200)
             addresses = query('12 Example Lane').json()['results']
             self.assertEqual({(r['kind'],r['admin1']) for r in addresses},

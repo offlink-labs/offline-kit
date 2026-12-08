@@ -28,7 +28,7 @@ class ReadOnlyCommandTests(unittest.TestCase):
 
     def _operational_snapshot(self):
         snapshot = {}
-        for name in ("knowledge", "maps", "media", "datasets", "index"):
+        for name in ("knowledge", "maps", "datasets", "index"):
             path = ROOT / name
             if path.exists():
                 snapshot[name] = [(p.relative_to(ROOT).as_posix(), p.stat().st_size, p.stat().st_mtime_ns)

@@ -17,7 +17,7 @@ class OllamaDiscoveryTests(unittest.TestCase):
             # Discovery is independent of the separately tested host and SSD guards.
             (root / 'bootstrap.sh').write_text(source.read_text().replace(
                 '  require_ssd\n', '  : # mount guard tested separately\n').replace(
-                'start) check_mac; start ;;', 'start) start ;;'))
+                'start|start-chat) check_mac; start ;;', 'start|start-chat) start ;;'))
             home = Path(temp) / 'home'
             binary = home / 'Applications/Ollama.app/Contents/Resources/ollama'
             binary.parent.mkdir(parents=True)
@@ -32,7 +32,8 @@ class OllamaDiscoveryTests(unittest.TestCase):
                 env={**os.environ, 'HOME':str(home)}, capture_output=True, text=True, timeout=5)
             self.assertNotEqual(result.returncode, 0)
             self.assertNotIn('Ollama missing', result.stderr)
-            self.assertIn('Another Ollama process', result.stderr)
+            self.assertIn('Offline Kit port 11435 is occupied', result.stderr)
+            self.assertIn('Host Ollama on port 11434 can remain running', result.stderr)
             self.assertFalse((root / 'runtime/ollama.pid').exists())
 
 

@@ -13,7 +13,7 @@ import sys
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -21,6 +21,7 @@ from manifest import load_manifest
 from offline_kit.content_catalog import load_catalog
 from offline_kit.content_plans import build_plan, legacy_view, validate_plan
 from offline_kit.content_install import InstallStore, install_plan, recover_projection
+from offline_kit.download_transport import open_https
 from storage import StorageError, WorkspaceGuard, expected_mount, PinnedDirectory
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,14 +33,6 @@ MANIFEST = ROOT / 'config/library-packs.json'
 STATEFILE = ROOT / 'index/library-state.json'
 STATE_SCHEMA_VERSION = 2
 RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
-
-
-def sha256(path):
-    digest = hashlib.sha256()
-    with path.open('rb') as file:
-        for block in iter(lambda: file.read(1024 * 1024), b''):
-            digest.update(block)
-    return digest.hexdigest()
 
 
 def managed_root():
@@ -94,12 +87,12 @@ def _normalise_state(state):
 def _validate_state_path():
     if STATEFILE != ROOT / 'index/library-state.json':
         raise RuntimeError('Download state must be inside the workspace index directory')
-    root = ROOT.stat(follow_symlinks=False)
+    root = ROOT.lstat()
     if not stat.S_ISDIR(root.st_mode):
         raise RuntimeError('Workspace root is unsafe')
     for path in (STATEFILE.parent, STATEFILE, STATEFILE.with_suffix('.tmp')):
         try:
-            info = path.stat(follow_symlinks=False)
+            info = path.lstat()
         except FileNotFoundError:
             continue
         expected = stat.S_ISDIR if path == STATEFILE.parent else stat.S_ISREG
@@ -146,6 +139,8 @@ def load():
         }
         if 'publisher_sha256' in source:
             asset['sha256'] = source['publisher_sha256']
+        if 'reviewed_sha256' in source:
+            asset['expected_sha256'] = source['reviewed_sha256']
         sources_by_pack[source['pack']].append(asset)
     packs = []
     for source_pack in manifest['packs']:
@@ -213,7 +208,26 @@ def _request(asset, headers):
         context = ssl.create_default_context(cafile=certifi.where())
     except ImportError:
         pass
-    return urlopen(Request(asset['url'], headers=headers), timeout=40, context=context)
+    mirror_urls = asset.get('mirror_urls', ()) if asset.get('expected_sha256') else ()
+    url = asset['url']
+    pinned = asset.get('expected_sha256') or asset.get('sha256')
+    if pinned and re.fullmatch(r'https://github\.com/progit/progit2/releases/download/[0-9.]+/progit\.pdf', url):
+        mirror_urls = (*mirror_urls, 'https://release-assets.githubusercontent.com/')
+    response = open_https(Request(url, headers=headers), timeout=40, context=context,
+                          mirror_urls=mirror_urls)
+    # Standard Ebooks publishes a small thank-you page with a same-file refresh.
+    # Only the publisher-issued token may vary; never follow a URL supplied by HTML.
+    if (pinned and re.fullmatch(r'https://standardebooks\.org/ebooks/[a-z0-9-]+/[a-z0-9-]+/downloads/[a-z0-9_-]+\.epub', url)
+            and response.headers.get('Content-Type', '').split(';')[0] in ('text/html', 'application/xhtml+xml')):
+        with response:
+            page = response.read(32769)
+        target = re.escape(urlparse(url).path.encode())
+        token = re.search(rb'content="0; url=' + target + rb'\?download-token=([0-9]+\.[a-f0-9]{64})"', page)
+        if len(page) > 32768 or token is None:
+            raise RuntimeError('Unrecognized Standard Ebooks download page')
+        return open_https(Request(url + '?download-token=' + token[1].decode('ascii'), headers=headers),
+                          timeout=40, context=context)
+    return response
 
 
 def _hash_file(directory, name):
@@ -439,9 +453,27 @@ def load_from_catalog(path, selections=None):
                 files.append({'id':source['id'], 'path':source['destination'],
                     'max_mb':source['max_bytes']/1_000_000, 'edition':source.get('edition'),
                     'connector':source['connector'], 'index_policy':source.get('index_policy'),
+                    'sha256':source.get('publisher_sha256'), 'expected_sha256':source.get('reviewed_sha256'),
                     'notice':source.get('notice'), 'refresh_days':source['refresh_days']})
         packs.append(dict(pack, files=files))
     return packs, load_state()
+
+
+def require_current_legacy_pins(plan, catalog_path):
+    try:
+        current = load_catalog(catalog_path)
+    except FileNotFoundError:
+        # Standalone saved plans still work when their source registry is absent.
+        return
+    pins = {(asset['id'], asset['download_url']): asset['sha256'] for asset in current['assets']
+            if 'legacy' in asset and asset['sha256']}
+    for entry in plan['assets']:
+        asset = entry['asset']
+        if 'legacy' not in asset:
+            continue
+        expected = pins.get((asset['id'], asset['download_url']))
+        if expected and (asset['sha256'] or (asset['publisher_checksum'] or {}).get('sha256')) != expected:
+            raise RuntimeError(f"Reviewed SHA-256 changed for {asset['id']}; create a new download plan")
 
 
 def planned_command(args, catalog_path):
@@ -464,6 +496,8 @@ def planned_command(args, catalog_path):
                           mode='update' if args.cmd=='update' else 'download',
                           cycle=secrets.token_hex(16) if args.cmd=='update' else '',
                           include_optional=not args.skip_optional)
+    if args.plan_id or args.plan_stdin:
+        require_current_legacy_pins(plan, catalog_path)
     if args.cmd in ('download','update') and any(e['asset']['connector']=='kiwix_zim' for e in plan['assets']) and not args.enable_kiwix_download:
         raise RuntimeError('Kiwix downloads require --enable-kiwix-download after reviewing the edition and storage budget')
     if args.cmd in ('download','update') or args.save_plan:
@@ -540,9 +574,13 @@ def main():
                 elif args.cmd == 'status': status(asset, state)
                 elif args.cmd == 'verify':
                     record = state['assets'].get(asset['id'], {})
-                    if not destination.is_file() or not record.get('local_sha256') or sha256(destination) != record['local_sha256']:
-                        raise RuntimeError('Missing or corrupt: ' + asset['id'])
-                    print('OK:', asset['id'], '(local recorded hash; not necessarily source-authenticated)')
+                    if not (asset.get('sha256') or asset.get('expected_sha256') or record.get('local_sha256')):
+                        raise RuntimeError('No SHA-256 recorded for: ' + asset['id'])
+                    with PinnedDirectory(ROOT, destination.parent.relative_to(ROOT)) as directory:
+                        _verify_cached(asset, state, directory, destination.name)
+                    verification = ('publisher or reviewed SHA-256' if asset.get('sha256') or asset.get('expected_sha256')
+                                    else 'local recorded SHA-256')
+                    print('OK:', asset['id'], f'({verification})')
                 else:
                     if asset.get('connector') == 'kiwix_zim' and not args.enable_kiwix_download:
                         raise RuntimeError('Kiwix downloads require --enable-kiwix-download after reviewing the edition and storage budget')

@@ -175,9 +175,6 @@ class RegionalMapTests(unittest.TestCase):
         for bounds in [dict(self.bounds,east=-.2),dict(self.bounds,east=1),dict(self.bounds,west='nan'),dict(self.bounds,north=100)]:
             self.assertEqual(self.client.get(self.url+'/features',params=bounds).status_code,422)
         self.client.headers.pop('Authorization')
-        # The browser keeps its signed session after the Basic header is removed.
-        self.assertEqual(self.client.get(self.url).status_code,200)
-        self.client.cookies.clear()
         self.assertEqual(self.client.get(self.url).status_code,401)
 
     def test_missing_symlink_and_unsupported_database(self):

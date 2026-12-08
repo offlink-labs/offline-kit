@@ -73,3 +73,12 @@ select.ui-dropdown:focus-visible {outline:2px solid var(--ui-action-text);outlin
 .ui-choice-list button[aria-selected=true] {background:var(--ui-tint);color:var(--ui-on-tint)}
 .ui-choice-list button:hover {background:var(--ui-subtle)}
 @media(forced-colors:active) {.ui-choice-trigger,.ui-choice-list {border-color:ButtonText}.ui-choice-list button[aria-selected=true] {background:Highlight;color:HighlightText}}
+
+.ui-search-dropdown{position:relative;min-width:0}
+.ui-search-dropdown>summary{border:1px solid var(--ui-control-border);border-radius:999px;padding:.75rem 1rem!important;cursor:pointer;min-height:48px;box-sizing:border-box}
+.ui-search-dropdown-panel{position:absolute;z-index:20;top:calc(100% + .5rem);left:0;right:0;padding:1rem;border:1px solid var(--ui-border);border-radius:1rem;background:var(--ui-surface);box-shadow:0 8px 24px #0002}
+.ui-search-dropdown-panel>input{box-sizing:border-box;width:100%;min-height:44px;border-radius:999px;padding:.6rem 1rem}
+.ui-search-dropdown-options{max-height:18rem;overflow:auto;display:grid;margin:.5rem 0}
+.ui-search-dropdown-options>button{text-align:left;font:inherit;background:transparent;color:var(--ui-text);border:0;border-radius:.5rem;padding:.65rem;cursor:pointer}
+.ui-search-dropdown-options>button:hover,.ui-search-dropdown-options>button[aria-pressed=true]{background:var(--ui-subtle)}
+.ui-search-dropdown-options small{display:block;color:var(--ui-muted)}

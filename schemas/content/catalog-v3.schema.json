@@ -388,7 +388,7 @@
         "source_page": {
           "anyOf": [
             {
-              "$ref": "#/$defs/https"
+              "$ref": "#/$defs/source_reference"
             },
             {
               "type": "null"
@@ -552,10 +552,10 @@
           "$ref": "#/$defs/id"
         },
         "source_url": {
-          "$ref": "#/$defs/https"
+          "$ref": "#/$defs/source_reference"
         },
         "download_url": {
-          "$ref": "#/$defs/https"
+          "$ref": "#/$defs/source_reference"
         },
         "format": {
           "$ref": "#/$defs/text"
@@ -563,7 +563,8 @@
         "connector": {
           "enum": [
             "direct_https",
-            "kiwix_zim"
+            "kiwix_zim",
+            "bundled"
           ]
         },
         "index_policy": {
@@ -630,6 +631,9 @@
         },
         "legacy": {
           "$ref": "#/$defs/legacy_asset"
+        },
+        "bundled_destination": {
+          "$ref": "#/$defs/path"
         }
       }
     },
@@ -674,6 +678,18 @@
           ]
         }
       }
+    },
+    "source_reference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/https"
+        },
+        {
+          "type": "string",
+          "pattern": "^bundled://offline-kit-samples/[a-z0-9._-]+/[a-z0-9._-]+$",
+          "maxLength": 256
+        }
+      ]
     }
   }
 }

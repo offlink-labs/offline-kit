@@ -6,7 +6,6 @@
 .settings-card input:not([type=checkbox]),.settings-card select {width:100%;background:var(--surface);border-color:var(--ui-control-border)}
 .settings-wide {width:100%}
 .settings-card form>.settings-wide {margin-top:20px}
-.settings-card .primary-button {padding:10px 18px;font-size:0.9375rem}
 .settings-save {display:flex;gap:16px;align-items:center;justify-content:space-between}
 .settings-save label {margin:0}.settings-save p {font-size:0.875rem;color:var(--muted);margin:7px 0 0}
 .settings-switch {display:flex;gap:10px;align-items:center;position:relative;flex-shrink:0;min-height:44px}
@@ -26,7 +25,6 @@
 .settings-app+.settings-app {border-top:1px solid var(--border);margin-top:14px;padding-top:14px}
 .settings-app-summary {display:flex;align-items:center;gap:13px}.settings-app-summary>div {flex:1;min-width:0}
 .settings-app strong {font-weight:500;font-size:1rem}.settings-app p {font-size:0.8125rem;line-height:1.5;color:var(--muted);margin:5px 0 0}
-.settings-app-summary .secondary-button {padding:7px 14px;font-size:0.875rem}
 .settings-app-form {margin-top:16px}.settings-app-form input {font-size:0.8125rem}.settings-app-form button {margin-top:12px}
 .settings-storage {grid-template-columns:100px minmax(0,1fr);font-size:0.875rem;gap:13px;line-height:1.5;margin:0}
 .settings-storage dt {font-weight:500}.settings-storage dd {color:var(--muted)}
@@ -205,17 +203,6 @@
   padding:.75rem .95rem;
 }
 
-.shell .settings-page button:is(.primary-button,.secondary-button,.settings-danger)  {
-  border-radius:50px;
-  min-height:44px;
-}
-
-.shell .settings-page .primary-button  {
-  background:#172019;
-  color:#fff;
-  border:1px solid #344135;
-}
-
 .shell .settings-page .settings-card .settings-wide  {
   width:auto;
   min-width:8rem;
@@ -262,38 +249,16 @@
   }
 }
 
-.shell[data-brand] .settings-page .settings-card .primary-button  {
+/* Keep Settings primary actions compact; appearance comes from Button. */
+.settings-page .ui-button--primary {
   display:inline-flex;
   align-items:center;
-  justify-content:space-between;
-  gap:.75rem;
-  padding:.35rem .4rem .35rem 1rem;
-  min-height:44px;
-  border-radius:50px;
-  border:1px solid #364438;
-  background:#152017;
-  color:#fff;
-  line-height:1.3;
+  justify-content:center;
+  width:fit-content;
+  max-width:100%;
+  text-align:center;
 }
+.settings-page .settings-save-name {margin-top:20px}
 
-.settings-card .primary-button::after  {
-  content:'';
-  flex:none;
-  width:1.85rem;
-  height:1.85rem;
-  border-radius:50%;
-  background:#dff582 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23172019' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E") center/1rem no-repeat;
-}
-
-.shell[data-brand] .settings-page .settings-card .primary-button:hover:not(:disabled) {
-  background:#304030;
-}
-
-.settings-card .primary-button:focus-visible {
-  outline:3px solid var(--ui-focus);
-  outline-offset:3px;
-}
-
-.settings-card .primary-button:disabled {
-  opacity:.55;
-}
+.settings-session-actions {display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+.settings-session-actions .ui-button {border-radius:999px}

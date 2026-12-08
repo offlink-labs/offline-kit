@@ -69,7 +69,6 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={'width':1440,'height':1000})
     page.route('**/*', handle)
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.on('dialog', lambda dialog: dialog.accept())
     page.goto('http://map-catalog.test/')
     nav = page.get_by_role('navigation', name='Main navigation')
     nav.get_by_role('button', name='Library', exact=True).click()
@@ -84,10 +83,12 @@ with sync_playwright() as p:
     picker.get_by_role('button', name=re.compile('GeoPackage')).click()
     expect(page.get_by_text('Selected file: es-valencia-latest.gpkg', exact=True)).to_be_visible()
     page.get_by_role('button', name='Locate', exact=True).click()
+    page.get_by_role('dialog', name='Reveal in Finder', exact=True).get_by_role('button', name='Reveal in Finder', exact=True).click()
     expect(page.get_by_text('Revealed in Finder.', exact=True)).to_be_visible()
     assert located == [8], located
     picker.get_by_role('button', name=re.compile('OSM PBF')).click()
     page.get_by_role('button', name='Locate', exact=True).click()
+    page.get_by_role('dialog', name='Reveal in Finder', exact=True).get_by_role('button', name='Reveal in Finder', exact=True).click()
     expect(page.get_by_text('Revealed in Finder.', exact=True)).to_be_visible()
     assert located == [8,7], located
     page.get_by_role('button', name='Close item details').click()

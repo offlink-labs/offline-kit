@@ -1,0 +1,56 @@
+.books-view { max-width: 80rem; margin-inline: auto; }
+.books-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: 1.5rem; }
+.books-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.books-header h1 { margin: 0; }
+.books-import { border: 1px solid var(--ui-border); border-radius: var(--ui-panel-radius); padding: 1rem; margin-bottom: 1.5rem; overflow-wrap: anywhere; }
+.books-import p { margin: 0; }
+.books-import li { margin-block: .375rem; }
+.books-import li span { color: var(--ui-muted); }
+.books-view h2 { margin: 0; }
+.books-resume { margin-bottom: 2rem; }
+.books-resume h2 { margin-bottom: .75rem; }
+.books-resume-card {
+  display: flex; gap: clamp(1rem, 3vw, 2rem); align-items: center;
+  padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius); background: var(--ui-tint); color: var(--ui-on-tint);
+}
+.books-resume-details { flex: 1; min-width: 0; }
+.books-resume-details h3 { margin: 0; font-size: clamp(1.1rem, 2vw, 1.5rem); overflow-wrap: anywhere; }
+.books-resume-details p { margin: .5rem 0; }
+.books-progress-label { font-family: var(--ui-font-code); font-size: .875rem; }
+.books-resume progress { display: block; width: 100%; height: .5rem; margin: .75rem 0 1rem; accent-color: var(--ui-text); }
+.books-resume .ui-button { margin-top: .5rem; }
+.books-cover {
+  width: clamp(3.5rem, 7vw, 5.75rem); aspect-ratio: 2 / 3; flex: none; overflow: hidden;
+  border-radius: var(--ui-radius-sm); display: grid; place-content: center; justify-items: center;
+  gap: .5rem; background: var(--ui-subtle); color: var(--ui-muted); border: 1px solid var(--ui-border);
+  font: .75rem var(--ui-font-code);
+}
+.books-resume .books-cover { width: clamp(4rem, 12vw, 9rem); }
+.books-cover img { width: 100%; height: 100%; object-fit: contain; }
+.books-cover:has(img) { display: block; }
+.books-cover .icon { width: 1.75rem; height: 1.75rem; }
+.books-shelf-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.books-search { display: grid; align-items: center; flex: 1 1 20rem; min-width: 0; }
+.books-search input { grid-area: 1 / 1; width: 100%; border-radius: 999px; padding-inline: 1.25rem 3.5rem; min-height: 48px; }
+.books-search-submit {
+  grid-area: 1 / 1; justify-self: end; margin-inline-end: 2px; z-index: 1;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ui-text);
+}
+.books-search-submit:hover { background: var(--ui-subtle); }
+@media (max-width: 40rem) {
+  .books-search { flex-basis: 100%; }
+}
+.books-filters, .books-pagination { display: flex; flex-wrap: wrap; gap: .5rem; }
+.books-filters [aria-pressed='true'] { background: var(--ui-selected); color: var(--ui-selected-text); }
+.books-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); list-style: none; padding: 0; gap: 1rem; }
+.books-card {
+  display: flex; width: 100%; height: 100%; align-items: center; gap: 1rem; text-align: left;
+  padding: 1rem; border: 1px solid var(--ui-border); border-radius: var(--ui-card-radius); background: var(--ui-surface);
+}
+.books-card:hover { border-color: var(--ui-control-border); }
+.books-card-details { display: grid; gap: .375rem; overflow-wrap: anywhere; }
+.books-card-details strong { font-family: var(--ui-font-heading); }
+.books-card-details > span { color: var(--ui-muted); }
+.books-pagination { margin-top: 1rem; }

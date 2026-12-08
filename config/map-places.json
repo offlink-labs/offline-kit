@@ -12,7 +12,7 @@
       "name": "Atlanta demo (fixture)",
       "source_snapshot_date": "2026-11-21",
       "attribution": "OFFLINE-KIT synthetic fixture",
-      "license": "AGPL-3.0-only",
+      "license": "Project-authored fixture for internal evaluation",
       "coverage": "Synthetic Atlanta addresses and POIs only",
       "bounds": [
         -84.5,
@@ -88,7 +88,7 @@
       "name": "Atlanta demo (fixture)",
       "source_snapshot_date": "2026-11-21",
       "attribution": "OFFLINE-KIT synthetic fixture",
-      "license": "AGPL-3.0-only",
+      "license": "Project-authored fixture for internal evaluation",
       "coverage": "Synthetic Atlanta addresses and POIs only",
       "bounds": [
         -84.5,

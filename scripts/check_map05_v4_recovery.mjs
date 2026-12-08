@@ -31,14 +31,10 @@ async function digest(file) {
 
 async function reviewUpdate(page) {
   const response = page.waitForResponse(r => new URL(r.url()).pathname === endpoint + '/update' && r.request().method() === 'POST');
-  const dialog = page.waitForEvent('dialog');
-  const click = page.getByRole('button', {name: 'Review and update to ' + update.edition, exact:true}).click();
-  const prompt = await dialog;
-  if (prompt.type() !== 'confirm' || !prompt.message().includes(update.sha256)) {
-    await prompt.dismiss(); throw Error('Expected confirmation naming the pinned v4 checksum');
-  }
-  await prompt.accept();
-  await click;
+  await page.getByRole('button', {name:'Review and update to '+update.edition, exact:true}).click();
+  const dialog = page.getByRole('dialog', {name:'Update', exact:true});
+  assert.ok((await dialog.locator('p').innerText()).includes(update.sha256));
+  await dialog.getByRole('button', {name:'Update', exact:true}).click();
   assert.equal((await response).status(), 200);
   await page.getByRole('button', {name: 'Review and update to ' + update.edition, exact:true}).waitFor({state:'hidden'});
 }
@@ -127,22 +123,21 @@ async function rehearseCatalogStatus(openMaps) {
   incompatible.fallback = await searchRossio(fallbackPage, true, 'incompatible_schema');
   assert.equal(await fallbackPage.getByRole('button', {name:'Review and update to ' + update.edition, exact:true}).count(), 0);
   const refused = await fallbackPage.evaluate(async ({endpoint, edition, sha256}) => {
-    const response = await fetch(endpoint + '/update', {method:'POST', headers:{'Content-Type':'application/json'},
+    const session = await fetch('/api/session', {cache:'no-store'});
+    if (!session.ok) throw Error('Local write confirmation is unavailable');
+    const {csrf_token} = await session.json();
+    const response = await fetch(endpoint + '/update', {method:'POST', headers:{'Content-Type':'application/json','X-CSRF-Token':csrf_token},
       body:JSON.stringify({edition, sha256, consent:true})});
     return {status:response.status, detail:(await response.json()).detail};
   }, {endpoint, edition:update.edition, sha256:update.sha256});
   incompatible.blockedUpdate = refused;
   assert.equal(refused.status, 409);
   const rollback = fallbackPage.getByRole('button', {name:'Roll back to ' + base.edition, exact:true});
-  const dialog = fallbackPage.waitForEvent('dialog');
   const response = fallbackPage.waitForResponse(r => new URL(r.url()).pathname === endpoint + '/rollback');
-  const clicked = rollback.click();
-  const prompt = await dialog;
-  if (prompt.type() !== 'confirm' || !prompt.message().startsWith('Roll back ' + region)) {
-    await prompt.dismiss(); throw Error('Expected a regional rollback confirmation');
-  }
-  await prompt.accept();
-  await clicked;
+  await rollback.click();
+  const dialog = fallbackPage.getByRole('dialog', {name:'Roll back', exact:true});
+  assert.ok((await dialog.locator('p').innerText()).startsWith('Roll back '+region));
+  await dialog.getByRole('button', {name:'Roll back', exact:true}).click();
   assert.equal((await response).status(), 200);
   await rollback.waitFor({state:'hidden'});
   assert.equal((await regionStatus()).recovery, null);

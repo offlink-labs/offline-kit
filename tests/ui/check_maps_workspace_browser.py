@@ -28,6 +28,7 @@ located = []
 errors = []
 mode = {'paged': False, 'regional_error': False}
 installed_search = []
+import_scans = []
 search_packages = json.loads((repo/'config/map-places.json').read_text())['packages']
 
 def handle(route):
@@ -52,6 +53,7 @@ def handle(route):
     if path == '/api/maps/search/regions':
         return route.fulfill(json={'indexes': [{**entry, 'state': 'verified' if entry['region'] in installed_search else 'missing', 'base_edition':entry['edition']} for entry in search_packages]})
     if path == '/api/maps/search/regions/pt-lisbon-addresses/install':
+        assert route.request.headers.get('x-csrf-token') == 'synthetic'
         body = route.request.post_data_json
         assert body['consent'] is True
         combined = next(entry for entry in search_packages if entry['region']=='pt-lisbon-addresses')
@@ -62,7 +64,11 @@ def handle(route):
         return route.fulfill(status=404,json={'detail':'Not Found'})
     if path == '/api/maps/regions':
         return route.fulfill(json={'packages': []})
+    if path == '/api/maps/files/local':
+        return route.fulfill(json={'files':[{'path':'maps/imports/Lisbon.pmtiles','name':'Lisbon','bytes':100,'format':'PMTiles'}]})
     if path == '/api/maps/imports/scan':
+        assert route.request.headers.get('x-csrf-token') == 'synthetic'
+        import_scans.append(route.request.method)
         return route.fulfill(json={'imports': [], 'scanned_count': 0, 'bytes_scanned': 0, 'truncated': False})
     if path == '/api/maps/status':
         if mode['regional_error']:
@@ -84,27 +90,28 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={'width':1440,'height':1000})
     page.route('**/*', handle)
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.on('dialog', lambda dialog: dialog.accept())
     page.goto('http://map-catalog.test/')
     nav = page.get_by_role('navigation', name='Main navigation')
     nav.get_by_role('button', name='Library', exact=True).click()
     page.get_by_role('group', name='Library categories').get_by_role('button', name='Maps', exact=True).click()
     expect(page.get_by_role('heading', name='Maps', exact=True)).to_be_visible()
     expect(page.locator('.catalog-filters')).to_have_count(0)
-    add = page.get_by_role('button', name='Add map data', exact=True)
-    add.click()
-    expect(page.get_by_role('heading', name='Add map data', exact=True)).to_be_focused()
-    expect(page.get_by_text('Regional downloads are being prepared.', exact=True)).to_be_visible()
-    page.get_by_role('button', name='Import a map', exact=True).click()
+    page.locator('.map-city-summary').filter(has_text='Lisbon').click()
+    review = page.get_by_role('button', name='Review import', exact=True)
+    review.click()
+    expect(page.locator('#map-manager-title')).to_have_text('Import from SSD')
+    expect(page.locator('#map-manager-title')).to_be_focused()
+    assert not import_scans
     page.get_by_role('button', name='Scan map imports', exact=True).click()
     expect(page.get_by_text('No map import packages found.', exact=True)).to_be_visible()
+    assert len(import_scans) == 1
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile overflow'
     page.get_by_role('button', name='Close map data panel').click()
-    expect(add).to_be_focused()
-    add.click()
+    expect(review).to_be_focused()
+    review.click()
     page.keyboard.press('Escape')
-    expect(add).to_be_focused()
+    expect(review).to_be_focused()
     page.set_viewport_size({'width':1440,'height':1000})
     page.get_by_role('button', name='View regional files on this SSD').click()
     expect(page.locator('.library-card')).to_have_count(5)
@@ -120,10 +127,12 @@ with sync_playwright() as p:
     picker.get_by_role('button', name=re.compile('High resolution')).click()
     expect(page.get_by_text('Selected source: es-valencia-latest.gpkg', exact=True)).to_be_visible()
     page.get_by_role('button', name='Locate', exact=True).click()
+    page.get_by_role('dialog', name='Reveal in Finder', exact=True).get_by_role('button', name='Reveal in Finder', exact=True).click()
     expect(page.get_by_text('Revealed in Finder.', exact=True)).to_be_visible()
     assert located == [8], located
     picker.get_by_role('button', name=re.compile('Low resolution')).click()
     page.get_by_role('button', name='Locate', exact=True).click()
+    page.get_by_role('dialog', name='Reveal in Finder', exact=True).get_by_role('button', name='Reveal in Finder', exact=True).click()
     expect(page.get_by_text('Revealed in Finder.', exact=True)).to_be_visible()
     assert located == [8,7], located
     page.get_by_role('button', name='Close item details').click()
@@ -132,19 +141,22 @@ with sync_playwright() as p:
     expect(page.locator('tbody tr')).to_have_count(5)
     page.get_by_role('button', name='Card view', exact=True).click()
     page.get_by_role('button', name='Back to Maps', exact=True).click()
-    page.get_by_role('button', name='Manage place search', exact=True).click()
+    page.locator('.map-global-search summary').click()
+    manage = page.get_by_role('button', name='Manage worldwide search data', exact=True)
+    manage.click()
     expect(page.get_by_role('heading', name='Place search', exact=True)).to_be_visible()
     expect(page.get_by_role('heading', name='Lisbon places and addresses', exact=True)).to_be_visible()
     expect(page.get_by_role('heading', name='Lisbon named points', exact=True)).not_to_be_visible()
     expect(page.get_by_role('button', name='Review and install', exact=True)).to_have_count(1)
     page.get_by_role('button', name='Review and install', exact=True).click()
+    page.get_by_role('dialog', name='Install', exact=True).get_by_role('button', name='Install', exact=True).click()
     expect(page.get_by_role('button', name='Remove index', exact=True).first).to_be_visible()
     assert installed_search == ['pt-lisbon-addresses']
     page.locator('.map-legacy-search > summary').click()
     expect(page.get_by_role('heading', name='Lisbon named points', exact=True)).to_be_visible()
 
     page.get_by_role('button', name='Close map data panel').click()
-    expect(page.get_by_role('button', name='Manage place search', exact=True)).to_be_focused()
+    expect(manage).to_be_focused()
     assert not errors, errors
     browser.close()
-print('PASS: Maps destination, data panel, empty catalog, explicit scan, focus/Escape, mobile width, regional files, source identities, both layouts and search management.')
+print('PASS: Maps destination, contextual import panel, explicit scan, focus/Escape, mobile width, regional files, source identities, both layouts and search management.')

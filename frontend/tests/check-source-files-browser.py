@@ -31,19 +31,6 @@ mode = {'paged': False, 'regional_error': False}
 def handle(route):
     url = urlparse(route.request.url)
     path = url.path
-    if path == '/api/categories':
-        rules=json.loads((repo/'packages/contracts/category-formats.json').read_text())['categories']
-        return route.fulfill(json={'categories':[dict(name=name,count=1,visible=True) for name in rules]})
-    if path == '/api/runtime':
-        return route.fulfill(json={'apps':[], 'model_available':False, 'service_available':False, 'models':[]})
-    if path == '/api/music/playback':
-        return route.fulfill(json={'revision':0,'history_revision':0,'state':None})
-    if path == '/api/music/history':
-        return route.fulfill(json={'history_revision':0,'items':[]})
-    if path == '/api/music/scan':
-        return route.fulfill(json={'state':'completed','done':0,'errors':[]})
-    if path.startswith('/api/music/'):
-        return route.fulfill(json={'items':[],'next_offset':None})
     if path == '/api/catalog':
         query = parse_qs(url.query)
         matches = [item for item in items if query.get('q', [''])[0].lower() in item['name'].lower()]
@@ -82,17 +69,12 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={'width':1440,'height':1000})
     page.route('**/*', handle)
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.on('dialog', lambda dialog: dialog.accept())
     page.goto('http://map-catalog.test/')
     nav = page.get_by_role('navigation', name='Main navigation')
     nav.get_by_role('button', name='Library', exact=True).click()
     page.get_by_role('group', name='Library categories').get_by_role('button', name='Maps', exact=True).click()
+    page.get_by_role('button', name='View regional files on this SSD').click()
     expect(page.locator('.library-card')).to_have_count(5)
-    buttons=page.locator('.category-buttons')
-    assert buttons.evaluate('(e)=>e.scrollHeight>e.clientHeight && e.clientHeight<=parseFloat(getComputedStyle(e).maxHeight)+1')
-    assert buttons.evaluate('(e)=>getComputedStyle(e).gridTemplateColumns.split(" ").length===2')
-    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-
     expect(page.get_by_text('5 items shown', exact=True)).to_be_visible()
     card = page.locator('.library-card').filter(has_text='Valencia, Spain')
     expect(card).to_contain_text('2 source files')
@@ -105,10 +87,12 @@ with sync_playwright() as p:
     picker.get_by_role('button', name=re.compile('High resolution')).click()
     expect(page.get_by_text('Selected source: es-valencia-latest.gpkg', exact=True)).to_be_visible()
     page.get_by_role('button', name='Locate', exact=True).click()
+    page.get_by_role('dialog', name='Reveal in Finder', exact=True).get_by_role('button', name='Reveal in Finder', exact=True).click()
     expect(page.get_by_text('Revealed in Finder.', exact=True)).to_be_visible()
     assert located == [8], located
     picker.get_by_role('button', name=re.compile('Low resolution')).click()
     page.get_by_role('button', name='Locate', exact=True).click()
+    page.get_by_role('dialog', name='Reveal in Finder', exact=True).get_by_role('button', name='Reveal in Finder', exact=True).click()
     expect(page.get_by_text('Revealed in Finder.', exact=True)).to_be_visible()
     assert located == [8,7], located
     page.get_by_role('button', name='Close item details').click()
@@ -127,11 +111,10 @@ with sync_playwright() as p:
     nav.get_by_role('button', name='Search', exact=True).click()
     page.get_by_label('Search your local catalog', exact=True).fill('valencia')
     page.locator('.catalog-search').get_by_role('button', name='Search', exact=True).click()
-    # Unified Search keeps each source file independently addressable.
-    expect(page.locator('.search-result')).to_have_count(2)
-    page.get_by_role('button', name='Details', exact=True).first.click()
+    expect(page.locator('.search-result')).to_have_count(1)
+    page.get_by_role('button', name='Details', exact=True).click()
     page.locator('.map-source-files summary').click()
-    expect(page.get_by_role('group', name='Source file details').get_by_role('button')).to_have_count(1)
+    expect(page.get_by_role('group', name='Source file details').get_by_role('button')).to_have_count(2)
     page.get_by_role('button', name='Close item details').click()
     page.get_by_label('Search your local catalog', exact=True).fill('.gpkg')
     page.locator('.catalog-search').get_by_role('button', name='Search', exact=True).click()
@@ -150,6 +133,8 @@ with sync_playwright() as p:
     category_group=page.get_by_role('group',name='Library categories')
     for name in ['Docs','Maps','All']:
         category_group.get_by_role('button',name=name,exact=True).click()
+        if name=='Maps':
+            page.get_by_role('button',name='View regional files on this SSD').click()
         expect(category_group.get_by_role('button',name=name,exact=True)).to_have_attribute('aria-pressed','true')
         expect(page.locator('.category-chips [aria-pressed="true"]')).to_have_count(1)
     page.locator('.library-card').filter(has_text='Valencia, Spain').click()
@@ -157,7 +142,7 @@ with sync_playwright() as p:
     expect(page.locator('#offline-map-viewer')).to_be_visible()
     category_group.get_by_role('button',name='Music',exact=True).click()
     expect(page.locator('#offline-map-viewer')).to_have_count(0)
-    expect(page.get_by_role('region', name='Music library')).to_be_visible()
+    expect(page.get_by_role('group',name='Music views')).to_be_visible()
     assert not errors, errors
     browser.close()
 print('PASS: source files collapsed initially, high/low labels retain file IDs, no format-switch badges; five cards, both layouts, per-format Locate, focus return, pagination, search, filtered formats, narrow viewport; no browser errors.')

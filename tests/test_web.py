@@ -47,7 +47,8 @@ class WebTests(unittest.TestCase):
         (self.static / 'index.html').write_text('<html>local UI</html>')
         (self.static / 'assets').mkdir()
         (self.static / 'assets/app.js').write_text('console.log("local")')
-        self.apps = {'kiwix': Path(self.tmp.name) / 'apps/Kiwix.app',
+        self.apps = {'retroarch': Path(self.tmp.name) / 'apps/RetroArch.app',
+                     'kiwix': Path(self.tmp.name) / 'apps/Kiwix.app',
                      'vscode': Path(self.tmp.name) / 'apps/Visual Studio Code.app',
                      'onlyoffice': Path(self.tmp.name) / 'apps/ONLYOFFICE.app',
                      'libreoffice': Path(self.tmp.name) / 'apps/LibreOffice.app',
@@ -121,6 +122,8 @@ class WebTests(unittest.TestCase):
         self.assertEqual(self.client.post('/api/items/1').status_code, 405)
 
     def test_subject_category_visibility_tracks_indexed_content(self):
+        with closing(sqlite3.connect(self.db)) as con:
+            con.execute("ALTER TABLE files ADD COLUMN body TEXT DEFAULT ''")
         def inventory():
             response = self.client.get('/api/categories')
             self.assertEqual(response.status_code, 200, response.text)
@@ -139,7 +142,7 @@ class WebTests(unittest.TestCase):
             for item_id, path in enumerate(paths, 10):
                 (self.root / path).parent.mkdir(parents=True, exist_ok=True)
                 (self.root / path).write_bytes(b'fixture content')
-                con.execute("INSERT INTO files VALUES(?,?,?,'knowledge',NULL,NULL,NULL,'unsupported',123,NULL,?)",
+                con.execute("INSERT INTO files(id,path,name,kind,source_url,source_version,license,parse_status,indexed_at,source_id,duplicate_of) VALUES(?,?,?,'knowledge',NULL,NULL,NULL,'unsupported',123,NULL,?)",
                             (item_id, path, Path(path).name, 14 if item_id == 15 else None))
             con.commit()
         populated = inventory()
@@ -347,18 +350,6 @@ class WebTests(unittest.TestCase):
         self.assertFalse(item['locate_available'])
         self.assertEqual(self.launches,[])
 
-    def test_view_installed_app_in_finder_reveals_without_launching(self):
-        route = '/api/registered/app:kiwix/locate'
-        self.assertEqual(self.client.post(route, json={'confirm': True}).status_code, 403)
-        headers = {'origin': 'http://127.0.0.1',
-                   'x-csrf-token': self.client.get('/api/session').json()['csrf_token']}
-        self.assertEqual(self.client.post(route, json={'confirm': True}, headers=headers).status_code, 200)
-        self.assertEqual(self.reveals, [self.apps['kiwix']])
-        self.assertEqual(self.launches, [])
-        self.apps['kiwix'].rmdir()
-        self.assertEqual(self.client.post(route, json={'confirm': True}, headers=headers).status_code, 404)
-        self.assertEqual(len(self.reveals), 1)
-
     def test_registered_apps_and_installers_are_distinct_and_guarded(self):
         (self.root/'config').mkdir()
         (self.root/'installers').mkdir()
@@ -565,6 +556,30 @@ class WebTests(unittest.TestCase):
         self.apps['libreoffice'].rmdir()
         self.assertEqual(self.client.get('/api/items/4').json()['readiness'], 'App needed')
 
+    def test_game_boy_handoff(self):
+        token = self.client.get('/api/session').json()['csrf_token']
+        headers = {'origin': 'http://127.0.0.1', 'x-csrf-token': token}
+        paths = ('knowledge/games/Tobu Tobu Girl.gb', 'knowledge/games/µCity.gbc',
+                 'knowledge/games/other.iso', 'knowledge/other.gb')
+        for item_id, path in enumerate(paths, 4):
+            game = self.root / path
+            game.parent.mkdir(exist_ok=True)
+            game.write_bytes(b'fixture game')
+            with closing(sqlite3.connect(self.db)) as con:
+                con.execute("INSERT INTO files VALUES(?,?,?,'knowledge',NULL,NULL,NULL,'unsupported',123,NULL,NULL)",
+                            (item_id, path, game.name))
+                con.commit()
+            response = self.client.post(f'/api/items/{item_id}/open', headers=headers, json={'app':'retroarch'})
+            self.assertEqual(response.status_code, 200 if item_id < 6 else 400)
+        self.assertEqual(self.launches, [(self.apps['retroarch'], self.root / path) for path in paths[:2]])
+        self.assertFalse(self.client.get('/api/items/4').json()['handoffs'][0]['available'])
+        with mock.patch('offline_kit.web.verified_core', return_value=b'verified fixture'):
+            item = self.client.get('/api/items/4').json()
+            self.assertEqual(item['readiness'], 'Ready offline')
+            self.assertTrue(item['handoffs'][0]['available'])
+        self.apps['retroarch'].rmdir()
+        self.assertEqual(self.client.get('/api/items/4').json()['readiness'], 'App needed')
+
     def test_vlc_handoff_is_limited_to_supported_library_media_files(self):
         (self.root / 'knowledge/music').mkdir(parents=True)
         (self.root / 'knowledge/movies').mkdir(parents=True)
@@ -663,7 +678,7 @@ class WebTests(unittest.TestCase):
         for endpoint in ('/api/health', '/api/home', '/api/items/1/preview'):
             response = self.client.get(endpoint)
             self.assertEqual(response.status_code, 503, endpoint)
-            self.assertIn('Local sign-in storage is unavailable', response.json()['detail'])
+            self.assertIn('SSD mount changed', response.json()['detail'])
             self.assertNotIn('set-cookie', response.headers)
         self.assertFalse((self.root / 'runtime').exists())
         self.assertTrue((old_root / 'knowledge/guide.txt').is_file())
@@ -686,6 +701,18 @@ class WebTests(unittest.TestCase):
         self.assertIn('unsafe', response.json()['detail'])
         self.assertEqual(self.client.get('/api/health').json()['status'], 'catalog_unsafe')
 
+    def test_view_installed_app_in_finder_reveals_without_launching(self):
+        route = '/api/registered/app:kiwix/locate'
+        self.assertEqual(self.client.post(route, json={'confirm': True}).status_code, 403)
+        headers = {'origin': 'http://127.0.0.1',
+                   'x-csrf-token': self.client.get('/api/session').json()['csrf_token']}
+        self.assertEqual(self.client.post(route, json={'confirm': True}, headers=headers).status_code, 200)
+        self.assertEqual(self.reveals, [self.apps['kiwix']])
+        self.assertEqual(self.launches, [])
+        self.apps['kiwix'].rmdir()
+        self.assertEqual(self.client.post(route, json={'confirm': True}, headers=headers).status_code, 404)
+        self.assertEqual(len(self.reveals), 1)
+
     def test_existing_catalog_hides_glyphs_and_application_source(self):
         hidden = [
             'maps/packages/global-overview/fonts/Noto Sans/0-255.pbf',
@@ -706,7 +733,6 @@ class WebTests(unittest.TestCase):
         self.assertFalse({item['path'] for item in self.client.get('/api/catalog').json()['items']} & set(hidden))
         for item_id in range(20, 24):
             self.assertEqual(self.client.get(f'/api/items/{item_id}').status_code, 404)
-
 
     def test_app_provenance_and_installed_version(self):
         import plistlib
@@ -734,7 +760,6 @@ class WebTests(unittest.TestCase):
         path.write_bytes(b'a' * 1_000_001)
         self.assertIsNone(self.client.get('/api/registered/app:kiwix').json()['source_version'])
 
-
     def test_linux_bundle_path_does_not_use_macos_alias(self):
         from offline_kit.web import _app_version
         with mock.patch('offline_kit.web.sys.platform', 'linux'), \
@@ -742,7 +767,6 @@ class WebTests(unittest.TestCase):
              mock.patch('offline_kit.web.os.close'):
             self.assertIsNone(_app_version(Path('/tmp/example.app')))
         self.assertEqual(opened.call_args_list[1].args[0], 'tmp')
-
 
     def test_app_metadata_covers_supported_apps_and_tools(self):
         from offline_kit.web import APP_METADATA, DEFAULT_APP_PATHS
@@ -752,7 +776,6 @@ class WebTests(unittest.TestCase):
         for artifact in manifest['artifacts']:
             if artifact['kind'] in {'host_tool', 'runtime'}:
                 self.assertIn(artifact['id'], APP_METADATA['installers'])
-
 
     def test_category_folder_scope_and_expansion(self):
         folder = self.root / 'knowledge/docs/nested'
@@ -770,7 +793,6 @@ class WebTests(unittest.TestCase):
         self.assertEqual(self.client.get('/api/catalog?category=Music&scope=folder').json()['items'], [])
         self.assertEqual(self.client.get('/api/catalog?scope=folder').status_code, 400)
         self.assertEqual(self.client.get('/api/catalog?scope=invalid').status_code, 400)
-
 
     def test_category_formats_apply_to_folder_and_see_more(self):
         from offline_kit.web import CATEGORY_FORMATS, _category_accepts
@@ -794,14 +816,12 @@ class WebTests(unittest.TestCase):
             self.assertIn(12, ids)
             self.assertTrue(ids.isdisjoint({10, 11}))
 
-
     def test_large_text_explains_preview_limit(self):
         (self.root / 'knowledge/guide.txt').write_text('a' * 512_001)
         item = self.client.get('/api/items/1').json()
         self.assertEqual(item['readiness'], 'Limited support')
         self.assertIn('512,000-byte text preview limit', item['ready_action'])
         self.assertFalse(item['preview_available'])
-
 
     def test_vlc_handoff_is_limited_to_supported_media_files(self):
         (self.root / 'media/music').mkdir(parents=True)
@@ -836,8 +856,6 @@ class WebTests(unittest.TestCase):
             self.assertEqual(self.launches[-1],(self.apps['vlc'],self.root/path))
         self.assertEqual(self.client.post('/api/items/6/open',json={'app':'vlc'},headers=headers).status_code,400)
         self.assertEqual(self.client.post('/api/items/2/open',json={'app':'vlc'},headers=headers).status_code,400)
-
-
 
 
 if __name__ == '__main__': unittest.main()

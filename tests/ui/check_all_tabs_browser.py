@@ -10,11 +10,9 @@ out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
     page=browser.new_page(http_credentials={'username':'kit','password':'fixture-only'}, viewport={'width':1536,'height':1024})
-    urls=[]; errors=[]; dialogs=[]; checks=[]
-    accept={'value':True}
+    urls=[]; errors=[]; checks=[]
     page.on('request',lambda r:urls.append(r.url))
     page.on('pageerror',lambda e:errors.append(str(e)))
-    page.on('dialog',lambda d:(dialogs.append(d.message),d.accept() if accept['value'] else d.dismiss()))
     def api(path):
         return page.request.get(BASE+path).json()
     def navigate(name):
@@ -64,19 +62,21 @@ with sync_playwright() as p:
     expect(page.get_by_text('Display name saved.',exact=True)).to_be_visible()
     navigate('Home');expect(page.locator('.page-header')).to_contain_text('Welcome, Fixture reader.')
     navigate('Settings')
-    accept['value']=False
     page.get_by_label('Memory retention (days)').fill('120')
     page.get_by_role('button',name='Change memory',exact=True).click()
+    page.get_by_role('dialog', name='Change retention', exact=True).get_by_role('button', name='Cancel', exact=True).click()
     assert api('/api/settings')['retention_days']==90
-    accept['value']=True
     page.get_by_role('button',name='Change memory',exact=True).click()
+    page.get_by_role('dialog', name='Change retention', exact=True).get_by_role('button', name='Change retention', exact=True).click()
     expect(page.get_by_text('Memory retention updated.',exact=True)).to_be_visible()
     assert api('/api/settings')['retention_days']==120
     page.get_by_label('Selected model',exact=True).select_option('fixture:2b')
+    page.get_by_role('dialog', name='Change model', exact=True).get_by_role('button', name='Change model', exact=True).click()
     expect(page.get_by_text('Default local model saved.',exact=True)).to_be_visible()
     assert api('/api/runtime')['model']=='fixture:2b'
     page.get_by_role('button',name='Configure Visual Studio Code',exact=True).click()
     page.get_by_role('button',name='Save app path',exact=True).click()
+    page.get_by_role('dialog', name='Save app path', exact=True).get_by_role('button', name='Save app path', exact=True).click()
     expect(page.get_by_text('Visual Studio Code path saved.',exact=True)).to_be_visible()
     checks.append('Display name persists to Home; retention increase confirms/cancels; installed model and app path persist')
     navigate('Chat')
@@ -85,11 +85,11 @@ with sync_playwright() as p:
     expect(page.get_by_role('log',name='Messages')).to_contain_text('Start with the field guide')
     page.get_by_text('1 local source',exact=True).click()
     expect(page.locator('.chat-citations')).to_contain_text('knowledge/field-guide.txt')
-    accept['value']=False
     page.get_by_role('button',name='Delete Plan a weekend with local references',exact=True).click()
-    assert 'Plan a weekend' in dialogs[-1] and 'source materials remain' in dialogs[-1]
+    expect(page.get_by_role('dialog', name='Delete conversation', exact=True)).to_contain_text('Plan a weekend')
+    expect(page.get_by_role('dialog', name='Delete conversation', exact=True)).to_contain_text('source materials remain')
+    page.get_by_role('dialog', name='Delete conversation', exact=True).get_by_role('button', name='Cancel', exact=True).click()
     assert len(api('/api/conversations')['items'])==1
-    accept['value']=True
     page.get_by_role('button',name='New chat',exact=True).click()
     page.get_by_label('Ask a local question').fill('Synthetic saved question')
     page.get_by_role('button',name='Send',exact=True).click()
@@ -97,6 +97,7 @@ with sync_playwright() as p:
     assert len(api('/api/conversations')['items'])==2
     capture('chat-conversation')
     page.get_by_role('button',name='Delete Synthetic saved question',exact=True).click()
+    page.get_by_role('dialog', name='Delete conversation', exact=True).get_by_role('button', name='Delete conversation', exact=True).click()
     expect(page.get_by_text('Conversation deleted. Referenced SSD source materials remain.',exact=True)).to_be_visible()
     assert len(api('/api/conversations')['items'])==1
     page.get_by_role('button',name='Memory settings',exact=True).click()
@@ -120,15 +121,14 @@ with sync_playwright() as p:
     navigate('Settings')
     before=api('/api/conversations')['items']
     page.get_by_role('button',name='Reset local settings',exact=True).click()
+    page.get_by_role('dialog', name='Reset local settings', exact=True).get_by_role('button', name='Reset local settings', exact=True).click()
     expect(page.get_by_text('Local settings reset. Saved conversations remain.',exact=True)).to_be_visible()
     assert api('/api/settings')['retention_days']==90
     assert api('/api/runtime')['model']=='fixture:1b'
     assert api('/api/conversations')['items']==before
-    accept['value']=False
     page.get_by_role('button',name='Delete memory',exact=True).click()
     page.get_by_role('dialog',name='Delete memory').get_by_role('button',name='Cancel',exact=True).click()
     assert api('/api/conversations')['items']==before
-    accept['value']=True
     page.get_by_role('button',name='Delete memory',exact=True).click()
     page.get_by_role('dialog',name='Delete memory').get_by_role('button',name='Delete memory',exact=True).click()
     expect(page.get_by_text('Saved memory deleted. Preferences and SSD source files remain.',exact=True)).to_be_visible()
@@ -140,20 +140,22 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Preview plan for Manual',exact=True).click()
     expect(page.get_by_role('button',name='Start download',exact=True)).to_be_disabled()
     page.get_by_role('button',name='Preview plan for Reference',exact=True).click()
-    accept['value']=False
     page.get_by_role('button',name='Start download',exact=True).click()
+    page.get_by_role('dialog', name='Download pack', exact=True).get_by_role('button', name='Cancel', exact=True).click()
     assert not [u for u in urls if '/api/jobs/download' in u]
-    accept['value']=True
     page.get_by_role('button',name='Start download',exact=True).click()
+    page.get_by_role('dialog', name='Download pack', exact=True).get_by_role('button', name='Download pack', exact=True).click()
     expect(page.get_by_role('button',name='Cancel download',exact=True)).to_be_visible()
     page.get_by_role('button',name='Cancel download',exact=True).click()
     expect(page.locator('.download-job')).to_contain_text('Cancelled',timeout=10000)
     page.get_by_role('button',name='Review and retry download',exact=True).click()
+    page.get_by_role('dialog', name='Download pack', exact=True).get_by_role('button', name='Download pack', exact=True).click()
     navigate('Home');navigate('Download')
     expect(page.locator('.download-job')).to_contain_text('Completed',timeout=12000)
     expect(page.locator('.download-completed')).to_contain_text('field-reference.txt')
     page.get_by_role('button',name='Preview plan for Maps',exact=True).click()
     page.get_by_role('button',name='Start download',exact=True).click()
+    page.get_by_role('dialog', name='Download pack', exact=True).get_by_role('button', name='Download pack', exact=True).click()
     expect(page.locator('.download-job')).to_contain_text('Failed',timeout=12000)
     expect(page.get_by_role('button',name='Review and retry download',exact=True)).to_be_visible()
     capture('download-failed-job')

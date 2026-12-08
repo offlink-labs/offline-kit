@@ -1,3 +1,5 @@
+import {localApi, hasLauncherSession} from './localApi';
+import {Button, SearchInput} from '../../packages/ui/src/primitives';
 import React,{useEffect,useId,useRef,useState} from 'react';
 
 type Representation={file_id:number|null;member:string|null;format:string;status:string;preview:string;receipt_id:string};
@@ -14,7 +16,7 @@ export function InstalledPacks({compact=false,onOpen,onComplete,refreshKey=0}:{c
     const controller=new AbortController();let timer:number|undefined;
     const load=async()=>{try{
       const params=new URLSearchParams({q:query,offset:String(offset)});if(pack)params.set('pack',pack);
-      const response=await fetch(`/api/library/packs?${params}`,{cache:'no-store',signal:controller.signal});
+      const response=await localApi(`/api/library/packs?${params}`,{cache:'no-store',signal:controller.signal});
       if(response.status===404)return; // Allows an older local server during an upgrade.
       if(!response.ok)throw new Error('Installed pack information is unavailable. Reconnect the drive and retry.');
       const next:Data=await response.json();if(controller.signal.aborted)return;
@@ -25,20 +27,34 @@ export function InstalledPacks({compact=false,onOpen,onComplete,refreshKey=0}:{c
     void load();return()=>{controller.abort();window.clearTimeout(timer);};
   },[pack,query,offset,revision,refreshKey]);
   async function refresh(){setBusy(true);setError('');try{
-    const session=await (await fetch('/api/session',{cache:'no-store'})).json();
-    const response=await fetch('/api/jobs/index',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token},body:JSON.stringify({confirm:true})});
+    const session=await (await localApi('/api/session',{cache:'no-store'})).json();
+    const response=await localApi('/api/jobs/index',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token},body:JSON.stringify({confirm:true})});
     if(!response.ok)throw new Error('Library indexing could not start. Retry after the current local operation finishes.');
     previous.current='running';setData(value=>value?{...value,index_state:'running'}:value);
     window.setTimeout(()=>setRevision(value=>value+1),1000);
   }catch(reason){setError((reason as Error).message);}finally{setBusy(false);}}
-  if(error)return <section className="panel" aria-label="Installed packs"><p role="alert">{error}</p><button onClick={()=>setRevision(v=>v+1)}>Retry pack information</button></section>;
+  async function downloadReceipt(id:string) {
+    try {
+      const response=await localApi(`/api/content/receipts/${encodeURIComponent(id)}`,{cache:'no-store'});
+      if(!response.ok)throw new Error('The local installation receipt could not be opened.');
+      const url=URL.createObjectURL(await response.blob());
+      const download=document.createElement('a');
+      download.href=url;
+      download.download='installation-receipt.json';
+      download.click();
+      window.setTimeout(()=>URL.revokeObjectURL(url),30000);
+    } catch(reason) {
+      setError(reason instanceof Error ? reason.message : 'The local installation receipt could not be opened.');
+    }
+  }
+  if(error)return <section className="panel" aria-label="Installed packs"><p role="alert">{error}</p><Button onClick={()=>setRevision(v=>v+1)}>Retry pack information</Button></section>;
   if(!data?.packs.length)return null;
   const pending=!data.index_current||data.index_state==='failed';
   return <section className="panel installed-packs" aria-label="Installed packs">
-    {(pending||data.index_state==='running')&&<div role="status"><p>{data.index_state==='running'?'Updating installed packs in Library…':data.index_state==='failed'?'Library indexing needs a retry. Downloaded files are retained.':'Downloaded packs are waiting for Library indexing.'}</p><button disabled={busy||data.index_state==='running'} onClick={()=>void refresh()}>Retry Library indexing</button><p>Uses local files; no download is needed.</p></div>}
+    {(pending||data.index_state==='running')&&<div role="status"><p>{data.index_state==='running'?'Updating installed packs in Library…':data.index_state==='failed'?'Library indexing needs a retry. Downloaded files are retained.':'Downloaded packs are waiting for Library indexing.'}</p><Button disabled={busy||data.index_state==='running'} onClick={()=>void refresh()}>Retry Library indexing</Button><p>Uses local files; no download is needed.</p></div>}
     {!compact&&<details><summary>Installed packs · {data.packs.length}</summary>
       <label htmlFor={packInput}>Pack</label> <select id={packInput} value={pack} onChange={e=>{setPack(e.target.value);setOffset(0);}}><option value="">All installed packs</option>{data.packs.map(p=><option key={p.id} value={p.id}>{p.title} · {p.document_count} documents{p.complete?'':' · incomplete'}</option>)}</select>
-      <label>Search installed documents <input type="search" value={query} onChange={e=>{setQuery(e.target.value);setOffset(0);}}/></label>
+      <label>Search installed documents <SearchInput value={query} onChange={e=>{setQuery(e.target.value);setOffset(0);}}/></label>
       <p>{data.total} documents{data.index_current?'':' · text search will be available after indexing'}</p>
       {data.documents.map(item=><article key={item.id} className="panel"><h3>{item.document.title}</h3><p>Edition {item.document.edition} · {status(item.status)}</p>
         {item.document.credits.map((credit,i)=><p key={i}>{credit.name} — {credit.role}</p>)}
@@ -47,12 +63,14 @@ export function InstalledPacks({compact=false,onOpen,onComplete,refreshKey=0}:{c
         {item.document.source_page&&<a href={item.document.source_page} target="_blank" rel="noopener noreferrer">Original source (online)</a>}
         {item.representations.map((rep,i)=><div key={i}><p>{rep.format.toUpperCase()}{rep.member?` · ${rep.member}`:''} · {status(rep.status)}</p>
           {rep.preview&&<details><summary>Read extracted text</summary><pre style={{whiteSpace:'pre-wrap'}}>{rep.preview}</pre><small>Preview limited to 12,000 characters.</small></details>}
-          {rep.file_id!==null&&!rep.member&&onOpen&&<button onClick={()=>onOpen(rep.file_id!)}>Open Library item</button>}
-          <a href={`/api/content/receipts/${rep.receipt_id}`} target="_blank" rel="noopener noreferrer">Installation receipt</a>
+          {rep.file_id!==null&&!rep.member&&onOpen&&<Button onClick={()=>onOpen(rep.file_id!)}>Open Library item</Button>}
+          {hasLauncherSession()
+            ? <Button variant="quiet" onClick={()=>void downloadReceipt(rep.receipt_id)}>Download installation receipt</Button>
+            : <a href={`/api/content/receipts/${encodeURIComponent(rep.receipt_id)}`} target="_blank" rel="noopener noreferrer">Installation receipt</a>}
         </div>)}
       </article>)}
-      {offset>0&&<button onClick={()=>setOffset(Math.max(0,offset-50))}>Previous documents</button>}
-      {data.next_offset!==null&&<button onClick={()=>setOffset(data.next_offset!)}>More documents</button>}
+      {offset>0&&<Button onClick={()=>setOffset(Math.max(0,offset-50))}>Previous documents</Button>}
+      {data.next_offset!==null&&<Button onClick={()=>setOffset(data.next_offset!)}>More documents</Button>}
     </details>}
   </section>;
 }

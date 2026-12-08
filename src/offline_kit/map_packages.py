@@ -24,6 +24,8 @@ from fastapi import HTTPException, Request
 from fastapi.responses import Response, StreamingResponse
 from starlette.background import BackgroundTask
 
+from .download_transport import open_https
+
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 EDITION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 HEADROOM = 20 * 1024 * 1024
@@ -35,7 +37,7 @@ class TransferCancelled(Exception):
 
 
 _SAFE_DIR_FLAGS = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0)
-_SAFE_FILE_FLAGS = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+_SAFE_FILE_FLAGS = os.O_RDONLY | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0)
 _DOWNLOAD_RECEIPT_LIMIT = 64 * 1024
 
 
@@ -226,6 +228,11 @@ def _stage_downloaded_pmtiles_import(root, artifact, provider, root_guard=None):
                     raise HTTPException(409, "Existing import entry does not match this downloaded map")
                 check_fd = os.open("region.pmtiles", _SAFE_FILE_FLAGS, dir_fd=edition_fd)
                 try:
+                    opened = os.fstat(check_fd)
+                    if (not stat.S_ISREG(opened.st_mode) or
+                            (opened.st_dev, opened.st_ino, opened.st_size) !=
+                            (linked.st_dev, linked.st_ino, linked.st_size)):
+                        raise HTTPException(409, "Existing import archive changed during verification")
                     digest = hashlib.sha256()
                     offset = 0
                     while offset < linked.st_size:
@@ -266,7 +273,7 @@ def _stage_downloaded_pmtiles_import(root, artifact, provider, root_guard=None):
                             checksum.lower())
                         if not checksum_match or checksum_match.group(1) != expected_md5:
                             raise HTTPException(409, "Shortbread ZIP checksum manifest is invalid")
-                        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+                        flags = os.O_RDWR | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
                         output_fd = os.open("region.pmtiles", flags, 0o600, dir_fd=edition_fd)
                         digest, md5, total = hashlib.sha256(), hashlib.md5(), 0
                         try:
@@ -285,12 +292,7 @@ def _stage_downloaded_pmtiles_import(root, artifact, provider, root_guard=None):
                                         view = view[written:]
                             if total != info.file_size or total != import_bytes or md5.hexdigest() != artifact["inner_md5"] or digest.hexdigest() != import_hash:
                                 raise HTTPException(409, "Shortbread PMTiles member failed its embedded checksum")
-                            # Reopen read-only for header validation (output fd is write-only).
-                            verify_fd = os.open("region.pmtiles", _SAFE_FILE_FLAGS, dir_fd=edition_fd)
-                            try:
-                                archive_header = os.pread(verify_fd, 127, 0)
-                            finally:
-                                os.close(verify_fd)
+                            archive_header = os.pread(output_fd, 127, 0)
                             if len(archive_header) < 102 or archive_header[:8] != b"PMTiles\x03" or (archive_header[100], archive_header[101]) != (0, 14):
                                 raise HTTPException(409, "Extracted Shortbread archive has an unexpected PMTiles header")
                         finally:
@@ -538,7 +540,7 @@ class RegionPackages:
     @staticmethod
     def _fetch(url, output, expected_bytes, progress_callback=None, cancel_event=None):
         request = urllib.request.Request(url, headers={"User-Agent": "OFFLINE-KIT/1.0"})
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with open_https(request, timeout=30) as response:
             final_url = response.geturl()
             if not final_url.startswith("https://"):
                 raise ValueError("Package source redirected away from HTTPS")
@@ -1189,6 +1191,12 @@ def register_region_packages(app, root: Path, catalog_path: Path | None = None, 
     manager = RegionPackages(root, entries, fetch=fetch, root_guard=root_guard,
                              admission=admission)
     region_slots = threading.BoundedSemaphore(8)
+    import_scan_slot = threading.Lock()
+
+    def require_map_write(request: Request):
+        if require_write is None:
+            raise HTTPException(503, "Map write confirmation is not configured")
+        require_write(request)
 
     if open_file is not None and identity is not None:
         @app.api_route("/api/maps/regions/{package_id}/region.pmtiles", methods=["GET", "HEAD"])
@@ -1289,19 +1297,25 @@ def register_region_packages(app, root: Path, catalog_path: Path | None = None, 
         return manager.listing()
 
     @app.post("/api/maps/imports/scan")
-    def map_import_scan():
+    def map_import_scan(request: Request):
+        require_map_write(request)
         from .map_imports import scan_imports
-        _staging, _packages, registry = manager._paths()
-        installed = manager._installed(registry)
-        reserved = set(manager.catalog) | set(installed)
+        if not import_scan_slot.acquire(blocking=False):
+            raise HTTPException(409, "A map import scan is already in progress")
         try:
+            _staging, _packages, registry = manager._paths()
+            installed = manager._installed(registry)
+            reserved = set(manager.catalog) | set(installed)
             return scan_imports(root, reserved_ids=reserved, root_guard=root_guard)
         except OSError as exc:
             raise HTTPException(409, "Map import folder is unavailable or contains an unsafe path") from exc
+        finally:
+            import_scan_slot.release()
 
     @app.post("/api/maps/imports/{package_id}/{edition}/install")
-    def map_import_install(package_id: str, edition: str, body: dict):
+    def map_import_install(package_id: str, edition: str, body: dict, request: Request):
         from fastapi.responses import JSONResponse
+        require_map_write(request)
         return JSONResponse(status_code=202, content=manager.start_import_install(
             package_id, edition, body.get("consent") is True, body.get("sha256")))
 
@@ -1310,9 +1324,7 @@ def register_region_packages(app, root: Path, catalog_path: Path | None = None, 
         """Install a verified downloaded PMTiles original without removing it."""
         from fastapi.responses import JSONResponse
 
-        if require_write is None:
-            raise HTTPException(503, "Map install confirmation is not configured")
-        require_write(request)
+        require_map_write(request)
         if body.get("consent") is not True:
             raise HTTPException(400, "Explicit user consent is required before map installation")
         if (not isinstance(artifact_id, str) or not ID_RE.fullmatch(artifact_id) or
@@ -1354,8 +1366,9 @@ def register_region_packages(app, root: Path, catalog_path: Path | None = None, 
             artifact_id, edition, True, import_sha))
 
     @app.post("/api/maps/regions/{package_id}/install")
-    def region_install(package_id: str, body: dict):
+    def region_install(package_id: str, body: dict, request: Request):
         from fastapi.responses import JSONResponse
+        require_map_write(request)
         return JSONResponse(status_code=202,
                             content=manager.start_install(package_id, body.get("consent") is True))
 
@@ -1371,14 +1384,16 @@ def register_region_packages(app, root: Path, catalog_path: Path | None = None, 
         return {"jobs": manager.job_summaries()}
 
     @app.post("/api/maps/regions/jobs/{job_id}/cancel")
-    def region_job_cancel(job_id: str):
+    def region_job_cancel(job_id: str, request: Request):
+        require_map_write(request)
         job = manager.cancel_job(job_id)
         if job is None:
             raise HTTPException(404, "Regional map transfer is no longer available")
         return job
 
     @app.post("/api/maps/regions/{package_id}/remove")
-    def region_remove(package_id: str, body: dict):
+    def region_remove(package_id: str, body: dict, request: Request):
+        require_map_write(request)
         return manager.remove(package_id, body.get("consent") is True)
 
     return manager

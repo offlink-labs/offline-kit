@@ -46,8 +46,7 @@ class ReaderTests(unittest.TestCase):
     def test_symlink_refused(self):
         path=self.root/'knowledge/read/field.epub';path.unlink();path.symlink_to('/etc/hosts')
         self.assertEqual(self.client.get('/api/items/1/reading-state').status_code,404)
-    def test_sandbox_route_and_cross_origin(self):
-        response=self.client.get('/reader');self.assertEqual(response.status_code,200);self.assertIn('sandbox allow-scripts',response.headers['content-security-policy']);self.assertNotIn('x-frame-options',response.headers)
+    def test_reading_state_rejects_cross_origin(self):
         self.assertEqual(self.client.get('/api/items/1/reading-state',headers={'origin':'null'}).status_code,403)
     def test_memory_deletion_clears_progress_not_books(self):
         state=self.state();state['location']='epubcfi(/6/2!/4/2)'
@@ -66,12 +65,14 @@ class ReaderTests(unittest.TestCase):
     def test_protected_mobi_rejected(self):
         path=self.root/'knowledge/read/notes.mobi';data=bytearray(path.read_bytes());data[108:110]=b'\x00\x01';path.write_bytes(data)
         self.assertEqual(self.client.get('/api/items/2/book',params={'version':self.state(2)['version']}).status_code,415)
-    def test_public_shell_never_grants_a_session(self):
+    def test_service_without_renderer_does_not_advertise_or_serve_it(self):
         client=TestClient(create_app(self.root,self.static,app_paths={},login_password='test'),base_url='http://127.0.0.1')
         with client:
             response=client.get('/reader',headers={'origin':'http://localhost'})
-            self.assertEqual(response.status_code,200)
+            self.assertEqual(response.status_code,404)
             self.assertNotIn('set-cookie',response.headers)
+            session=client.get('/api/session',headers={'Authorization':'Basic a2l0OnRlc3Q='})
+            self.assertIsNone(session.json()['reader_origin'])
             self.assertEqual(client.get('/api/items/1/reading-state').status_code,401)
     def test_mobi_bytes(self):
         response=self.client.get('/api/items/2/book',params={'version':self.state(2)['version']});self.assertEqual(response.status_code,200);self.assertEqual(response.content[60:68],b'BOOKMOBI')

@@ -1,0 +1,6 @@
+{
+  "artists": "(?:(?:list|show)(?: me)? (?:all |my |the )?|(?:what|which) )?(?:music )?artists(?: (?:do (?:we|i|you) have(?: music for)?|in (?:my|the|our) library))?(?: (?:with|by) track counts?)?",
+  "albums": "(?:(?:list|show)(?: me)? (?:all |my |the )?|(?:what|which) )?albums(?: do (?:we|i|you) have)?(?: with track counts?)?",
+  "author": "(?:author: *|(?:(?:find|list|show)(?: me)? |(?:what|which) )?(?:books|ebooks)(?: (?:do (?:we|i|you) have|in (?:my|the) library))? (?:written )?by )(.+?)",
+  "passage": "(?:(?:give|show|find|quote)(?: me)? )?(?:a |an )?(?:cited |short )?(?:passage|excerpt|quote) from (.+?)"
+}

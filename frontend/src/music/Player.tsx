@@ -23,7 +23,7 @@ function PlayerIcon({name}:{name:'shuffle'|'repeat'|'repeat-one'|'volume'|'muted
   return <svg {...common}>{paths[name]}</svg>;
 }
 
-export function MusicProvider({children,onOpen}:{children:React.ReactNode;onOpen:(track?:string)=>void}){
+export function MusicProvider({children,onOpen,enabled=true}:{enabled?:boolean;children:React.ReactNode;onOpen:(track?:string)=>void}){
   const audio=useRef<HTMLAudioElement>(null);
   const [model,setModel]=useState<Transport>(initial);
   const [position,setPosition]=useState(0),[duration,setDuration]=useState(0),[playing,setPlaying]=useState(false);
@@ -41,7 +41,7 @@ export function MusicProvider({children,onOpen}:{children:React.ReactNode;onOpen
     setModel(saved);resumeAt.current=value;positionAt(value);
     const entry=saved.queue.find(e=>e.id===saved.active_id);
     if(entry&&usable(entry.track)&&audio.current)audio.current.src=audioPath(entry.track);
-  },setError);
+  },setError,enabled);
   function update(fn:(old:Transport)=>Transport){checkpoints.dirty.current=true;setModel(fn);}
   function seek(value:number){
     const node=audio.current;
@@ -162,10 +162,11 @@ export function MusicProvider({children,onOpen}:{children:React.ReactNode;onOpen
     }catch{/* Playback remains available during a failed personal-library request. */}
   }
   useEffect(()=>{
+    if(!enabled)return;
     void refreshPersonal();
     window.addEventListener('music-personal-changed',refreshPersonal);
     return ()=>window.removeEventListener('music-personal-changed',refreshPersonal);
-  },[]);
+  },[enabled]);
   async function favorite(){
     if(!current)return;
     try{await api('/api/music/favorites/'+current.track.track_id,'PUT',{favorite:!favorites.includes(current.track.track_id)});
@@ -236,10 +237,10 @@ export function MusicProvider({children,onOpen}:{children:React.ReactNode;onOpen
         if(resumeAt.current&&length){node.currentTime=Math.min(resumeAt.current,length);resumeAt.current=0;}}}
       onEnded={()=>{setPlaying(false);step(1,true);}}
       onError={()=>void mediaError()}/>
-    {(!!queue.length||error)&&<section data-brand="offlink" className={`music-dock ${expanded?'is-expanded':''}`} aria-label="Music player">
-      <button className="music-now" onClick={()=>onOpen(current?.track.track_id)} aria-label={`Open Music: ${current?.track.title||'Queue'}`}>
+    {enabled&&(!!queue.length||error)&&<section data-brand="offlink" className={`music-dock ${expanded?'is-expanded':''}`} aria-label="Music player">
+      <Button variant="unstyled" className="music-now" onClick={()=>onOpen(current?.track.track_id)} aria-label={`Open Music: ${current?.track.title||'Queue'}`}>
         {current?.track.artwork_id?<img className="music-mini-art" alt="" src={'/api/music/artwork/'+current.track.artwork_id}/>:<span className="music-mini-art" aria-hidden="true">♪</span>}
-        <span><strong>{current?.track.title||'Play queue'}</strong><small>{current?.track.artist}</small></span></button>
+        <span><strong>{current?.track.title||'Play queue'}</strong><small>{current?.track.artist}</small></span></Button>
       <div className="music-transport"><Button variant="quiet" aria-label="Previous song" onClick={()=>step(-1)}>⏮</Button><Button className="music-play" aria-label={playing?'Pause':'Play'} onClick={toggle}>{playing?'Ⅱ':'▶'}</Button><Button variant="quiet" aria-label="Next song" onClick={()=>step(1)}>⏭</Button></div>
       <div className="music-seek"><span>{time(position)}</span><input aria-label="Seek" type="range" min="0" max={duration} step="0.1" value={Math.min(position,duration)} disabled={!duration} onChange={e=>seek(Number(e.target.value))}/><span>{time(duration)}</span></div>
       <div className="music-extra-controls">
@@ -255,13 +256,13 @@ export function MusicProvider({children,onOpen}:{children:React.ReactNode;onOpen
       <Button className="music-queue-toggle music-icon-control" title={showQueue?'Hide queue':'Show queue'} aria-label={showQueue?'Hide queue':'Show queue'} aria-pressed={showQueue} onClick={()=>{setShowQueue(!showQueue);onOpen();}}><PlayerIcon name="queue"/></Button>
       <Button variant="quiet" className="music-close" aria-label="Close player" onClick={closePlayer}>×</Button>
       <Button className="music-expand" aria-label={expanded?'Collapse player':'Expand player'} aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'⌄':'⌃'}</Button>
-      {error&&<p role="alert" className="music-playback-error">{error} <button onClick={()=>setError('')}>Dismiss</button></p>}
+      {error&&<p role="alert" className="music-playback-error">{error} <Button onClick={()=>setError('')}>Dismiss</Button></p>}
     </section>}
   </Context.Provider>;
 }
 export function Queue(){const player=usePlayer();return <aside className="music-queue" aria-label="Play queue"><header><h2>Queue</h2><Button variant="quiet" aria-label="Close queue" onClick={()=>player.setShowQueue(false)}>×</Button></header>
   {!player.queue.length?<p>Play a song or add songs to your queue.</p>:<ol>{player.queue.map((entry,index)=><li key={entry.id} className={entry.id===player.current?.id?'is-current':''}>
-    <button disabled={!usable(entry.track)} onClick={()=>player.select(entry)}><strong>{entry.track.title}</strong><small>{entry.id===player.current?.id?'Now playing':entry.track.artist}</small></button>
+    <Button disabled={!usable(entry.track)} onClick={()=>player.select(entry)}><strong>{entry.track.title}</strong><small>{entry.id===player.current?.id?'Now playing':entry.track.artist}</small></Button>
     <div><Button variant="quiet" aria-label={`Move ${entry.track.title} up`} disabled={index===0} onClick={()=>player.move(entry.id,-1)}>↑</Button><Button variant="quiet" aria-label={`Move ${entry.track.title} down`} disabled={index===player.queue.length-1} onClick={()=>player.move(entry.id,1)}>↓</Button><Button variant="quiet" aria-label={`Remove ${entry.track.title} from queue`} onClick={()=>player.remove(entry.id)}>×</Button></div>
   </li>)}</ol>}
 </aside>;}

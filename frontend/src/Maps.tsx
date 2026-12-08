@@ -1,4 +1,5 @@
-import {Button} from '../../packages/ui/src/primitives';
+import {useConfirmation} from '../../packages/ui/src/confirm';
+import {Button, SearchForm, SearchInput} from '../../packages/ui/src/primitives';
 import {Icon} from './Home';
 import RegionalMap from './RegionalMap';
 import {MapSourceBrowser} from './MapSourceBrowser';
@@ -28,6 +29,14 @@ type ImportScan = {imports:MapImport[];scanned_count:number;bytes_scanned:number
 type PlaceResult = {id:string;kind:string;name:string;country:string;admin1:string;lon:number;lat:number;match:string};
 type SearchStatus = {ready:boolean;state?:string;source_snapshot_date?:string;latest_source_snapshot_date?:string;detail?:string;scope:string;edition?:string;record_count?:number;coverage?:string;attribution?:string};
 type NamedPointIndex = {bundled_fixture?:boolean;region:string;name:string;state:string;edition:string;base_edition:string;base_compatible?:boolean;selected_edition?:string;latest_source_snapshot_date?:string;record_count:number;coverage:string;attribution:string;license:string;bytes:number;disk_required_bytes:number;sha256:string;content_classes:string[];source_snapshot_date?:string;recovery?:string|null;reviewed_updates?:{edition:string;source_snapshot_date?:string;sha256:string;bytes:number;license:string}[]};
+async function postMapChange(path:string, body?:object) {
+  const sessionResponse=await fetch('/api/session',{cache:'no-store'});
+  if(!sessionResponse.ok)throw new Error('Local write confirmation is unavailable. Sign in again and retry.');
+  const session=await sessionResponse.json();
+  return fetch(path,{method:'POST',cache:'no-store',
+    headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token},
+    body:body!==undefined?JSON.stringify(body):undefined});
+}
 function mapGroupName(value:string) {
   return value.replace(/\.(?:osm\.)?(?:pmtiles|mbtiles|gpkg|geojson|json|pbf|shp|kml|kmz|tiff?|zip)$/i,'')
     .replace(/^[a-z]{2}[-_]/i,'').replace(/[-_](?:latest|regional|map)$/i,'').replace(/[-_]+/g,' ').trim();
@@ -66,7 +75,9 @@ function newerSearchEditions(index: NamedPointIndex) {
   ));
 }
 
-function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
+function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?:string}) {
+  const confirmAction = useConfirmation();
+
   const [manager,setManager] = useState<'find'|'regions'|'search'|'imports'|null>(null);
   const [regionQuery,setRegionQuery] = useState('');
   const managerHeading = useRef<HTMLHeadingElement>(null);
@@ -78,6 +89,7 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
   const mapRef = useRef<MapInstance|null>(null);
   const [attempt,setAttempt] = useState(0);
   const [status,setStatus] = useState<Status|null>(null);
+  const [mapFailed,setMapFailed] = useState(false);
   const [message,setMessage] = useState('Checking local map assets…');
   const [loaded,setLoaded] = useState(false);
   const [outsideCoverage,setOutsideCoverage] = useState(false);
@@ -107,7 +119,7 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
   const [searchBusy,setSearchBusy] = useState(false);
   const searchRevision=useRef(0);
   const [manageLocation,setManageLocation]=useState('');
-  const [searchQuery,setSearchQuery] = useState('');
+  const [searchQuery,setSearchQuery] = useState(initialQuery);
   const [searchResults,setSearchResults] = useState<PlaceResult[]>([]);
   const [searchMessage,setSearchMessage] = useState('');
   const [selectedPlace,setSelectedPlace] = useState<PlaceResult|null>(null);
@@ -126,11 +138,11 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
     const bytes=action==='update'?candidate?.bytes:index.bytes;
     if(action==='update'&&!candidate)return;
     const source=index.bundled_fixture?'Bundled synthetic data. No download required.':action==='install'||action==='update'?`Place the reviewed index at maps/imports/places-index/${index.region}/${edition}/places.sqlite first. The import source and previous edition will be preserved.\nExpected SHA-256: ${hash}\n`:'';
-    if(!window.confirm(`${verb} ${index.region} index (${((bytes||0)/1e6).toFixed(1)} MB)?\n${source}Free space required: ${(((bytes||0)+20*1024*1024)/1e6).toFixed(1)} MB.\nLicense: ${candidate?.license||index.license}. ${index.attribution}.`))return;
+    if(!(await confirmAction(verb, `${verb} ${index.region} index (${((bytes||0)/1e6).toFixed(1)} MB)?\n${source}Free space required: ${(((bytes||0)+20*1024*1024)/1e6).toFixed(1)} MB.\nLicense: ${candidate?.license||index.license}. ${index.attribution}.`, action==='remove')))return;
     const trigger = document.activeElement;
     setIndexBusy(index.region);
     try{
-      const response=await fetch(`/api/maps/search/regions/${encodeURIComponent(index.region)}/${action}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,edition,sha256:hash})});
+      const response=await postMapChange(`/api/maps/search/regions/${encodeURIComponent(index.region)}/${action}`,{consent:true,edition,sha256:hash});
       const data=await response.json();if(!response.ok)throw new Error(data.detail||`${verb} failed`);
       if(searchScope===index.region){setSearchResults([]);setSelectedPlace(null);if(action==='remove')setSearchScope('global');}
       setSearchMessage(`${index.region} index ${action==='rollback'?'rolled back':action==='remove'?'removed':action==='update'?'updated':'installed'}; previous edition and import source preserved where applicable.`);
@@ -170,7 +182,7 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
   const scanMapImports=async()=>{
     setImportBusy(true);setImportMessage('Scanning the import folder…');setImportScan(null);
     try{
-      const response=await fetch('/api/maps/imports/scan',{method:'POST',cache:'no-store'});
+      const response=await postMapChange('/api/maps/imports/scan');
       const data=await response.json();if(!response.ok)throw new Error(data.detail||'Map import scan failed');
       setImportScan(data);setImportMessage(`Scanned ${data.scanned_count} candidate${data.scanned_count===1?'':'s'}; ${(data.bytes_scanned/1e6).toFixed(1)} MB verified.`);
     }catch(e){setImportMessage(e instanceof Error?e.message:'Map import scan failed');}
@@ -179,11 +191,11 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
   const installMapImport=async(item:MapImport)=>{
     if(!item.id||!item.edition||!item.metadata)return;
     const metadata=item.metadata;
-    const confirmed=window.confirm(`Install ${metadata.name} (${item.edition})?\nSnapshot: ${metadata.source_snapshot_date}\nBounds: ${metadata.bounds.join(', ')}\nSize: ${(metadata.bytes/1e6).toFixed(1)} MB\nLicense: ${metadata.license}\nAttribution: ${metadata.attribution}\nThe verified package is copied into managed storage. The imported original is preserved.`);
+    const confirmed=(await confirmAction("Install map", `Install ${metadata.name} (${item.edition})?\nSnapshot: ${metadata.source_snapshot_date}\nBounds: ${metadata.bounds.join(', ')}\nSize: ${(metadata.bytes/1e6).toFixed(1)} MB\nLicense: ${metadata.license}\nAttribution: ${metadata.attribution}\nThe verified package is copied into managed storage. The imported original is preserved.`, false, true));
     if(!confirmed)return;
     setImportInstallId(item.id);setImportMessage('Preparing verified import…');
     try{
-      const response=await fetch(`/api/maps/imports/${encodeURIComponent(item.id)}/${encodeURIComponent(item.edition)}/install`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,sha256:metadata.sha256})});
+      const response=await postMapChange(`/api/maps/imports/${encodeURIComponent(item.id)}/${encodeURIComponent(item.edition)}/install`,{consent:true,sha256:metadata.sha256});
       let job:RegionTransfer=await response.json();if(!response.ok)throw new Error((job as any).detail||'Map import installation failed');
       setRegionTransfer(job);
       while(['queued','copying','verifying','activating'].includes(job.state)){
@@ -200,10 +212,10 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
   };
   const changeRegion=async(region:Region,action:'install'|'remove')=>{
     const disk=action==='install'?`\nRequired free space, including staging and safety headroom: ${(region.disk_required_bytes/1e9).toFixed(2)} GB.`:'';
-    if(!window.confirm(`${action==='install'?'Install':'Remove'} ${region.name} (${region.edition})?${disk}\nLicense: ${region.license}\n${action==='remove'?'This removes only this regional package.':'The source is checksum-verified before activation.'} The worldwide overview and saved user data are kept.`))return;
+    if(!(await confirmAction(action==='install'?'Install region':'Remove region', `${action==='install'?'Install':'Remove'} ${region.name} (${region.edition})?${disk}\nLicense: ${region.license}\n${action==='remove'?'This removes only this regional package.':'The source is checksum-verified before activation.'} The worldwide overview and saved user data are kept.`, action==='remove')))return;
     setRegionBusy(region.id);setRegionMessage('');
     try{
-      const r=await fetch(`/api/maps/regions/${encodeURIComponent(region.id)}/${action}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true})});
+      const r=await postMapChange(`/api/maps/regions/${encodeURIComponent(region.id)}/${action}`,{consent:true});
       let data=await r.json();if(!r.ok)throw new Error(data.detail||`${action} failed`);
       if(action==='install'){
         let transfer:RegionTransfer=data;setRegionTransfer(transfer);
@@ -226,7 +238,7 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
     if(!regionTransfer)return;
     const transfer=regionTransfer;
     try{
-      const r=await fetch(`/api/maps/regions/jobs/${encodeURIComponent(transfer.job_id)}/cancel`,{method:'POST'});
+      const r=await postMapChange(`/api/maps/regions/jobs/${encodeURIComponent(transfer.job_id)}/cancel`);
       if(r.ok)setRegionMessage('Cancelling transfer…');
       else setRegionMessage('Could not cancel the transfer. Check its status before retrying.');
     }catch{setRegionMessage('Could not contact the transfer service. Check its status before retrying.');}
@@ -234,12 +246,10 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
   const installLocalDownload=async(item:LocalDownload)=>{
     if(item.state!=='downloaded'||!item.installable||regionBusy)return;
     const installedBytes=item.inner_bytes||item.bytes;
-    if(!window.confirm(`Install ${item.name} (${(installedBytes/1e6).toFixed(1)} MB)?\nEdition: ${item.edition}\nLicense: ${item.license}\n\nThe original download remains at ${item.path}. The verified map will be copied into managed storage for viewing.`))return;
+    if(!(await confirmAction("Install map", `Install ${item.name} (${(installedBytes/1e6).toFixed(1)} MB)?\nEdition: ${item.edition}\nLicense: ${item.license}\n\nThe original download remains at ${item.path}. The verified map will be copied into managed storage for viewing.`, false, true)))return;
     setRegionBusy(item.id);setRegionMessage('');
     try{
-      const sessionResponse=await fetch('/api/session',{cache:'no-store'});if(!sessionResponse.ok)throw new Error('Local write confirmation is unavailable. Sign in again and retry.');
-      const session=await sessionResponse.json();
-      const response=await fetch(`/api/maps/downloads/${encodeURIComponent(item.id)}/${encodeURIComponent(item.edition)}/install`,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token},body:JSON.stringify({consent:true,sha256:item.sha256})});
+      const response=await postMapChange(`/api/maps/downloads/${encodeURIComponent(item.id)}/${encodeURIComponent(item.edition)}/install`,{consent:true,sha256:item.sha256});
       let transfer:RegionTransfer=await response.json();if(!response.ok)throw new Error((transfer as any).detail||'Map installation failed');
       setRegionTransfer(transfer);
       while(['queued','copying','verifying','activating'].includes(transfer.state)){
@@ -255,12 +265,10 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
   };
   const installGeoPackage=async(item:LocalGeoPackage)=>{
     if(item.state!=='downloaded'||regionBusy)return;
-    if(!window.confirm(`Install ${item.name} (${(item.bytes/1e9).toFixed(2)} GB)?\nEdition: ${item.edition}\nLicense: ${item.license}\n\nOffline Kit will verify this existing GeoPackage and register it for the bounded regional viewer. The file stays in place; no conversion or extra copy is made.`))return;
+    if(!(await confirmAction("Install map", `Install ${item.name} (${(item.bytes/1e9).toFixed(2)} GB)?\nEdition: ${item.edition}\nLicense: ${item.license}\n\nOffline Kit will verify this existing GeoPackage and register it for the bounded regional viewer. The file stays in place; no conversion or extra copy is made.`, false, true)))return;
     setRegionBusy(item.id);setRegionMessage('Verifying and installing GeoPackage…');
     try{
-      const sessionResponse=await fetch('/api/session',{cache:'no-store'});if(!sessionResponse.ok)throw new Error('Local write confirmation is unavailable. Sign in again and retry.');
-      const session=await sessionResponse.json();
-      const response=await fetch(`/api/maps/geopackages/${encodeURIComponent(item.id)}/install`,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token},body:JSON.stringify({consent:true,sha256:item.sha256})});
+      const response=await postMapChange(`/api/maps/geopackages/${encodeURIComponent(item.id)}/install`,{consent:true,sha256:item.sha256});
       const data=await response.json();if(!response.ok)throw new Error(data.detail||'GeoPackage installation failed');
       setRegionMessage(`${item.name} verified and installed for offline regional viewing.`);
       await Promise.all([refreshGeoPackages(),refreshLocalMapFiles()]);
@@ -284,18 +292,22 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
     let map:MapInstance|undefined;
     let resizeObserver:ResizeObserver|undefined;
     let hadError=false, motionStarted=0, frames=0;
+    let renderTimeout: number | undefined;
     setOutsideCoverage(false);
-    setStatus(null);setLoaded(false);setMessage('Checking local map assets…');
+    setStatus(null);setLoaded(false);setMapFailed(false);setMessage('Checking local map assets…');
     fetch('/api/maps/status',{cache:'no-store',signal:controller.signal}).then(async response=>{
       if(!response.ok)throw new Error('Map service unavailable. Reconnect the SSD and retry.');
       const result:Status=await response.json();
       if(controller.signal.aborted)return;
       setStatus(result);
-      if(!result.ready){setMessage(`${result.detail}. ${result.recovery}`);return;}
-      // Wait for React to reveal the canvas before MapLibre measures its
-      // container; a map initialized inside the `hidden` element has no size.
-      await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
-      if(controller.signal.aborted)return;
+      if(!result.ready){
+        setMapFailed(true);
+        setMessage(result.detail === 'Catalog file unavailable or unsafe'
+          ? 'The world map package could not be found or read. Check that the SSD is connected and the package is installed.'
+          : [result.detail, result.recovery].filter(Boolean).join(' '));
+        return;
+      }
+      setMessage('Loading the installed map…');
       const base=location.origin+'/api/maps/assets/';
       const flavor={...namedFlavor('light'),water:'#b8cece',earth:'#f2ecdd'};
       let mapLayers=layers('protomaps',flavor,{lang:'en'}) as StyleSpecification['layers'];
@@ -352,18 +364,26 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
         if(!viewer.queryRenderedFeatures(center).some(fromSource) &&
            !viewer.queryRenderedFeatures().some(fromSource))return;
         viewer.off('render',onFirstMapFrame);
+        window.clearTimeout(renderTimeout);
+        setMapFailed(false);
         setLoaded(true);setMessage(selected?`${selected.name} detail ready offline.`:'Worldwide overview ready offline.');
       };
       viewer.on('render',onFirstMapFrame);
+      renderTimeout=window.setTimeout(()=>{
+        if(!hadError && !controller.signal.aborted){
+          setMapFailed(true);
+          setMessage('The installed map is taking longer than expected to display.');
+        }
+      },15000);
       map.on('idle',()=>{
         if(hadError || controller.signal.aborted)return;
         const node=container.current!;node.dataset.mapIdle='true';node.dataset.mapFrame=String(++frames);node.dataset.mapZoom=String(map!.getZoom());
         if(motionStarted)node.dataset.mapSettleMs=String(performance.now()-motionStarted);
       });
-      map.on('error',event=>{hadError=true;setLoaded(false);const reason=event.error instanceof Error?` ${event.error.message}`:'';setMessage(`Map could not load completely.${reason} Reconnect the SSD or restore the verified package, then retry.`);});
-      map.on('webglcontextlost',()=>{hadError=true;setLoaded(false);setMessage('Graphics context lost. Close other graphics-heavy apps and retry.');});
-    }).catch(error=>{if(!controller.signal.aborted)setMessage(error instanceof Error?error.message:'Map unavailable');});
-    return()=>{controller.abort();resizeObserver?.disconnect();if(mapRef.current===map)mapRef.current=null;map?.remove();maplibregl.removeProtocol('pmtiles');};
+      map.on('error',event=>{hadError=true;setLoaded(false);setMapFailed(true);const reason=event.error instanceof Error?` ${event.error.message}`:'';setMessage(`Map could not load completely.${reason} Reconnect the SSD or restore the verified package, then retry.`);});
+      map.on('webglcontextlost',()=>{hadError=true;setLoaded(false);setMapFailed(true);setMessage('Graphics context lost. Close other graphics-heavy apps and retry.');});
+    }).catch(error=>{if(!controller.signal.aborted){setMapFailed(true);setMessage(error instanceof Error?error.message:'Map unavailable');}});
+    return()=>{controller.abort();window.clearTimeout(renderTimeout);resizeObserver?.disconnect();if(mapRef.current===map)mapRef.current=null;map?.remove();maplibregl.removeProtocol('pmtiles');};
   },[attempt,selected,activeGeoPackage]);
   const mapGroups=new Map<string,MapGroup>();
   const groupFor=(rawName:string,fallback:string)=>{
@@ -409,7 +429,7 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
     <div className={`maps-layout ${manager?'has-manager':''}`}>
     <div className="maps-main">
       <section className="map-unified-search" aria-label="Search maps and places" ref={searchScopeRef} tabIndex={-1}>
-        <form onSubmit={searchPlaces} className="map-search-bar"><input type="search" aria-label="Search a city, region, or place" placeholder="Search a city, region, or place…" value={searchQuery} maxLength={160} onFocus={()=>setSearchOpen(true)} onChange={event=>{setSearchQuery(event.target.value);setSearchOpen(true);setDownloadQuery('');setSearchResults([]);searchRevision.current++;setSearchBusy(false);}} onKeyDown={event=>{if(event.key==='Escape')setSearchOpen(false);}}/><Button type="submit" variant="signature" busy={searchBusy}>Search</Button></form>
+        <SearchForm onSubmit={searchPlaces} className="map-search-bar"><SearchInput aria-label="Search a city, region, or place" placeholder="Search a city, region, or place…" value={searchQuery} maxLength={160} onFocus={()=>setSearchOpen(true)} onChange={event=>{setSearchQuery(event.target.value);setSearchOpen(true);setDownloadQuery('');setSearchResults([]);searchRevision.current++;setSearchBusy(false);}} onKeyDown={event=>{if(event.key==='Escape')setSearchOpen(false);}}/><Button type="submit" variant="signature" busy={searchBusy}>Search</Button></SearchForm>
         {searchOpen&&<div className="map-search-results">
           <div className="maps-heading"><h3>Locations</h3><Button variant="quiet" onClick={()=>setSearchOpen(false)}>Close results</Button></div>
           {groupedMaps.filter(group=>group.name.toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase())).map(group=><div className="map-location-result" key={group.key}><div><strong>{group.name}</strong><small>{group.statuses.has('Available Offline')?'Available offline':group.statuses.has('Installed')?'Installed':'Downloaded'}</small></div><Button onClick={()=>{const gpkg=group.geopackages.find(item=>item.installed);const region=group.regions.find(item=>item.verification_state==='verified');if(gpkg)setActiveGeoPackage(gpkg.id);else if(region){setActiveRegion(region.id);setSearchOpen(false);}else{const card=document.getElementById('map-city-'+group.key) as HTMLDetailsElement|null;if(card){card.open=true;card.scrollIntoView({block:'center',behavior:'smooth'});card.querySelector('summary')?.focus();}setSearchOpen(false);}}}>{group.statuses.has('Available Offline')?'View map':'Review and install'}</Button></div>)}
@@ -419,11 +439,31 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
         </div>}
         {selectedPlace&&<p role="status">Showing {selectedPlace.name} on the map.</p>}
       </section>
-      <div className="map-viewport"><div ref={container} className="map-canvas" hidden={!status?.ready}/></div>
-      <div className="map-viewer-footer"><p className="map-overview-status" role="status" data-map-ready={loaded}>{selected&&loaded&&outsideCoverage?`Outside coverage for ${selected.name} · worldwide overview.`:message}</p><Button variant="quiet" onClick={()=>void Promise.all([refreshRegions(),refreshLocalDownloads(),refreshLocalMapFiles(),refreshGeoPackages()])}>Refresh list</Button><Button variant="quiet" onClick={()=>setAttempt(x=>x+1)}>Retry map</Button></div>
-      <div className="maps-heading"><h3 className="maps-library-title">Your maps</h3></div><p>Maps are grouped by city, with their local files and offline status.</p>
-      <article className="map-installed map-overview-card"><Icon name="map"/><div><strong>Worldwide overview</strong><small>{status?.bytes!=null?`${(status.bytes/1e6).toFixed(1)} MB`: 'Checking local package…'}</small></div><span className={`ui-badge ${loaded?'ui-badge-ready':''}`}>{loaded?'Available Offline':status?.ready?'Map not ready':'Unavailable'}</span><Button disabled={!status?.ready} onClick={()=>{setActiveRegion(null);mapRef.current?.flyTo({center:[0,20],zoom:1.3});}}>Open overview</Button></article>
-      <details className="map-global-search"><summary>Worldwide place search · {searchStatus?.ready?'Available offline':'Not installed'}</summary><Button variant="quiet" onClick={()=>{setManageLocation('');openManager('search');}}>Manage worldwide search data</Button></details>
+      <section className="map-world" aria-labelledby="map-world-title">
+        <div className="map-world-heading">
+          <h3 id="map-world-title">{selected?.name ?? 'World map'}</h3>
+          <div className="map-world-actions">
+            {loaded && <span className="map-ready-tag">Available offline</span>}
+            {loaded && <Button variant="quiet" onClick={()=>{
+              setSelectedPlace(null);
+              if(selected)setActiveRegion(null);
+              else mapRef.current?.flyTo({center:[0,20],zoom:1.3});
+            }}>{selected?'Back to world map':'Reset view'}</Button>}
+          </div>
+        </div>
+        <div className="map-viewport"><div ref={container} className="map-canvas" data-awaiting-package={!status?.ready} aria-hidden={!status?.ready}/></div>
+        <div className="map-viewer-footer" data-visible={!loaded || !!(selected && outsideCoverage)}>
+          <p className="map-overview-status" role="status" data-map-ready={loaded}>{selected&&loaded&&outsideCoverage?`Outside coverage for ${selected.name} · worldwide overview.`:message}</p>
+          {mapFailed && <Button onClick={()=>setAttempt(x=>x+1)}>Retry map</Button>}
+        </div>
+      </section>
+      <div className="maps-heading map-library-heading">
+        <h3 className="maps-library-title">Regional maps</h3>
+        <div className="map-world-actions">
+          {onFiles&&<Button variant="quiet" onClick={onFiles}>Files on SSD <Icon name="arrow"/></Button>}
+          <Button onClick={()=>openManager('find')}>Find maps</Button>
+        </div>
+      </div>
       {groupedMaps.map(group=>{
         const installSources=group.sources.filter(source=>source.download?.installable&&source.download.state==='downloaded');
         return <details className="map-installed map-city-card" id={'map-city-'+group.key} key={group.key}>
@@ -459,11 +499,16 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
         </details>;
       })}
       {localDownloadsMessage&&<p role="status">{localDownloadsMessage}</p>}
+      {(localDownloadsMessage || localMapFilesMessage || !regionsReady) &&
+        <Button variant="quiet" onClick={()=>void Promise.all([refreshRegions(),refreshLocalDownloads(),refreshLocalMapFiles(),refreshGeoPackages()])}>Refresh list</Button>}
       {localMapFilesMessage&&<p role="status">{localMapFilesMessage}</p>}
-      {regionsReady&&groupedMaps.length===0&&!localDownloadsMessage&&!localMapFilesMessage&&<p>No regional maps have been downloaded or installed yet.</p>}
+      {regionsReady&&groupedMaps.length===0&&!localDownloadsMessage&&!localMapFilesMessage&&<p className="map-library-empty">No regional maps on this SSD yet.</p>}
       {regionTransfer&&<div className="ui-operation" role="status"><p>{regionTransfer.package_id}: {regionTransfer.state}</p><progress aria-label="Map transfer" max={regionTransfer.bytes_total||1} value={regionTransfer.bytes_done}/><Button onClick={cancelRegionTransfer}>Cancel transfer</Button></div>}
       {!manager&&regionMessage&&<p role="status">{regionMessage}</p>}
-      {onFiles&&<Button variant="quiet" onClick={onFiles}>View regional files on this SSD <Icon name="arrow"/></Button>}
+      <details className="map-global-search">
+        <summary>Worldwide place search · {searchStatus?.ready?'Available offline':'Not installed'}</summary>
+        <Button variant="quiet" onClick={()=>{setManageLocation('');openManager('search');}}>Manage worldwide search data</Button>
+      </details>
       <details className="map-sources"><summary>Sources and licenses</summary><p className="map-attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · <a href="https://protomaps.com" target="_blank" rel="noreferrer">Protomaps</a> · Natural Earth. OSM data: ODbL. Attribution links require internet.</p><p>{status?.edition}. Map viewing and place searches use local data. Complete addresses and directions are not available.</p></details>
     </div>
     {manager&&<aside id="map-data-manager" className="map-data-manager" aria-labelledby="map-manager-title" onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();closeManager();}}}>
@@ -471,7 +516,7 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
 
       {manager==='find'&&<div><MapSourceBrowser key={downloadQuery} initialQuery={downloadQuery} onDownloaded={()=>{void refreshLocalDownloads();void refreshLocalMapFiles();}} onView={regionId=>{closeManager();void Promise.all([refreshRegions(),refreshLocalDownloads(),refreshLocalMapFiles()]).then(()=>setActiveRegion(regionId));}}/></div>}
       <div hidden={manager!=='regions'}>    <section className="region-packages" aria-labelledby="region-packages-title">
-      <h3 id="region-packages-title">Detailed maps</h3><p>Download a region for more detail offline.</p>{regions.length>0&&<label className="map-region-filter">Find a region<input type="search" value={regionQuery} onChange={event=>setRegionQuery(event.target.value)} placeholder="Search countries or cities"/></label>}
+      <h3 id="region-packages-title">Detailed maps</h3><p>Download a region for more detail offline.</p>{regions.length>0&&<label className="map-region-filter">Find a region<SearchInput value={regionQuery} onChange={event=>setRegionQuery(event.target.value)} placeholder="Search countries or cities"/></label>}
       <details><summary>About map coverage</summary><p>Coverage follows the listed rectangle. Roads and landcover can extend past its bounds to the edge of the last map tile. Beyond that edge, the worldwide overview provides detail through zoom 5.</p></details>
       {regionMessage&&<p role="status">{regionMessage} <Button onClick={refreshRegions}>Retry region list</Button></p>}{!regionsReady&&!regionMessage&&<p role="status">Loading regions…</p>}
       {regionsReady&&regions.length===0&&!regionMessage&&<div className="map-empty"><Icon name="map"/><h4>Regional downloads are being prepared.</h4><p>You can import a map from this SSD.</p><Button variant="signature" onClick={()=>setManager('imports')}>Import a map</Button></div>}
@@ -555,6 +600,6 @@ function OverviewMaps({onFiles}:{onFiles?:()=>void}) {
   </section>;
 }
 
-export default function Maps({regionId,onClose,onFiles}:{regionId?:string;onClose?:()=>void;onFiles?:()=>void}) {
-  return regionId?<RegionalMap regionId={regionId} onClose={onClose}/>:<OverviewMaps onFiles={onFiles}/>;
+export default function Maps({regionId,onClose,onFiles,initialQuery}:{regionId?:string;onClose?:()=>void;onFiles?:()=>void;initialQuery?:string}) {
+  return regionId?<RegionalMap regionId={regionId} onClose={onClose}/>:<OverviewMaps onFiles={onFiles} initialQuery={initialQuery}/>;
 }

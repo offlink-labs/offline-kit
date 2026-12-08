@@ -19,7 +19,7 @@ test('registered original and conversion become one region, preserving file iden
 });
 test('five regions replace ten files, hiding metadata and damaged/partial files',()=>{
  const items=regions.flatMap((r,i)=>[file(i*2,r.raw_path),file(i*2+1,r.derived_path)]);
- items.push(file(20,'maps/raw/georgia.osm.pbf.corrupt'),
+ items.push(file(21,'maps/raw/georgia.osm.pbf.corrupt'),
  file(22,'maps/raw/a.osm.pbf.part'),file(23,'maps/.staging/a.gpkg'));
  assert.equal(groupMapItems(items,regions).length,5);
 });

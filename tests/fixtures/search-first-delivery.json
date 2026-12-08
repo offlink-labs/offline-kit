@@ -1,0 +1,1914 @@
+{
+  "documents": [
+    {
+      "id": 1,
+      "name": "amber lantern",
+      "body": "A named reference document.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 2,
+      "name": "A amber lantern 0",
+      "body": "Reference mentioning amber lantern.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 3,
+      "name": "A amber lantern 1",
+      "body": "Reference mentioning amber lantern.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 4,
+      "name": "A amber lantern 2",
+      "body": "Reference mentioning amber lantern.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 5,
+      "name": "cedar archive",
+      "body": "A named reference document.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 6,
+      "name": "A cedar archive 0",
+      "body": "Reference mentioning cedar archive.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 7,
+      "name": "A cedar archive 1",
+      "body": "Reference mentioning cedar archive.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 8,
+      "name": "A cedar archive 2",
+      "body": "Reference mentioning cedar archive.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 9,
+      "name": "violet notebook",
+      "body": "A named reference document.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 10,
+      "name": "A violet notebook 0",
+      "body": "Reference mentioning violet notebook.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 11,
+      "name": "A violet notebook 1",
+      "body": "Reference mentioning violet notebook.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 12,
+      "name": "A violet notebook 2",
+      "body": "Reference mentioning violet notebook.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 13,
+      "name": "cobalt checksum",
+      "body": "A named reference document.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 14,
+      "name": "A cobalt checksum 0",
+      "body": "Reference mentioning cobalt checksum.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 15,
+      "name": "A cobalt checksum 1",
+      "body": "Reference mentioning cobalt checksum.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 16,
+      "name": "A cobalt checksum 2",
+      "body": "Reference mentioning cobalt checksum.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 17,
+      "name": "quartz retention",
+      "body": "A named reference document.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 18,
+      "name": "A quartz retention 0",
+      "body": "Reference mentioning quartz retention.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 19,
+      "name": "A quartz retention 1",
+      "body": "Reference mentioning quartz retention.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 20,
+      "name": "A quartz retention 2",
+      "body": "Reference mentioning quartz retention.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 21,
+      "name": "copper battery",
+      "body": "A named reference document.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 22,
+      "name": "A copper battery 0",
+      "body": "Reference mentioning copper battery.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 23,
+      "name": "A copper battery 1",
+      "body": "Reference mentioning copper battery.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 24,
+      "name": "A copper battery 2",
+      "body": "Reference mentioning copper battery.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 25,
+      "name": "indigo powder",
+      "body": "A named reference document.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 26,
+      "name": "A indigo powder 0",
+      "body": "Reference mentioning indigo powder.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 27,
+      "name": "A indigo powder 1",
+      "body": "Reference mentioning indigo powder.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 28,
+      "name": "A indigo powder 2",
+      "body": "Reference mentioning indigo powder.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 29,
+      "name": "linen access",
+      "body": "A named reference document.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 30,
+      "name": "A linen access 0",
+      "body": "Reference mentioning linen access.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 31,
+      "name": "A linen access 1",
+      "body": "Reference mentioning linen access.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 32,
+      "name": "A linen access 2",
+      "body": "Reference mentioning linen access.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 33,
+      "name": "A amber note 0-0",
+      "body": "amber background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 34,
+      "name": "A amber note 0-1",
+      "body": "amber background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 35,
+      "name": "A amber note 0-2",
+      "body": "amber background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 36,
+      "name": "A amber note 0-3",
+      "body": "amber background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 37,
+      "name": "A amber note 0-4",
+      "body": "amber background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 38,
+      "name": "A amber note 0-5",
+      "body": "amber background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 39,
+      "name": "A amber note 0-6",
+      "body": "amber background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 40,
+      "name": "A amber note 0-7",
+      "body": "amber background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 41,
+      "name": "Z Reference 0",
+      "body": "# Procedure\n\nThe amber lantern procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 42,
+      "name": "A cedar note 1-0",
+      "body": "cedar background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 43,
+      "name": "A cedar note 1-1",
+      "body": "cedar background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 44,
+      "name": "A cedar note 1-2",
+      "body": "cedar background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 45,
+      "name": "A cedar note 1-3",
+      "body": "cedar background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 46,
+      "name": "A cedar note 1-4",
+      "body": "cedar background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 47,
+      "name": "A cedar note 1-5",
+      "body": "cedar background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 48,
+      "name": "A cedar note 1-6",
+      "body": "cedar background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 49,
+      "name": "A cedar note 1-7",
+      "body": "cedar background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 50,
+      "name": "Z Reference 1",
+      "body": "# Procedure\n\nThe cedar archive procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 51,
+      "name": "A violet note 2-0",
+      "body": "violet background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 52,
+      "name": "A violet note 2-1",
+      "body": "violet background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 53,
+      "name": "A violet note 2-2",
+      "body": "violet background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 54,
+      "name": "A violet note 2-3",
+      "body": "violet background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 55,
+      "name": "A violet note 2-4",
+      "body": "violet background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 56,
+      "name": "A violet note 2-5",
+      "body": "violet background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 57,
+      "name": "A violet note 2-6",
+      "body": "violet background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 58,
+      "name": "A violet note 2-7",
+      "body": "violet background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 59,
+      "name": "Z Reference 2",
+      "body": "# Procedure\n\nThe violet notebook procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 60,
+      "name": "A cobalt note 3-0",
+      "body": "cobalt background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 61,
+      "name": "A cobalt note 3-1",
+      "body": "cobalt background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 62,
+      "name": "A cobalt note 3-2",
+      "body": "cobalt background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 63,
+      "name": "A cobalt note 3-3",
+      "body": "cobalt background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 64,
+      "name": "A cobalt note 3-4",
+      "body": "cobalt background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 65,
+      "name": "A cobalt note 3-5",
+      "body": "cobalt background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 66,
+      "name": "A cobalt note 3-6",
+      "body": "cobalt background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 67,
+      "name": "A cobalt note 3-7",
+      "body": "cobalt background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 68,
+      "name": "Z Reference 3",
+      "body": "# Procedure\n\nThe cobalt checksum procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 69,
+      "name": "A quartz note 4-0",
+      "body": "quartz background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 70,
+      "name": "A quartz note 4-1",
+      "body": "quartz background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 71,
+      "name": "A quartz note 4-2",
+      "body": "quartz background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 72,
+      "name": "A quartz note 4-3",
+      "body": "quartz background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 73,
+      "name": "A quartz note 4-4",
+      "body": "quartz background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 74,
+      "name": "A quartz note 4-5",
+      "body": "quartz background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 75,
+      "name": "A quartz note 4-6",
+      "body": "quartz background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 76,
+      "name": "A quartz note 4-7",
+      "body": "quartz background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 77,
+      "name": "Z Reference 4",
+      "body": "# Procedure\n\nThe quartz retention procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 78,
+      "name": "A copper note 5-0",
+      "body": "copper background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 79,
+      "name": "A copper note 5-1",
+      "body": "copper background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 80,
+      "name": "A copper note 5-2",
+      "body": "copper background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 81,
+      "name": "A copper note 5-3",
+      "body": "copper background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 82,
+      "name": "A copper note 5-4",
+      "body": "copper background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 83,
+      "name": "A copper note 5-5",
+      "body": "copper background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 84,
+      "name": "A copper note 5-6",
+      "body": "copper background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 85,
+      "name": "A copper note 5-7",
+      "body": "copper background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 86,
+      "name": "Z Reference 5",
+      "body": "# Procedure\n\nThe copper battery procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 87,
+      "name": "A indigo note 6-0",
+      "body": "indigo background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 88,
+      "name": "A indigo note 6-1",
+      "body": "indigo background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 89,
+      "name": "A indigo note 6-2",
+      "body": "indigo background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 90,
+      "name": "A indigo note 6-3",
+      "body": "indigo background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 91,
+      "name": "A indigo note 6-4",
+      "body": "indigo background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 92,
+      "name": "A indigo note 6-5",
+      "body": "indigo background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 93,
+      "name": "A indigo note 6-6",
+      "body": "indigo background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 94,
+      "name": "A indigo note 6-7",
+      "body": "indigo background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 95,
+      "name": "Z Reference 6",
+      "body": "# Procedure\n\nThe indigo powder procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 96,
+      "name": "A linen note 7-0",
+      "body": "linen background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 97,
+      "name": "A linen note 7-1",
+      "body": "linen background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 98,
+      "name": "A linen note 7-2",
+      "body": "linen background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 99,
+      "name": "A linen note 7-3",
+      "body": "linen background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 100,
+      "name": "A linen note 7-4",
+      "body": "linen background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 101,
+      "name": "A linen note 7-5",
+      "body": "linen background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 102,
+      "name": "A linen note 7-6",
+      "body": "linen background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 103,
+      "name": "A linen note 7-7",
+      "body": "linen background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 104,
+      "name": "Z Reference 7",
+      "body": "# Procedure\n\nThe linen access procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 105,
+      "name": "A maple note 8-0",
+      "body": "maple background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 106,
+      "name": "A maple note 8-1",
+      "body": "maple background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 107,
+      "name": "A maple note 8-2",
+      "body": "maple background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 108,
+      "name": "A maple note 8-3",
+      "body": "maple background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 109,
+      "name": "A maple note 8-4",
+      "body": "maple background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 110,
+      "name": "A maple note 8-5",
+      "body": "maple background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 111,
+      "name": "A maple note 8-6",
+      "body": "maple background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 112,
+      "name": "A maple note 8-7",
+      "body": "maple background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 113,
+      "name": "Z Reference 8",
+      "body": "# Procedure\n\nThe maple transfer procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 114,
+      "name": "A saffron note 9-0",
+      "body": "saffron background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 115,
+      "name": "A saffron note 9-1",
+      "body": "saffron background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 116,
+      "name": "A saffron note 9-2",
+      "body": "saffron background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 117,
+      "name": "A saffron note 9-3",
+      "body": "saffron background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 118,
+      "name": "A saffron note 9-4",
+      "body": "saffron background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 119,
+      "name": "A saffron note 9-5",
+      "body": "saffron background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 120,
+      "name": "A saffron note 9-6",
+      "body": "saffron background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 121,
+      "name": "A saffron note 9-7",
+      "body": "saffron background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 122,
+      "name": "Z Reference 9",
+      "body": "# Procedure\n\nThe saffron sensor procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 123,
+      "name": "A silver note 10-0",
+      "body": "silver background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 124,
+      "name": "A silver note 10-1",
+      "body": "silver background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 125,
+      "name": "A silver note 10-2",
+      "body": "silver background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 126,
+      "name": "A silver note 10-3",
+      "body": "silver background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 127,
+      "name": "A silver note 10-4",
+      "body": "silver background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 128,
+      "name": "A silver note 10-5",
+      "body": "silver background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 129,
+      "name": "A silver note 10-6",
+      "body": "silver background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 130,
+      "name": "A silver note 10-7",
+      "body": "silver background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 131,
+      "name": "Z Reference 10",
+      "body": "# Procedure\n\nThe silver recorder procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 132,
+      "name": "A teal note 11-0",
+      "body": "teal background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 133,
+      "name": "A teal note 11-1",
+      "body": "teal background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 134,
+      "name": "A teal note 11-2",
+      "body": "teal background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 135,
+      "name": "A teal note 11-3",
+      "body": "teal background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 136,
+      "name": "A teal note 11-4",
+      "body": "teal background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 137,
+      "name": "A teal note 11-5",
+      "body": "teal background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 138,
+      "name": "A teal note 11-6",
+      "body": "teal background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 139,
+      "name": "A teal note 11-7",
+      "body": "teal background only.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 140,
+      "name": "Z Reference 11",
+      "body": "# Procedure\n\nThe teal booking procedure preserves the previous copy. Do not replace it when verification fails.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 141,
+      "name": "A brass reversed 0-0",
+      "body": "compass notes for brass.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 142,
+      "name": "A brass reversed 0-1",
+      "body": "compass notes for brass.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 143,
+      "name": "A brass reversed 0-2",
+      "body": "compass notes for brass.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 144,
+      "name": "A brass reversed 0-3",
+      "body": "compass notes for brass.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 145,
+      "name": "A brass reversed 0-4",
+      "body": "compass notes for brass.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 146,
+      "name": "A brass reversed 0-5",
+      "body": "compass notes for brass.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 147,
+      "name": "Z Phrase 0",
+      "body": "The phrase brass compass identifies this record.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 148,
+      "name": "A pearl reversed 1-0",
+      "body": "ledger notes for pearl.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 149,
+      "name": "A pearl reversed 1-1",
+      "body": "ledger notes for pearl.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 150,
+      "name": "A pearl reversed 1-2",
+      "body": "ledger notes for pearl.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 151,
+      "name": "A pearl reversed 1-3",
+      "body": "ledger notes for pearl.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 152,
+      "name": "A pearl reversed 1-4",
+      "body": "ledger notes for pearl.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 153,
+      "name": "A pearl reversed 1-5",
+      "body": "ledger notes for pearl.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 154,
+      "name": "Z Phrase 1",
+      "body": "The phrase pearl ledger identifies this record.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 155,
+      "name": "A coral reversed 2-0",
+      "body": "shelter notes for coral.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 156,
+      "name": "A coral reversed 2-1",
+      "body": "shelter notes for coral.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 157,
+      "name": "A coral reversed 2-2",
+      "body": "shelter notes for coral.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 158,
+      "name": "A coral reversed 2-3",
+      "body": "shelter notes for coral.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 159,
+      "name": "A coral reversed 2-4",
+      "body": "shelter notes for coral.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 160,
+      "name": "A coral reversed 2-5",
+      "body": "shelter notes for coral.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 161,
+      "name": "Z Phrase 2",
+      "body": "The phrase coral shelter identifies this record.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 162,
+      "name": "A jade reversed 3-0",
+      "body": "spool notes for jade.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 163,
+      "name": "A jade reversed 3-1",
+      "body": "spool notes for jade.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 164,
+      "name": "A jade reversed 3-2",
+      "body": "spool notes for jade.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 165,
+      "name": "A jade reversed 3-3",
+      "body": "spool notes for jade.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 166,
+      "name": "A jade reversed 3-4",
+      "body": "spool notes for jade.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 167,
+      "name": "A jade reversed 3-5",
+      "body": "spool notes for jade.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 168,
+      "name": "Z Phrase 3",
+      "body": "The phrase jade spool identifies this record.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 169,
+      "name": "A ruby reversed 4-0",
+      "body": "stencil notes for ruby.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 170,
+      "name": "A ruby reversed 4-1",
+      "body": "stencil notes for ruby.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 171,
+      "name": "A ruby reversed 4-2",
+      "body": "stencil notes for ruby.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 172,
+      "name": "A ruby reversed 4-3",
+      "body": "stencil notes for ruby.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 173,
+      "name": "A ruby reversed 4-4",
+      "body": "stencil notes for ruby.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 174,
+      "name": "A ruby reversed 4-5",
+      "body": "stencil notes for ruby.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 175,
+      "name": "Z Phrase 4",
+      "body": "The phrase ruby stencil identifies this record.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 176,
+      "name": "A ivory reversed 5-0",
+      "body": "latch notes for ivory.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 177,
+      "name": "A ivory reversed 5-1",
+      "body": "latch notes for ivory.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 178,
+      "name": "A ivory reversed 5-2",
+      "body": "latch notes for ivory.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 179,
+      "name": "A ivory reversed 5-3",
+      "body": "latch notes for ivory.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 180,
+      "name": "A ivory reversed 5-4",
+      "body": "latch notes for ivory.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 181,
+      "name": "A ivory reversed 5-5",
+      "body": "latch notes for ivory.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 182,
+      "name": "Z Phrase 5",
+      "body": "The phrase ivory latch identifies this record.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 183,
+      "name": "A ochre reversed 6-0",
+      "body": "funnel notes for ochre.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 184,
+      "name": "A ochre reversed 6-1",
+      "body": "funnel notes for ochre.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 185,
+      "name": "A ochre reversed 6-2",
+      "body": "funnel notes for ochre.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 186,
+      "name": "A ochre reversed 6-3",
+      "body": "funnel notes for ochre.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 187,
+      "name": "A ochre reversed 6-4",
+      "body": "funnel notes for ochre.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 188,
+      "name": "A ochre reversed 6-5",
+      "body": "funnel notes for ochre.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 189,
+      "name": "Z Phrase 6",
+      "body": "The phrase ochre funnel identifies this record.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 190,
+      "name": "A umber reversed 7-0",
+      "body": "vessel notes for umber.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 191,
+      "name": "A umber reversed 7-1",
+      "body": "vessel notes for umber.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 192,
+      "name": "A umber reversed 7-2",
+      "body": "vessel notes for umber.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 193,
+      "name": "A umber reversed 7-3",
+      "body": "vessel notes for umber.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 194,
+      "name": "A umber reversed 7-4",
+      "body": "vessel notes for umber.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 195,
+      "name": "A umber reversed 7-5",
+      "body": "vessel notes for umber.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 196,
+      "name": "Z Phrase 7",
+      "body": "The phrase umber vessel identifies this record.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 197,
+      "name": "A restore 0-0",
+      "body": "fixture0 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 198,
+      "name": "A restore 0-1",
+      "body": "fixture0 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 199,
+      "name": "A restore 0-2",
+      "body": "fixture0 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 200,
+      "name": "A restore 0-3",
+      "body": "fixture0 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 201,
+      "name": "A restore 0-4",
+      "body": "fixture0 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 202,
+      "name": "A restore 0-5",
+      "body": "fixture0 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 203,
+      "name": "Z API 0",
+      "body": "fixture0.restore checks a checksum before replacing data.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 204,
+      "name": "A restore 1-0",
+      "body": "fixture1 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 205,
+      "name": "A restore 1-1",
+      "body": "fixture1 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 206,
+      "name": "A restore 1-2",
+      "body": "fixture1 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 207,
+      "name": "A restore 1-3",
+      "body": "fixture1 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 208,
+      "name": "A restore 1-4",
+      "body": "fixture1 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 209,
+      "name": "A restore 1-5",
+      "body": "fixture1 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 210,
+      "name": "Z API 1",
+      "body": "fixture1.restore checks a checksum before replacing data.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 211,
+      "name": "A restore 2-0",
+      "body": "fixture2 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 212,
+      "name": "A restore 2-1",
+      "body": "fixture2 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 213,
+      "name": "A restore 2-2",
+      "body": "fixture2 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 214,
+      "name": "A restore 2-3",
+      "body": "fixture2 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 215,
+      "name": "A restore 2-4",
+      "body": "fixture2 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 216,
+      "name": "A restore 2-5",
+      "body": "fixture2 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 217,
+      "name": "Z API 2",
+      "body": "fixture2.restore checks a checksum before replacing data.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 218,
+      "name": "A restore 3-0",
+      "body": "fixture3 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 219,
+      "name": "A restore 3-1",
+      "body": "fixture3 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 220,
+      "name": "A restore 3-2",
+      "body": "fixture3 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 221,
+      "name": "A restore 3-3",
+      "body": "fixture3 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 222,
+      "name": "A restore 3-4",
+      "body": "fixture3 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 223,
+      "name": "A restore 3-5",
+      "body": "fixture3 logs unrelated details.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 224,
+      "name": "Z API 3",
+      "body": "fixture3.restore checks a checksum before replacing data.",
+      "source": "local",
+      "status": "indexed"
+    },
+    {
+      "id": 225,
+      "name": "edition beacon",
+      "body": "beacon details",
+      "source": "older",
+      "status": "indexed"
+    },
+    {
+      "id": 226,
+      "name": "edition beacon",
+      "body": "beacon details",
+      "source": "edition-0",
+      "status": "indexed"
+    },
+    {
+      "id": 227,
+      "name": "edition beacon",
+      "body": "beacon details",
+      "source": "older",
+      "status": "indexed"
+    },
+    {
+      "id": 228,
+      "name": "edition beacon",
+      "body": "beacon details",
+      "source": "edition-1",
+      "status": "indexed"
+    },
+    {
+      "id": 229,
+      "name": "edition beacon",
+      "body": "beacon details",
+      "source": "older",
+      "status": "indexed"
+    },
+    {
+      "id": 230,
+      "name": "edition beacon",
+      "body": "beacon details",
+      "source": "edition-2",
+      "status": "indexed"
+    },
+    {
+      "id": 231,
+      "name": "edition beacon",
+      "body": "beacon details",
+      "source": "older",
+      "status": "indexed"
+    },
+    {
+      "id": 232,
+      "name": "edition beacon",
+      "body": "beacon details",
+      "source": "edition-3",
+      "status": "indexed"
+    }
+  ],
+  "cases": [
+    {
+      "id": "title-0",
+      "q": "amber lantern",
+      "target": 1,
+      "group": "title",
+      "split": "development"
+    },
+    {
+      "id": "title-1",
+      "q": "cedar archive",
+      "target": 5,
+      "group": "title",
+      "split": "development"
+    },
+    {
+      "id": "title-2",
+      "q": "violet notebook",
+      "target": 9,
+      "group": "title",
+      "split": "development"
+    },
+    {
+      "id": "title-3",
+      "q": "cobalt checksum",
+      "target": 13,
+      "group": "title",
+      "split": "development"
+    },
+    {
+      "id": "title-4",
+      "q": "quartz retention",
+      "target": 17,
+      "group": "title",
+      "split": "development"
+    },
+    {
+      "id": "title-5",
+      "q": "copper battery",
+      "target": 21,
+      "group": "title",
+      "split": "development"
+    },
+    {
+      "id": "title-6",
+      "q": "indigo powder",
+      "target": 25,
+      "group": "title",
+      "split": "development"
+    },
+    {
+      "id": "title-7",
+      "q": "linen access",
+      "target": 29,
+      "group": "title",
+      "split": "development"
+    },
+    {
+      "id": "body-0",
+      "q": "amber lantern procedure",
+      "target": 41,
+      "group": "body",
+      "split": "development"
+    },
+    {
+      "id": "body-1",
+      "q": "cedar archive procedure",
+      "target": 50,
+      "group": "body",
+      "split": "development"
+    },
+    {
+      "id": "body-2",
+      "q": "violet notebook procedure",
+      "target": 59,
+      "group": "body",
+      "split": "development"
+    },
+    {
+      "id": "body-3",
+      "q": "cobalt checksum procedure",
+      "target": 68,
+      "group": "body",
+      "split": "development"
+    },
+    {
+      "id": "body-4",
+      "q": "quartz retention procedure",
+      "target": 77,
+      "group": "body",
+      "split": "development"
+    },
+    {
+      "id": "body-5",
+      "q": "copper battery procedure",
+      "target": 86,
+      "group": "body",
+      "split": "development"
+    },
+    {
+      "id": "body-6",
+      "q": "indigo powder procedure",
+      "target": 95,
+      "group": "body",
+      "split": "transfer"
+    },
+    {
+      "id": "body-7",
+      "q": "linen access procedure",
+      "target": 104,
+      "group": "body",
+      "split": "transfer"
+    },
+    {
+      "id": "body-8",
+      "q": "maple transfer procedure",
+      "target": 113,
+      "group": "body",
+      "split": "transfer"
+    },
+    {
+      "id": "body-9",
+      "q": "saffron sensor procedure",
+      "target": 122,
+      "group": "body",
+      "split": "transfer"
+    },
+    {
+      "id": "body-10",
+      "q": "silver recorder procedure",
+      "target": 131,
+      "group": "body",
+      "split": "transfer"
+    },
+    {
+      "id": "body-11",
+      "q": "teal booking procedure",
+      "target": 140,
+      "group": "body",
+      "split": "transfer"
+    },
+    {
+      "id": "phrase-0",
+      "q": "\"brass compass\"",
+      "target": 147,
+      "group": "phrase",
+      "split": "development"
+    },
+    {
+      "id": "phrase-1",
+      "q": "\"pearl ledger\"",
+      "target": 154,
+      "group": "phrase",
+      "split": "development"
+    },
+    {
+      "id": "phrase-2",
+      "q": "\"coral shelter\"",
+      "target": 161,
+      "group": "phrase",
+      "split": "development"
+    },
+    {
+      "id": "phrase-3",
+      "q": "\"jade spool\"",
+      "target": 168,
+      "group": "phrase",
+      "split": "development"
+    },
+    {
+      "id": "phrase-4",
+      "q": "\"ruby stencil\"",
+      "target": 175,
+      "group": "phrase",
+      "split": "transfer"
+    },
+    {
+      "id": "phrase-5",
+      "q": "\"ivory latch\"",
+      "target": 182,
+      "group": "phrase",
+      "split": "transfer"
+    },
+    {
+      "id": "phrase-6",
+      "q": "\"ochre funnel\"",
+      "target": 189,
+      "group": "phrase",
+      "split": "transfer"
+    },
+    {
+      "id": "phrase-7",
+      "q": "\"umber vessel\"",
+      "target": 196,
+      "group": "phrase",
+      "split": "transfer"
+    },
+    {
+      "id": "identifier-0",
+      "q": "fixture0.restore checksum",
+      "target": 203,
+      "group": "identifier",
+      "split": "development"
+    },
+    {
+      "id": "identifier-1",
+      "q": "fixture1.restore checksum",
+      "target": 210,
+      "group": "identifier",
+      "split": "development"
+    },
+    {
+      "id": "identifier-2",
+      "q": "fixture2.restore checksum",
+      "target": 217,
+      "group": "identifier",
+      "split": "transfer"
+    },
+    {
+      "id": "identifier-3",
+      "q": "fixture3.restore checksum",
+      "target": 224,
+      "group": "identifier",
+      "split": "transfer"
+    },
+    {
+      "id": "source-0",
+      "q": "beacon",
+      "source": "edition-0",
+      "target": 226,
+      "group": "source",
+      "split": "development"
+    },
+    {
+      "id": "source-1",
+      "q": "beacon",
+      "source": "edition-1",
+      "target": 228,
+      "group": "source",
+      "split": "development"
+    },
+    {
+      "id": "source-2",
+      "q": "beacon",
+      "source": "edition-2",
+      "target": 230,
+      "group": "source",
+      "split": "development"
+    },
+    {
+      "id": "source-3",
+      "q": "beacon",
+      "source": "edition-3",
+      "target": 232,
+      "group": "source",
+      "split": "development"
+    },
+    {
+      "id": "absent-0",
+      "q": "nonexistenttoken0",
+      "target": null,
+      "group": "absence",
+      "split": "development"
+    },
+    {
+      "id": "absent-1",
+      "q": "nonexistenttoken1",
+      "target": null,
+      "group": "absence",
+      "split": "development"
+    },
+    {
+      "id": "absent-2",
+      "q": "nonexistenttoken2",
+      "target": null,
+      "group": "absence",
+      "split": "development"
+    },
+    {
+      "id": "absent-3",
+      "q": "nonexistenttoken3",
+      "target": null,
+      "group": "absence",
+      "split": "development"
+    }
+  ]
+}

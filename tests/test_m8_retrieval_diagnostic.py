@@ -41,7 +41,7 @@ class RetrievalDiagnosticOutputTests(unittest.TestCase):
 
         terms, error = diagnostic.rewrite_terms(
             "How are defaults evaluated?", {"rag": {"default_model": "local", "max_num_ctx": 256,
-                                                        "ollama_host": "127.0.0.1:11434"}},
+                                                        "ollama_host": "127.0.0.1:11435"}},
             opener=lambda _request, timeout: Response())
         self.assertIsNone(terms)
         self.assertEqual(error["stage"], "validation")

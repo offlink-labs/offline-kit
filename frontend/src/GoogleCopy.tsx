@@ -1,3 +1,5 @@
+import {Button} from '../../packages/ui/src/primitives';
+import {useConfirmation} from '../../packages/ui/src/confirm';
 import React, {useEffect, useRef, useState} from 'react';
 const formats:Record<string,string>={doc:'Docs',docx:'Docs',odt:'Docs',xls:'Sheets',xlsx:'Sheets',ods:'Sheets',ppt:'Slides',pptx:'Slides',odp:'Slides'};
 async function post<T>(url:string, body:unknown={}):Promise<T>{
@@ -14,6 +16,8 @@ type GoogleCopyProps = {
   children:(openGoogle:(()=>void)|undefined, busy:boolean)=>React.ReactNode;
 };
 export function GoogleCopy({id,name,kind,available,children}:GoogleCopyProps){
+  const confirmAction = useConfirmation();
+
   const app=formats[name.split('.').pop()?.toLowerCase()||''];
   const [busy,setBusy]=useState(false),[message,setMessage]=useState(''),[url,setUrl]=useState('');
   const [authUrl,setAuthUrl]=useState('');
@@ -30,12 +34,12 @@ export function GoogleCopy({id,name,kind,available,children}:GoogleCopyProps){
       if(!active.current)return;
       if(!status.connected){
         if(status.pending){setMessage('Finish Google sign-in, then repeat your Google action.');return;}
-        if(!window.confirm('Connect this kit to Google Drive? Google sign-in opens online. No document is uploaded until you confirm a specific copy.'))return;
+        if(!(await confirmAction("Connect Google Drive", 'Connect this kit to Google Drive? Google sign-in opens online. No document is uploaded until you confirm a specific copy.')))return;
         const auth=await post<{url:string}>('/api/google/connect',{confirm:true});
         setAuthUrl(auth.url);setMessage('Open Google sign-in below, then return and repeat your Google action.');return;
       }
       const preview=await post<{name:string;size:number;sha256:string;account:string;app:string}>(`/api/items/${id}/google/preview`);
-      if(!active.current||!window.confirm(`Upload “${preview.name}” (${preview.size.toLocaleString()} bytes) to Google Drive for ${preview.account} and convert it to Google ${preview.app}? This creates a new cloud copy. Formatting may change. Your SSD original stays intact; edits do not sync back. Internet required.`))return;
+      if(!active.current||!(await confirmAction("Upload copy", `Upload “${preview.name}” (${preview.size.toLocaleString()} bytes) to Google Drive for ${preview.account} and convert it to Google ${preview.app}? This creates a new cloud copy. Formatting may change. Your SSD original stays intact; edits do not sync back. Internet required.`)))return;
       const result=await post<{url:string}>(`/api/items/${id}/google/upload`,{confirm:true,sha256:preview.sha256,account:preview.account});
       if(!/^https:\/\/docs\.google\.com\/(document|spreadsheets?|presentation)\/d\/[A-Za-z0-9_-]+\/edit$/.test(result.url))throw new Error('Unexpected Google result. Check Drive before retrying.');
       const editUrl=result.url.replace('docs.google.com/spreadsheet/', 'docs.google.com/spreadsheets/');
@@ -44,5 +48,5 @@ export function GoogleCopy({id,name,kind,available,children}:GoogleCopyProps){
     }catch(error){setMessage(error instanceof Error?error.message:'Upload failed. Check Drive before retrying.');}finally{setBusy(false);}
   }
   async function disconnect(){try{await post('/api/google/disconnect');setAuthUrl('');setMessage('Disconnected from this kit session. Existing Google copies remain.');}catch{setMessage('Could not disconnect.');}}
-  return <>{children(()=>void upload(),busy)}<section className="google-copy"><p>Google {app} · Internet required · up to 5 MB</p><button type="button" className="google-disconnect" disabled={busy} onClick={()=>void disconnect()}>Disconnect Google</button>{message&&<p role="status">{message}</p>}{authUrl&&<p><a href={authUrl} target="_blank" rel="noopener noreferrer">Sign in to Google</a></p>}{url&&<p><a href={url} target="_blank" rel="noopener noreferrer">Open Google {app} copy</a></p>}</section></>;
+  return <>{children(()=>void upload(),busy)}<section className="google-copy"><p>Google {app} · Internet required · up to 5 MB</p><Button variant="quiet" type="button" className="google-disconnect" disabled={busy} onClick={()=>void disconnect()}>Disconnect Google</Button>{message&&<p role="status">{message}</p>}{authUrl&&<p><a href={authUrl} target="_blank" rel="noopener noreferrer">Sign in to Google</a></p>}{url&&<p><a href={url} target="_blank" rel="noopener noreferrer">Open Google {app} copy</a></p>}</section></>;
 }

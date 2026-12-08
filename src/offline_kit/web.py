@@ -1,6 +1,6 @@
 """Loopback-only catalog API, bounded previews, and named Mac app handoffs."""
 from contextlib import ExitStack, closing, contextmanager
-import base64
+import fcntl
 import hmac
 import http.client
 import json
@@ -23,12 +23,17 @@ from urllib.parse import quote, unquote
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .google_drive import DriveConnection, DriveError, FORMATS as GOOGLE_FORMATS, MAX_BYTES as GOOGLE_MAX_BYTES
-from scripts.storage import directory_identity, path_identity
-from .browser_session import BrowserSessions, SessionStorageError, COOKIE_NAME, SESSION_SECONDS
+from scripts.storage import StorageError, directory_identity, path_identity
+from .conversation import SourceScope, ConversationContext, resolve_question, next_context
+from . import library_lookup
+from .content_evidence import Evidence
+from .browser_session import BrowserLogin
+from .game_player import launch_game, verified_core
 from .ui_memory import UIMemory, MemoryErrorSafe, local_answer
+from .runtime_context import RuntimeContext, packaged_route_allowed
 
 SCRIPTS = Path(__file__).resolve().parents[2] / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
@@ -51,8 +56,11 @@ VLC_MEDIA_EXTENSIONS = {
     '.mp4', '.mkv', '.mov', '.webm', '.avi', '.m4v',
 }
 DEFAULT_APP_PATHS = {
+    'retroarch': Path('/Applications/RetroArch.app'),
     'kiwix': Path('/Applications/Kiwix.app'),
     'vscode': Path('/Applications/Visual Studio Code.app'),
+    'opencode': Path('/Applications/OpenCode.app'),
+    'zed': Path('/Applications/Zed.app'),
     'word': Path('/Applications/Microsoft Word.app'),
     'excel': Path('/Applications/Microsoft Excel.app'),
     'powerpoint': Path('/Applications/Microsoft PowerPoint.app'),
@@ -65,8 +73,11 @@ DEFAULT_APP_PATHS = {
 
 # Developer ID bundle identifiers and signing teams for the supported Mac apps.
 APP_SIGNERS = {
+    'retroarch': ('com.libretro.dist.RetroArch', 'UK699V5ZS8'),
     'kiwix': ('self.Kiwix', 'L7HWM3SP3L'),
     'vscode': ('com.microsoft.VSCode', 'UBF8T346G9'),
+    'opencode': ('ai.opencode.desktop', '5NZ4Q7NXJ4'),
+    'zed': ('dev.zed.Zed', None),
     'word': ('com.microsoft.Word', 'UBF8T346G9'),
     'excel': ('com.microsoft.Excel', 'UBF8T346G9'),
     'powerpoint': ('com.microsoft.Powerpoint', 'UBF8T346G9'),
@@ -247,14 +258,25 @@ class DownloadRequest(BaseModel):
     enable_kiwix: bool = False
 
 
+class OnboardingEventRequest(BaseModel):
+    action: str = Field(min_length=1, max_length=16)
+    proof: str | None = Field(default=None, max_length=256)
+
+
 class IndexRequest(BaseModel):
     confirm: bool = False
 
 
 class ChatRequest(BaseModel):
-    prompt: str
+    prompt: str = Field(min_length=1, max_length=2000)
     conversation_id: str | None = None
     model: str | None = None
+
+
+    requirement_mode: bool = False
+    reset_context: bool = False
+    scope: SourceScope | None = None
+    session_context: ConversationContext | None = None
 
 
 class RepositoryChatRequest(BaseModel):
@@ -393,6 +415,8 @@ def _handoff_names(kind: str, relative: str):
             return ('preview',)
         if suffix in {'.epub', '.mobi'}:
             return ('calibre',)
+    if kind == 'knowledge' and relative.startswith('knowledge/games/') and suffix in {'.gb', '.gbc'}:
+        return ('retroarch',)
     if kind == 'knowledge' and suffix == '.zim':
         return ('kiwix',)
     if (kind in {'projects', 'repositories'} or relative.startswith('knowledge/repos/')) and (suffix in PREVIEW_EXTENSIONS or Path(relative).name.lower() in PREVIEW_NAMES):
@@ -411,27 +435,59 @@ def _reveal_file(path: Path):
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
 
 
+class CatalogUnavailable(HTTPException):
+    def __init__(self, code, detail):
+        super().__init__(503, detail)
+        self.code = code
+
+
+def _catalog_sql_error(exc):
+    code = getattr(exc, 'sqlite_errorcode', 0) & 0xff
+    if code == sqlite3.SQLITE_ERROR:
+        return CatalogUnavailable('catalog_incompatible', 'Catalog schema requires reindexing')
+    return CatalogUnavailable('catalog_unreadable', 'Catalog could not be read')
+
+
 def _validate_catalog_path(db: Path):
+    unsafe = CatalogUnavailable('catalog_unsafe', 'Catalog path is unsafe')
     try:
         root_stat = os.stat(db.parent.parent, follow_symlinks=False)
         index_stat = os.stat(db.parent, follow_symlinks=False)
+        if not stat.S_ISDIR(index_stat.st_mode) or root_stat.st_dev != index_stat.st_dev:
+            raise unsafe
         db_stat = os.stat(db, follow_symlinks=False)
-        if (not stat.S_ISDIR(index_stat.st_mode) or not stat.S_ISREG(db_stat.st_mode)
-                or root_stat.st_dev != index_stat.st_dev or root_stat.st_dev != db_stat.st_dev
+        if (not stat.S_ISREG(db_stat.st_mode) or root_stat.st_dev != db_stat.st_dev
                 or db.resolve(strict=True) != db.parent.parent.resolve(strict=True) / 'index/catalog.sqlite'):
-            raise HTTPException(503, 'Catalog path is unsafe')
-    except (OSError, RuntimeError) as exc:
-        raise HTTPException(503, 'Catalog unavailable; run make index') from exc
+            raise unsafe
+    except FileNotFoundError as exc:
+        raise CatalogUnavailable('catalog_missing', 'Catalog unavailable; run make index') from exc
+    except OSError as exc:
+        raise CatalogUnavailable('catalog_unreadable', 'Catalog could not be read') from exc
+    except RuntimeError as exc:
+        raise unsafe from exc
 
 
 def _connect(db: Path):
     _validate_catalog_path(db)
     try:
-        con = sqlite3.connect(f'file:{quote(str(db))}?mode=ro', uri=True)
-        con.create_function('visible_catalog_path', 1, lambda path: int(visible_catalog_path(path)), deterministic=True)
+        con = sqlite3.connect(f'file:{quote(str(db))}?mode=ro', uri=True, timeout=1)
+        con.create_function('visible_catalog_path', 1, visible_catalog_path, deterministic=True)
         return con
     except sqlite3.Error as exc:
-        raise HTTPException(503, 'Catalog unavailable') from exc
+        raise _catalog_sql_error(exc) from exc
+
+
+def _catalog_status(con):
+    try:
+        # These columns are used unconditionally by Home and Library/Search.
+        # Older catalogs may omit optional metadata projected by _catalog_select.
+        con.execute('SELECT id, path, name, kind, indexed_at, duplicate_of, source_id FROM files LIMIT 0')
+        # Exercise FTS even on an empty catalog, including its backing index.
+        con.execute("SELECT snippet(files_fts,2,'','','',1) FROM files_fts "
+                    "WHERE files_fts MATCH ? LIMIT 1", ('"offlinkreadinessprobe"',)).fetchone()
+        return 'ready' if con.execute('SELECT 1 FROM files LIMIT 1').fetchone() else 'catalog_empty'
+    except sqlite3.Error as exc:
+        raise _catalog_sql_error(exc) from exc
 
 
 def _record(row):
@@ -439,61 +495,102 @@ def _record(row):
                      'license', 'parse_status', 'indexed_at'), row))
 
 
-def protect_browser(app, login_password=None, login_output_fd=None, *, root=ROOT):
-    sessions = BrowserSessions(root)
+def protect_browser(app, login_password=None, login_output_fd=None, *, root=ROOT, reader_ports=None):
+    identity = _root_identity(root)
     password = login_password or secrets.token_urlsafe(24)
-    authorization = b'Basic ' + base64.b64encode(('kit:' + password).encode())
+    login = BrowserLogin(password)
+    local_browser = bool(reader_ports and login_password is None and login_output_fd is None)
+    app_port, reader_port = reader_ports or (None, None)
+    app_hosts = (f'127.0.0.1:{app_port}', f'localhost:{app_port}')
+    if app_port == 80:
+        app_hosts += ('127.0.0.1', 'localhost')
+    app_origins = {f'http://{host}' for host in app_hosts}
 
     @app.on_event('startup')
     def show_local_login():
         if login_output_fd is not None:
             with os.fdopen(login_output_fd, 'w') as output:
                 print(password, file=output)
-        elif login_password is None and sys.stderr.isatty():
+        elif not local_browser and login_password is None and sys.stderr.isatty():
             print(f'OFFLINE-KIT browser login — username kit, password {password}', file=sys.stderr)
 
     @app.middleware('http')
     async def private_responses(request, call_next):
-        supplied = request.headers.get('authorization', '').encode('latin-1')
-        basic_login = hmac.compare_digest(supplied, authorization)
-        token = request.cookies.get(COOKIE_NAME)
-        # Never honor cached Basic credentials on a cross-site request. Cookie
-        # authentication supplements (and does not replace) write CSRF checks.
+        # HTTP authentication protection spaces include the port. Cookies do not.
         origin = request.headers.get('origin')
-        cross_site = (request.headers.get('sec-fetch-site') == 'cross-site' or
+        cross_site = (request.headers.get('sec-fetch-site') in {'cross-site', 'same-site'} or
                       (origin is not None and origin != f'{request.url.scheme}://{request.headers.get("host", "")}'))
-        key = None
-        try:
-            if request.url.path == '/reader' and request.method in {'GET', 'HEAD'}:
-                # Public immutable renderer only: never grant a session or expose book bytes.
+        reader_shell = request.url.path == '/reader' and request.method in {'GET', 'HEAD'}
+        _, listener_port = request.scope.get('server') or (None, None)
+        host = request.headers.get('host')
+        if reader_ports and (listener_port != app_port or reader_shell):
+            if (listener_port == reader_port and host == f'127.0.0.1:{reader_port}' and reader_shell
+                    and (origin is None or origin in app_origins)):
                 response = await call_next(request)
-            elif cross_site:
-                response = JSONResponse({'detail': 'Same-origin access required'}, status_code=403)
             else:
-                if basic_login or token:
-                    key = sessions.key()
-                if basic_login or (key is not None and sessions.valid(token, key)):
-                    response = await call_next(request)
-                    response.set_cookie(COOKIE_NAME, sessions.issue(key), max_age=SESSION_SECONDS,
-                                        httponly=True, samesite='strict', path='/',
-                                        secure=request.url.scheme == 'https')
-                else:
-                    response = JSONResponse({'detail': 'Browser login required'}, status_code=401,
-                                            headers={'WWW-Authenticate': 'Basic realm="OFFLINE-KIT"'})
-        except SessionStorageError:
-            response = JSONResponse({'detail': 'Local sign-in storage is unavailable. Check the drive and restart the app.'},
-                                    status_code=503)
+                response = JSONResponse({'detail': 'Reader listener serves only the isolated renderer'}, status_code=403)
+        elif reader_ports and host not in app_hosts:
+            response = JSONResponse({'detail': 'Unexpected application origin'}, status_code=403)
+        elif reader_shell:
+            response = JSONResponse({'detail': 'No isolated reader listener is available'}, status_code=404)
+        elif cross_site:
+            response = JSONResponse({'detail': 'Same-origin access required'}, status_code=403)
+        elif local_browser and login.revoked.is_set():
+            response = JSONResponse({'detail': 'Browser session ended. Restart the local UI.',
+                                     'code': 'session_ended'}, status_code=403)
+        elif not local_browser and login.ended():
+            response = JSONResponse({'detail': 'Browser session ended. Restart the local UI and sign in again.',
+                                     'code': 'session_ended'},
+                                    status_code=403)
+        elif local_browser and not (
+            request.headers.get('sec-fetch-site') == 'same-origin' or
+            (request.headers.get('sec-fetch-site') == 'none' and
+             request.headers.get('sec-fetch-mode') == 'navigate' and
+             request.headers.get('sec-fetch-dest') == 'document' and request.method == 'GET' and
+             request.url.path == '/')
+        ):
+            response = JSONResponse({'detail': 'Open the local Offline Kit home page in your browser.'},
+                                    status_code=403)
+        elif not local_browser and not login.valid(request.headers.get('authorization', '')):
+            response = JSONResponse({'detail': 'Browser login required'}, status_code=401,
+                                    headers={'WWW-Authenticate': 'Basic realm="OFFLINE-KIT"'})
+        else:
+            try:
+                os.close(_open_root(root, identity))
+            except HTTPException as exc:
+                response = JSONResponse({'detail': exc.detail, 'code': 'mount_changed'}, status_code=exc.status_code)
+            else:
+                response = await call_next(request)
         response.headers['Cache-Control'] = 'no-store'
+        response.headers['Referrer-Policy'] = 'no-referrer'
         response.headers['X-Content-Type-Options'] = 'nosniff'
         if request.url.path != '/reader':
             response.headers['X-Frame-Options'] = 'DENY'
         return response
 
+    return login
+
+
+class SavedTranslationRequest(BaseModel):
+    pair: str = Field(min_length=5, max_length=5)
+    source: str = Field(min_length=1, max_length=4000)
+    translated: str = Field(min_length=1, max_length=16000)
+
 
 def create_app(root: Path = ROOT, static_dir: Path | None = None,
                app_paths: dict[str, Path] | None = None, launcher=None, job_runner=None,
                answer_responder=None, model_probe=None, revealer=None, model_list_probe=None,
-               login_password=None, login_output_fd=None):
+               login_password=None, login_output_fd=None, runtime_context: RuntimeContext | None = None,
+               launcher_sessions=None, cli_reader_ports=None):
+    packaged = runtime_context is not None
+    if cli_reader_ports and (packaged or cli_reader_ports[0] == cli_reader_ports[1]):
+        raise ValueError('The CLI renderer requires its own listener in CLI mode')
+    reader_origin = (launcher_sessions.reader_origin if launcher_sessions is not None else
+                     f'http://127.0.0.1:{cli_reader_ports[1]}' if cli_reader_ports else None)
+    if packaged:
+        runtime_context.check_workspace()
+        root = runtime_context.workspace_root
+        static_dir = runtime_context.static_root
     root = Path(root).absolute()
     identity = _root_identity(root)
     db = root / 'index/catalog.sqlite'
@@ -516,8 +613,67 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     jobs = {}
     jobs_lock = threading.Lock()
     active = {'id': None}
+    job_threads = []
+    stopping = threading.Event()
+    sample_installing = threading.Event()
+    onboarding = None
+    if packaged and ((runtime_context.resource_root.parent / "samples").is_dir() or
+                     (runtime_context.resource_root / "resources/sample-library").is_dir()):
+        from .onboarding import Onboarding
+        onboarding = Onboarding(runtime_context)
     app = FastAPI(title='OFFLINE-KIT', docs_url=None, redoc_url=None)
-    protect_browser(app, login_password, login_output_fd, root=root)
+
+    @app.exception_handler(CatalogUnavailable)
+    async def catalog_error(request, exc):
+        return JSONResponse({'detail': exc.detail, 'code': exc.code}, status_code=exc.status_code)
+    app.state.runtime_context = runtime_context
+    if launcher_sessions is not None:
+        def stop_launcher_jobs():
+            stopping.set()
+            launcher_sessions.close()
+            with jobs_lock:
+                for _, cancel in jobs.values():
+                    cancel.set()
+        app.state.stop_launcher_jobs = stop_launcher_jobs
+        def invalidate_launcher_workspace():
+            runtime_context.invalidate()
+            stop_launcher_jobs()
+        app.state.invalidate_launcher_workspace = invalidate_launcher_workspace
+
+        @app.on_event('shutdown')
+        async def join_launcher_jobs():
+            import asyncio
+            stop_launcher_jobs()
+            def join():
+                deadline = time.monotonic() + 4
+                for thread in list(job_threads):
+                    thread.join(timeout=max(0, deadline - time.monotonic()))
+            await asyncio.to_thread(join)
+    app_metadata = (json.loads(runtime_context.resource('config/app-metadata.json').read_text())
+                    if packaged else APP_METADATA)
+    if packaged:
+        @app.middleware('http')
+        async def packaged_boundary(request, call_next):
+            try:
+                runtime_context.check_workspace()
+            except (OSError, ValueError, StorageError):
+                if launcher_sessions is not None:
+                    invalidate_launcher_workspace()
+                return JSONResponse({'detail': 'Workspace unavailable; reconnect and restart.',
+                                     'code': 'mount_changed'}, status_code=503)
+            if stopping.is_set():
+                return JSONResponse({'detail': 'The application is stopping.'}, status_code=503)
+            if not packaged_route_allowed(request.method, request.url.path):
+                return JSONResponse({'detail': 'This capability is unavailable in the packaged first-use runtime.',
+                                     'code': 'capability_unavailable'}, status_code=503)
+            return await call_next(request)
+    cli_login = None
+    if launcher_sessions is None:
+        cli_login = protect_browser(app, login_password, login_output_fd, root=root, reader_ports=cli_reader_ports)
+    else:
+        if not packaged:
+            raise ValueError("Launcher sessions require packaged runtime boundaries")
+        launcher_sessions.install(app)
     app.state.google_drive = app_drive
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1', 'localhost'],
                        www_redirect=False)
@@ -530,7 +686,6 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         fd = _open_root(root, identity)
         os.close(fd)
     from .map_search import register_map_search
-    register_map_search(app, root, identity, _item_file)
     from .map_source_catalog import (CatalogError as MapSourceCatalogError,
                                     load_catalog as load_map_source_catalog,
                                     search_locations as search_map_locations,
@@ -589,23 +744,41 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             fd = _open_root(root, identity)
         except HTTPException:
             return {'status': 'mount_changed', 'read_only': True}
-        else:
+        result = {'drive_status': 'connected', 'capacity_status': 'unavailable'}
+        try:
+            try:
+                usage = os.fstatvfs(fd)
+                result.update(capacity_status='available', free_bytes=usage.f_bavail * usage.f_frsize,
+                              total_bytes=usage.f_blocks * usage.f_frsize,
+                              used_bytes=(usage.f_blocks - usage.f_bfree) * usage.f_frsize)
+            except OSError:
+                pass
+        finally:
             os.close(fd)
         try:
-            _validate_catalog_path(db)
-        except HTTPException as exc:
-            return {'status': 'catalog_unsafe' if exc.detail == 'Catalog path is unsafe' else 'catalog_missing',
-                    'read_only': True}
-        usage = shutil.disk_usage(root)
-        result = {'status': 'ready', 'read_only': False,
-                  'free_bytes': usage.free, 'total_bytes': usage.total, 'used_bytes': usage.used}
+            with closing(_connect(db)) as con:
+                catalog_status = _catalog_status(con)
+        except CatalogUnavailable as exc:
+            catalog_status = exc.code
+        catalog_usable = catalog_status in ('ready', 'catalog_empty')
         state = model_state()
-        result.update({'model': state['model'], 'model_available': state['model_available']})
+        result.update(status='ready' if catalog_usable else catalog_status, read_only=not catalog_usable,
+                      catalog_status=catalog_status, model=state['model'],
+                      model_available=state['model_available'], model_service_available=state['service_available'])
+        try:
+            os.close(_open_root(root, identity))
+        except HTTPException:
+            return {'status': 'mount_changed', 'read_only': True}
         return result
+
+    @app.get('/api/capabilities')
+    def capabilities():
+        return {'mode': 'packaged' if packaged else 'cli',
+                'enabled': list(runtime_context.capabilities) if packaged else None}
 
     @app.get('/api/session')
     def session():
-        return {'csrf_token': csrf_token}
+        return {'csrf_token': csrf_token, 'reader_origin': reader_origin}
 
     def require_write(request: Request):
         host = request.headers.get('host', '')
@@ -616,6 +789,84 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         fd = _open_root(root, identity)
         os.close(fd)
 
+    if cli_login is not None:
+        @app.post('/api/session/revoke')
+        def revoke_browser_session(request: Request):
+            require_write(request)
+            cli_login.revoke()
+            return {'status': 'revoked'}
+
+    if cli_login is not None:
+        @app.post('/api/drive/eject')
+        def eject_drive(request: Request, payload: dict):
+            require_write(request)
+            if payload.get('confirm') is not True:
+                raise HTTPException(400, 'Confirm drive ejection first.')
+            with jobs_lock:
+                if active['id'] is not None or sample_installing.is_set() or stopping.is_set():
+                    raise HTTPException(409, 'Wait for active work to finish before ejecting the drive.')
+                stopping.set()
+            from .drive_eject import open_eject_terminal
+            try:
+                open_eject_terminal(root)
+            except ValueError as exc:
+                stopping.clear()
+                raise HTTPException(409, str(exc)) from None
+            except (OSError, subprocess.SubprocessError):
+                stopping.clear()
+                raise HTTPException(503, 'Could not open safe eject in Terminal. The drive remains connected.') from None
+            cli_login.revoke()
+            return {'status': 'eject_requested'}
+
+    def onboarding_call(callback):
+        if onboarding is None:
+            raise HTTPException(404, 'Bundled walkthrough is unavailable in this application')
+        try:
+            return callback()
+        except (ValueError, OSError, StorageError) as exc:
+            from .onboarding import OnboardingError
+            from .sample_library import SampleError
+            from .sqlite_snapshot import SnapshotLimitError
+            if isinstance(exc, SnapshotLimitError):
+                raise HTTPException(409, {'code':'catalog_too_large', 'message':str(exc)}) from None
+            if isinstance(exc, (OnboardingError, SampleError)):
+                raise HTTPException(409, str(exc)) from None
+            raise HTTPException(503, 'The walkthrough is unavailable. Reconnect the SSD and retry.') from None
+
+    def onboarding_evidence(payload, *, query=None, record=None):
+        if onboarding is None:
+            return payload
+        try:
+            evidence = (onboarding.preview_evidence(record, payload['text']) if record is not None else
+                        onboarding.search_evidence(query, payload.get('items', [])))
+            if evidence:
+                payload['onboarding_evidence'] = evidence
+        except (ValueError, OSError, StorageError):
+            pass  # A normal library response remains usable without walkthrough evidence.
+        return payload
+
+    @app.get('/api/onboarding')
+    def onboarding_status():
+        return {'enabled':False} if onboarding is None else onboarding_call(onboarding.status)
+
+    @app.post('/api/onboarding/events')
+    def onboarding_event(data: OnboardingEventRequest, request: Request):
+        require_write(request)
+        return onboarding_call(lambda:onboarding.event(data.action, data.proof))
+
+    @app.post('/api/onboarding/install')
+    def onboarding_install(request: Request):
+        require_write(request)
+        with jobs_lock:
+            if stopping.is_set() or active['id'] is not None or sample_installing.is_set():
+                raise HTTPException(409, 'Wait for the current library operation to finish, then retry.')
+            sample_installing.set()
+        try:
+            return onboarding_call(lambda:onboarding.install(cancelled=stopping.is_set))
+        finally:
+            sample_installing.clear()
+
+    search_places = register_map_search(app, root, identity, _item_file, require_write=require_write)
     register_region_packages(app, root, root_guard=guard_map_root,
                             identity=identity, open_file=_item_file,
                             map_source_catalog_loader=map_source_catalog,
@@ -631,7 +882,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         os.close(fd)
 
     from .repository_browser import register_repositories
-    register_repositories(app, root, guard_map_root, require_write)
+    local_repositories = register_repositories(app, root, guard_map_root, require_write)
 
     def memory_call(action, *args, **kwargs):
         fd = _open_root(root, identity)
@@ -643,7 +894,24 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
 
+    @app.get('/api/translation/saved')
+    def saved_translations():
+        return {'items': memory_call(memory.list_translations)}
+
+    @app.post('/api/translation/saved')
+    def save_translation(data: SavedTranslationRequest, request: Request):
+        require_write(request)
+        return memory_call(memory.save_translation, data.pair, data.source, data.translated)
+
+    @app.delete('/api/translation/saved/{key}')
+    def delete_translation(key: str, request: Request):
+        require_write(request)
+        memory_call(memory.delete_translation, key)
+        return {'deleted': True}
+
     def configured_apps():
+        if packaged:
+            return {}
         prefs = memory_call(memory.runtime_preferences)
         discovered = dict(default_apps)
         if app_paths is None:
@@ -679,14 +947,19 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         return path
 
     def model_state():
-        selected = memory_call(memory.runtime_preferences).get('model', '')
+        if packaged:
+            return {'model': '', 'models': [], 'service_available': False, 'model_available': False}
+        try:
+            selected = memory_call(memory.runtime_preferences).get('model', '')
+        except HTTPException:
+            selected = ''
         configured = ''
         try:
             with _item_file(root, identity, 'config/ai.json', 'config', {'config'}) as (fd, _, st):
                 if st.st_size > 1_000_000:
                     raise ValueError('Oversized model configuration')
                 rag = json.loads(os.read(fd, 1_000_001))['rag']
-            if not isinstance(rag, dict) or rag.get('ollama_host') != '127.0.0.1:11434':
+            if not isinstance(rag, dict) or rag.get('ollama_host') != '127.0.0.1:11435':
                 raise ValueError('Local runtime configuration unavailable')
             model = rag.get('default_model')
             if not isinstance(model, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}', model):
@@ -705,7 +978,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                     raise ValueError('Local service unavailable')
             else:
                 # Fixed loopback destination, bounded response, no redirect handling.
-                with closing(http.client.HTTPConnection('127.0.0.1', 11434, timeout=.5)) as connection:
+                with closing(http.client.HTTPConnection('127.0.0.1', 11435, timeout=.5)) as connection:
                     connection.request('GET', '/api/tags')
                     response = connection.getresponse()
                     raw = response.read(1_000_001)
@@ -723,6 +996,46 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         return {'model': selected, 'models': models, 'service_available': available,
                 'model_available': bool(selected and selected in models)}
 
+    @app.post('/api/runtime/start-chat')
+    def start_chat_runtime(request: Request):
+        require_write(request)
+        state = model_state()
+        if state['service_available']:
+            return state
+        # Untagged local names use latest. Ollama stores unqualified model
+        # names under registry.ollama.ai/library.
+        name, _, tag = state['model'].rpartition(':')
+        if not name:
+            name, tag = tag, 'latest'
+        parts = name.split('/')
+        if len(parts) == 1:
+            parts.insert(0, 'library')
+        if '.' not in parts[0]:
+            parts.insert(0, 'registry.ollama.ai')
+        if not all(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]*', part) for part in [*parts, tag]):
+            raise HTTPException(409, 'Choose an installed SSD model in Settings.')
+        manifest = '/'.join(['models/ollama/manifests', *parts, tag])
+        try:
+            with _item_file(root, identity, manifest, 'models', {'models'}) as (fd, _, _):
+                # Serialize launches across tabs and app processes sharing this SSD.
+                fcntl.flock(fd, fcntl.LOCK_EX)
+                if not model_state()['service_available']:
+                    if root != ROOT:
+                        raise HTTPException(503, 'Chat startup requires the mounted toolkit workspace.')
+                    try:
+                        subprocess.run(['/bin/bash', str(ROOT / 'bootstrap.sh'), 'start-chat'],
+                                       stdin=subprocess.DEVNULL, capture_output=True, timeout=45, check=True)
+                    except (OSError, subprocess.SubprocessError) as exc:
+                        raise HTTPException(503, 'Ollama could not start. Check the SSD and Ollama installation, then retry.') from exc
+                state = model_state()
+                if not state['service_available']:
+                    raise HTTPException(503, 'Ollama is still unavailable. Retry local startup.')
+                return state
+        except HTTPException as exc:
+            if exc.status_code == 404:
+                raise HTTPException(409, 'The selected model is missing from this SSD. Check Model settings.') from exc
+            raise
+
     @app.get('/api/runtime')
     def get_runtime():
         fd = _open_root(root, identity)
@@ -734,9 +1047,11 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         except HTTPException as exc:
             catalog_status = 'unsafe' if exc.detail == 'Catalog path is unsafe' else 'missing'
         return {**model_state(), 'apps': [
-            {'id': key, 'name': {'kiwix':'Kiwix', 'vscode':'Visual Studio Code',
+            {'id': key, 'name': {'retroarch': 'RetroArch', 'kiwix':'Kiwix', 'vscode':'Visual Studio Code',
+                                 'opencode':'OpenCode', 'zed':'Zed',
                                  'word':'Microsoft Word', 'excel':'Microsoft Excel', 'powerpoint':'Microsoft PowerPoint', 'onlyoffice':'ONLYOFFICE', 'libreoffice':'LibreOffice', 'vlc':'VLC', 'calibre':'Calibre E-book Viewer', 'preview':'Preview'}[key],
-             'path': str(path), 'available': app_available(path)}
+             'path': str(path), 'available': app_available(path),
+             'repository_open': app_metadata['apps'].get(key, {}).get('repository_open') is True}
             for key, path in configured_apps().items()],
             'storage': {'free_bytes': usage.free, 'total_bytes': usage.total},
             'catalog_status': catalog_status}
@@ -794,23 +1109,285 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         require_write(request)
         return memory_call(memory.reset_settings)
 
+    def discovery_answer(intent):
+        action, category, term = intent
+        citations = []
+        if action == 'inventory':
+            inventory = category_inventory()['categories']
+            counts = [f"{row['name']}: {row['count']} tracked · {row['indexed_text_count']} text-searchable"
+                      for row in inventory if row['count']]
+            answer = '\n'.join(['Sources tracked by Offline Kit', *counts]) if counts else 'Offline Kit has no tracked library sources.'
+            return answer, citations
+        if action == 'place':
+            try:
+                result = search_places(term)
+            except HTTPException as exc:
+                if exc.status_code not in (400, 409, 503):
+                    raise
+                return f"Maps search: {exc.detail}", citations
+            lines = []
+            for place in result['results']:
+                location = ', '.join(dict.fromkeys(value for value in
+                                     (place['name'], place['admin1'], place['country']) if value))
+                lines.append(f"{location} ({place['lat']:.4f}, {place['lon']:.4f})")
+                citations.append({'kind': 'library_navigation', 'label': location,
+                                  'category': 'Maps', 'query': place['name']})
+            return '\n'.join(lines) or f'No offline city or country matches “{term}”.', citations
+        if category == 'Repos':
+            result = local_repositories('all')
+            repos = [row['path'] for row in result['items'] if term.casefold() in row['path'].casefold()]
+            if repos or not term:
+                lines = repos[:12] or ['No local repositories found.']
+                citations = [{'kind': 'library_navigation', 'label': path, 'category': 'Repos', 'query': Path(path).name}
+                             for path in repos[:12]]
+                if len(repos) > 12:
+                    lines.append(f'Showing 12 of {len(repos)} repositories. Browse Repos for more.')
+                return '\n'.join([*lines, *result['warnings']]), citations
+
+        result = unified_catalog(term, category, limit=12)
+        lines = []
+        for record in result['items']:
+            title = record['name']
+            track = record.get('track')
+            if track and track.get('artist'):
+                title += f" — {track['artist']}"
+            lines.append(f"{title} · {record['readiness']}")
+            if track:
+                citations.append({'kind': 'library_navigation', 'label': title,
+                                  'category': 'Music', 'track_id': track['track_id']})
+            elif record['entry_type'] == 'file' and isinstance(record['id'], int) and record['size'] is not None:
+                citations.append(library_lookup.file_reference(record, record['path']))
+        if result['next_offset'] is not None:
+            lines.append(f'Browse {category} for more results.')
+        if lines:
+            return '\n'.join(lines), citations
+        if term:
+            return f'No tracked {category} results match “{term}”.', citations
+        return f'No tracked sources in {category}.', citations
+
+    def library_answer(intent, directories=()):
+        def is_current(book):
+            if directories and not any(book['path'].startswith(folder + '/') for folder in directories):
+                return False
+            try:
+                with _item_file(root, identity, book['path'], 'knowledge') as (_, _, info):
+                    return (info.st_size, info.st_mtime_ns) == (book['size'], book['mtime'])
+            except HTTPException as exc:
+                if exc.status_code in (403, 404):
+                    return False
+                raise
+        with closing(_connect(db)) as con:
+            evidence = Evidence(root, con) if intent[0] in ('author', 'passage') else None
+            return library_lookup.lookup(intent, con, app.state.music, evidence, is_current)
+
+    def chat_file_version(record):
+        # Bound verification work and use descriptor-confined reads, never client paths.
+        with _item_file(root, identity, record['path'], record['kind']) as (fd, _, before):
+            if before.st_size > 32 * 1024 * 1024:
+                raise HTTPException(413, 'Chat source exceeds the 32 MiB verification limit')
+            digest = hashlib.sha256()
+            total = 0
+            while block := os.read(fd, 65536):
+                total += len(block)
+                if total > 32 * 1024 * 1024:
+                    raise HTTPException(413, 'Chat source exceeded the verification limit while reading')
+                digest.update(block)
+            after = os.fstat(fd)
+            if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+                raise HTTPException(409, 'Source changed while reading; retry after indexing')
+        value = digest.hexdigest()
+        with closing(_connect(db)) as con:
+            row = con.execute('SELECT sha256 FROM files WHERE id=?', (record['id'],)).fetchone()
+        if not row or row[0] != value:
+            raise HTTPException(409, 'Source changed or lacks a fingerprint; index it before asking')
+        return value
+
+    @app.get('/api/chat/sources')
+    def chat_sources(q: str = Query('', max_length=200)):
+        # File selection includes archive-backed files; its label names that boundary.
+        with closing(_connect(db)) as con:
+            rows = con.execute("SELECT id,name,path FROM files WHERE parse_status='indexed' "
+                               "AND duplicate_of IS NULL AND length(body)>0 AND path NOT LIKE 'maps/packages/%' "
+                               "AND (instr(lower(name),lower(?))>0 OR instr(lower(path),lower(?))>0) "
+                               "ORDER BY name,id LIMIT 40", (q, q)).fetchall()
+            repos = con.execute("SELECT repository_id,path FROM repo_library WHERE acquisition_status='ready' AND indexing_status='indexed' ORDER BY path LIMIT 40").fetchall() if con.execute("SELECT 1 FROM sqlite_master WHERE name='repo_library'").fetchone() else []
+        return {'items': [dict(zip(('id', 'name', 'path'), row)) for row in rows],
+                'repositories': [dict(zip(('repository_id', 'path'), row)) for row in repos]}
+
+    @app.post('/api/chat/choose-source')
+    def choose_chat_source(request: Request):
+        require_write(request)
+        if sys.platform != 'darwin':
+            raise HTTPException(503, 'Use Browse index on this platform')
+        try:
+            result = subprocess.run(
+                ['/usr/bin/osascript', '-l', 'JavaScript', str(SCRIPTS / 'mac_choose_source.js'), str(root)],
+                check=True, capture_output=True, text=True, timeout=180)
+        except (OSError, subprocess.SubprocessError):
+            raise HTTPException(503, 'The macOS file picker is unavailable') from None
+        selected = result.stdout.removesuffix('\n')
+        if not selected:
+            return None
+        try:
+            selected_path = Path(selected).resolve(strict=True)
+            relative = selected_path.relative_to(root).as_posix()
+            folder = selected_path.is_dir()
+        except (OSError, ValueError):
+            raise HTTPException(400, 'Choose an indexed source on this SSD') from None
+        with closing(_connect(db)) as con:
+            if folder:
+                found = con.execute("SELECT repository_id FROM repo_library WHERE path=? "
+                                    "AND acquisition_status='ready' AND indexing_status='indexed'",
+                                    (relative,)).fetchone() if con.execute(
+                    "SELECT 1 FROM sqlite_master WHERE name='repo_library'").fetchone() else None
+            else:
+                found = con.execute("SELECT id FROM files WHERE path=? AND parse_status='indexed' "
+                                    "AND duplicate_of IS NULL AND length(body)>0 AND path NOT LIKE 'maps/packages/%'",
+                                    (relative,)).fetchone()
+            if folder and not found:
+                prefix = relative.rstrip('/') + '/'
+                if relative == '.':
+                    prefix = ''
+                rows = con.execute(
+                    "SELECT id,path FROM files WHERE substr(path,1,?)=? AND parse_status='indexed' "
+                    "AND duplicate_of IS NULL AND length(body)>0 AND path NOT LIKE 'maps/packages/%' "
+                    "ORDER BY path LIMIT 5", (len(prefix), prefix)).fetchall()
+                if len(rows) > 4:
+                    raise HTTPException(400, 'This folder contains more than four indexed files. Choose a smaller folder or select files individually.')
+                if rows:
+                    return {'scope': {'file_ids': [row[0] for row in rows]},
+                            'labels': {str(row[0]): row[1] for row in rows}}
+        if not found:
+            raise HTTPException(400, 'This source has no indexed content')
+        selected_scope = {'file_ids': [], 'repository_id': found[0]} if folder else {'file_ids': [found[0]]}
+        return {'scope': selected_scope, 'labels': {str(found[0]): relative}}
+
+    @app.get('/api/chat/evidence/{item_id}')
+    def chat_evidence(item_id: int, sha256: str = Query(..., pattern=r'^[a-f0-9]{64}$')):
+        record = lookup(item_id)
+        if chat_file_version(record) != sha256:
+            raise HTTPException(409, 'This source has changed since the answer; ask again for current evidence')
+        return {'status': 'current'}
+
     @app.post('/api/chat')
     def chat(data: ChatRequest, request: Request):
         require_write(request)
         fd = _open_root(root, identity)
         os.close(fd)
+        saving_enabled = memory_call(memory.settings)['auto_save']
+        if data.conversation_id:
+            if data.session_context is not None:
+                raise HTTPException(400, 'Saved conversations use server-owned context')
+            previous = memory_call(memory.get_conversation, data.conversation_id)
+            context = ConversationContext.model_validate(previous.get('context') or {})
+            # Existing conversations acquire bounded context without rewriting history.
+            if not previous.get('context'):
+                for message in previous['messages'][-8:]:
+                    if message['role'] == 'user':
+                        question, _, clarification = resolve_question(message['text'], context)
+                        context = next_context(context, message['text'], question, clarification)
+        else:
+            context = (data.session_context if not saving_enabled else None) or ConversationContext()
+        if data.reset_context:
+            context = ConversationContext(scope=data.scope or context.scope)
+        if data.scope is not None and data.scope != context.scope:
+            context = ConversationContext(scope=data.scope)
+        file_paths = None
+        path_scope = None
+        if context.scope.file_ids:
+            file_paths = []
+            versions = {}
+            context.source_labels = {}
+            for item_id in context.scope.file_ids:
+                record = lookup(item_id)
+                if record['parse_status'] != 'indexed':
+                    raise HTTPException(409, 'Selected source is not indexed')
+                version = chat_file_version(record)
+                key = str(item_id)
+                # Include identity as well as bytes: catalog rebuilds may reuse IDs.
+                versions[key] = hashlib.sha256((record['path'] + version).encode()).hexdigest()
+                if context.source_versions.get(key, versions[key]) != versions[key]:
+                    raise HTTPException(409, 'Selected source changed; clear and reselect sources to continue')
+                file_paths.append(record['path'])
+                context.source_labels[key] = record['path']
+            context.source_versions = versions
+        if context.scope.repository_id:
+            from .repository_library import lookup_repository
+            record = lookup_repository(root, context.scope.repository_id)
+            if record['indexing_status'] != 'indexed':
+                raise HTTPException(409, 'Index the selected repository before asking')
+            path_scope = record['path'] + '/'
+            context.source_labels = {context.scope.repository_id: record['path']}
+        if data.requirement_mode and not file_paths:
+            raise HTTPException(400, 'Select indexed files for answers by question part')
+        question, followup, clarification = resolve_question(data.prompt, context)
+        updated = next_context(context, data.prompt, question, clarification)
         selected_model = data.model or memory_call(memory.runtime_preferences).get('model')
-        if selected_model and selected_model not in model_state()['models']:
-            raise HTTPException(503, 'Selected local model unavailable; check runtime settings')
-        try:
-            answer, citations = local_answer(root, data.prompt, selected_model, responder=answer_responder)
-        except ValueError as exc:
-            raise HTTPException(400, str(exc)) from exc
-        except MemoryErrorSafe as exc:
-            raise HTTPException(503, str(exc)) from exc
-        saved = memory_call(memory.save_exchange, data.prompt, answer, citations,
-                            selected_model or 'local', data.conversation_id)
-        return {'answer': answer, 'citations': citations, **saved}
+        passages = []
+        intent = library_lookup.classify(question) if not followup and file_paths is None and not path_scope else None
+        discovery = None
+        if not clarification and not intent and not followup and file_paths is None and not path_scope:
+            from .library_intents import classify
+            discovery = classify(question)
+        if clarification:
+            answer, citations = clarification, []
+        elif discovery:
+            answer, citations = discovery_answer(discovery)
+            selected_model = 'Local catalog'
+        elif intent:
+            result = library_answer(intent)
+            answer, citations = result['answer'], result['citations']
+            selected_model = 'Local catalog'
+        else:
+            if selected_model and selected_model not in model_state()['models']:
+                raise HTTPException(503, 'Selected local model unavailable; check runtime settings')
+            try:
+                answer, citations = local_answer(root, question, selected_model, responder=answer_responder,
+                    path_scope=path_scope, file_paths=file_paths, followup=followup, evidence_sink=passages, requirement_mode=data.requirement_mode)
+            except ValueError as exc:
+                raise HTTPException(400, str(exc)) from exc
+            except MemoryErrorSafe as exc:
+                raise HTTPException(503, str(exc)) from exc
+        # Attach the actual extracted passages supplied to inference, not generated quotes.
+        enriched = []
+        remaining_passages = list(passages)
+        for citation in citations:
+            ref = dict(citation) if isinstance(citation, dict) else citation
+            label = ref.get('label') if isinstance(ref, dict) else ref
+            passage = next((p for p in remaining_passages if p['citation'] == label), None)
+            if passage is not None:
+                # Same-file alternative windows share a label. Consume each in
+                # citation order instead of reusing the first window's text.
+                remaining_passages.remove(passage)
+            if passage and isinstance(ref, dict):
+                path = ref.get('path', passage['path']).split('::', 1)[0]
+                with closing(_connect(db)) as con:
+                    row = con.execute('SELECT id FROM files WHERE path=?', (path,)).fetchone()
+                if not row:
+                    raise HTTPException(409, 'Source was removed during answering; please ask again')
+                if row:
+                    record = lookup(row[0])
+                    if record['parse_status'] != 'indexed':
+                        raise HTTPException(409, 'Source is no longer indexed; please ask again')
+                    version = chat_file_version(record)
+                    if passage.get('source_sha256') != version:
+                        raise HTTPException(409, 'Source changed during answering; please ask again')
+                    ref['support'] = {'file_id': row[0], 'sha256': version,
+                        'excerpt': passage['excerpt'],
+                        'excerpt_sha256': hashlib.sha256(passage['excerpt'].encode()).hexdigest(),
+                        'basis': 'retrieved_context'}
+            enriched.append(ref)
+        if data.conversation_id:
+            memory_call(memory.get_conversation, data.conversation_id)
+        saved = (memory_call(memory.save_exchange, data.prompt, answer, enriched,
+                             selected_model or 'local', data.conversation_id, context=updated.model_dump(),
+                             requirement_records=getattr(answer, 'requirement_records', []))
+                 if saving_enabled else {'conversation_id': None, 'saved': False})
+        return {'answer': answer, 'citations': enriched, 'context': updated.model_dump(),
+                'resolved_question': question,
+                'outcome': 'needs_clarification' if clarification else getattr(answer, 'outcome', 'answered'),
+                'unresolved_parts': getattr(answer, 'unresolved_parts', []),
+                'requirement_records': getattr(answer, 'requirement_records', []), **saved}
 
     @app.post('/api/repositories/ask')
     def repository_chat(data: RepositoryChatRequest, request: Request):
@@ -858,6 +1435,11 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     def content_catalog():
         fd = _open_root(root, identity)
         os.close(fd)
+        if packaged:
+            try:
+                return load_catalog(runtime_context.resource('config/library-packs.json'))
+            except (OSError, ValueError, ManifestError) as exc:
+                raise HTTPException(503, 'Bundled source registry unavailable') from exc
         config_dir = root / 'config'
         path = root / 'config/library-packs.json'
         try:
@@ -879,7 +1461,8 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     def content_store():
         fd = _open_root(root, identity)
         os.close(fd)
-        return InstallStore(root, WorkspaceGuard(root, require_mount=root == ROOT), expected_identity=identity)
+        return InstallStore(root, WorkspaceGuard(root, require_mount=(runtime_context.require_mount
+                            if packaged else root == ROOT)), expected_identity=identity)
 
     @app.get('/api/content/search')
     def discover_content(q: str = Query('', max_length=500), limit: int = Query(30, ge=1, le=100)):
@@ -979,12 +1562,14 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                     'downloaded_bytes': record.get('bytes') if record.get('download_status') == 'VERIFIED' else None,
                     'downloaded_at': record.get('retrieved_at') if record.get('download_status') == 'VERIFIED' else None})
             result.append({'id': pack['id'], 'description': pack['description'], 'assets': assets,
+                **({'manual_url': pack['manual_url']} if pack.get('manual_url') else {}),
                 'plan_id': plan['id'], 'storage_bytes':plan['storage_bytes'],
                 'estimated_bytes': sum(a['estimated_bytes'] for a in assets),
                 'max_bytes': plan['max_bytes'],
                 'has_local_content': has_local_content})
         return {'packs': result}
 
+    @app.put('/api/books/import')
     @app.put('/api/library/files')
     @app.put('/api/library/zim')
     async def import_zim(request: Request):
@@ -1000,13 +1585,20 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             raise HTTPException(400, 'Choose a file with a valid filename')
         if any(ord(char) < 32 for char in filename):
             raise HTTPException(400, 'Filename contains unsupported characters')
-        category = 'Kiwix' if request.url.path.endswith('/zim') else request.headers.get('x-library-category', 'All')
+        books_only = request.url.path == '/api/books/import'
+        if books_only:
+            from .reader import EXTENSIONS, MAX_BOOK_BYTES
+            category = 'Read'
+            max_bytes, limit_label = MAX_BOOK_BYTES, '32 MiB'
+        else:
+            category = 'Kiwix' if request.url.path.endswith('/zim') else request.headers.get('x-library-category', 'All')
+            max_bytes, limit_label = 100_000_000_000, '100 GB'
         if category != 'All' and category not in IMPORT_FORMATS:
             raise HTTPException(400, 'Unknown library category')
         suffix = Path(filename).suffix.lower()
-        allowed = IMPORT_FORMATS.get(category, {ext for values in IMPORT_FORMATS.values() for ext in values})
+        allowed = EXTENSIONS if books_only else IMPORT_FORMATS.get(category, {ext for values in IMPORT_FORMATS.values() for ext in values})
         if suffix not in allowed:
-            raise HTTPException(400, 'File type is not supported by this category')
+            raise HTTPException(400, 'Choose an EPUB or MOBI file' if books_only else 'File type is not supported by this category')
         if category == 'All':
             category = next(key for key in dict.fromkeys(('Kiwix', 'Apps', 'Music', 'Movies', 'Games', 'Read', 'Docs', 'Maps', 'Repos', *CATEGORIES)) if suffix in IMPORT_FORMATS[key])
         relative_folder = CATEGORY_FORMATS[category]['directory']
@@ -1015,9 +1607,8 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             expected = int(declared) if declared is not None else None
         except ValueError as exc:
             raise HTTPException(400, 'Invalid file size') from exc
-        max_bytes = 100_000_000_000
         if expected is not None and (expected <= 0 or expected > max_bytes):
-            raise HTTPException(413, 'File must be smaller than 100 GB')
+            raise HTTPException(413, f'Choose a non-empty file up to {limit_label}')
         from .music_import import copy_upload, music_subfolder
         subfolder = request.headers.get('x-music-folder', '')
         if subfolder and category != 'Music':
@@ -1026,7 +1617,11 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                                  filename, request, expected, max_bytes)
 
     def default_runner(kind, args, cancel, progress):
-        if root != ROOT:
+        if cancel.is_set():
+            return False
+        if packaged and kind != 'index':
+            raise RuntimeError('Job capability unavailable in packaged mode')
+        if not packaged and root != ROOT:
             raise RuntimeError('Web jobs require the tracked OFFLINE-KIT root')
         if kind == 'repository_clone':
             from .repository_library import clone_remote
@@ -1034,12 +1629,21 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                                      progress, guard_map_root, args.get('commit')))
         if kind in {'index', 'repository_index'}:
             command = [sys.executable, str(SCRIPTS / 'index.py'), 'run']
+            if packaged:
+                command = [sys.executable, '-I', '-B', str(runtime_context.resource('scripts/index.py')),
+                           'run', '--workspace', str(root), '--resource-root', str(runtime_context.resource_root),
+                           '--expected-workspace-identity', runtime_context.workspace_identity_token]
         else:
             command = [sys.executable, str(SCRIPTS / 'library.py'), 'download', '--plan-id', args['plan_id'],
                        '--max-bytes', str(args['max_bytes'])]
             if args.get('enable_kiwix'):
                 command.append('--enable-kiwix-download')
-        process = subprocess.Popen(command, cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        process_options = {'cwd': root, 'stdout': subprocess.DEVNULL, 'stderr': subprocess.DEVNULL}
+        if packaged:
+            process_options['env'] = {'PATH': '/usr/bin:/bin', 'HOME': str(runtime_context.host_state_root),
+                                      'TMPDIR': '/tmp', 'LANG': 'C', 'PYTHONDONTWRITEBYTECODE': '1',
+                                      'PYTHONNOUSERSITE': '1'}
+        process = subprocess.Popen(command, **process_options)
         try:
             while process.poll() is None:
                 if cancel.is_set():
@@ -1062,6 +1666,10 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
 
     def start_job(kind, args, total, frozen_plan=None):
         with jobs_lock:
+            if stopping.is_set():
+                raise HTTPException(503, 'The application is stopping')
+            if sample_installing.is_set():
+                raise HTTPException(409, 'Sample setup is running; retry after it finishes')
             if active['id'] is not None:
                 raise HTTPException(409, 'Another local job is running')
             if frozen_plan is not None:
@@ -1084,7 +1692,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             try:
                 with jobs_lock:
                     record['state'] = 'running'
-                if kind in {'index', 'repository_index'}:
+                if not packaged and kind in {'index', 'repository_index'}:
                     from .repository_library import set_index_status
                     set_index_status(root, args.get('repository_id'), 'indexing')
                 def progress(done):
@@ -1108,7 +1716,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                             'projection_pending':'Files verified; local publication needs recovery. Retry the saved plan.'
                         }.get(record.get('installation_state')) or
                             'Local job failed; inspect source availability and retry.')
-                if kind in {'index', 'repository_index'}:
+                if not packaged and kind in {'index', 'repository_index'}:
                     from .repository_library import set_index_status
                     final_state = 'indexed' if success and not cancel.is_set() else 'failed'
                     set_index_status(root, args.get('repository_id'), final_state,
@@ -1119,17 +1727,22 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                     if not cancel.is_set():
                         from .repository_library import CloneFailure
                         record['error'] = str(exc) if isinstance(exc, CloneFailure) else 'Local job failed; check the drive and retry.'
-                if kind in {'index', 'repository_index'}:
+                if not packaged and kind in {'index', 'repository_index'}:
                     from .repository_library import set_index_status
                     set_index_status(root, args.get('repository_id'), 'failed', 'Indexing did not complete; retry it.')
             finally:
                 with jobs_lock:
                     active['id'] = None
-        threading.Thread(target=run, daemon=True).start()
+        thread = threading.Thread(target=run, daemon=True)
+        with jobs_lock:
+            job_threads.append(thread)
+            thread.start()
         return dict(job)
 
-    from .repository_library import register_clone_routes, register_search_route, lookup_repository
+    from .repository_library import register_clone_routes, register_repository_open_route, register_search_route, lookup_repository
     register_clone_routes(app, root, guard_map_root, require_write, start_job)
+    register_repository_open_route(app, root, guard_map_root, require_write, file_identity_path,
+                                   configured_apps, app_available, app_metadata)
     register_search_route(app, root)
 
     @app.post('/api/repositories/{repository_id}/index', status_code=202)
@@ -1167,12 +1780,12 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                          'enable_kiwix':data.enable_kiwix}, len(plan['assets']), frozen_plan=plan)
 
     @app.post('/api/jobs/index', status_code=202)
-    def index_job(data: IndexRequest, request: Request):
+    def index_job(data: IndexRequest, request: Request, fresh: bool = False):
         require_write(request)
         if not data.confirm:
             raise HTTPException(400, 'Confirm the local index update')
         with jobs_lock:
-            if active['id'] is not None:
+            if not fresh and active['id'] is not None:
                 existing = jobs[active['id']][0]
                 if existing['kind'] == 'index':
                     return dict(existing)
@@ -1238,7 +1851,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                         ' ORDER BY name COLLATE NOCASE,id LIMIT 20', params).fetchall()
                 except sqlite3.Error as exc:
                     raise HTTPException(503, 'Catalog requires reindexing') from exc
-            return {'items': [_record(row) for row in rows]}
+            return onboarding_evidence({'items': [_record(row) for row in rows]}, query=q)
         match = ' OR '.join(f'"{token}"' for token in tokens)
         clauses = ["files_fts MATCH ?", "files.duplicate_of IS NULL", "visible_catalog_path(files.path)=1", "files.path NOT LIKE 'maps/packages/%'"]
         params = [match]
@@ -1255,7 +1868,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                 rows = con.execute(sql, params).fetchall()
             except sqlite3.Error as exc:
                 raise HTTPException(503, 'Catalog requires reindexing') from exc
-        return {'items': [_record(row) for row in rows]}
+        return onboarding_evidence({'items': [_record(row) for row in rows]}, query=q)
 
     @app.get('/api/items/{item_id}')
     def item(item_id: int):
@@ -1267,7 +1880,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         record['preview_available'] = (record['parse_status'] == 'indexed' and
                                        (Path(name).suffix in PREVIEW_EXTENSIONS or name in PREVIEW_NAMES))
         apps = configured_apps()
-        labels = {'kiwix': 'Open in Kiwix', 'vscode': 'Open in VS Code',
+        labels = {'retroarch': 'Play in RetroArch', 'kiwix': 'Open in Kiwix', 'vscode': 'Open in VS Code',
                   'word': 'Open in Word', 'excel': 'Open in Excel', 'powerpoint': 'Open in PowerPoint', 'onlyoffice': 'Open in ONLYOFFICE', 'libreoffice': 'Open in LibreOffice', 'vlc': 'Open in VLC', 'calibre': 'Open in Calibre', 'preview': 'Open in Preview'}
         record['reader_available'] = False
         record['handoffs'] = [{'app': name, 'label': labels[name],
@@ -1278,7 +1891,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                        'download_pack': None,
                        'delete_available': False,
                        'ready_action': 'File unavailable or unsafe. Reconnect the SSD or refresh the catalog.'})
-        if record['kind'] in {'knowledge', 'maps', 'datasets'} and not record['path'].startswith('knowledge/repos/'):
+        if not packaged and record['kind'] in {'knowledge', 'maps', 'datasets'} and not record['path'].startswith('knowledge/repos/'):
             try:
                 required_paths = {source['destination'] for source in manifest()['sources']} | receipt_paths()
                 record['delete_available'] = record['path'] not in required_paths
@@ -1305,13 +1918,14 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                 except HTTPException:
                     pass
             return record
-        record['locate_available'] = True
+        record['locate_available'] = not packaged
         record['reader_available'] = (Path(record['path']).suffix.lower() in {'.epub', '.mobi'} and
                                       record['size'] <= 32 * 1024 * 1024 and (static_dir / 'reader.html').is_file())
         handoff_ready = any(value['available'] for value in record['handoffs'])
         record['readiness'] = ('Ready offline' if record.get('reader_available') or record['preview_available'] or handoff_ready else
                                'App needed' if record['handoffs'] else 'Limited support')
         setup_actions = {
+            'retroarch': 'Play requires a signed RetroArch app and the kit’s SameBoy core on this Mac.',
             'kiwix': 'Install or configure Kiwix to read this archive.',
             'vscode': 'Install or configure the code editor to open this item.',
             'onlyoffice': 'Install or configure ONLYOFFICE or LibreOffice to edit this office document.',
@@ -1325,6 +1939,12 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             setup_actions.get(record['handoffs'][0]['app']) if record['handoffs'] else
             'Installer file only; this does not mean the app is installed. Installation is user-directed.' if record['app_state'] else
             'Metadata and file location are available. A viewer or player is not integrated for this format.')
+        if handoff_ready and record['handoffs'][0]['app'] == 'retroarch':
+            core_present = verified_core(root, identity) is not None
+            record['readiness'] = 'Ready offline' if core_present else 'App needed'
+            record['ready_action'] = ('Play with the local SameBoy core' if core_present else
+                                      'Install the verified Apple Silicon SameBoy core for this kit.')
+            record['handoffs'][0]['available'] = core_present
         if record['readiness'] == 'Limited support' and (Path(name).suffix in PREVIEW_EXTENSIONS or name in PREVIEW_NAMES):
             record['ready_action'] = (
                 f'This file exceeds the {PREVIEW_FILE_LIMIT:,}-byte text preview limit. Use Locate to open it in a local text reader.'
@@ -1334,13 +1954,16 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
 
     def registered_inventory():
         """Known viewer registrations and staged installer records; never install or execute."""
+        if packaged:
+            return [], []
         fd = _open_root(root, identity)
         os.close(fd)
         records, warnings = [], []
         for key, path in configured_apps().items():
             installed = app_available(path)
-            metadata = APP_METADATA['apps'].get(key, {})
-            records.append({'id': 'app:' + key, 'name': {'kiwix': 'Kiwix', 'vscode': 'Visual Studio Code',
+            metadata = app_metadata['apps'].get(key, {})
+            records.append({'id': 'app:' + key, 'name': {'retroarch': 'RetroArch', 'kiwix': 'Kiwix', 'vscode': 'Visual Studio Code',
+                'opencode': 'OpenCode', 'zed': 'Zed',
                 'word': 'Microsoft Word', 'excel': 'Microsoft Excel', 'powerpoint': 'Microsoft PowerPoint', 'onlyoffice': 'ONLYOFFICE', 'libreoffice': 'LibreOffice', 'vlc': 'VLC', 'calibre': 'Calibre E-book Viewer', 'preview': 'Preview'}[key],
                 'entry_type': 'app', 'kind': 'apps', 'categories': ['Apps'], 'path': str(path),
                 'source_id': 'configured-apps', 'source_url': metadata.get('website_url'),
@@ -1425,7 +2048,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                 text_value = lambda field: artifact.get(field) if isinstance(artifact.get(field), str) else None
                 blockers = artifact.get('readiness_blockers', [])
                 blockers = [value for value in blockers if isinstance(value, str)][:5] if isinstance(blockers, list) else []
-                metadata = APP_METADATA['installers'].get(key, {})
+                metadata = app_metadata['installers'].get(key, {})
                 records = [record for record in records if not (
                     record.get('entry_type') == 'installer' and record.get('source_id') == 'local-staged'
                     and record.get('path') == path)]
@@ -1456,7 +2079,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         if key not in DEFAULT_APP_PATHS:
             raise HTTPException(404, 'App is not configurable')
         records, warnings = registered_inventory()
-        metadata = APP_METADATA['apps'].get(key, {})
+        metadata = app_metadata['apps'].get(key, {})
         url = metadata.get('download_url')
         return {'name': metadata.get('name', key), 'description': metadata.get('description'),
                 'license': metadata.get('license'),
@@ -1480,20 +2103,37 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         fd = _open_root(root, identity)
         os.close(fd)
         counts = dict.fromkeys(CATEGORIES, 0)
+        indexed = dict.fromkeys(CATEGORIES, 0)
         with closing(_connect(db)) as con:
             try:
-                rows = con.execute("SELECT path,kind FROM files WHERE duplicate_of IS NULL AND visible_catalog_path(path)=1 AND path NOT LIKE 'maps/packages/%'")
-                for path, kind in rows:
+                rows = con.execute("SELECT path,kind,parse_status='indexed' AND length(body)>0 FROM files WHERE duplicate_of IS NULL AND visible_catalog_path(path)=1 AND path NOT LIKE 'maps/packages/%'")
+                for path, kind, has_text in rows:
                     if _internal_map_glyph(path, kind):
                         continue
                     for category in _categories(path, kind):
                         counts[category] += 1
+                        indexed[category] += bool(has_text)
             except sqlite3.Error as exc:
                 raise HTTPException(503, 'Catalog requires reindexing') from exc
         return {'categories': [
-            {'name': category, 'count': counts[category],
+            {'name': category, 'count': counts[category], 'indexed_text_count': indexed[category],
              'visible': not rule.get('hide_when_empty', False) or counts[category] > 0}
             for category, rule in CATEGORY_FORMATS.items()]}
+
+    def unified_catalog(q, category, source='', kind='', readiness='', sort='relevance', offset=0, limit=24):
+        from .search_results import search_results
+        registered, warnings = registered_inventory()
+        with closing(_connect(db)) as con:
+            con.create_function('in_category', 3, lambda path, kind, category: int(category in _categories(path, kind)), deterministic=True)
+            con.create_function('internal_map_glyph', 2, lambda path, kind: int(_internal_map_glyph(path, kind)), deterministic=True)
+            try:
+                result = search_results(con, q=q, category=category, source=source, kind=kind,
+                                        readiness=readiness, sort=sort, offset=offset, limit=limit,
+                                        enrich=enrich, registered=registered, music=app.state.music,
+                                        fields=CATALOG_FIELDS, select=_catalog_select(con))
+            except sqlite3.Error as exc:
+                raise HTTPException(503, 'Catalog requires reindexing') from exc
+        return onboarding_evidence({**result, 'warnings': warnings}, query=q)
 
     @app.get('/api/catalog')
     def catalog(q: str = Query('', max_length=200), category: str = '', readiness: str = '',
@@ -1514,20 +2154,14 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             raise HTTPException(400, 'Unknown catalog kind')
         if sort not in {'relevance', 'title'}:
             raise HTTPException(400, 'Unknown search sort')
+        intent = library_lookup.classify(q)
+        lookup_categories = ('Music',) if intent and intent[0] in ('artists', 'albums') else ('Docs', 'Read')
+        if intent and not (readiness or source or kind) and (not category or category in lookup_categories):
+            folders = _category_directories(category) if scope == 'folder' else ()
+            return {'lookup': library_answer(intent, folders), 'items': [], 'registered_items': [],
+                    'next_offset': None, 'sources': [], 'warnings': []}
         if unified:
-            from .search_results import search_results
-            registered, warnings = registered_inventory()
-            with closing(_connect(db)) as con:
-                con.create_function('in_category', 3, lambda path, kind, category: int(category in _categories(path, kind)), deterministic=True)
-                con.create_function('internal_map_glyph', 2, lambda path, kind: int(_internal_map_glyph(path, kind)), deterministic=True)
-                try:
-                    result = search_results(con, q=q, category=category, source=source, kind=kind,
-                                            readiness=readiness, sort=sort, offset=offset, limit=limit,
-                                            enrich=enrich, registered=registered, music=app.state.music,
-                                            fields=CATALOG_FIELDS, select=_catalog_select(con))
-                except sqlite3.Error as exc:
-                    raise HTTPException(503, 'Catalog requires reindexing') from exc
-            return {**result, 'warnings': warnings}
+            return unified_catalog(q, category, source, kind, readiness, sort, offset, limit)
         tokens = re.findall(r'[^\W_]+', q, re.UNICODE)[:12]
         clauses, params = ['files.duplicate_of IS NULL', 'visible_catalog_path(files.path)=1', "files.path NOT LIKE 'maps/packages/%'", 'internal_map_glyph(files.path,files.kind)=0'], []
         if kind:
@@ -1575,9 +2209,9 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                       and (not source or record['source_id'] == source)
                       and (not readiness or record['readiness'] == readiness)
                       and (not q.strip() or any(token.lower() in (record['name'] + ' ' + (record['path'] or '')).lower() for token in tokens))]
-        return {'items': items, 'registered_items': registered if offset == 0 else [],
+        return onboarding_evidence({'items': items, 'registered_items': registered if offset == 0 else [],
                 'next_offset': offset + processed if processed < len(rows) else None,
-                'sources': sorted(set(sources) | {'configured-apps', 'provisioning'}), 'warnings': warnings}
+                'sources': sorted(set(sources) | {'configured-apps', 'provisioning'}), 'warnings': warnings}, query=q)
 
     def reveal_checked(path, before):
         try:
@@ -1668,14 +2302,14 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
 
     @app.get('/api/home')
     def home():
-        fd = _open_root(root, identity)
-        os.close(fd)
+        os.close(_open_root(root, identity))
         with closing(_connect(db)) as con:
+            _catalog_status(con)
             try:
                 candidates = con.execute("SELECT id FROM files WHERE duplicate_of IS NULL AND visible_catalog_path(path)=1 AND path NOT LIKE 'maps/packages/%' "
                                          'ORDER BY indexed_at DESC,id DESC LIMIT 60').fetchall()
             except sqlite3.Error as exc:
-                raise HTTPException(503, 'Catalog requires reindexing') from exc
+                raise _catalog_sql_error(exc) from exc
         ready = []
         for (item_id,) in candidates:
             try:
@@ -1708,6 +2342,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                     break
         except HTTPException:
             memory_error = 'Recent history unavailable. Check local memory in Settings.'
+        os.close(_open_root(root, identity))
         return {'ready': ready, 'recent': recent, 'settings': settings, 'memory_error': memory_error}
 
     @app.post('/api/items/{item_id}/recent')
@@ -1717,7 +2352,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         return {'saved': memory_call(memory.record_recent, item_id, record['path'])}
 
     @app.get('/api/items/{item_id}/preview')
-    def preview(item_id: int):
+    def preview(item_id: int, q: str = Query('', max_length=200)):
         record = lookup(item_id)
         name = Path(record['path']).name.lower()
         if record['parse_status'] != 'indexed' or (Path(name).suffix not in PREVIEW_EXTENSIONS and name not in PREVIEW_NAMES):
@@ -1725,11 +2360,17 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         with _item_file(root, identity, record['path'], record['kind']) as (fd, _, file_stat):
             if file_stat.st_size > PREVIEW_FILE_LIMIT:
                 raise HTTPException(413, 'File is too large to preview')
-            raw = os.read(fd, PREVIEW_TEXT_LIMIT + 1)
+            raw = os.read(fd, (PREVIEW_FILE_LIMIT if q.strip() else PREVIEW_TEXT_LIMIT) + 1)
+            after = os.fstat(fd)
+            if (after.st_size, after.st_mtime_ns) != (file_stat.st_size, file_stat.st_mtime_ns):
+                raise HTTPException(409, 'File changed while opening. Retry the passage.')
         if b'\x00' in raw[:1024]:
             raise HTTPException(415, 'Binary file preview is not supported')
-        return {'text': raw[:PREVIEW_TEXT_LIMIT].decode('utf-8', errors='replace'),
-                'truncated': len(raw) > PREVIEW_TEXT_LIMIT or file_stat.st_size > PREVIEW_TEXT_LIMIT}
+        if q.strip():
+            from .search_navigation import passage_window
+            return passage_window(raw.decode('utf-8', errors='replace'), q)
+        return onboarding_evidence({'text': raw[:PREVIEW_TEXT_LIMIT].decode('utf-8', errors='replace'),
+                'truncated': len(raw) > PREVIEW_TEXT_LIMIT or file_stat.st_size > PREVIEW_TEXT_LIMIT}, record=record)
 
     @app.get('/api/google/status')
     def google_status():
@@ -1798,10 +2439,10 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         if handoff.app not in _handoff_names(record['kind'], record['path']):
             raise HTTPException(400, 'App is not allowed for this item')
         with _item_file(root, identity, record['path'], record['kind']) as (fd, _, _):
-            open_document(handoff.app, fd)
+            open_document(handoff.app, fd, Path(record['path']).name)
         return {'status': 'opened', 'app': handoff.app, 'item_id': item_id}
 
-    def open_document(app_name, document_fd):
+    def open_document(app_name, document_fd, filename=None):
         app_path = configured_apps().get(app_name)
         if not app_available(app_path):
             raise HTTPException(503, 'Requested app is not installed')
@@ -1810,17 +2451,35 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             try:
                 app_reference = file_identity_path(app_fd)
                 document_reference = file_identity_path(document_fd)
-                if launcher is None:
+                if app_name == 'retroarch' and launcher is None:
+                    native_handoff(app_name, app_reference)
+                    launch_game(root, identity, app_reference / 'Contents/MacOS/RetroArch',
+                                document_fd, filename, file_identity_path)
+                elif launcher is None:
                     native_handoff(app_name, app_reference, document_reference)
                 else:
                     launcher(app_reference, document_reference)
             finally:
                 os.close(app_fd)
-        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        except (OSError, StorageError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             raise HTTPException(503, 'App handoff failed') from exc
 
     from .reader import register_reader
-    register_reader(app, root, identity, _item_file, lookup, require_write, memory_call, memory, static_dir)
+    frame_origin = None
+    if launcher_sessions is not None:
+        frame_origin = launcher_sessions.origin
+    elif cli_reader_ports:
+        frame_origin = f'http://127.0.0.1:{cli_reader_ports[0]} http://localhost:{cli_reader_ports[0]}'
+    register_reader(app, root, identity, _item_file, lookup, require_write, memory_call, memory, static_dir,
+                    frame_origin=frame_origin)
+    from .books import register_books
+    register_books(app, lambda: _connect(db), lookup,
+                   lambda record: _item_file(root, identity, record['path'], record['kind']),
+                   lambda: memory_call(memory.reading_progress))
+
+    if not packaged:
+        from .translation import register_translation
+        register_translation(app, root, identity, _item_file)
 
     from .music import register_music
     register_music(app, root, identity, _item_file, guard_map_root, require_write)
@@ -1850,12 +2509,21 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         index = static_dir / 'index.html'
         if not index.is_file():
             return JSONResponse({'detail': 'UI bundle missing; run make ui-build'}, status_code=503)
+        # Search previews share the main app. Only the owned listener may render books.
+        frame_sources = reader_origin or "'none'"
         return FileResponse(index, headers={'Cache-Control': 'no-store',
-            'Content-Security-Policy': f"default-src 'self'; frame-src http://localhost:{request.url.port or 80} http://127.0.0.1:{request.url.port or 80}; connect-src 'self'; img-src 'self' data: blob:; style-src 'self'; style-src-attr 'unsafe-inline'; worker-src 'self' blob:; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"})
+            'Content-Security-Policy': f"default-src 'self'; frame-src {frame_sources}; connect-src 'self'; img-src 'self' data: blob:; style-src 'self'; style-src-attr 'unsafe-inline'; worker-src 'self' blob:; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"})
 
     app.mount('/assets', StaticFiles(directory=static_dir / 'assets', check_dir=False), name='assets')
     return app
 
 
-_login_fd = os.environ.pop('OFFLINE_KIT_LOGIN_OUTPUT_FD', None)
-app = create_app(login_output_fd=int(_login_fd) if _login_fd is not None else None)
+def __getattr__(name):
+    # Preserve uvicorn offline_kit.web:app without constructing a checkout app
+    # when a packaged caller imports only create_app.
+    if name != 'app':
+        raise AttributeError(name)
+    login_fd = os.environ.pop('OFFLINE_KIT_LOGIN_OUTPUT_FD', None)
+    instance = create_app(login_output_fd=int(login_fd) if login_fd is not None else None)
+    globals()['app'] = instance
+    return instance

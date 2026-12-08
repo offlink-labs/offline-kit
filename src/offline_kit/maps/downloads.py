@@ -13,13 +13,14 @@ import shutil
 import stat
 import threading
 import time
-import urllib.error
 import urllib.request
 import uuid
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, HTTPException, Request
+
+from ..download_transport import open_https
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 EDITION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
@@ -35,16 +36,6 @@ LOCAL_MAP_SUFFIXES = (".osm.pbf", ".pmtiles", ".mbtiles", ".gpkg", ".geojson", "
 # Internal bookkeeping is not a map dataset. Keep JSON map data discoverable.
 INTERNAL_MAP_FILES = {"registry.json", "manifest.json", "download-receipt.json"}
 IGNORED_MAP_DIRS = {"fonts", "sprites", "styles", "glyphs"}
-
-
-class _SafeRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        old, new = urlsplit(req.full_url), urlsplit(newurl)
-        if new.scheme != "https" or not new.hostname or new.username or new.password:
-            raise urllib.error.HTTPError(newurl, code, "Unsafe map source redirect", headers, fp)
-        if old.hostname != new.hostname:
-            raise urllib.error.HTTPError(newurl, code, "Unreviewed map source redirect host", headers, fp)
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 class DownloadCancelled(Exception):
@@ -143,14 +134,14 @@ def _download(root, artifact, expected, maximum, expected_sha, extension, cancel
             if not stat.S_ISREG(existing.st_mode):
                 raise HTTPException(409, "Map destination is unsafe")
             raise HTTPException(409, "A map file already exists; review it before retrying")
+        request = urllib.request.Request(artifact["source_url"], headers={"User-Agent": "OFFLINE-KIT map downloader"})
+        request_source = opener.open if opener else open_https
         flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
         fd = os.open(partial_name, flags, 0o600, dir_fd=edition_fd)
         total = 0
         digest = hashlib.sha256()
         try:
-            request = urllib.request.Request(artifact["source_url"], headers={"User-Agent": "OFFLINE-KIT map downloader"})
-            response = (opener or urllib.request.build_opener(_SafeRedirect())).open(request, timeout=30)
-            with response, os.fdopen(fd, "wb", closefd=True) as stream:
+            with os.fdopen(fd, "wb", closefd=True) as stream, request_source(request, timeout=30) as response:
                 content_length = response.headers.get("Content-Length")
                 if content_length and (not content_length.isdigit() or int(content_length) != expected):
                     raise ValueError("Provider size differs from the reviewed map edition")

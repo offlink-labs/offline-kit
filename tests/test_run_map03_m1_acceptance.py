@@ -1,4 +1,5 @@
 import importlib.util
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -14,6 +15,25 @@ SPEC.loader.exec_module(runner)
 
 
 class Map03AcceptanceRunnerTests(unittest.TestCase):
+    def test_mutation_attaches_current_loopback_origin_and_session_token(self):
+        def stream(payload):
+            result = io.BytesIO(json.dumps(payload).encode())
+            result.status = 200
+            return result
+
+        with patch.object(runner, '_login_password', 'fixture-password'), \
+                patch.object(runner.LOOPBACK_HTTP, 'open', side_effect=[
+                    stream({'csrf_token': 'fixture-token'}), stream({'imports': []})
+                ]) as request:
+            self.assertEqual(runner.http_json('POST', '/api/maps/imports/scan'),
+                             (200, {'imports': []}))
+        session, scan = (call.args[0] for call in request.call_args_list)
+        self.assertEqual(session.get_method(), 'GET')
+        self.assertTrue(session.full_url.endswith('/api/session'))
+        self.assertEqual(scan.get_method(), 'POST')
+        self.assertEqual(scan.get_header('Origin'), f'http://{runner.ORIGIN_HOST}:{runner.PORT}')
+        self.assertEqual(scan.get_header('X-csrf-token'), 'fixture-token')
+
     def test_authenticated_server_restart_and_range_requests(self):
         import subprocess
         import sys
@@ -44,8 +64,8 @@ uvicorn.run(app, host='127.0.0.1', port=PORT, access_log=False)
             sock.bind(('127.0.0.1', 0))
             port = sock.getsockname()[1]
         def launch(args, **kwargs):
-            # This protocol fixture uses the test interpreter's installed packages.
-            # The production launcher keeps its isolated Python environment.
+            # The host test interpreter may use user-site packages; the
+            # production launcher still disables them for its managed runtime.
             kwargs['env'] = {key: value for key, value in kwargs['env'].items()
                              if key != 'PYTHONNOUSERSITE'}
             return real_popen([sys.executable, '-B', '-c', fixture.replace('port=PORT', f'port={port}')], **kwargs)

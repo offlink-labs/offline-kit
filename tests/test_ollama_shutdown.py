@@ -60,7 +60,7 @@ ps() {
       local store="$OLLAMA_MODELS" host="$OLLAMA_HOST"
       [[ "$SCENARIO" != wrong_store ]] || store=/another/models
       [[ "$SCENARIO" != store_prefix ]] || store="$store extra"
-      [[ "$SCENARIO" != wrong_bind ]] || host=0.0.0.0:11434
+      [[ "$SCENARIO" != wrong_bind ]] || host=0.0.0.0:11435
       [[ "$SCENARIO" != hidden_environment ]] || return 1
       echo "ollama serve OLLAMA_MODELS=$store OLLAMA_HOST=$host PATH=/usr/bin";;
   esac

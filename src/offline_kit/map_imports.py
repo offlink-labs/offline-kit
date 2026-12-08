@@ -24,7 +24,7 @@ OPTIONAL_FIELDS = {"renderer_profile"}
 MANAGED_FIELDS = {"origin", "source_import", "verification_state", "installed_state", "verified_sha256"}
 TEXT_FIELDS = ("name", "source_snapshot_date", "license", "attribution", "build_recipe")
 DIR_FLAGS = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0)
-FILE_FLAGS = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+FILE_FLAGS = os.O_RDONLY | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0)
 
 
 def _open_dir(parent_fd: int, name: str) -> int:
@@ -234,13 +234,14 @@ def copy_import_to_stage(root: Path, package_id: str, edition: str, destination:
             raise ValueError("Imported archive is not PMTiles v3")
 
         destination = Path(destination)
-        dest_fd = os.open(destination, FILE_FLAGS | os.O_WRONLY | os.O_TRUNC)
+        dest_fd = os.open(destination, FILE_FLAGS | os.O_WRONLY)
         stack.callback(os.close, dest_fd)
         dest_before = os.fstat(dest_fd)
         path_stat = destination.stat(follow_symlinks=False)
-        if (not stat.S_ISREG(dest_before.st_mode) or
+        if (not stat.S_ISREG(dest_before.st_mode) or dest_before.st_nlink != 1 or
                 (dest_before.st_dev, dest_before.st_ino) != (path_stat.st_dev, path_stat.st_ino)):
             raise ValueError("Import staging file is unsafe")
+        os.ftruncate(dest_fd, 0)
         digest = hashlib.sha256()
         total = 0
         while True:

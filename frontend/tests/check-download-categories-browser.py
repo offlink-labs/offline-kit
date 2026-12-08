@@ -68,12 +68,12 @@ def run(browser, scenario):
 
     page.route('**/*', handle)
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.on('dialog', lambda dialog: dialog.accept())
     page.goto('http://download-category.test/')
     nav = page.get_by_role('navigation', name='Main navigation')
     nav.get_by_role('button', name='Download', exact=True).click()
     page.get_by_role('button', name='Preview plan for Medical', exact=True).click()
     page.get_by_role('button', name='Start download', exact=True).click()
+    page.get_by_role('dialog', name='Download pack', exact=True).get_by_role('button', name='Download pack', exact=True).click()
     if scenario == 'failed-download':
         expect(page.get_by_text('Synthetic failure', exact=True)).to_be_visible()
         expect(page.get_by_role('button', name='View in Medical', exact=True)).to_have_count(0)

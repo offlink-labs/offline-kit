@@ -1,3 +1,4 @@
+import {Button} from './Button';
 import {ChoiceDropdown} from './Dropdown';
 import React,{useEffect,useId,useRef,useState} from 'react';
 import type {Capability,Operation} from '../../contracts/src/contracts';
@@ -11,13 +12,13 @@ export function CapabilityStatus({capability,onRecover}:{capability:Capability;o
   const state=capabilityView(capability);
   return <div className="ui-capability"><Badge label={state.label} tone={state.ready_offline?'ready':'warning'}/>
     {state.locations.map(location=><Badge key={location} label={location}/>)}
-    {state.recovery&&onRecover&&<button type="button" className="ui-button" onClick={()=>onRecover(state.recovery!)}>{recoveryLabels[state.recovery]}</button>}</div>;
+    {state.recovery&&onRecover&&<Button type="button" onClick={()=>onRecover(state.recovery!)}>{recoveryLabels[state.recovery]}</Button>}</div>;
 }
 export function StatePanel({code,title,detail,actionLabel,onAction}:{code:StateCode;title?:string;detail?:string;actionLabel?:string;onAction?:()=>void}) {
   const messages=stateMessages[code];
   return <div className="ui-state" data-state={code} role={['loading','empty','no_results','cancelled'].includes(code)?'status':'alert'}>
     <h3>{title||messages[0]}</h3><p>{detail||messages[1]}</p>
-    {onAction&&actionLabel&&<button type="button" className="ui-button" onClick={onAction}>{actionLabel}</button>}</div>;
+    {onAction&&actionLabel&&<Button type="button" onClick={onAction}>{actionLabel}</Button>}</div>;
 }
 function ProvenanceLink({url,label}:{url?:string|null;label?:string|null}) {
   const safe=!!url&&/^https:\/\/[^\s]+$/i.test(url);
@@ -44,13 +45,13 @@ export function OperationProgress({operation,onCancel,onRecover}:{operation:Oper
   return <section className="ui-operation" aria-label={view.title}><h3>{view.title}</h3>
     <p role="status">{view.state}{operation.done_bytes!=null?` · ${operation.done_bytes} bytes${operation.total_bytes!=null?` of ${operation.total_bytes}`:''}`:''}</p>
     {!['completed','cancelled','failed'].includes(operation.state)&&<progress aria-label={`${view.title} progress`} value={view.progress} max={1}/>}
-    {operation.can_cancel&&onCancel&&<button className="ui-button" type="button" onClick={onCancel}>Cancel operation</button>}
+    {operation.can_cancel&&onCancel&&<Button type="button" onClick={onCancel}>Cancel operation</Button>}
     {operation.error&&<StatePanel code={operation.error.code in stateMessages?operation.error.code as StateCode:'unknown'}
       actionLabel={recoveryLabels[operation.error.recovery]} onAction={onRecover?()=>onRecover(operation.error!.recovery):undefined}/>}
   </section>;
 }
-export function Confirmation({open,title,description,affected,confirmLabel,busy=false,error,onCancel,onConfirm}:{open:boolean;title:string;description:string;
-  affected:string[];confirmLabel:string;busy?:boolean;error?:string;onCancel:()=>void;onConfirm:()=>void}) {
+export function Confirmation({open,title,description,affected,confirmLabel,destructive=true,pillActions=false,busy=false,error,onCancel,onConfirm}:{open:boolean;title:string;description:string;
+  affected:string[];confirmLabel:string;destructive?:boolean;pillActions?:boolean;busy?:boolean;error?:string;onCancel:()=>void;onConfirm:()=>void}) {
   const dialog=useRef<HTMLDialogElement>(null),cancel=useRef<HTMLButtonElement>(null);const id=useId();
   useEffect(()=>{
     if(!open)return;
@@ -66,9 +67,9 @@ export function Confirmation({open,title,description,affected,confirmLabel,busy=
     onCancel={event=>{event.preventDefault();if(!busy)onCancel();}}>
     <h2 id={`${id}-title`}>{title}</h2><p id={`${id}-description`}>{description}</p>
     {error&&<p role="alert">{error}</p>}
-    <ul>{affected.map(item=><li key={item}>{item}</li>)}</ul><div className="ui-actions">
-      <button type="button" ref={cancel} className="ui-button" disabled={busy} onClick={onCancel}>Cancel</button>
-      <button type="button" className="ui-button ui-danger" disabled={busy} onClick={onConfirm}>{confirmLabel}</button>
+    {affected.length>0&&<ul>{affected.map(item=><li key={item}>{item}</li>)}</ul>}<div className="ui-actions">
+      <Button type="button" ref={cancel} className={pillActions?"ui-dialog-pill-cancel":undefined} disabled={busy} onClick={onCancel}>Cancel</Button>
+      <Button type="button" variant={destructive?"destructive":pillActions?"pill":"primary"} className={destructive?"ui-danger":undefined} disabled={busy} onClick={onConfirm}>{confirmLabel}</Button>
     </div></dialog>;
 }
 export function PresentationSettings() {
@@ -84,6 +85,6 @@ export function PresentationSettings() {
     <div className="ui-preference-controls"><div className="ui-preference-row"><label htmlFor={`${id}-theme`}>Theme</label><ChoiceDropdown id={`${id}-theme`} label="Theme" value={value.theme} options={[{value:'light',label:'Light'},{value:'dark',label:'Dark'},{value:'contrast',label:'High contrast'}]} onChange={theme=>update({...value,theme:theme as Presentation['theme']})}/></div>
     <div className="ui-preference-row"><label htmlFor={`${id}-size`}>Text size</label><ChoiceDropdown id={`${id}-size`} label="Text size" value={String(value.textSize)} options={[100,125,150,200].map(size=>({value:String(size),label:`${size}%`}))} onChange={size=>update({...value,textSize:Number(size) as Presentation['textSize']})}/></div>
     <div className="ui-preference-row"><label htmlFor={`${id}-motion`}>Motion</label><ChoiceDropdown id={`${id}-motion`} label="Motion" value={value.motion} options={[{value:'system',label:'Follow system'},{value:'reduce',label:'Reduce motion'}]} onChange={motion=>update({...value,motion:motion as Presentation['motion']})}/></div></div>
-    <button type="button" className="ui-button" onClick={()=>update({...defaults})}>Reset appearance</button>
+    <Button type="button" onClick={()=>update({...defaults})}>Reset appearance</Button>
     {notice&&<p role="status">{notice}</p>}</section>;
 }

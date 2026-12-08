@@ -1,3 +1,4 @@
+import {useConfirmation} from '../../../packages/ui/src/confirm';
 import React,{useEffect, useState} from 'react';
 import {Button,Surface} from '../../../packages/ui/src/primitives';
 import {api,canPlayTrack,resolveTracks,time,type Track} from './api';
@@ -107,7 +108,7 @@ export function Songs({rows,onInspect,ordered=false,start=0,controls,playPath}:R
           {ordered&&<span className="music-order">{start+index+1}</span>}
           <Cover id={track?.artwork_id} small/>
           <div className="music-song-title">
-            {track?<>{onInspect?<button data-music-target={`track-${key}`} className="music-title-button" onClick={()=>onInspect(track.track_id)}>{track.title}</button>:<strong>{track.title}</strong>}
+            {track?<>{onInspect?<Button variant="unstyled" data-music-target={`track-${key}`} className="music-title-button" onClick={()=>onInspect(track.track_id)}>{track.title}</Button>:<strong>{track.title}</strong>}
               <small>{track.artist} · {track.album}</small>
               {!canPlay&&<small>{unavailable}</small>}</>
               :<strong>Unavailable song</strong>}
@@ -134,12 +135,14 @@ export function Songs({rows,onInspect,ordered=false,start=0,controls,playPath}:R
 
 type CatalogDetail = {path:string; source_url?:string|null; source_id?:string|null; license?:string|null; locate_available:boolean};
 export function TrackDetail({id,onBack,revision}:{id:string;onBack:()=>void;revision:number}) {
+  const confirmAction = useConfirmation();
+
   const detail=useResource<Track>(`/api/music/tracks/${encodeURIComponent(id)}`,revision);
   const track=detail.data;
   const catalog=useResource<CatalogDetail>(track?.catalog_id!=null?`/api/items/${track.catalog_id}`:null,revision);
   const [notice,setNotice]=useState('');
   async function locate() {
-    if(!track||!window.confirm(`Reveal “${track.title}” in Finder?`))return;
+    if(!track||!(await confirmAction("Reveal in Finder", `Reveal “${track.title}” in Finder?`)))return;
     try{await api(`/api/music/tracks/${encodeURIComponent(track.track_id)}/locate`,'POST',{confirm:true});setNotice('Revealed in Finder.');}
     catch(reason){setNotice((reason as Error).message);}
   }
