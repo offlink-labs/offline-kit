@@ -14,3 +14,7 @@ description: Set up your kit, recover your files, and use the command-line tools
 ## Work from Terminal
 
 [Set up Git and Make](/docs/cli-setup/) before running the kit’s [command-line workflows](/docs/commands/).
+
+## Questions and recommendations
+
+Email us at [support@offlinekit.org](mailto:support@offlinekit.org).

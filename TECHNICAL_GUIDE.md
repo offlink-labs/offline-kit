@@ -287,3 +287,7 @@ validation record](docs/ui/RESPONSIVE_REVIEW.md). This is not a production mobil
 PWA or a claim of physical iPhone/iPad keyboard or SSD compatibility.
 
 Browser access requires username `kit` and the password printed in the launch terminal. The password changes each time the UI server restarts.
+
+## Questions and recommendations
+
+Email us at [support@offlinekit.org](mailto:support@offlinekit.org).
