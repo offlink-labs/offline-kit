@@ -5,6 +5,8 @@ reviewed build tools and dependency cache used by make ui-build.
 """
 import argparse
 import gzip
+import hashlib
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -13,6 +15,7 @@ import tempfile
 
 import build_ui
 import package_ui_bundle
+import prepare_map_overview
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = (
@@ -33,6 +36,18 @@ REQUIRED = {'src/offline_kit/search_navigation.py', 'knowledge/START_HERE.md',
             'frontend/dist/index.html'}
 
 
+def overview_assets(root):
+    """Require the pinned offline overview, even though map binaries are Git-ignored."""
+    config = json.loads((root / 'config/map-viewer.json').read_text())
+    folder = root / 'maps/packages/global-overview'
+    for name in config['assets']:
+        if Path(name).is_absolute() or '..' in Path(name).parts:
+            raise ValueError('Unsafe overview asset path')
+    prepare_map_overview.verify(folder, config)
+    return {'maps/packages/global-overview/' + name: metadata
+            for name, metadata in config['assets'].items()}
+
+
 def build(output, *, prepared=False):
     if output.exists():
         raise FileExistsError(output)
@@ -42,6 +57,8 @@ def build(output, *, prepared=False):
     missing = REQUIRED - {'frontend/dist/index.html'} - names
     if missing:
         raise ValueError('Missing tracked release inputs: ' + ', '.join(sorted(missing)))
+    map_assets = overview_assets(ROOT)
+    names.update(map_assets)
     if not prepared:
         subprocess.run(['make', 'ui-build'], cwd=ROOT, check=True)
     package_ui_bundle.main()
@@ -55,8 +72,15 @@ def build(output, *, prepared=False):
                     info = tarfile.TarInfo('offline-kit/' + name)
                     info.size = path.stat().st_size
                     info.mode = 0o755 if os.access(path, os.X_OK) else 0o644
-                    with path.open('rb') as source:
-                        archive.addfile(info, source)
+                    if name in map_assets:
+                        data = path.read_bytes()
+                        expected = map_assets[name]
+                        if len(data) != expected['bytes'] or hashlib.sha256(data).hexdigest() != expected['sha256']:
+                            raise ValueError('Overview changed during packaging: ' + name)
+                        package_ui_bundle._add_bytes(archive, info.name, data)
+                    else:
+                        with path.open('rb') as source:
+                            archive.addfile(info, source)
                 with tarfile.open(package_ui_bundle.OUTPUT) as ui:
                     for member in ui.getmembers():
                         if member.name.startswith('manual/'):
