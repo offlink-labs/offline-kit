@@ -2,7 +2,7 @@ name: Dependency advisories
 
 on:
   push:
-    branches: [main]
+    branches: [release]
   pull_request:
   workflow_dispatch:
 

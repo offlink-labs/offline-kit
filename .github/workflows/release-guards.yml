@@ -1,0 +1,69 @@
+name: Release safeguards
+
+on:
+  pull_request:
+    branches: [release]
+  push:
+    branches: [release]
+
+permissions:
+  contents: read
+
+jobs:
+  author-identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      AUTHOR: ${{ github.event.pull_request.user.login || github.actor }}
+    steps:
+      - name: Verify the submitter and every incoming commit
+        run: |
+          test "$AUTHOR" = arelis-offlink
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_SHA?per_page=100" |
+            jq -e '
+              .[0].total_commits as $expected |
+              [.[].commits[]] |
+              length > 0 and length == $expected and last.sha == env.HEAD_SHA and
+              all(.[];
+                .author.login == "arelis-offlink" and
+                (.committer.login == "arelis-offlink" or .committer.login == "web-flow") and
+                (.commit.message | split("\n") | any(.[]; test("^[ \\t]*co-authored-by[ \\t]*:"; "i")) | not)
+              )' || { echo "::error::Expected only arelis-offlink commits without co-author trailers."; exit 1; }
+
+  release-bundle-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: frontend/.node-version
+          package-manager-cache: false
+      - name: Stage only the pinned world overview from the published alpha.3 archive
+        run: |
+          archive="$RUNNER_TEMP/map-source.tar.gz"
+          curl -fsSL --retry 3 --max-time 120 -o "$archive" \
+            https://github.com/offlink-labs/offline-kit/releases/download/v0.1.0-alpha.3/offline-kit-alpha3-rc3-merged-ui-world-map.tar.gz
+          echo "59753903b73f9fbfbc276c1ffb5c8ee6829b46b643e2c7fa3b5738dd630b7660  $archive" | sha256sum -c -
+          tar -xzf "$archive" --strip-components=1 offline-kit/maps/packages/global-overview
+      - name: Build the frontend and prepare handbook dependencies
+        run: |
+          python scripts/build_ui.py --online --work-dir "$RUNNER_TEMP/ui" --cache "$RUNNER_TEMP/npm-cache"
+          python -m pip install playwright==1.62.0
+          cd docs/site
+          node "$RUNNER_TEMP/ui/npm/package/bin/npm-cli.js" ci --ignore-scripts --no-audit --no-fund
+      - name: Package and verify the install archive
+        run: |
+          python scripts/package_setup_bundle.py --prepared "$RUNNER_TEMP/kit.tar.gz"
+          python scripts/verify_alpha_rc.py "$RUNNER_TEMP/kit.tar.gz" "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          sha256sum -c kit.tar.gz.sha256
+          jq -e '.local_path_review == []' rc-inventory.json

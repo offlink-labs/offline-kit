@@ -8,7 +8,7 @@
     "frontend/package.json": "1f0b1acb4612b472c3d16f96f517eb8a4c5105d52324eb1aa6b1e400743aa071",
     "frontend/package-lock.json": "602fcbb761f9ceefd91404ca71eb3436c891c532767fd0d4fc3f2512ef2facd0",
     "frontend/.node-version": "b2afc67902c3f2fda89443fd46f58866d10ae3313e6b23257ecf6d4b322cfc90",
-    ".github/workflows/ui-tests.yml": "bb5832e3cb5c557dcf5a4e0e2d5cc0df522f2b944560638188ab3244bb37b370",
+    ".github/workflows/ui-tests.yml": "a040086712478c9523245b2bb2f9b3566695d1902cb95b88597f750c97ad42a1",
     "scripts/prepare_npm_ci.py": "d00507d90d7fc7cf32cbf226fc394b065c8fa14397489044616beedafcb52d22"
   },
   "tool": {
