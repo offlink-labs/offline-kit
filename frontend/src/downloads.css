@@ -162,3 +162,7 @@
   .download-columns {grid-template-columns:minmax(0,1fr) minmax(300px,1fr);gap:18px;}
   .download-pack-list {display:flex;flex-direction:column;}
 }
+
+.regional-packs { margin-block:1rem; padding:1rem; border:1px solid var(--ui-border); border-radius:1rem; background:var(--ui-surface); }
+.regional-packs .map-source-browser { margin-top:1rem; }
+.regional-packs .map-region-filter { max-width:42rem; }

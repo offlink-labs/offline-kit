@@ -25,10 +25,10 @@ from fastapi.responses import Response, StreamingResponse
 from starlette.background import BackgroundTask
 
 from .download_transport import open_https
+from .maps.preview import HEADROOM, storage_for
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 EDITION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
-HEADROOM = 20 * 1024 * 1024
 MAX_PACKAGE_BYTES = 10 * 1024 * 1024 * 1024
 
 
@@ -86,8 +86,8 @@ def _read_bounded_at(directory_fd, name, limit, device):
 def _stage_downloaded_pmtiles_import(root, artifact, provider, root_guard=None):
     """Expose a verified download to the existing importer as a same-volume hard link.
 
-    The original remains in knowledge/maps. No data bytes are copied here; the
-    existing import worker makes one bounded, verified copy into package staging.
+    Direct archives share bytes with the original. ZIP imports retain an
+    extracted copy. The importer makes one additional managed copy in both cases.
     """
     if root_guard:
         root_guard()
@@ -99,6 +99,18 @@ def _stage_downloaded_pmtiles_import(root, artifact, provider, root_guard=None):
     if (not ID_RE.fullmatch(artifact_id) or not EDITION_RE.fullmatch(edition) or
             not (zip_profile or direct_profile)):
         raise HTTPException(409, "Map artifact is not supported by the PMTiles installer")
+    try:
+        free = shutil.disk_usage(root).free
+    except OSError as exc:
+        raise HTTPException(503, "Map storage availability could not be checked") from exc
+    # A local receipt can predate transfer limits. Its pinned byte count
+    # bounds the original without allowing an unbounded ZIP member.
+    plan = storage_for({"max_bytes": artifact.get("bytes"), **artifact}, free)
+    if plan is None:
+        raise HTTPException(409, "Map installation size or profile is unsupported")
+    required = plan["install_required"]
+    if free < required:
+        raise HTTPException(507, f"Insufficient space: need {required} bytes for map installation and reserve")
     source_name = f"{artifact_id}-{edition}{'.zip' if zip_profile else '.pmtiles'}"
     relative = f"knowledge/maps/{artifact_id}/{edition}/{source_name}"
     expected_size, expected_sha = artifact["bytes"], artifact["sha256"]
@@ -258,7 +270,8 @@ def _stage_downloaded_pmtiles_import(root, artifact, provider, root_guard=None):
                         if len(infos) > 16 or sum(entry.file_size for entry in infos) > 16 * 1024 * 1024:
                             raise HTTPException(409, "Shortbread ZIP exceeds its extraction limits")
                         info = archive.getinfo(member_name)
-                        if (info.is_dir() or info.file_size < 1024 or info.file_size > 16 * 1024 * 1024 or
+                        if (info.is_dir() or info.file_size != import_bytes or
+                                info.file_size < 1024 or info.file_size > 16 * 1024 * 1024 or
                                 info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)):
                             raise HTTPException(409, "Shortbread PMTiles member is invalid")
                         checksum_name = member_name.rsplit("/", 1)[0] + "/CHECKSUM.txt"
@@ -282,7 +295,7 @@ def _stage_downloaded_pmtiles_import(root, artifact, provider, root_guard=None):
                                     chunk = source.read(1024 * 1024)
                                     if not chunk: break
                                     total += len(chunk)
-                                    if total > 16 * 1024 * 1024:
+                                    if total > import_bytes:
                                         raise HTTPException(409, "Shortbread PMTiles member exceeds its size limit")
                                     digest.update(chunk); md5.update(chunk)
                                     view = memoryview(chunk)
@@ -315,11 +328,12 @@ def _stage_downloaded_pmtiles_import(root, artifact, provider, root_guard=None):
                 os.fsync(edition_fd)
         except Exception:
             if created_edition and edition_fd is not None:
-                try:
-                    for name in ("manifest.json", "region.pmtiles"):
+                # A failed extraction can leave a member before the manifest exists.
+                for name in ("manifest.json", "region.pmtiles"):
+                    try:
                         os.unlink(name, dir_fd=edition_fd)
-                except OSError:
-                    pass
+                    except OSError:
+                        pass
             if created_edition:
                 try:
                     os.rmdir(edition, dir_fd=package_fd)
@@ -725,6 +739,7 @@ class RegionPackages:
                     self.admission.reserve(job_id)
                 cancel_event = threading.Event()
                 job = {"job_id": job_id, "package_id": package_id, "state": "queued",
+                       "edition": edition, "sha256": expected_sha256,
                        "bytes_done": 0, "bytes_total": item["bytes"], "error": None}
                 self._jobs[job_id] = job
                 self._active_jobs[package_id] = job_id
@@ -869,6 +884,8 @@ class RegionPackages:
             summaries = []
             for job in reversed(jobs):
                 summary = {key: job.get(key) for key in fields}
+                if "edition" in job:
+                    summary.update(edition=job["edition"], sha256=job["sha256"])
                 state = summary.get("state")
                 summary["message"] = (
                     "Map operation failed. Check the map details and available SSD space, then retry."

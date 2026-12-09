@@ -2,7 +2,7 @@ import {useConfirmation} from '../../packages/ui/src/confirm';
 import {Button, SearchForm, SearchInput} from '../../packages/ui/src/primitives';
 import {Icon} from './Home';
 import RegionalMap from './RegionalMap';
-import {MapSourceBrowser} from './MapSourceBrowser';
+import {MapSourceBrowser, installationPreview} from './MapSourceBrowser';
 import React, {useEffect, useRef, useState} from 'react';
 import * as maplibregl from 'maplibre-gl';
 import type {Map as MapInstance, StyleSpecification, ExpressionSpecification} from 'maplibre-gl';
@@ -75,7 +75,7 @@ function newerSearchEditions(index: NamedPointIndex) {
   ));
 }
 
-function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?:string}) {
+export function OverviewMaps({onFiles,initialQuery='',initialRegion}:{onFiles?:()=>void;initialQuery?:string;initialRegion?:string}) {
   const confirmAction = useConfirmation();
 
   const [manager,setManager] = useState<'find'|'regions'|'search'|'imports'|null>(null);
@@ -104,7 +104,7 @@ function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?
   const [regionMessage,setRegionMessage] = useState('');
   const [regionBusy,setRegionBusy] = useState<string|null>(null);
   const [regionTransfer,setRegionTransfer] = useState<RegionTransfer|null>(null);
-  const [activeRegion,setActiveRegion] = useState<string|null>(null);
+  const [activeRegion,setActiveRegion] = useState<string|null>(initialRegion??null);
   const [importScan,setImportScan] = useState<ImportScan|null>(null);
   const [importBusy,setImportBusy] = useState(false);
   const [importInstallId,setImportInstallId] = useState<string|null>(null);
@@ -245,10 +245,10 @@ function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?
   };
   const installLocalDownload=async(item:LocalDownload)=>{
     if(item.state!=='downloaded'||!item.installable||regionBusy)return;
-    const installedBytes=item.inner_bytes||item.bytes;
-    if(!(await confirmAction("Install map", `Install ${item.name} (${(installedBytes/1e6).toFixed(1)} MB)?\nEdition: ${item.edition}\nLicense: ${item.license}\n\nThe original download remains at ${item.path}. The verified map will be copied into managed storage for viewing.`, false, true)))return;
     setRegionBusy(item.id);setRegionMessage('');
     try{
+      const preview=await installationPreview(item);
+      if(!(await confirmAction("Install map", `${preview}\n\nThe original remains at ${item.path}.`, false, true)))return;
       const response=await postMapChange(`/api/maps/downloads/${encodeURIComponent(item.id)}/${encodeURIComponent(item.edition)}/install`,{consent:true,sha256:item.sha256});
       let transfer:RegionTransfer=await response.json();if(!response.ok)throw new Error((transfer as any).detail||'Map installation failed');
       setRegionTransfer(transfer);
@@ -338,7 +338,14 @@ function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?
         if(!controller.signal.aborted&&container.current?.clientWidth&&container.current.clientHeight)map?.resize();
       });
       resizeObserver.observe(container.current!);
-      if(selected)map.fitBounds([[selected.bounds[0],selected.bounds[1]],[selected.bounds[2],selected.bounds[3]]],{padding:32,duration:0});
+      if(selected){
+        // The provider rectangle includes territorial waters south of Monaco.
+        // Frame the city on open while retaining the full coverage for panning.
+        const [w,s,e,n]=selected.bounds;
+        const city=selected.id==='monaco-shortbread-pmtiles' &&
+          w<=7.409 && s<=43.727 && e>=7.44 && n>=43.751;
+        map.fitBounds(city ? [[7.409,43.727],[7.44,43.751]] : [[w,s],[e,n]],{padding:32,duration:0});
+      }
       map.addControl(new maplibregl.AttributionControl({compact:false}),'bottom-left');
       map.addControl(new maplibregl.NavigationControl({visualizePitch:false}),'top-right');
       map.getCanvas().setAttribute('aria-label','Offline world map. Use arrow keys to pan and plus or minus to zoom.');

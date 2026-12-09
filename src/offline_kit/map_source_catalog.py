@@ -86,7 +86,13 @@ def _validate_shape(data):
         if item.get('reviewed_at') is not None: _datetime(item['reviewed_at'],'provider reviewed_at')
     for item in data['artifacts']:
         required=('id','location_id','provider_id','name','source_url','source_page','edition','source_snapshot_date','license','attribution','format','bytes','max_bytes','sha256','integrity_basis','coverage','installer_profile','capabilities','verification','enabled')
-        obj(item,required,(*required,'archive_member','renderer_profile','inner_bytes','inner_sha256','inner_md5'),'artifact')
+        obj(item,required,(*required,'overlap_ids','archive_member','renderer_profile','inner_bytes','inner_sha256','inner_md5'),'artifact')
+        overlaps = item.get('overlap_ids', [])
+        sequence(overlaps, 'artifact overlap locations', 500)
+        for other in overlaps:
+            _identifier(other, 'overlap location')
+        if len(set(overlaps)) != len(overlaps) or item['location_id'] in overlaps:
+            raise CatalogError('duplicate overlap location')
         for key in ('id','location_id','provider_id'): _identifier(item[key],key)
         for key,maximum in (('name',200),('edition',100),('license',200),('attribution',500)): text(item[key],key,1,maximum)
         _https(item['source_url'],'artifact source_url');_https(item['source_page'],'artifact source_page')
@@ -148,7 +154,18 @@ def validate_catalog(data):
     for location in locations.values():
         if location.get('parent_id') and location['parent_id'] not in locations:
             raise CatalogError(f"{location['id']}: unknown parent location")
+    checked = set()
+    for key in locations:
+        chain = set()
+        while key and key not in checked:
+            if key in chain:
+                raise CatalogError('location parent cycle')
+            chain.add(key)
+            key = locations[key].get('parent_id')
+        checked.update(chain)
     for artifact in artifacts.values():
+        if any(key not in locations for key in artifact.get('overlap_ids', ())):
+            raise CatalogError('unknown overlap location')
         if artifact['location_id'] not in locations:
             raise CatalogError(f"{artifact['id']}: unknown location")
         if artifact['provider_id'] not in providers:
@@ -229,11 +246,26 @@ def search_locations(query, limit=20, *, catalog=None):
 def artifacts_for_location(location_id, *, downloadable_only=False, catalog=None):
     value = validate_catalog(catalog) if catalog is not None else load_catalog()
     providers = {p['id']: p for p in value['providers']}
+    locations = {row['id']: row for row in value['locations']}
+    ancestors = set()
+    key = location_id
+    while key in locations:
+        ancestors.add(key)
+        key = locations[key].get('parent_id')
     result = []
     for artifact in value['artifacts']:
-        if artifact['location_id'] != location_id:
+        origin = artifact['location_id']
+        if origin not in ancestors and location_id not in artifact.get('overlap_ids', ()):
+            continue
+        # Parentage alone does not prove that an extract covers the child.
+        if origin != location_id and location_id not in artifact.get('overlap_ids', ()) and (
+            artifact['coverage'] != locations[origin]['coverage']
+        ):
             continue
         if downloadable_only and not is_downloadable(artifact, providers[artifact['provider_id']]):
             continue
-        result.append(copy.deepcopy(artifact))
+        relation = ('direct' if origin == location_id else
+                    'overlap' if location_id in artifact.get('overlap_ids', ()) else 'parent')
+        result.append(dict(artifact, coverage_match=relation, area_name=locations[origin]['name'],
+                           provider_name=providers[artifact['provider_id']]['name']))
     return result

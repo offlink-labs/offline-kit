@@ -33,8 +33,11 @@ class MapsTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def invoke(self, *args):
-        with mock.patch("sys.argv", ["maps.py", *args]), io.StringIO() as output, contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
-            return maps.main(), output.getvalue()
+        with mock.patch("sys.argv", ["maps.py", *args]), io.StringIO() as output, io.StringIO() as errors:
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
+                code = maps.main()
+            # Warnings on stderr must not be parsed as part of the JSON response.
+            return code, output.getvalue() if code == 0 else output.getvalue() + errors.getvalue()
 
     def test_local_geopackage_name_query_includes_provenance(self):
         code, output = self.invoke("name", "Atlanta", "--region", "fixture", "--registry", str(self.registry))

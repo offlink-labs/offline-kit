@@ -713,6 +713,18 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         fd = _open_root(root, identity)
         os.close(fd)
 
+    def map_previews(rows):
+        from .maps.preview import annotate
+        fd = _open_root(root, identity)
+        try:
+            usage = os.fstatvfs(fd)
+            free = usage.f_bavail * usage.f_frsize
+        except OSError:
+            free = None
+        finally:
+            os.close(fd)
+        return annotate(rows, free)
+
     @app.get('/api/maps/sources/locations')
     def map_source_locations(q: str = Query('', max_length=160),
                              limit: int = Query(20, ge=1, le=100)):
@@ -724,8 +736,8 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     @app.get('/api/maps/sources/locations/{location_id}/artifacts')
     def map_source_artifacts(location_id: str):
         try:
-            return {'artifacts': map_artifacts_for_location(
-                location_id, catalog=map_source_catalog())}
+            return {'artifacts': map_previews(map_artifacts_for_location(
+                location_id, catalog=map_source_catalog()))}
         except (ValueError, MapSourceCatalogError) as exc:
             raise HTTPException(503, 'Map source lookup unavailable') from exc
 
@@ -736,7 +748,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                    if isinstance(item, dict) and item.get('id') == artifact_id]
         if len(matches) != 1:
             raise HTTPException(404, 'Map source artifact unavailable')
-        return matches[0]
+        return map_previews(matches)[0]
 
     @app.get('/api/health')
     def health():

@@ -1,3 +1,4 @@
+import {MapDownloadJobs, MapSourceBrowser} from './MapSourceBrowser';
 import {localApi} from './localApi';
 import {Button} from '../../packages/ui/src/primitives';
 import {useConfirmation} from '../../packages/ui/src/confirm';
@@ -8,6 +9,7 @@ import {Dropdown} from '../../packages/ui/src/Dropdown';
 import './downloads.css';
 import {categoryFormats} from '../../packages/ui/src/presentation';
 
+const RegionalViewer=React.lazy(async()=>({default:(await import('./Maps')).OverviewMaps}));
 type Asset = {id:string; edition?:string; license?:string; notice?:string; status:string; estimated_bytes:number; max_bytes:number; destination:string; source_url?:string; source_page?:string; downloaded_bytes?:number|null; downloaded_at?:number|null; checked_at?:number|null; refresh_days?:number; local_sha256?:string|null; publisher_sha256?:string|null; publisher_sha256_verified?:boolean};
 type Pack = {id:string; manual_url?:string; plan_id?:string; storage_bytes?:number; description:string; estimated_bytes:number; max_bytes:number; assets:Asset[]; has_local_content?:boolean};
 type Job = {id:string; kind:string; state:string; progress:number; done:number; total:number; error?:string|null};
@@ -56,6 +58,8 @@ function refreshDownloadedContent(downloadId:string,retry=false):Promise<Catalog
 const packCategory=(packId:string)=>Object.entries(categoryFormats.categories).find(([,rule])=>('pack_ids' in rule&&(rule.pack_ids as string[]).includes(packId)))?.[0];
 
 export function Downloads({initialPack,onBrowse}:{initialPack?:string;onBrowse?:(category:string)=>void}){
+  const [showMaps,setShowMaps]=useState(false);
+  const [viewRegion,setViewRegion]=useState<string>();
   const confirmAction = useConfirmation();
 
   const [packs,setPacks]=useState<Pack[]>([]),[selected,setSelected]=useState(initialPack||'');
@@ -136,6 +140,17 @@ export function Downloads({initialPack,onBrowse}:{initialPack?:string;onBrowse?:
         </Dropdown>
       </div>}
     </header>
+    {!showMaps&&<MapDownloadJobs onManageMaps={()=>onBrowse?.('Maps')}/>}
+    <section className="regional-packs" aria-label="Regional map packs">
+      <Button aria-expanded={showMaps} aria-controls="regional-catalog" onClick={()=>setShowMaps(!showMaps)}>
+        <Icon name="map"/> {showMaps?'Hide regional maps':'Browse regional maps'}
+      </Button>
+      <div id="regional-catalog" hidden={!showMaps}>
+        {showMaps&&(viewRegion?<><Button onClick={()=>setViewRegion(undefined)}>Back to map packs</Button>
+          <React.Suspense fallback={<p role="status">Opening map…</p>}><RegionalViewer initialRegion={viewRegion}/></React.Suspense></>
+          :<MapSourceBrowser onView={setViewRegion}/>)}
+      </div>
+    </section>
     {error&&<div className="catalog-notice" role="alert"><p>{error}</p><Button onClick={()=>setAttempt(value=>value+1)}>Retry download information</Button></div>}
     <p className="download-flow-step" role="status">{reviewing?'Step 2 of 2 · Review plan':'Step 1 of 2 · Choose a pack'}</p>
     {!loaded&&!error?<p className="download-loading" role="status">Loading registered packs…</p>:!packs.length&&!error?<section className="download-empty"><Icon name="downloads"/><h2>No registered packs yet</h2><p>Add sources to the local content registry before downloading. Nothing is transferred automatically.</p></section>:!visiblePacks.length&&!error?<section className="download-empty"><Icon name="check"/><h2>Content is already on your SSD</h2><p>Setup placeholders are hidden when files are found in their designated folders. Browse the Library to open them.</p></section>:visiblePacks.length>0&&<div className="download-columns">

@@ -1,28 +1,158 @@
 {
   "schema_version": 1,
   "catalog_id": "offline-kit-map-sources",
-  "catalog_revision": "3",
-  "published_at": "2026-11-25T00:00:00Z",
+  "catalog_revision": "4",
+  "published_at": "2026-12-09T22:50:00Z",
   "locations": [
     {
       "id": "malta",
       "name": "Malta",
       "kind": "country",
       "aliases": [
+        "Valletta",
         "Republic of Malta"
       ],
       "coverage": {
         "type": "Polygon",
         "coordinates": [
           [
-            [14, 35.7517],
-            [14, 36.26791],
-            [14.07957, 36.33296],
-            [14.39231, 36.29082],
-            [14.8561, 35.98808],
-            [14.84002, 35.7246],
-            [14.50306, 35.51985],
-            [14, 35.7517]
+            [
+              14,
+              35.7517
+            ],
+            [
+              14,
+              36.26791
+            ],
+            [
+              14.07957,
+              36.33296
+            ],
+            [
+              14.39231,
+              36.29082
+            ],
+            [
+              14.8561,
+              35.98808
+            ],
+            [
+              14.84002,
+              35.7246
+            ],
+            [
+              14.50306,
+              35.51985
+            ],
+            [
+              14,
+              35.7517
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "andorra",
+      "name": "Andorra",
+      "kind": "country",
+      "aliases": [
+        "Andorra la Vella"
+      ],
+      "coverage": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.412368,
+              42.4275999
+            ],
+            [
+              1.412368,
+              42.65717
+            ],
+            [
+              1.787481,
+              42.65717
+            ],
+            [
+              1.787481,
+              42.4275999
+            ],
+            [
+              1.412368,
+              42.4275999
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "liechtenstein",
+      "name": "Liechtenstein",
+      "kind": "country",
+      "aliases": [
+        "Vaduz"
+      ],
+      "coverage": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.471078,
+              47.04774
+            ],
+            [
+              9.471078,
+              47.2712799
+            ],
+            [
+              9.636217,
+              47.2712799
+            ],
+            [
+              9.636217,
+              47.04774
+            ],
+            [
+              9.471078,
+              47.04774
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "monaco",
+      "name": "Monaco",
+      "kind": "country",
+      "aliases": [
+        "Monte Carlo"
+      ],
+      "coverage": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.408583,
+              43.48382
+            ],
+            [
+              7.408583,
+              43.7529299
+            ],
+            [
+              7.595671,
+              43.7529299
+            ],
+            [
+              7.595671,
+              43.48382
+            ],
+            [
+              7.408583,
+              43.48382
+            ]
           ]
         ]
       }
@@ -34,7 +164,7 @@
       "name": "BBBike.org",
       "source_page": "https://data.bbbike.org/osm/",
       "status": "reviewed",
-      "reviewed_at": "2026-11-25T00:00:00Z"
+      "reviewed_at": "2026-12-09T22:50:00Z"
     }
   ],
   "artifacts": [
@@ -45,41 +175,248 @@
       "name": "Malta Shortbread PMTiles",
       "source_url": "https://data.bbbike.org/osm/pmtiles/region/europe/malta/malta.osm.pmtiles-shortbread.zip",
       "source_page": "https://data.bbbike.org/osm/region/europe/malta/",
-      "edition": "2026-11-23",
-      "source_snapshot_date": "2026-11-23",
+      "edition": "2026-12-07",
+      "source_snapshot_date": "2026-12-07",
       "license": "ODbL 1.0",
       "attribution": "© OpenStreetMap contributors (ODbL 1.0) · Extracts by BBBike.org · Map style © systemed, BBBike.org",
       "format": "pmtiles-shortbread-zip",
-      "bytes": 4442984,
+      "bytes": 4446906,
       "max_bytes": 16000000,
-      "sha256": "1f913925f9cb75b6ddea7451ae251d21d495ca9b7e72cfc68a99ade04e9d4062",
+      "sha256": "9d538eb6e2605ce57c2da8117bb92ade51fba544266ecda6fefbb6810874290d",
       "integrity_basis": "reviewed_manifest_sha256",
       "coverage": {
         "type": "Polygon",
         "coordinates": [
           [
-            [14, 35.7517],
-            [14, 36.26791],
-            [14.07957, 36.33296],
-            [14.39231, 36.29082],
-            [14.8561, 35.98808],
-            [14.84002, 35.7246],
-            [14.50306, 35.51985],
-            [14, 35.7517]
+            [
+              14,
+              35.7517
+            ],
+            [
+              14,
+              36.26791
+            ],
+            [
+              14.07957,
+              36.33296
+            ],
+            [
+              14.39231,
+              36.29082
+            ],
+            [
+              14.8561,
+              35.98808
+            ],
+            [
+              14.84002,
+              35.7246
+            ],
+            [
+              14.50306,
+              35.51985
+            ],
+            [
+              14,
+              35.7517
+            ]
           ]
         ]
       },
       "installer_profile": "pmtiles-v3-shortbread-zip",
-      "capabilities": ["streets", "landcover", "named_places", "addresses", "poi"],
+      "capabilities": [
+        "streets",
+        "named_places"
+      ],
       "archive_member": "malta-pmtiles-shortbread/malta.pmtiles",
       "renderer_profile": "shortbread",
-      "inner_bytes": 4493204,
-      "inner_sha256": "bd21aded2e9aa30b748c6c696c49f5eac915c85005dbbb7622ae0ac2d4b529da",
-      "inner_md5": "2788c02e35b6c259e65861f44405845f",
+      "inner_bytes": 4496900,
+      "inner_sha256": "1f9c8962842b283eba0aac4086b0aa900992490c6ec692698c1209fd7f35ca60",
+      "inner_md5": "5589ddb0dc872f5dd97e7aae3497979d",
       "verification": {
         "status": "verified",
-        "evidence": "Downloaded from the official BBBike regional URL on 2026-11-25. Reviewed ZIP SHA-256 1f913925f9cb75b6ddea7451ae251d21d495ca9b7e72cfc68a99ade04e9d4062 (4,442,984 bytes); embedded CHECKSUM.md5 matched contained PMTiles (4,493,204 bytes; SHA-256 bd21aded2e9aa30b748c6c696c49f5eac915c85005dbbb7622ae0ac2d4b529da). PMTiles v3 MVT/Shortbread; embedded metadata edition 2026-11-23; zoom 0–14; 26 Shortbread vector layers. Reviewed manifest hash is locally pinned; provider page may lag the current edition.",
-        "verified_at": "2026-11-25T00:00:00Z"
+        "verified_at": "2026-12-09T22:50:00Z",
+        "evidence": "BBBike edition 2026-12-07. Reviewed the ZIP and PMTiles SHA-256, embedded CHECKSUM.txt, bounds, zoom 0–14 and sampled Shortbread street tiles. Display only. No routing or search index."
+      },
+      "enabled": true
+    },
+    {
+      "id": "andorra-shortbread-pmtiles",
+      "location_id": "andorra",
+      "provider_id": "bbbike",
+      "name": "Andorra Shortbread PMTiles",
+      "source_url": "https://data.bbbike.org/osm/pmtiles/region/europe/andorra/andorra.osm.pmtiles-shortbread.zip",
+      "source_page": "https://data.bbbike.org/osm/region/europe/andorra/",
+      "edition": "2026-12-07",
+      "source_snapshot_date": "2026-12-07",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors (ODbL 1.0) · Extracts by BBBike.org · Map style © systemed, BBBike.org",
+      "format": "pmtiles-shortbread-zip",
+      "bytes": 2572533,
+      "max_bytes": 16000000,
+      "sha256": "936e407f4f6de38ef61baac384cd8bcbe990ff8582ad41b51d158656ca651104",
+      "integrity_basis": "reviewed_manifest_sha256",
+      "coverage": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.412368,
+              42.4275999
+            ],
+            [
+              1.412368,
+              42.65717
+            ],
+            [
+              1.787481,
+              42.65717
+            ],
+            [
+              1.787481,
+              42.4275999
+            ],
+            [
+              1.412368,
+              42.4275999
+            ]
+          ]
+        ]
+      },
+      "installer_profile": "pmtiles-v3-shortbread-zip",
+      "capabilities": [
+        "streets",
+        "named_places"
+      ],
+      "archive_member": "andorra-pmtiles-shortbread/andorra.pmtiles",
+      "renderer_profile": "shortbread",
+      "inner_bytes": 2582813,
+      "inner_sha256": "0eda58cc2b4a2c9356859e70308813f8ba08f507353bcf2127f7f0f115ba4309",
+      "inner_md5": "541808d00687bae17df2b3dab4bb45c0",
+      "verification": {
+        "status": "verified",
+        "verified_at": "2026-12-09T22:50:00Z",
+        "evidence": "BBBike edition 2026-12-07. Reviewed the ZIP and PMTiles SHA-256, embedded CHECKSUM.txt, bounds, zoom 0–14 and sampled Shortbread street tiles. Display only. No routing or search index."
+      },
+      "enabled": true
+    },
+    {
+      "id": "liechtenstein-shortbread-pmtiles",
+      "location_id": "liechtenstein",
+      "provider_id": "bbbike",
+      "name": "Liechtenstein Shortbread PMTiles",
+      "source_url": "https://data.bbbike.org/osm/pmtiles/region/europe/liechtenstein/liechtenstein.osm.pmtiles-shortbread.zip",
+      "source_page": "https://data.bbbike.org/osm/region/europe/liechtenstein/",
+      "edition": "2026-12-07",
+      "source_snapshot_date": "2026-12-07",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors (ODbL 1.0) · Extracts by BBBike.org · Map style © systemed, BBBike.org",
+      "format": "pmtiles-shortbread-zip",
+      "bytes": 2075632,
+      "max_bytes": 16000000,
+      "sha256": "39d4d80adb2ef2866bb10ec8820108f60ab791dae5efeea8f416795c2c7bc94e",
+      "integrity_basis": "reviewed_manifest_sha256",
+      "coverage": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.471078,
+              47.04774
+            ],
+            [
+              9.471078,
+              47.2712799
+            ],
+            [
+              9.636217,
+              47.2712799
+            ],
+            [
+              9.636217,
+              47.04774
+            ],
+            [
+              9.471078,
+              47.04774
+            ]
+          ]
+        ]
+      },
+      "installer_profile": "pmtiles-v3-shortbread-zip",
+      "capabilities": [
+        "streets",
+        "named_places"
+      ],
+      "archive_member": "liechtenstein-pmtiles-shortbread/liechtenstein.pmtiles",
+      "renderer_profile": "shortbread",
+      "inner_bytes": 2086059,
+      "inner_sha256": "0c0e4aee2233e2610af32aa65bda2b89355a72da66a810c36f2294816b95243d",
+      "inner_md5": "c0bee278d14ed9e31b3478e96beb9b15",
+      "verification": {
+        "status": "verified",
+        "verified_at": "2026-12-09T22:50:00Z",
+        "evidence": "BBBike edition 2026-12-07. Reviewed the ZIP and PMTiles SHA-256, embedded CHECKSUM.txt, bounds, zoom 0–14 and sampled Shortbread street tiles. Display only. No routing or search index."
+      },
+      "enabled": true
+    },
+    {
+      "id": "monaco-shortbread-pmtiles",
+      "location_id": "monaco",
+      "provider_id": "bbbike",
+      "name": "Monaco Shortbread PMTiles",
+      "source_url": "https://data.bbbike.org/osm/pmtiles/region/europe/monaco/monaco.osm.pmtiles-shortbread.zip",
+      "source_page": "https://data.bbbike.org/osm/region/europe/monaco/",
+      "edition": "2026-12-07",
+      "source_snapshot_date": "2026-12-07",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors (ODbL 1.0) · Extracts by BBBike.org · Map style © systemed, BBBike.org",
+      "format": "pmtiles-shortbread-zip",
+      "bytes": 235383,
+      "max_bytes": 16000000,
+      "sha256": "3ec1db86dddb06171e6d201159649f0a13a776a2eb9ce00a5a82f93a88e566e6",
+      "integrity_basis": "reviewed_manifest_sha256",
+      "coverage": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.408583,
+              43.48382
+            ],
+            [
+              7.408583,
+              43.7529299
+            ],
+            [
+              7.595671,
+              43.7529299
+            ],
+            [
+              7.595671,
+              43.48382
+            ],
+            [
+              7.408583,
+              43.48382
+            ]
+          ]
+        ]
+      },
+      "installer_profile": "pmtiles-v3-shortbread-zip",
+      "capabilities": [
+        "streets",
+        "named_places"
+      ],
+      "archive_member": "monaco-pmtiles-shortbread/monaco.pmtiles",
+      "renderer_profile": "shortbread",
+      "inner_bytes": 254974,
+      "inner_sha256": "67fb922af7075406569b0308a7b2a94b2d7e30dc4b1413fe17374259f82cc10b",
+      "inner_md5": "aec3ed4b108d8e7e58e1221267ac6321",
+      "verification": {
+        "status": "verified",
+        "verified_at": "2026-12-09T22:50:00Z",
+        "evidence": "BBBike edition 2026-12-07. Reviewed the ZIP and PMTiles SHA-256, embedded CHECKSUM.txt, bounds, zoom 0–14 and sampled Shortbread street tiles. Display only. No routing or search index."
       },
       "enabled": true
     }
