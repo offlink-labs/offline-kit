@@ -30,8 +30,15 @@ jobs:
               all(.[];
                 .author.login == "arelis-offlink" and
                 (.committer.login == "arelis-offlink" or .committer.login == "web-flow") and
-                (.commit.message | split("\n") | any(.[]; test("^[ \\t]*co-authored-by[ \\t]*:"; "i")) | not)
-              )' || { echo "::error::Expected only arelis-offlink commits without co-author trailers."; exit 1; }
+                (.committer.login as $committer |
+                  .commit.message | split("\n") |
+                  all(.[];
+                    (test("^[ \\t]*co-authored-by[ \\t]*:"; "i") | not) or
+                    (env.GITHUB_EVENT_NAME == "push" and $committer == "web-flow" and
+                     ascii_downcase == "co-authored-by: arelis-offlink <359885283+arelis-offlink@users.noreply.github.com>")
+                  )
+                )
+              )' || { echo "::error::Expected only arelis-offlink attribution."; exit 1; }
 
   release-bundle-verification:
     runs-on: ubuntu-24.04
