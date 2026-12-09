@@ -289,3 +289,7 @@ validation record](docs/ui/RESPONSIVE_REVIEW.md). This is not a production mobil
 PWA or a claim of physical iPhone/iPad keyboard or SSD compatibility.
 
 Keep the launcher running and open the URL it prints in a browser on the same Mac. The default launcher opens the app directly.
+
+## Questions and recommendations
+
+Email us at [support@offlinekit.org](mailto:support@offlinekit.org).
