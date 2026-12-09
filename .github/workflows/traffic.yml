@@ -1,0 +1,49 @@
+name: Daily repository traffic
+on:
+  schedule:
+    - cron: '27 4 * * *'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: repository-traffic
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == 'offlink-labs/offline-kit' && github.ref == 'refs/heads/release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+    steps:
+      - name: Verify identity and load the collector at this commit
+        run: |
+          test "$(gh api --hostname github.com user --jq .login)" = arelis-offlink
+          gh api "repos/$GITHUB_REPOSITORY/contents/scripts/traffic.mjs?ref=$GITHUB_SHA" \
+            -H 'Accept: application/vnd.github.raw+json' > traffic.mjs
+          gh auth setup-git --hostname github.com
+          git init -b traffic-history history
+          cd history
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          refs=$(git ls-remote --heads origin refs/heads/traffic-history)
+          if [[ -n "$refs" ]]; then
+            git fetch --depth=1 origin refs/heads/traffic-history
+            git switch --detach FETCH_HEAD
+            test "$(git ls-files)" = traffic.enc || exit 1
+            test -f traffic.enc && test ! -L traffic.enc || exit 1
+          fi
+      - name: Refresh encrypted CSV history
+        env:
+          TRAFFIC_KEY: ${{ secrets.TRAFFIC_KEY }}
+        run: |
+          [[ "$TRAFFIC_KEY" =~ ^[a-fA-F0-9]{64}$ ]] || exit 1
+          node traffic.mjs capture history/traffic.enc
+      - name: Save history without rewriting previous commits
+        working-directory: history
+        run: |
+          git config user.name 'Traffic collector'
+          git config user.email '359885283+arelis-offlink@users.noreply.github.com'
+          git add traffic.enc
+          git commit -m "Capture repository traffic $(date -u +%F)"
+          git push origin HEAD:refs/heads/traffic-history
