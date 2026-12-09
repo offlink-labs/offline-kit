@@ -11,17 +11,27 @@ from offline_kit.web import create_app
 
 class EjectTests(unittest.TestCase):
     def test_handoff_is_off_drive_and_does_not_release_helpers(self):
-        with patch('offline_kit.drive_eject.sys.platform', 'darwin'), patch.object(Path, 'is_file', return_value=True), patch('offline_kit.drive_eject.subprocess.run') as run:
-            open_eject_terminal(Path('/Volumes/Test Drive/kit'))
+        # Simulate macOS even when the test host has no /private/tmp.
+        mkstemp = tempfile.mkstemp
+        with tempfile.TemporaryDirectory() as directory:
+            def create_wrapper(*, prefix, suffix, dir):
+                self.assertEqual(dir, '/private/tmp')
+                return mkstemp(prefix=prefix, suffix=suffix, dir=directory)
+
+            with (
+                patch('offline_kit.drive_eject.sys.platform', 'darwin'),
+                patch.object(Path, 'is_file', return_value=True),
+                patch('offline_kit.drive_eject.tempfile.mkstemp', side_effect=create_wrapper),
+                patch('offline_kit.drive_eject.subprocess.run') as run,
+            ):
+                open_eject_terminal(Path('/Volumes/Test Drive/kit'))
             args = run.call_args.args[0]
             wrapper = Path(args[-1])
-            try:
-                self.assertEqual(args[:3], ['/usr/bin/open', '-a', 'Terminal'])
-                self.assertEqual(wrapper.parent, Path('/private/tmp'))
-                self.assertIn("'/Volumes/Test Drive/kit/scripts/eject_offline.sh' --keep-ai-helpers", wrapper.read_text())
-                self.assertEqual(wrapper.stat().st_mode & 0o777, 0o700)
-            finally:
-                wrapper.unlink()
+            self.assertEqual(args[:3], ['/usr/bin/open', '-a', 'Terminal'])
+            self.assertEqual(run.call_args.kwargs['cwd'], '/private/tmp')
+            self.assertEqual(wrapper.parent, Path(directory))
+            self.assertIn("'/Volumes/Test Drive/kit/scripts/eject_offline.sh' --keep-ai-helpers", wrapper.read_text())
+            self.assertEqual(wrapper.stat().st_mode & 0o777, 0o700)
 
     def test_non_volume_rejected(self):
         with self.assertRaises(ValueError):
