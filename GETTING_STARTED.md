@@ -111,3 +111,7 @@ Wait for the terminal to report **Safe to unplug** before removing the drive.
 - Offline coverage depends on what you install beforehand. Content freshness, completeness, and retrieval quality vary; test the exact material you need before relying on it.
 
 For the full setup, recovery, privacy, portability, and feature details, see [TECHNICAL_GUIDE.md](TECHNICAL_GUIDE.md) and the linked project documentation.
+
+## Questions and recommendations
+
+Email us at [support@offlinekit.org](mailto:support@offlinekit.org).
