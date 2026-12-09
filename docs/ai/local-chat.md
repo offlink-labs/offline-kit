@@ -5,7 +5,7 @@ Offline Kit's desktop UI has a **Chat** tab backed by a local, managed Ollama pr
 ## First conversation
 
 1. [Launch the already provisioned workspace](../getting-started.md).
-2. Visit `http://127.0.0.1:8011/` and sign in as `kit` with the password printed in the launch terminal. Use the new password after every server restart.
+2. Leave the launcher running and open its printed home URL (usually `http://127.0.0.1:8011/`) in a browser on the same Mac. Select **Chat**.
 3. Open Search, find eligible indexed text and inspect a passage. If nothing matches, add permitted content and index it first; see [search](../knowledge/search.md).
 4. Open Chat, confirm the configured local model is ready, and ask a question answered by that passage. Inspect the answer and citations.
 5. Disconnect Wi-Fi and repeat the search and supported question to check actual offline behavior.

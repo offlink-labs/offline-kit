@@ -226,4 +226,13 @@ export type MetadataCitation = {
   document_edition:string; catalog_release:string; catalog_digest:string;
   receipt_ids:string[]; title:string; source_url:string|null;
 };
-export type AnswerCitation = string | ReceiptCitation | MetadataCitation | {kind:'local_file';label:string;path:string};
+export type SupportingExcerpt = {file_id:number; sha256:string; excerpt:string; excerpt_sha256:string; basis:'retrieved_context'};
+export type AnswerCitation = string | ((ReceiptCitation | MetadataCitation | {kind:'library_navigation';label:string;category:string;query?:string;track_id?:string} | {kind:'local_file';label:string;path:string;item_id?:number}) & {support?:SupportingExcerpt});
+export type ChatScope = {file_ids:number[]; repository_id?:string|null};
+export type ConversationContext = {version:1; scope:ChatScope; source_versions:Record<string,string>; source_labels?:Record<string,string>; anchor:string; recent_questions:string[]};
+export type RequirementEvidence = {retrieval_missing_sources?:string[]; review_excerpts?:{source_index:number; path?:string|null; text:string; excerpt_sha256:string}[]; id:string; label:string; status:'evidence_found'|'not_established'|'budget_limited'|'incomplete_coverage'|'error'; source_checks?:{source_index:number; status:string; evidence_kind?:'instruction_text'; rejection_reason?:string; support_span?:{text:string; start:number; end:number; sha256:string}; path?:string|null; excerpt_sha256:string}[]; conflict_status:'not_assessed'|'not_reconciled'; reason?:string; evidence:{source_index:number; evidence_kind?:'instruction_text'; path?:string|null; source_sha256?:string|null; excerpt_sha256:string; excerpt_start:number; excerpt_end:number; text:string}[]};
+export type ChatAnswer = {answer:string; citations:AnswerCitation[]; conversation_id:string|null; saved:boolean; context?:ConversationContext; resolved_question?:string; outcome?:'answered'|'partial'|'unsupported'|'evidence_only'|'needs_clarification'|'error'; unresolved_parts?:string[]; requirement_records?:RequirementEvidence[]};
+
+/** Plain indexed text segments. Render as text/mark elements, never HTML. */
+export type SearchHighlightPart = {text:string; match:boolean};
+export type SearchPassage = {excerpt?:string; excerpt_parts?:SearchHighlightPart[]; passage_parts?:SearchHighlightPart[]};

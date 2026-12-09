@@ -29,9 +29,9 @@ checks are never disabled. The helper makes no download requests or model pulls;
 macOS still controls its own application trust assessment.
 
 After installation, bootstrap starts the command directly with the SSD model
-store and binds it to `127.0.0.1:11434`; it does not open the Ollama desktop app.
-An unrelated server on that port is rejected without stopping it. If an Ollama
-menu-bar app is already running its own server, quit that instance and retry.
+store and binds it to `127.0.0.1:11435`; it does not open the Ollama desktop app.
+An unrelated server on that port is rejected without stopping it. The Ollama
+menu-bar app may continue using its normal port 11434.
 The next normal launch reuses the installed application without an install prompt.
 
 Open `http://127.0.0.1:8011/`. Settings and Chat should show the local model ready.

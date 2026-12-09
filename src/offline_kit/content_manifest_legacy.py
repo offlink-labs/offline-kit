@@ -131,7 +131,7 @@ def validate_v2(data):
             item["hide_when_content_at"] = checked_paths
         packs.append(item)
     sources, source_ids, destinations = [], set(), set()
-    allowed = {"id", "pack", "connector", "source_url", "source_page", "destination", "format", "version", "edition", "notice", "estimated_bytes", "max_bytes", "refresh_days", "license", "publisher_sha256", "index_policy", "enabled_by_default", "published_at", "verified_at"}
+    allowed = {"id", "pack", "connector", "source_url", "source_page", "destination", "format", "version", "edition", "notice", "estimated_bytes", "max_bytes", "refresh_days", "license", "publisher_sha256", "reviewed_sha256", "index_policy", "enabled_by_default", "published_at", "verified_at"}
     required = {"id", "pack", "connector", "source_url", "destination", "format", "max_bytes", "refresh_days", "license"}
     for source in data["sources"]:
         if not isinstance(source, dict): raise ManifestError("source must be an object")
@@ -162,8 +162,11 @@ def validate_v2(data):
         if "notice" in item and (not isinstance(item["notice"], str) or not item["notice"].strip()):
             raise ManifestError("notice must be a non-empty string")
         if "estimated_bytes" in item: item["estimated_bytes"] = _positive_int(item["estimated_bytes"], "estimated_bytes")
-        if "publisher_sha256" in item and (not isinstance(item["publisher_sha256"], str) or not SHA256_RE.fullmatch(item["publisher_sha256"])):
-            raise ManifestError("publisher_sha256 must be a SHA-256 hex digest")
+        for digest_key in ("publisher_sha256", "reviewed_sha256"):
+            if digest_key in item and (not isinstance(item[digest_key], str) or not SHA256_RE.fullmatch(item[digest_key])):
+                raise ManifestError(f"{digest_key} must be a SHA-256 hex digest")
+        if "publisher_sha256" in item and "reviewed_sha256" in item and item["publisher_sha256"].lower() != item["reviewed_sha256"].lower():
+            raise ManifestError("Reviewed and publisher SHA-256 digests disagree")
         if "enabled_by_default" in item and not isinstance(item["enabled_by_default"], bool): raise ManifestError("enabled_by_default must be boolean")
         parsed_dates = {}
         for date_key in ("published_at", "verified_at"):

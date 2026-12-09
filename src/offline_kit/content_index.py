@@ -82,10 +82,24 @@ def provenance(state, store=None):
     return paths
 
 
-def project(con, store, state, extract, chunker):
+def project(con, store, state, extract, chunker, *, partial=False):
     """Called inside the file-index transaction; shared documents get one identity."""
-    for table in ('library_passages_fts', 'library_document_chunks', 'library_representations', 'library_memberships', 'library_documents', 'library_packs'):
-        con.execute(f'DELETE FROM {table}')
+    if partial:
+        # Scoped installation changes only its selected pack and unshared documents.
+        selected_ids = set()
+        for pack_id in state['packs']:
+            selected_ids.update(r[0] for r in con.execute('SELECT document_id FROM library_memberships WHERE pack_id=?', (pack_id,)))
+            con.execute('DELETE FROM library_memberships WHERE pack_id=?', (pack_id,))
+            con.execute('DELETE FROM library_packs WHERE id=?', (pack_id,))
+        for document_id in selected_ids:
+            if con.execute('SELECT 1 FROM library_memberships WHERE document_id=?', (document_id,)).fetchone():
+                raise ValueError('Scoped projection cannot replace a document shared with another pack')
+            for table in ('library_passages_fts', 'library_document_chunks', 'library_representations'):
+                con.execute(f'DELETE FROM {table} WHERE document_id=?', (document_id,))
+            con.execute('DELETE FROM library_documents WHERE id=?', (document_id,))
+    else:
+        for table in ('library_passages_fts', 'library_document_chunks', 'library_representations', 'library_memberships', 'library_documents', 'library_packs'):
+            con.execute(f'DELETE FROM {table}')
     verified = {}; parsed = {}; inserted = set()
     for pack_id, selected in state['packs'].items():
         pack = selected['pack']; rid = selected['receipt_id']
@@ -154,9 +168,11 @@ def project(con, store, state, extract, chunker):
                substr(r.body,c.start_offset+1,c.end_offset-c.start_offset)
         FROM library_document_chunks c JOIN library_representations r
           ON r.document_id=c.document_id AND r.receipt_id=c.receipt_id AND r.ordinal=c.representation
-        WHERE r.status='indexed' ''')
+        WHERE r.status='indexed' AND (?=0 OR r.receipt_id IN (SELECT value FROM json_each(?))) ''',
+        (int(partial), json.dumps(list(state['receipts']))))
     con.execute("INSERT OR REPLACE INTO library_meta VALUES('receipt_evidence_version','1')")
-    con.execute('INSERT OR REPLACE INTO library_meta VALUES(?,?)', ('receipt_snapshot', state['fingerprint']))
+    if not partial:
+        con.execute('INSERT OR REPLACE INTO library_meta VALUES(?,?)', ('receipt_snapshot', state['fingerprint']))
 
 
 def acknowledge(store, state):

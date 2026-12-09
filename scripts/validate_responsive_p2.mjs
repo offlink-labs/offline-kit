@@ -85,7 +85,8 @@ try{
  await page.setViewportSize({width:820,height:1180});await page.locator('.download-pack-list').waitFor();
  await page.setViewportSize({width:390,height:844});await page.locator('.download-back').waitFor();assert.match(await page.locator('.download-plan').innerText(),/Travel/);report.resizePreservation=true;
  await page.evaluate(()=>{window.__transfers=[];const original=window.fetch;window.fetch=(input,init)=>{if(String(input).includes('/api/jobs/download'))window.__transfers.push(String(input));return original(input,init);};});
- page.once('dialog',dialog=>dialog.dismiss());await page.locator('.download-start').click();
+ await page.locator('.download-start').click();
+ await page.getByRole('dialog',{name:'Download pack',exact:true}).getByRole('button',{name:'Cancel',exact:true}).click();
  assert.deepEqual(await page.evaluate(()=>window.__transfers),[]);report.cancelledConfirmationNoTransfer=true;
  for(const scenario of ['empty','unavailable']){
   await page.getByLabel('Review fixture',{exact:true}).selectOption(scenario);await navigate('Download');

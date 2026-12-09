@@ -190,10 +190,23 @@
 }
 
 .home-activities .activity-grid {
-  grid-template-columns: repeat(auto-fit,minmax(min(100%,8.5rem),1fr));
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 10.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: .25rem;
+  padding: .25rem .25rem .75rem;
+}
+
+.home-activities .activity-grid:focus-visible {
+  outline: 2px solid var(--ui-control-border);
+  outline-offset: 3px;
 }
 
 .home-activities .activity-button {
+  scroll-snap-align: start;
   flex-direction: row;
   justify-content: flex-start;
   padding: .55rem .7rem;
@@ -238,7 +251,10 @@
 .ready-actions, .ready-toggle { display: flex; align-items: center; }
 .ready-actions { gap: .5rem; flex-wrap: wrap; }
 .ready-toggle {
-  padding: 2px;
+  --button-block-spacing: 0px;
+  width: max-content;
+  gap: 12px;
+  padding: 2px 10px;
   background: var(--ui-subtle);
   border: 1px solid var(--ui-border);
   border-radius: 50px;
@@ -246,8 +262,11 @@
 .ready-toggle button {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  min-height: 0;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   color: var(--ui-muted);
@@ -302,3 +321,7 @@
 
 .ready-table .catalog-empty-row td {padding:1.25rem clamp(.5rem,1.5vw,1.25rem)}
 .ready-table .catalog-empty-row .ui-state {margin:0;padding:0;border:0;background:transparent}
+
+#root [data-brand="offlink"] button {
+  margin-block: var(--button-block-spacing, .5rem);
+}

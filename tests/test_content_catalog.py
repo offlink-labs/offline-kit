@@ -39,6 +39,7 @@ def legacy_projection(value):
         for k in ('estimated_bytes','index_policy','enabled_by_default'):
             if k in a: source[k] = a[k]
         if a['publisher_checksum']: source['publisher_sha256'] = a['publisher_checksum']['sha256']
+        if a['sha256']: source['reviewed_sha256'] = a['sha256']
         sources.append(source)
     return {'schema_version':2,'packs':packs,'sources':sources}
 
@@ -64,9 +65,10 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(document['credits'], [])
                 self.assertIsNone(document['rights']['attribution'])
                 self.assertEqual(document['rights']['review_status'], 'unreviewed')
+            pins = {source['id']: source.get('reviewed_sha256') for source in normalize(old)['sources']}
             for asset in first['assets']:
                 self.assertIsNone(asset['bytes'])
-                self.assertIsNone(asset['sha256'])
+                self.assertEqual(asset['sha256'], pins[asset['id']])
         self.assertEqual(catalog.migrate_catalog(fixture('legacy-v2.json')), fixture('migrated-v3.json'))
 
     def test_v3_loader_returns_independent_data(self):

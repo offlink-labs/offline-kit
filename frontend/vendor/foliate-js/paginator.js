@@ -187,6 +187,7 @@ const getDirection = doc => {
 }
 
 const getBackground = doc => {
+    if (!doc?.defaultView || !doc.body || !doc.documentElement) return ''
     const bodyStyle = doc.defaultView.getComputedStyle(doc.body)
     return bodyStyle.backgroundColor === 'rgba(0, 0, 0, 0)'
         && bodyStyle.backgroundImage === 'none'
@@ -283,7 +284,9 @@ class View {
         })
     }
     render(layout) {
-        if (!layout) return
+        // An observer can run while an iframe is changing documents.
+        const doc = this.document
+        if (!layout || !doc?.body || !doc.documentElement) return
         this.#column = layout.flow !== 'scrolled'
         this.#layout = layout
         if (this.#column) this.columnize(layout)
@@ -360,7 +363,9 @@ class View {
         }
     }
     expand() {
-        const { documentElement } = this.document
+        const doc = this.document
+        if (!doc?.body || !doc.documentElement) return
+        const { documentElement } = doc
         if (this.#column) {
             const side = this.#vertical ? 'height' : 'width'
             const otherSide = this.#vertical ? 'width' : 'height'
@@ -942,15 +947,17 @@ export class Paginator extends HTMLElement {
         const newPage = Math.round(anchor * (textPages - 1))
         await this.#scrollToPage(newPage + 1, reason)
     }
-    #getVisibleRange() {
-        if (this.scrolled) return getVisibleRange(this.#view.document,
+    #getVisibleRange(doc) {
+        if (this.scrolled) return getVisibleRange(doc,
             this.start + this.#margin, this.end - this.#margin, this.#getRectMapper())
         const size = this.#rtl ? -this.size : this.size
-        return getVisibleRange(this.#view.document,
+        return getVisibleRange(doc,
             this.start - size, this.end - size, this.#getRectMapper())
     }
     #afterScroll(reason) {
-        const range = this.#getVisibleRange()
+        const doc = this.#view?.document
+        if (!doc?.body) return
+        const range = this.#getVisibleRange(doc)
         this.#lastVisibleRange = range
         // don't set new anchor if relocation was to scroll to anchor
         if (reason !== 'selection' && reason !== 'navigation' && reason !== 'anchor')

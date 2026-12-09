@@ -27,7 +27,7 @@ from offline_kit.content_catalog import load_catalog
 from offline_kit.content_plans import legacy_view
 from offline_kit.content_install import InstallStore, BASE
 from offline_kit import content_index
-from scripts.storage import StorageError, WorkspaceGuard
+from scripts.storage import StorageError, WorkspaceGuard, identity_token, path_identity
 
 try:
     from pypdf import PdfReader
@@ -43,6 +43,21 @@ MAX_BYTES = 512_000
 MAX_EXTRACTED_BYTES = 16 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 128 * 1024 * 1024
 PARSER_TIMEOUT = 10
+
+
+class ExpectedWorkspaceGuard:
+    """Keep the parent's volume identity pinned across process creation and scan."""
+
+    def __init__(self, guard, workspace, expected_identity):
+        self.guard = guard
+        self.root = workspace
+        self.expected_identity = expected_identity
+        self.check()
+
+    def check(self):
+        self.guard.check()
+        if identity_token(path_identity(self.root)) != self.expected_identity:
+            raise StorageError('Workspace identity changed since the indexing request')
 
 
 def sha256(path):
@@ -145,6 +160,10 @@ def db_connect(root=None):
             duplicate_of INTEGER REFERENCES files(id), last_verified REAL,
             archive_path TEXT
         );
+        CREATE TABLE IF NOT EXISTS book_tags (
+            path TEXT PRIMARY KEY, size INTEGER NOT NULL, modified_ns INTEGER NOT NULL,
+            title TEXT NOT NULL, authors TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS chunks (
             file_id INTEGER NOT NULL REFERENCES files(id) ON DELETE CASCADE,
             ordinal INTEGER NOT NULL, start_offset INTEGER NOT NULL,
@@ -181,8 +200,7 @@ def db_connect(root=None):
         if name not in existing:
             con.execute(f'ALTER TABLE files ADD COLUMN {name} {declaration}')
     if not had_file_fts:
-        # External-content FTS does not backfill rows when its triggers are added.
-        # Seed existing rows before any update trigger deletes their old tokens.
+        # External-content FTS needs the old rows before its first update trigger.
         con.execute("INSERT INTO files_fts(files_fts) VALUES('rebuild')")
         con.commit()
     return con
@@ -211,9 +229,32 @@ def replace_chunks(con, file_id, body, adapter):
                      for ordinal, (start, end, locator) in enumerate(chunk_rows(body, adapter))])
 
 
-def source_registry(root=None):
-    """Map registered content destinations to provenance; manual files stay local."""
-    manifest_path = (ROOT if root is None else root) / 'config' / 'library-packs.json'
+def _source_registry_path(root=None, *, resource_root=None):
+    workspace = Path(ROOT if root is None else root).absolute()
+    resources = Path(resource_root).absolute() if resource_root is not None else workspace
+    manifest_path = resources / 'config' / 'library-packs.json'
+    if resource_root is not None:
+        resolved_resources = resources.resolve(strict=True)
+        resolved_workspace = workspace.resolve(strict=True)
+        if (resolved_resources.is_relative_to(resolved_workspace) or
+                resolved_workspace.is_relative_to(resolved_resources)):
+            raise StorageError('Application resources and workspace must be separate')
+        for path in (resources, resources / 'config', manifest_path):
+            info = path.stat(follow_symlinks=False)
+            expected = stat.S_ISREG if path == manifest_path else stat.S_ISDIR
+            if not expected(info.st_mode):
+                raise StorageError('Bundled source registry is unsafe')
+    return manifest_path
+
+
+def source_registry(root=None, *, resource_root=None):
+    """Read bundled defaults separately from SSD-owned content and receipts.
+
+    Legacy CLI callers retain checkout-local configuration. Packaged callers
+    explicitly supply the immutable backend resource tree; an SSD configuration
+    file must not override those defaults.
+    """
+    manifest_path = _source_registry_path(root, resource_root=resource_root)
     if not manifest_path.exists():
         return {}
     manifest = legacy_view(load_catalog(manifest_path))
@@ -307,11 +348,30 @@ def _run_parser(command, fd):
             process.wait()
 
 
+def index_book_tags(con, path, relative, st):
+    if con.execute('SELECT 1 FROM book_tags WHERE path=? AND size=? AND modified_ns=?',
+                   (relative, st.st_size, st.st_mtime_ns)).fetchone():
+        return
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        run = _run_parser([sys.executable, str(Path(__file__).with_name('extract_worker.py')),
+                           str(fd), str(st.st_size), path.name, '', '--book-tags'], fd)
+        if run.returncode:
+            return
+        title, authors = json.loads(run.stdout)
+    except (subprocess.TimeoutExpired, RuntimeError, ValueError):
+        return
+    finally:
+        os.close(fd)
+    con.execute('INSERT OR REPLACE INTO book_tags VALUES(?,?,?,?,?)',
+                (relative, st.st_size, st.st_mtime_ns, title, json.dumps(authors)))
+
+
 def extract_text(path, size, filename, *, member=None, file_descriptor=None):
     """Run complex, untrusted parsers outside the catalog process."""
     suffix = Path(filename).suffix.lower()
     if suffix not in {'.zip', '.pdf'}:
-        return _extract_text(Path(f'/dev/fd/{file_descriptor}') if file_descriptor is not None else path, size, filename)
+        return _extract_text(path, size, filename, file_descriptor=file_descriptor)
     if size > (MAX_ARCHIVE_BYTES if suffix == '.zip' else MAX_BYTES):
         return '', 'size_skipped', None, None
     fd = os.dup(file_descriptor) if file_descriptor is not None else os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -343,7 +403,7 @@ def extract_text(path, size, filename, *, member=None, file_descriptor=None):
         return '', 'parser_error', None, 'invalid or oversized parser result'
 
 
-def _extract_text(path, size, filename, *, member=None):
+def _extract_text(path, size, filename, *, member=None, file_descriptor=None):
     """MVP extraction registry: safe, bounded UTF-8-ish plaintext and Markdown."""
     suffix = Path(filename).suffix.lower()
     if suffix == '.zip':
@@ -422,7 +482,23 @@ def _extract_text(path, size, filename, *, member=None):
             return '', 'pdf_error', 'pypdf-v2', str(exc)[:200]
     if suffix not in TEXT_EXT and filename.lower() not in TEXT_NAME:
         return '', 'unsupported', None, None
-    raw = path.read_bytes()
+    if file_descriptor is None:
+        raw = path.read_bytes()
+    else:
+        # Reopening /dev/fd on macOS can block in a packaged app. Read the
+        # already pinned descriptor without moving the caller's file offset.
+        if not stat.S_ISREG(os.fstat(file_descriptor).st_mode):
+            raise OSError('Parser input is not a regular file')
+        parts, offset = [], 0
+        while offset <= MAX_BYTES:
+            part = os.pread(file_descriptor, min(65536, MAX_BYTES + 1 - offset), offset)
+            if not part:
+                break
+            parts.append(part)
+            offset += len(part)
+        if offset > MAX_BYTES:
+            return '', 'size_skipped', None, None
+        raw = b''.join(parts)
     if b'\0' in raw[:1024]:
         return '', 'binary_skipped', None, None
     body = raw.decode('utf-8', errors='replace')
@@ -435,11 +511,13 @@ def _extract_text(path, size, filename, *, member=None):
     return body, 'indexed', adapter, None
 
 
-def scan(guard=None, *, root=None, rebuild=False):
+def scan(guard=None, *, root=None, rebuild=False, resource_root=None):
     # Internal fixture callers still pin the directory; the CLI requires a real volume.
     workspace = ROOT if root is None else root
     guard = guard or WorkspaceGuard(workspace, require_mount=False)
     guard.check()
+    if resource_root is not None:
+        _source_registry_path(workspace, resource_root=resource_root)
     for group in SOURCES:
         base = workspace / group
         try:
@@ -457,7 +535,8 @@ def scan(guard=None, *, root=None, rebuild=False):
         try:
             if state:
                 store.write(f'{BASE}/index.json', {'state':'running', 'fingerprint':state['fingerprint'], 'updated_at':time.time()})
-            result = _scan(con, guard, workspace, store=store, receipt_state=state, rebuild=rebuild)
+            result = _scan(con, guard, workspace, store=store, receipt_state=state,
+                           rebuild=rebuild, resource_root=resource_root)
             if result:
                 if state:
                     store.write(f'{BASE}/index.json', {'state':'failed', 'updated_at':time.time()})
@@ -474,12 +553,13 @@ def scan(guard=None, *, root=None, rebuild=False):
             con.close()
 
 
-def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=False):
+def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=False,
+          resource_root=None, selected_paths=None):
     def walk_error(error):
         raise error
 
     try:
-        registry = source_registry(workspace)
+        registry = source_registry(workspace, resource_root=resource_root) if selected_paths is None else {}
     except ValueError:
         if not receipt_state: raise
         registry = {}
@@ -489,12 +569,14 @@ def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=Fals
     con.execute('BEGIN')
     if rebuild:
         con.execute('UPDATE files SET modified_ns=-1')
-    for group in SOURCES:
+    for group in (SOURCES if selected_paths is None else ('knowledge',)):
         guard.check()
         base = workspace / group
         if not base.exists():
             continue
-        for directory, dirs, files in os.walk(base, followlinks=False, onerror=walk_error):
+        walked = (os.walk(base, followlinks=False, onerror=walk_error) if selected_paths is None else
+                  [(str((workspace / item).parent), [], [(workspace / item).name]) for item in selected_paths])
+        for directory, dirs, files in walked:
             guard.check()
             if '.copy-in-progress' in dirs or '.clone-in-progress' in dirs:
                 dirs[:] = []
@@ -516,6 +598,9 @@ def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=Fals
                     provenance = registry.get(relative, {})
                     prev = con.execute('''SELECT size,modified_ns,source_url,source_version,license,
                         source_published_at,source_verified_at,parse_status,extract_adapter,duration_seconds FROM files WHERE path=?''', (relative,)).fetchone()
+                    if (group == 'knowledge' and path.suffix.lower() in {'.epub', '.mobi', '.pdf'}
+                            and st.st_size <= MAX_ARCHIVE_BYTES):
+                        index_book_tags(con, path, relative, st)
                     is_media = path.suffix.lower() in MEDIA_FORMATS
                     duration = None
                     if is_media:
@@ -551,7 +636,7 @@ def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=Fals
                     # A rename retains the stable SQLite/FTS identity when the
                     # same content hash is no longer present at its old path.
                     moved = con.execute('SELECT id,path FROM files WHERE sha256=? AND path<>? LIMIT 1', (digest, relative)).fetchone()
-                    if moved and moved[1] not in found and not (workspace / moved[1]).exists():
+                    if selected_paths is None and moved and moved[1] not in found and not (workspace / moved[1]).exists():
                         con.execute('UPDATE files SET path=?,name=?,body=?,size=?,modified_ns=?,kind=?,content_id=?,source_id=?,source_url=?,source_version=?,license=?,source_published_at=?,source_verified_at=?,indexed_at=?,extract_adapter=?,parse_status=?,parse_error=?,last_verified=?,archive_path=? WHERE id=?',
                                     (relative, filename, body, st.st_size, st.st_mtime_ns, group, content_id, provenance.get('source_id'), provenance.get('source_url'), provenance.get('source_version'), provenance.get('license'), provenance.get('source_published_at'), provenance.get('source_verified_at'), verified_at, adapter, parse_status, parse_error, verified_at, archive_path, moved[0]))
                         con.execute('UPDATE files SET duration_seconds=? WHERE id=?', (duration, moved[0]))
@@ -583,12 +668,15 @@ def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=Fals
     guard.check()
     deleted = 0
     if not errors:
-        old = [r[0] for r in con.execute('SELECT path FROM files') if r[0] not in found]
+        old = [r[0] for r in con.execute('SELECT path FROM files') if r[0] not in found and
+               (selected_paths is None or r[0] in selected_paths)]
         for relative in old:
             con.execute('DELETE FROM files WHERE path=?', (relative,))
+        if selected_paths is None:
+            con.execute('DELETE FROM book_tags WHERE path NOT IN (SELECT path FROM files)')
         deleted = len(old)
         # A removed or modified canonical file must not hide surviving copies.
-        groups = con.execute('''SELECT sha256,COALESCE(source_id,''),MIN(id)
+        groups = [] if selected_paths is not None else con.execute('''SELECT sha256,COALESCE(source_id,''),MIN(id)
             FROM files WHERE sha256 IS NOT NULL GROUP BY sha256,COALESCE(source_id,'')
             HAVING COUNT(*)>1 OR MAX(duplicate_of IS NOT NULL)''').fetchall()
         for digest, source, canonical_id in groups:
@@ -602,7 +690,7 @@ def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=Fals
     else:
         guard.check()
         if receipt_state:
-            content_index.project(con, store, receipt_state, extract_text, chunk_rows)
+            content_index.project(con, store, receipt_state, extract_text, chunk_rows, partial=selected_paths is not None)
         con.commit()
     total = con.execute('SELECT count(*) FROM files').fetchone()[0]
     print(f'Catalog: total {total}, new/modified {count_new}, unchanged {unchanged}, deleted {deleted}, errors {errors}')
@@ -683,10 +771,31 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('cmd', choices=['run', 'rebuild', 'stats', 'search', 'verify'])
     ap.add_argument('query', nargs='?', default='')
+    ap.add_argument('--workspace', type=Path,
+                    help='Mounted SSD workspace for run/rebuild; code remains in this installation')
+    ap.add_argument('--resource-root', type=Path,
+                    help='Immutable backend resources for run/rebuild source-catalog defaults')
+    ap.add_argument('--expected-workspace-identity',
+                    help='Parent-pinned volume identity required for packaged indexing')
     ap.add_argument('--source'); ap.add_argument('--type', dest='kind'); ap.add_argument('--after', type=float); ap.add_argument('--json', action='store_true')
     args=ap.parse_args()
+    if args.cmd not in ('run', 'rebuild') and any(value is not None for value in
+            (args.workspace, args.resource_root, args.expected_workspace_identity)):
+        ap.error('Workspace/resource identity flags apply only to run/rebuild')
+    if args.resource_root is not None and args.workspace is None:
+        ap.error('--resource-root requires an explicit --workspace')
+    if args.resource_root is not None and args.expected_workspace_identity is None:
+        ap.error('--resource-root requires --expected-workspace-identity')
+    if args.expected_workspace_identity is not None and args.workspace is None:
+        ap.error('--expected-workspace-identity requires an explicit --workspace')
     try:
-        if args.cmd in ('run', 'rebuild'): return int(scan(WorkspaceGuard(ROOT), rebuild=args.cmd=='rebuild'))
+        if args.cmd in ('run', 'rebuild'):
+            workspace = args.workspace.absolute() if args.workspace is not None else ROOT
+            guard = WorkspaceGuard(workspace)
+            if args.expected_workspace_identity is not None:
+                guard = ExpectedWorkspaceGuard(guard, workspace, args.expected_workspace_identity)
+            return int(scan(guard, root=workspace,
+                            rebuild=args.cmd=='rebuild', resource_root=args.resource_root))
         if args.cmd=='search': return search(args.query, args.source, args.kind, args.after, args.json)
         if args.cmd=='verify': return verify()
         if not DB.exists(): print('No catalog yet.'); return 0

@@ -28,7 +28,8 @@ try{
  let release;const delayed=new Promise(resolve=>{release=resolve;});
  const endpoint=server.origin+'/api/maps/search/regions/'+region+'/update';
  await page.route(endpoint,async r=>{await delayed;await r.continue();});
- page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Review and update to '+update.edition,exact:true}).click();
+ await page.getByRole('button',{name:'Review and update to '+update.edition,exact:true}).click();
+ await page.getByRole('dialog',{name:'Update',exact:true}).getByRole('button',{name:'Update',exact:true}).click();
  await page.locator('#catalog-item-9001').click();await page.waitForFunction(()=>document.activeElement===document.querySelector('.detail-heading h2'));
  assert.equal(await page.locator('#map-search-scope').isVisible(),false);
  const response=page.waitForResponse(r=>r.url()===endpoint);release();assert.equal((await response).status(),200);

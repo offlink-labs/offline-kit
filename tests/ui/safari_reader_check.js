@@ -7,7 +7,7 @@
   window.addEventListener('error',e=>errors.push(String(e.message).slice(0,300)));
   window.addEventListener('message',e=>{
     const iframe=document.querySelector('.offlink-reader iframe');
-    if(e.source===iframe?.contentWindow && e.origin==='http://localhost:8027' && e.data?.channel==='offlink-reader')messages.push(e.data);
+    if(iframe?.getAttribute('src') && e.source===iframe.contentWindow && e.origin===new URL(iframe.src).origin && e.data?.channel==='offlink-reader')messages.push(e.data);
     if(e.data?.attack)errors.push('Book script executed');
   });
   async function wait(test,label,ms=15000){
@@ -75,7 +75,7 @@
       if(!reader().classList.contains('theme-sepia'))throw new Error('Theme not restored');
     });
     await check('Book search and result navigation',async()=>{
-      await button('Search',reader());const input=reader().querySelector('input');
+      await button('Find',reader());const input=reader().querySelector('input');
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'Compass');
       input.dispatchEvent(new Event('input',{bubbles:true}));await sleep(100);
       await button('Search book',reader());
@@ -89,7 +89,7 @@
       await close();
     });
     await check('Open and render MOBI',async()=>{
-      await open(2,'notes.mobi');await button('Search',reader());
+      await open(2,'notes.mobi');await button('Find',reader());
       const input=reader().querySelector('input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'Compass');input.dispatchEvent(new Event('input',{bubbles:true}));await sleep(100);
       await button('Search book',reader());await wait(()=>reader().textContent.includes('1 matches'),'MOBI content search');await close();
     });

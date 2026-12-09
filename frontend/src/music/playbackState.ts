@@ -24,7 +24,7 @@ export function randomized(ids:string[]){
 }
 
 export function useCheckpoints(model:Transport,position:React.RefObject<number>,
-    restore:(model:Transport,seconds:number)=>void, report:(message:string)=>void){
+    restore:(model:Transport,seconds:number)=>void, report:(message:string)=>void, enabled=true){
   const latest=useRef(model);
   latest.current=model;
   const revision=useRef<number|null>(null),historyRevision=useRef(0),last=useRef('');
@@ -32,6 +32,7 @@ export function useCheckpoints(model:Transport,position:React.RefObject<number>,
   const [ready,setReady]=useState(false);
   const callback=useRef(restore);callback.current=restore;
   useEffect(()=>{
+    if(!enabled)return;
     let alive=true;
     async function load(){
       try{
@@ -48,9 +49,9 @@ export function useCheckpoints(model:Transport,position:React.RefObject<number>,
       }catch{if(alive)report('Saved playback is unavailable. Reconnect the SSD and reload to restore it.');}
     }
     void load();return ()=>{alive=false;};
-  },[]);
+  },[enabled]);
   async function flush(){
-    if(!dirty.current||saving.current||blocked.current||revision.current==null)return;
+    if(!enabled||!dirty.current||saving.current||blocked.current||revision.current==null)return;
     const model=latest.current;
     const state:Saved={...model,queue:model.queue.map(e=>({id:e.id,track_id:e.track.track_id})),position:Math.max(0,position.current)};
     const serialized=JSON.stringify(state);
@@ -71,10 +72,11 @@ export function useCheckpoints(model:Transport,position:React.RefObject<number>,
     return ()=>clearTimeout(timer);
   },[ready,model]);
   useEffect(()=>{
+    if(!enabled)return;
     const timer=window.setInterval(()=>void flush(),5000);
     function hide(){if(document.visibilityState==='hidden')void flush();}
     document.addEventListener('visibilitychange',hide);
     return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',hide);};
-  },[]);
+  },[enabled]);
   return {dirty,flush,historyRevision};
 }

@@ -47,7 +47,7 @@ class RecoveryFixture:
             ''')
             con.commit()
         (self.root / 'config/ai.json').write_text(json.dumps({'rag': {
-            'ollama_host': '127.0.0.1:11434', 'default_model': 'fixture:1b'}}))
+            'ollama_host': '127.0.0.1:11435', 'default_model': 'fixture:1b'}}))
         (self.root / 'config/library-packs.json').write_text(json.dumps({
             'schema_version': 2, 'packs': [], 'sources': []}))
         UIMemory(self.root).update_runtime_preferences({'model': 'fixture:1b'})

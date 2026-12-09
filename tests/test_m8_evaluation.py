@@ -59,8 +59,8 @@ class M8EvaluationTests(unittest.TestCase):
             for fields in ({'done':False}, {'done':True, 'done_reason':'length'}):
                 with self.subTest(fields=fields), self.assertRaises(ai.IncompleteAnswer):
                     ai.ask('fixture lantern', config=config, opener=lambda *_a, **_k: io.BytesIO(json.dumps({'response':'partial unsupported text',**fields}).encode()))
-            answer, _ = ai.ask('fixture lantern', config=config, opener=lambda *_a, **_k: io.BytesIO(b'{"response":"amber","done":true,"done_reason":"stop"}'))
-            self.assertEqual(answer,'amber')
+            answer, _ = ai.ask('fixture lantern', config=config, opener=lambda req, **_k: io.BytesIO(json.dumps({'response':json.dumps({key:'amber' for key in json.loads(req.data)['format']['required']}),'done':True,'done_reason':'stop'}).encode()))
+            self.assertIn('amber',answer)
         finally:
             ai.DB = old_db
 

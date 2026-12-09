@@ -1,0 +1,6 @@
+Offline Kit original sample documents
+
+These original project documents are distributed under AGPL-3.0-only, the same license as the project. See LICENSE at the root of the Offline Kit archive for the complete GNU Affero General Public License version 3 text.
+
+Attribution: Offline Kit project.
+No third-party text is included.

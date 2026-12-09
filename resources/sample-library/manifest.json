@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "offline-kit-samples",
+  "version": "1",
+  "source_type": "bundled",
+  "license": "AGPL-3.0-only",
+  "query": "blue travel pouch",
+  "documents": [
+    {
+      "id": "welcome",
+      "title": "Welcome to Offline Kit",
+      "file": "welcome.md",
+      "path": "knowledge/docs/offline-kit-sample/welcome.md",
+      "bytes": 490,
+      "sha256": "e7756229581ec2a115e0a3bdbcd656be49e194cd558fd8d9e346a2fcced5b9bc",
+      "source_reference": "bundled://offline-kit-samples/1/welcome.md"
+    },
+    {
+      "id": "packing-list",
+      "title": "A weekend packing list",
+      "file": "packing-list.md",
+      "path": "knowledge/docs/offline-kit-sample/packing-list.md",
+      "bytes": 467,
+      "sha256": "d9387d467d301c726a323f09b20db0e8c1c788c759248ed6081f93b964cf8de7",
+      "source_reference": "bundled://offline-kit-samples/1/packing-list.md"
+    },
+    {
+      "id": "how-it-works",
+      "title": "How this sample library works",
+      "file": "how-it-works.md",
+      "path": "knowledge/docs/offline-kit-sample/how-it-works.md",
+      "bytes": 772,
+      "sha256": "1ac725b8e759acbec7e600e55cc1bb1f0cd30a33e4be6d5c3c1145477cc21413",
+      "source_reference": "bundled://offline-kit-samples/1/how-it-works.md"
+    }
+  ]
+}

@@ -1,17 +1,13 @@
 """Resolve a macOS volume without depending on its label; detect replacement."""
 import ctypes
 import errno
+import json
 from functools import lru_cache
 import os
 from pathlib import Path
 import stat
 import struct
 import sys
-
-# CLI and package imports share exception and guard identities.
-if __name__ in {"storage", "scripts.storage"}:
-    sys.modules.setdefault("storage", sys.modules[__name__])
-    sys.modules.setdefault("scripts.storage", sys.modules[__name__])
 
 
 class StorageError(RuntimeError):
@@ -51,6 +47,12 @@ def path_identity(path):
         os.close(fd)
 
 
+def identity_token(identity):
+    """Serialize a pinned directory/volume identity for owned child processes."""
+    return json.dumps([value.hex() if isinstance(value, bytes) else value for value in identity],
+                      separators=(',', ':'))
+
+
 def expected_mount(root):
     """Use the lexical volume component so a symlink cannot select another disk."""
     path = Path(os.path.abspath(root))
@@ -84,7 +86,7 @@ class WorkspaceGuard:
                 raise StorageError('Workspace or mount is not a directory')
             if self.require_mount and root.st_dev != mount.st_dev:
                 raise StorageError('Workspace is not on the expected SSD filesystem')
-            return (mount.st_dev, mount.st_ino, root.st_dev, root.st_ino)
+            return (path_identity(self.mount), path_identity(self.root))
         except (OSError, ValueError) as exc:
             raise StorageError('SSD mount or workspace unavailable; reconnect and restart the command') from exc
 

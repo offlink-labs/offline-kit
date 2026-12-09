@@ -208,7 +208,9 @@ class BootstrapOfflineSetupTests(unittest.TestCase):
             harness='''source "$TEST_BOOTSTRAP"
 has() { [[ -f "$READY" ]]; }
 server_active() { [[ -f "$PIDFILE" ]]; }
-server_ours() { return 1; }
+server_ours() { [[ -f "$PIDFILE" && "${2:-$OLLAMA_HOST}" == "$OLLAMA_HOST" ]]; }
+owned_listener_ready() { server_active && server_ours; }
+lsof() { return 1; }
 require_ssd() { return 0; }
 check_mount() { return 0; }
 nohup() { printf '%s|%s|%s\\n' "$*" "$OLLAMA_MODELS" "$OLLAMA_HOST" > "$SERVER_LOG"; }
@@ -220,7 +222,7 @@ start
             self.assertEqual(result.returncode,0,result.stderr)
             self.assertEqual(log.read_text().strip(),str(root/'scripts/install_ollama_offline.py'))
             self.assertEqual((root/'server.log').read_text().strip(),
-                f'ollama serve|{root}/models/ollama|127.0.0.1:11434')
+                f'ollama serve|{root}/models/ollama|127.0.0.1:11435')
 
 
 if __name__ == '__main__':

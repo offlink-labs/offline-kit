@@ -155,6 +155,16 @@ class MusicPersonal:
             rows = con.execute('SELECT id,name,revision,item_count AS count FROM music_playlists WHERE name IS NOT NULL ORDER BY name COLLATE NOCASE,id')
             return {'items': [dict(row) for row in rows]}
 
+    def playlist_track_ids(self, ids):
+        """Return the union of track IDs in selected, currently available playlists."""
+        with self.transaction() as con:
+            result = set()
+            for uid in ids:
+                row = con.execute('SELECT items FROM music_playlists WHERE id=? AND name IS NOT NULL', (uid,)).fetchone()
+                if row is not None:
+                    result.update(entry['track_id'] for entry in json.loads(row['items']))
+            return result
+
     @staticmethod
     def playlist_record(row):
         return {'id': row['id'], 'name': row['name'], 'revision': row['revision'], 'items': json.loads(row['items'])}
@@ -282,6 +292,7 @@ class MusicPersonal:
 
 def register_music_personal(app, memory, memory_call, require_write, library):
     store = MusicPersonal(memory, library)
+    app.state.music_personal = store
 
     @app.get('/api/music/playlists')
     def playlists():

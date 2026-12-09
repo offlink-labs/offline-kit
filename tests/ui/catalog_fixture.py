@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory(prefix='m6-catalog-') as temporary:
     (root/'config/provisioning.json').write_text(json.dumps({'schema_version':1,'artifacts':[
         {'id':'viewer-installer','kind':'host_tool','version':'1.0 fixture','license':'CC0 fixture',
          'path':'installers/viewer.pkg','source_url':'https://example.invalid/viewer'}]}))
-    (root/'config/ai.json').write_text(json.dumps({'rag':{'ollama_host':'127.0.0.1:11434','default_model':'fixture:1b'}}))
+    (root/'config/ai.json').write_text(json.dumps({'rag':{'ollama_host':'127.0.0.1:11435','default_model':'fixture:1b'}}))
     editor=root/'fixture-apps/Visual Studio Code.app'; editor.mkdir(parents=True)
     vlc=root/'fixture-apps/VLC.app'; vlc.mkdir(parents=True)
     records=[

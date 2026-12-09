@@ -18,17 +18,139 @@ CONFIG=ROOT/'config/repositories.json'
 NAME_RE=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$')
 GITHUB_RE=re.compile(r'^(?:https://github\.com/|git@github\.com:)[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:\.git)?$')
 
+_SAFE_LOCAL_KEYS = {
+    'core.autocrlf', 'core.bare', 'core.eol', 'core.filemode', 'core.fsmonitor',
+    'core.ignorecase', 'core.logallrefupdates', 'core.precomposeunicode',
+    'core.repositoryformatversion', 'core.safecrlf', 'core.sparsecheckout',
+    'core.sparsecheckoutcone', 'core.symlinks', 'extensions.objectformat',
+    'extensions.refstorage', 'user.name', 'user.email',
+}
+_SAFE_SECTION_KEYS = re.compile(
+    r'(?:branch\..+\.(?:remote|merge|rebase|vscode-merge-base)'
+    r'|remote\..+\.(?:url|pushurl|fetch|tagopt))'
+)
+_INERT_SETTINGS = (
+    'core.fsmonitor=false', 'core.hooksPath=/dev/null', 'core.attributesFile=/dev/null',
+    'fetch.recurseSubmodules=false', 'submodule.recurse=false',
+    'gc.auto=0', 'maintenance.auto=false', 'http.followRedirects=false',
+)
 
-def git(*parts, cwd=None):
+
+def _host_env():
+    env = {key: value for key, value in os.environ.items() if not key.startswith('GIT_')}
+    root = ROOT.resolve()
+    paths = (Path(part) for part in env.get('PATH', os.defpath).split(os.pathsep))
+    env['PATH'] = os.pathsep.join(
+        str(path) for path in paths if path.is_absolute() and not path.resolve().is_relative_to(root)
+    ) or os.defpath
+    return env
+
+
+def _git_env():
+    env = _host_env()
+    env.update({
+        'GIT_ASKPASS': '/usr/bin/false', 'GIT_ATTR_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': os.devnull,
+        'GIT_CONFIG_NOSYSTEM': '1', 'GIT_LFS_SKIP_SMUDGE': '1', 'GIT_OPTIONAL_LOCKS': '0',
+        'GIT_ALLOW_PROTOCOL': 'https:ssh', 'GIT_TERMINAL_PROMPT': '0',
+        'GIT_SSH_COMMAND': '/usr/bin/ssh -o BatchMode=yes -o ConnectTimeout=8',
+    })
+    return env
+
+
+def _checkout_config(path, env):
+    # Parse a bounded snapshot outside the checkout. Git must not follow config
+    # includes or discover a repository until this checkout has passed review.
+    _validate_location(path)
+    try:
+        metadata = os.open(path / '.git', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            if os.fstat(metadata).st_dev != ROOT.lstat().st_dev:
+                raise RuntimeError('Git metadata is outside the workspace volume')
+            try:
+                os.stat('commondir', dir_fd=metadata, follow_symlinks=False)
+            except FileNotFoundError:
+                pass
+            else:
+                raise RuntimeError('Linked Git metadata is unsupported; use a standalone checkout')
+            flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+            with os.fdopen(os.open('config', flags, dir_fd=metadata), 'rb') as config:
+                info = os.fstat(config.fileno())
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                    raise RuntimeError('Unsafe checkout Git configuration file')
+                data = config.read(256 * 1024 + 1)
+        finally:
+            os.close(metadata)
+    except OSError as exc:
+        raise RuntimeError('Checkout requires standalone, local Git metadata') from exc
+    if len(data) > 256 * 1024:
+        raise RuntimeError('Checkout Git configuration exceeds the size limit')
+    result = subprocess.run(
+        ['git', 'config', '--file', '-', '--no-includes', '--null', '--list'],
+        cwd='/', env=env, input=data, capture_output=True, timeout=15,
+    )
+    if result.returncode:
+        raise RuntimeError('Invalid checkout Git configuration')
+    settings = {}
+    for entry in result.stdout.split(b'\0')[:-1]:
+        key, _, value = entry.decode('utf-8', errors='surrogateescape').partition('\n')
+        if key not in _SAFE_LOCAL_KEYS and not _SAFE_SECTION_KEYS.fullmatch(key):
+            raise RuntimeError('Unsupported checkout Git configuration; review it before using Git directly')
+        if key == 'core.fsmonitor' and value.lower() not in {'', 'true', 'false'}:
+            raise RuntimeError('Executable Git filesystem monitors are unsupported')
+        settings.setdefault(key, []).append(value)
+    return settings
+
+
+def _check_origin(settings, expected_url):
+    fetch_urls = settings.get('remote.origin.url', [])
+    push_urls = settings.get('remote.origin.pushurl', [])
+    if (len(fetch_urls) != 1 or len(push_urls) > 1
+            or any(not GITHUB_RE.fullmatch(url) or not same_origin(url, expected_url)
+                   for url in fetch_urls + push_urls)):
+        raise RuntimeError('Git remote URL mismatch')
+
+
+def _commit_identity(env, settings):
+    for key in ('name', 'email'):
+        config_key = f'user.{key}'
+        variables = [f'GIT_{role}_{key.upper()}' for role in ('AUTHOR', 'COMMITTER')]
+        for variable in variables:
+            if variable in os.environ:
+                env[variable] = os.environ[variable]
+        if config_key not in settings and any(variable not in env for variable in variables):
+            result = subprocess.run(
+                ['git', 'config', '--global', '--includes', '--get', config_key],
+                cwd='/', env=_host_env(), capture_output=True, text=True, timeout=15,
+            )
+            if result.returncode == 0:
+                for variable in variables:
+                    env.setdefault(variable, result.stdout.rstrip('\n'))
+
+
+def git(*parts, expected_url=None):
     if _GUARD is not None:
         _GUARD.check()
-    if '-C' in parts:
-        _validate_location(Path(parts[parts.index('-C') + 1]))
+    env = _git_env()
+    command = ['git', '--no-pager']
+    for setting in _INERT_SETTINGS:
+        command.extend(('-c', setting))
+    cwd = '/'
+    if parts[0] == '-C':
+        path = Path(parts[1])
+        settings = _checkout_config(path, env)
+        if expected_url is not None:
+            _check_origin(settings, expected_url)
+        parts = parts[2:]
+        command.extend((f'--git-dir={path / ".git"}', f'--work-tree={path}'))
+        cwd = path
+        if parts[0] == 'commit':
+            _commit_identity(env, settings)
+        if parts[0] == 'status':
+            parts = ('status', '--ignore-submodules=dirty', *parts[1:])
     if parts and parts[0] == 'clone':
         _validate_location(Path(parts[-1]))
-    env=os.environ.copy(); env['GIT_TERMINAL_PROMPT']='0'
-    env.setdefault('GIT_SSH_COMMAND','ssh -o BatchMode=yes -o ConnectTimeout=8')
-    p=subprocess.run(['git',*(str(p) for p in parts)],cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=180)
+        parts = ('clone', '--template=', '--no-recurse-submodules', *parts[1:])
+    p=subprocess.run([*command, *(str(p) for p in parts)],cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=180)
     if p.returncode: raise RuntimeError((p.stderr or p.stdout).strip()[:500] or f'git failed: {p.returncode}')
     return p.stdout.strip()
 
@@ -92,8 +214,7 @@ def same_origin(a,b):
 
 def checked(item):
     p=location(item)
-    if not (p/'.git').exists(): raise RuntimeError(f'Not cloned: {item["name"]}')
-    if not same_origin(git('-C',p,'config','--get','remote.origin.url'),item['url']): raise RuntimeError('Git remote URL mismatch')
+    _check_origin(_checkout_config(p, _git_env()), item['url'])
     return p
 
 
@@ -118,7 +239,7 @@ def update(item):
     if not clean(p):
         print('SKIPPED',item['name'],'working tree has changes'); return
     before=git('-C',p,'rev-parse','HEAD')
-    git('-C',p,'pull','--ff-only','origin',branch)
+    git('-C',p,'pull','--ff-only','--no-rebase','--','origin',branch,expected_url=item['url'])
     print('UPDATED' if git('-C',p,'rev-parse','HEAD')!=before else 'CURRENT',item['name'])
 
 
@@ -147,7 +268,7 @@ def write(item, args):
         print(git('-C',p,'commit','-m',args.message))
     elif args.cmd=='push':
         branch=current(p)
-        git('-C',p,'push','-u','origin',branch)
+        git('-C',p,'push','-u','--','origin',branch,expected_url=item['url'])
         print('Pushed',branch)
     elif args.cmd=='merge':
         target=args.into or item.get('branch','main')

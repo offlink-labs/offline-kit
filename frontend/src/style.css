@@ -230,6 +230,7 @@ footer { color:var(--muted); font-size:0.6875rem; padding-top:24px; }
 .close-detail { flex:0 0 44px; min-width:44px; padding:0; font-size:1.625rem; background:none; border:0; color:var(--muted); }
 .item-format { font-size:0.8125rem; color:var(--muted); margin:12px 0 18px; overflow-wrap:anywhere; }
 .catalog-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+.catalog-actions .catalog-open { margin-block:var(--button-block-spacing, .5rem); }
 .catalog-actions button { display:flex; align-items:center; justify-content:center; gap:8px; flex:1 1 100px; padding:10px 12px; font-size:0.8125rem; }
 .catalog-actions .icon { width:18px; height:18px; }
 .support-note { font-size:0.8125rem; line-height:1.65; color:var(--muted); margin:16px 0; overflow-wrap:anywhere; }
@@ -300,7 +301,7 @@ input,select,textarea {color:var(--ui-text);}
 .shell[data-brand] :is(.ui-badge,.readiness-badge,.scope-pill,.offline-pill)>.icon{width:1rem;height:1rem;flex:none}
 .shell[data-brand] :is(.scope-pill,.offline-pill){background:var(--ui-subtle);color:var(--ui-text)}
 .shell[data-brand] .readiness-badge:not(.is-ready):not(.is-staged):not(.is-needed):not(.is-limited){color:var(--ui-warning)}
-.shell[data-brand] .chat-history .readiness-badge{background:var(--ui-subtle);color:var(--ui-text)}
+.shell[data-brand] .chat-history .readiness-badge{background:var(--ui-subtle);color:var(--ui-warning)}
 /* RWD-01: compact navigation also serves portrait tablets and split views. */
 .compact-status {display:none;}
 @media(max-width:1020px) {

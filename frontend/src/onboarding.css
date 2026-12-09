@@ -1,0 +1,87 @@
+.onboarding {
+  margin: 0 0 28px;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--ui-tint);
+  color: var(--ui-on-tint);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+}
+.onboarding-heading, .onboarding-next, .onboarding-collapsed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.onboarding-heading {align-items: flex-start;}
+.onboarding-brand {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font: 600 1rem/1.2 var(--ui-font-heading);
+  letter-spacing: -.04em;
+}
+.onboarding-brand img {width: 1.6rem; height: 1.6rem;}
+.onboarding h2 {
+  margin: 1rem 0 .5rem;
+  font: 500 clamp(1.75rem, 3.5vw, 3rem)/1.12 var(--ui-font-heading);
+  letter-spacing: -.05em;
+}
+.onboarding p {margin: 0; max-width: 70ch; line-height: 1.55;}
+.onboarding-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  list-style: none;
+  margin: 1.5rem 0 1rem;
+  padding: 0;
+}
+.onboarding-steps li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+.onboarding-steps li > span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  border: 1px solid var(--ui-control-border);
+  border-radius: 50%;
+}
+.onboarding-steps li.is-current {
+  background: var(--ui-signature-background);
+  color: var(--ui-signature-text);
+  border-color: var(--ui-signature-border);
+}
+.onboarding-steps :is(.is-current, .is-complete) > span {
+  background: var(--ui-selected);
+  color: var(--ui-selected-text);
+}
+.onboarding-steps strong, .onboarding-steps small {display: block;}
+.onboarding-steps small {margin-top: .2rem;}
+.onboarding-readiness {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.25rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: .82rem;
+}
+.onboarding-next {padding-top: 1.25rem; border-top: 1px solid var(--ui-border);}
+.onboarding-next button, .onboarding-heading button {flex-shrink: 0;}
+.onboarding-error {display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem;}
+.onboarding-error p {flex-basis: 100%; color: var(--ui-danger);}
+.onboarding .onboarding-rehearsal, .onboarding-collapsed p {font-size: .85rem; margin-top: .5rem;}
+.onboarding-collapsed {padding: 1rem 1.25rem;}
+@media (max-width: 760px) {
+  .onboarding-heading, .onboarding-next, .onboarding-collapsed {flex-direction: column; align-items: flex-start;}
+  .onboarding-steps {grid-template-columns: 1fr; gap: .5rem;}
+  .onboarding button {max-width: 100%;}
+}

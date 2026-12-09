@@ -1,5 +1,7 @@
 # OFFLINE-KIT v1.3.0 — Mac-first portable SSD workspace
 
+For initial installation, supported storage and recovery from onboarding errors, see the [onboarding guides](docs/onboarding/README.md).
+
 **Mapping direction accepted — 2026-11-15:** The [Maps roadmap](docs/maps/README.md) adopts a Protomaps/PMTiles + MapLibre viewer with global overview, optional regional detail and separate search/routing capabilities. MAP-01 is implemented for review; target-M1 acceptance and later capabilities remain pending. The established mapping workflow remains the [M4 local query workflow](#offline-maps-and-travel-records).
 
 
@@ -108,7 +110,7 @@ Merge only after switching manually into the clean target branch: `cd projects/m
 
 - `make plan`, `doctor`, `index`, `search`, `library-list`, `library-plan`, and `library-verify` don't require internet. `setup-online`, `repos-update` and `library-download` do.
 - `setup-online` prompts before installing missing Homebrew; Homebrew may require Command Line Tools/admin approval. It installs only missing tools, and initializes the sample Python project under `projects/offline-lab` without overwriting its existing files.
-- Ollama is launched only on `127.0.0.1:11434` with its `OLLAMA_MODELS` directory pointed to the SSD. The script declines to use a foreign Ollama process on that port, to avoid model-location surprises. If you have the Ollama desktop app open, quit it before running `setup-online`.
+- Ollama is launched only on `127.0.0.1:11435` with its `OLLAMA_MODELS` directory pointed to the SSD. The script declines to use a foreign Ollama process on that port, to avoid model-location surprises. The Ollama desktop app can stay open on its default port 11434.
 - `setup-offline` can install missing Ollama from its reviewed staged ZIP after confirmation. Other tools and the SSD Python environment/models must already be provisioned. **It is not a complete fresh-Mac installer**; full rebuild acceptance remains separate.
 - Launchers and core catalog/content/backup commands support alternate volume names below `/Volumes`, including paths with spaces. Recreate Python environments when paths, accounts or architectures change; see the [portability guide](docs/M7_PORTABILITY_RECOVERY.md#moving-to-another-mount-or-mac-user).
 - `index.py` indexes bounded plaintext, Markdown, HTML, and safe text members in ZIP archives. With the SSD-local `pypdf` adapter installed, it also indexes PDF text with page markers; encrypted, malformed, oversized, and unsupported files are reported rather than treated as searchable. ZIM, video, map, and other unsupported binary formats remain metadata/filename-only. It excludes known secret filenames and dependency folders but **cannot guarantee** it won't copy secrets embedded in other files. Keep the SSD encrypted.
@@ -286,7 +288,7 @@ Download choose/review steps provide Back navigation that preserves list state. 
 validation record](docs/ui/RESPONSIVE_REVIEW.md). This is not a production mobile
 PWA or a claim of physical iPhone/iPad keyboard or SSD compatibility.
 
-Browser access requires username `kit` and the password printed in the launch terminal. The password changes each time the UI server restarts.
+Keep the launcher running and open the URL it prints in a browser on the same Mac. The default launcher opens the app directly.
 
 ## Questions and recommendations
 

@@ -1,9 +1,11 @@
 """Installed-model selection and named app preferences on a disposable SSD."""
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import sqlite3
 import sys
 import tempfile
+import threading
 import unittest
 from unittest import mock
 
@@ -24,7 +26,7 @@ class RuntimeTests(unittest.TestCase):
         self.root.mkdir()
         (self.root / 'config').mkdir()
         (self.root / 'config/ai.json').write_text(json.dumps({'rag': {
-            'ollama_host': '127.0.0.1:11434', 'default_model': 'fixture:1b'}}))
+            'ollama_host': '127.0.0.1:11435', 'default_model': 'fixture:1b'}}))
         (self.root / 'index').mkdir()
         sqlite3.connect(self.root / 'index/catalog.sqlite').close()
         self.app_path = self.root.parent / 'Applications/Kiwix.app'
@@ -50,6 +52,51 @@ class RuntimeTests(unittest.TestCase):
     def tearDown(self):
         self.client.close()
         self.tmp.cleanup()
+
+    def test_chat_start_reuses_service_and_requires_installed_manifest(self):
+        endpoint = '/api/runtime/start-chat'
+        self.assertEqual(self.client.post(endpoint).status_code, 403)
+        self.assertTrue(self.client.post(endpoint, headers=self.headers).json()['model_available'])
+        def stopped():
+            raise OSError('service stopped')
+        client = TestClient(create_app(self.root, login_password='fixture-only', model_list_probe=stopped),
+                            base_url='http://127.0.0.1', headers=self.client.headers)
+        with client, mock.patch.object(web.subprocess, 'run') as launch:
+            self.assertEqual(client.post(endpoint, headers=self.auth(client)).status_code, 409)
+            launch.assert_not_called()
+            manifest = self.root / 'models/ollama/manifests/registry.ollama.ai/library/fixture/1b'
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text('{}')
+            with mock.patch.object(web, 'ROOT', self.root):
+                self.assertEqual(client.post(endpoint, headers=self.auth(client)).status_code, 503)
+            self.assertEqual(launch.call_args.args[0][-1], 'start-chat')
+
+    def test_concurrent_chat_opens_start_ollama_once(self):
+        manifest = self.root / 'models/ollama/manifests/registry.ollama.ai/library/fixture/1b'
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text('{}')
+        ready = threading.Event()
+        simultaneous_probes = threading.Barrier(2)
+        local = threading.local()
+
+        def models():
+            if ready.is_set():
+                return ['fixture:1b']
+            if not getattr(local, 'probed', False):
+                local.probed = True
+                simultaneous_probes.wait(timeout=5)
+            raise OSError('service stopped')
+
+        client = TestClient(create_app(self.root, login_password='fixture-only', model_list_probe=models),
+                            base_url='http://127.0.0.1', headers=self.client.headers)
+        with client, mock.patch.object(web, 'ROOT', self.root), mock.patch.object(
+                web.subprocess, 'run', side_effect=lambda *args, **kwargs: ready.set()) as launch:
+            headers = self.auth(client)
+            with ThreadPoolExecutor(2) as pool:
+                requests = [pool.submit(client.post, '/api/runtime/start-chat', headers=headers) for _ in range(2)]
+                for request in requests:
+                    self.assertTrue(request.result(timeout=10).json()['model_available'])
+            launch.assert_called_once()
 
     def test_model_selection_requires_confirmation_and_installed_model(self):
         status = self.client.get('/api/runtime')
@@ -212,9 +259,13 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(state['models'], [])
 
     def test_malformed_model_configuration_does_not_break_readiness_or_settings(self):
+        from scripts import index
+        (self.root / 'knowledge').mkdir(exist_ok=True)
+        (self.root / 'knowledge/fixture.txt').write_text('Synthetic readiness fixture')
+        index.scan(root=self.root)
         path = self.root / 'config/ai.json'
         bad_values = [None, [], {'rag': []}, {'rag': None}, {'rag': 'invalid'}]
-        bad_values += [{'rag': {'ollama_host': '127.0.0.1:11434', 'default_model': model}}
+        bad_values += [{'rag': {'ollama_host': '127.0.0.1:11435', 'default_model': model}}
                        for model in ([], {}, 123, '', 'invalid model', 'x' * 201)]
         for value in bad_values:
             with self.subTest(value=value):

@@ -1,0 +1,117 @@
+"""Verify a private candidate archive and produce a checksum and inventory.
+
+Automated checks do not replace manual privacy, license or physical review.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import subprocess
+import tarfile
+import tempfile
+
+import build_ui
+import check_release
+
+REQUIRED = {
+    'bootstrap.sh', 'Makefile', 'GETTING_STARTED.md', 'TECHNICAL_GUIDE.md',
+    'LICENSE', 'THIRD_PARTY_NOTICES.md', 'config/release-dependencies.json',
+    'scripts/serve_ui_offline.sh', 'scripts/onboarding_storage.sh',
+    'frontend/dist/index.html', 'manual/index.html',
+    'docs/onboarding/TROUBLESHOOTING.md',
+    'docs/onboarding/STORAGE_COMPATIBILITY.md',
+    'docs/releases/v0.1.0-alpha.3-rc.3.md',
+    'frontend/src/App.tsx', 'frontend/index.html', 'packages/ui/src/primitives.tsx',
+    'docs/product/fixtures/alpha/catalog.json',
+    'docs/site/build_volume.py', 'docs/site/prepare.py', 'docs/site/package-lock.json',
+    'docs/site/src/overview.md', 'docs/manual/reference-files.txt',
+    'docs/M7_PORTABILITY_RECOVERY.md', 'tests/ui/check_packaged_manual.py',
+    *build_ui.BOUND_INPUTS,
+}
+PRIVATE = check_release.PRIVATE_ROOTS
+LOCAL_PATH = re.compile(rb'/(?:Users|home)/[A-Za-z0-9_.-]+/')
+MAX_BYTES = 512 * 1024 * 1024
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def verify(archive, out):
+    # Trust the checkout's manifest, never a replacement supplied by the archive.
+    manifest = check_release.ROOT / 'config/map-viewer.json'
+    assets = json.loads(manifest.read_text())['assets']
+    overview = {'maps/packages/global-overview/' + name: metadata
+                for name, metadata in assets.items()}
+    files = {}
+    review = []
+    total = 0
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        with tarfile.open(archive, 'r:gz') as bundle:
+            for member in bundle:
+                parts = PurePosixPath(member.name).parts
+                if (not member.isfile() or len(parts) < 2 or parts[0] != 'offline-kit'
+                        or any(p in ('..', '.') for p in parts)
+                        or '\\' in member.name):
+                    raise ValueError('Unsafe archive member')
+                name = '/'.join(parts[1:])
+                if name in files or '.git' in parts:
+                    raise ValueError('Duplicate or private history member')
+                if ((parts[1] in PRIVATE and name not in check_release.ONBOARDING_FILES
+                     and name not in overview)
+                        or any(p == '.env' or p.startswith('.env.') for p in parts)
+                        or Path(name).suffix in ('.key', '.pem', '.p12', '.pfx')):
+                    raise ValueError('Private-data archive member: ' + name)
+                total += member.size
+                if total > MAX_BYTES or len(files) >= 20000:
+                    raise ValueError('Archive exceeds expected bounds')
+                raw = bundle.extractfile(member).read()
+                for kind, pattern in check_release.SECRET_PATTERNS.items():
+                    if pattern.search(raw):
+                        raise ValueError('Possible credential pattern: ' + kind + ' in ' + name)
+                if LOCAL_PATH.search(raw):
+                    review.append({'path': name, 'reason': 'local-path pattern; manual review required'})
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(raw)
+                files[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+        missing = (REQUIRED | overview.keys() | {'config/map-viewer.json'}) - files.keys()
+        if missing:
+            raise ValueError('Missing release files: ' + ', '.join(sorted(missing)))
+        if files['config/map-viewer.json']['sha256'] != digest(manifest):
+            raise ValueError('Unexpected overview manifest')
+        for name, expected in overview.items():
+            if files[name] != expected:
+                raise ValueError('Incorrect overview asset: ' + name)
+        references = {'manual/references/' + name for name in
+                      (root / 'docs/manual/reference-files.txt').read_text().splitlines()}
+        actual_references = {name for name in files if name.startswith('manual/references/')}
+        if references != actual_references:
+            raise ValueError('Handbook reference files differ from the distribution allowlist')
+        if files['LICENSE']['sha256'] != check_release.LICENSE_SHA256:
+            raise ValueError('Unexpected project license')
+        for name in ('bootstrap.sh', 'scripts/serve_ui_offline.sh', 'scripts/onboarding_storage.sh'):
+            subprocess.run(['bash', '-n', str(root / name)], check=True)
+        shutil.copyfile(root / 'config/release-dependencies.json', out / 'release-dependencies.json')
+    sha = digest(archive)
+    (out / (archive.name + '.sha256')).write_text(f'{sha}  {archive.name}\n')
+    source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    report = {'source_commit': source, 'archive': archive.name, 'sha256': sha,
+              'files': files, 'local_path_review': review, 'automated_checks': 'passed',
+              'human_privacy_and_license_review': 'pending',
+              'physical_validation': 'pending', 'reproducibility': 'not measured'}
+    (out / 'rc-inventory.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+    print(f'{len(files)} files verified; {len(review)} local-path review findings; SHA-256 {sha}')
+    return report
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('archive', type=Path)
+    parser.add_argument('out', type=Path)
+    args = parser.parse_args()
+    verify(args.archive, args.out)

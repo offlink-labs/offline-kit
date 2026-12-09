@@ -48,13 +48,20 @@ def source_files(root):
     return sorted(set(result.stdout.decode().split('\0')) - {''})
 
 
+ONBOARDING_FILES = {
+    "knowledge/START_HERE.md",
+    "knowledge/ADD_YOUR_FIRST_FILE.md",
+    "knowledge/DOWNLOAD_YOUR_FIRST_CONTENT_PACK.md",
+}
+
+
 def inspect_sources(root, names):
     issues = []
     for name in names:
         path = Path(name)
         if path.is_absolute() or '..' in path.parts:
             issues.append('Unsafe release path'); continue
-        if (path.parts[0] in PRIVATE_ROOTS or path.name == '.env' or
+        if ((path.parts[0] in PRIVATE_ROOTS and name not in ONBOARDING_FILES) or path.name == '.env' or
                 (path.name.startswith('.env.') and path.name != '.env.example') or
                 path.suffix in {'.pem', '.key', '.p12', '.pfx'}):
             issues.append(f'Private-data path included: {name}'); continue

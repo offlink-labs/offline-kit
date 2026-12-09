@@ -18,9 +18,9 @@ const home:Route={view:'Overview',query:'',sort:'title',filters:{songs:[],albums
 // Navigation memory is scoped to the current app instance and never written to browser storage.
 let remembered=home;
 let rememberedY=0;
-function Workspace({onBack,trackId}:{onBack:()=>void;onFiles:()=>void;trackId?:string}) {
+function Workspace({onBack,trackId,initialQuery}:{onBack:()=>void;onFiles:()=>void;trackId?:string;initialQuery?:string}) {
   const player=usePlayer();
-  const [route,setRoute]=useState<Route>(()=>trackId?{...home,view:'Songs',track:trackId}:remembered);
+  const [route,setRoute]=useState<Route>(()=>trackId?{...home,view:'Songs',track:trackId}:initialQuery?{...home,view:'Songs',query:initialQuery}:remembered);
   const [scan,setScan]=useState<Scan|null>(null);
   const [revision,setRevision]=useState(0);
   const library=useResource<Page<Track>>('/api/music/tracks?limit=1',revision);
@@ -133,6 +133,6 @@ function Workspace({onBack,trackId}:{onBack:()=>void;onFiles:()=>void;trackId?:s
   </section>;
 }
 
-export function Music(props:{onBack:()=>void;onFiles:()=>void;trackId?:string}) {
+export function Music(props:{onBack:()=>void;onFiles:()=>void;trackId?:string;initialQuery?:string}) {
   return <BrowseControls><Workspace {...props}/></BrowseControls>;
 }

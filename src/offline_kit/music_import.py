@@ -43,8 +43,10 @@ async def copy_upload(root, identity, folder, filename, request, expected, max_b
                 with os.fdopen(fd, 'wb') as output:
                     async for chunk in request.stream():
                         total += len(chunk)
-                        if total > max_bytes or (expected is not None and total > expected):
-                            raise HTTPException(413, 'Uploaded file exceeds its declared size or 100 GB')
+                        if total > max_bytes:
+                            raise HTTPException(413, 'Uploaded file exceeds the size limit')
+                        if expected is not None and total > expected:
+                            raise HTTPException(413, 'Uploaded file exceeds its declared size')
                         directory.check()
                         space = os.fstatvfs(parent)
                         if space.f_bavail * space.f_frsize < len(chunk) + 16 * 1024**2:

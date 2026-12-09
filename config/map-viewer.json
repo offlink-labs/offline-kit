@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "name": "Worldwide overview",
-  "edition": "Protomaps 2026-11-14 \u00b7 z0\u20135",
-  "source_url": "https://build.protomaps.com/20261114.pmtiles",
-  "source_snapshot_date": "2026-11-14T04:00:00Z",
+  "edition": "Protomaps 2026-12-06 \u00b7 z0\u20135",
+  "source_url": "https://build.protomaps.com/20261206.pmtiles",
+  "source_snapshot_date": "2026-12-06T04:00:00Z",
   "max_zoom": 5,
   "attribution": "\u00a9 OpenStreetMap contributors \u00b7 Protomaps \u00b7 Natural Earth",
   "license": "ODbL (OSM); Natural Earth public domain; glyphs SIL OFL; sprites MIT",
   "asset_commit": "028c18f713baecad011301ff7a69acc39bcc2ae7",
-  "build_recipe": "pmtiles 1.31.2 extract https://build.protomaps.com/20261114.pmtiles world.pmtiles --maxzoom=5",
+  "build_recipe": "pmtiles 1.31.2 extract https://build.protomaps.com/20261206.pmtiles world.pmtiles --maxzoom=5",
   "assets": {
     "fonts/Noto Sans Devanagari Regular v1/0-255.pbf": {
       "bytes": 76044,
@@ -4131,8 +4131,8 @@
       "sha256": "23f6e9df27c2e9a14385763980a24e3608966bfc8192a106058bc2ca959ab563"
     },
     "world.pmtiles": {
-      "bytes": 15056563,
-      "sha256": "c4047e594e166ba4ebff1d50b66a9b9206f7d963137f7a6b5471836cca9625e2"
+      "bytes": 15057755,
+      "sha256": "3ee47d0c5a3daa80fae7d41994d88b4981e3458295425cc640b81771f053ec67"
     }
   }
 }

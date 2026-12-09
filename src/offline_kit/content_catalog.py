@@ -179,6 +179,17 @@ def validate_catalog(data):
             _fail(asset['id'], 'publisher checksum requires evidence before publication')
         if asset['connector'] == 'kiwix_zim' and (asset.get('index_policy') != 'kiwix_native' or asset['format'] != 'zim'):
             _fail(asset['id'], 'Kiwix requires zim format and native index policy')
+        if asset['connector'] == 'bundled':
+            if (not re.fullmatch(r'bundled://offline-kit-samples/[a-z0-9._-]+/[a-z0-9._-]+', asset['source_url']) or
+                    asset['download_url'] != asset['source_url'] or asset['mirrors'] or
+                    asset['publisher_checksum'] is not None or asset['bytes'] is None or asset['sha256'] is None):
+                _fail(asset['id'], 'bundled assets require exact local provenance and pinned bytes')
+            destination = asset.get('bundled_destination', '')
+            _safe_path(destination, {'knowledge'})
+            if not destination.startswith('knowledge/docs/offline-kit-sample/'):
+                _fail(asset['id'], 'bundled destination must stay in the sample folder')
+        elif ('bundled_destination' in asset or not _https(asset['source_url']) or not _https(asset['download_url'])):
+            _fail(asset['id'], 'network assets require HTTPS sources')
         legacy = asset.get('legacy')
         if legacy:
             if release['status'] != 'local_legacy':
@@ -278,7 +289,8 @@ def migrate_catalog(data):
         asset = {'id': source['id'], 'version': version, 'source_url': source['source_url'],
             'download_url': source['source_url'], 'format': source['format'],
             'connector': source['connector'], 'bytes': None, 'max_bytes': source['max_bytes'],
-            'sha256': None, 'publisher_checksum': {'sha256': source['publisher_sha256'].lower(),
+            'sha256': source['reviewed_sha256'].lower() if 'reviewed_sha256' in source else None,
+            'publisher_checksum': {'sha256': source['publisher_sha256'].lower(),
                 'evidence': None} if 'publisher_sha256' in source else None,
             'refresh_days': source['refresh_days'], 'mirrors': [],
             'legacy': {'source_id': source['id'], 'pack_id': source['pack'],

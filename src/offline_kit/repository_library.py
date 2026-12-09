@@ -26,6 +26,7 @@ MAX_FILES = 100_000
 MAX_CLONE_SECONDS = 180
 NAME_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$')
 ALLOWED_HOSTS = {'github.com', 'gitlab.com', 'codeberg.org', 'bitbucket.org'}
+REPOSITORY_SCRIPTS = Path(__file__).resolve().parents[2] / 'scripts'
 
 
 class CloneRequest(BaseModel):
@@ -35,8 +36,74 @@ class CloneRequest(BaseModel):
     confirm: bool = False
 
 
+class OpenRepositoryRequest(BaseModel):
+    path: str = Field(min_length=1, max_length=4096)
+    application: str = Field(min_length=1, max_length=80)
+
+
 class CloneFailure(RuntimeError):
     """An actionable message safe to return to the local UI."""
+
+
+def register_repository_open_route(app, root: Path, guard, require_write, file_reference,
+                                   configured_apps, app_available, app_metadata):
+    def repository_apps():
+        items = []
+        for key, path in configured_apps().items():
+            metadata = app_metadata.get('apps', {}).get(key, {})
+            if metadata.get('repository_open') is True:
+                items.append({'id': key, 'name': metadata.get('name', key),
+                              'available': bool(app_available(path))})
+        return items
+
+    @app.get('/api/repositories/open/apps')
+    def get_repository_apps(request: Request):
+        guard()
+        return {'items': repository_apps()}
+
+    @app.post('/api/repositories/open')
+    def open_repository(data: OpenRepositoryRequest, request: Request):
+        require_write(request)
+        guard()
+        value = data.path
+        parts = value.split('/')
+        if (value.startswith('/') or '\\' in value or any(part in {'', '.', '..'} for part in parts) or
+                not any(value.startswith(base + '/') for base in ROOTS)):
+            raise HTTPException(400, 'Choose a repository listed on the SSD.')
+        try:
+            with directory(root / value) as repo_fd:
+                if marker(repo_fd) not in {'repository', 'worktree'}:
+                    raise HTTPException(404, 'Repository is unavailable.')
+                for marker_name in ('.copy-in-progress', '.clone-in-progress'):
+                    try:
+                        os.stat(marker_name, dir_fd=repo_fd, follow_symlinks=False)
+                    except FileNotFoundError:
+                        continue
+                    raise HTTPException(404, 'Repository is unavailable.')
+                repo_reference = file_reference(repo_fd)
+        except OSError:
+            raise HTTPException(404, 'Repository is unavailable or unsafe.') from None
+
+        selected = next((entry for entry in repository_apps() if entry['id'] == data.application), None)
+        if selected is None:
+            raise HTTPException(400, 'Choose a registered IDE or coding app.')
+        if not selected['available']:
+            raise HTTPException(409, 'This app is not installed or configured. Set it up in Library → Apps.')
+        app_path = Path(configured_apps()[data.application])
+        try:
+            with directory(app_path) as app_fd:
+                app_reference = file_reference(app_fd)
+        except OSError:
+            raise HTTPException(400, 'The selected application is unavailable or unsafe.') from None
+        try:
+            subprocess.run(
+                ['/usr/bin/osascript', '-l', 'JavaScript',
+                 str(REPOSITORY_SCRIPTS / 'mac_open_folder_in_app.js'),
+                 str(app_reference), str(repo_reference)],
+                check=True, timeout=90, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            raise HTTPException(503, 'The selected application could not open this repository.') from None
+        return {'cancelled': False, 'application': selected['name']}
 
 
 def normalize_remote(value: str) -> str:

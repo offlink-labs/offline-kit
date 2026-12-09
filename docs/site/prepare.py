@@ -11,6 +11,13 @@ OUTPUT = Path(os.environ.get("DOCS_CONTENT_DIR", SITE / "src/content/docs"))
 VOLUME = os.environ.get("DOCS_EDITION") == "volume"
 REFERENCES = set((ROOT / "docs/manual/reference-files.txt").read_text().splitlines())
 PAGES = {
+    "docs/onboarding/README.md": ("onboarding", "Onboarding overview"),
+    "docs/onboarding/SYSTEM_REQUIREMENTS.md": ("system-requirements", "System requirements"),
+    "docs/onboarding/STORAGE_COMPATIBILITY.md": ("storage-compatibility", "Storage compatibility"),
+    "docs/onboarding/INSTALLATION.md": ("installation", "Installation and resume"),
+    "docs/onboarding/TROUBLESHOOTING.md": ("onboarding-troubleshooting", "Common onboarding issues"),
+    "docs/onboarding/RECOVERY.md": ("onboarding-recovery", "Installation recovery"),
+    "docs/onboarding/FIRST_RUN_CHECKLIST.md": ("first-run-checklist", "First-run checklist"),
     "GETTING_STARTED.md": ("first-run", "First run"),
     "docs/RECOVERY.md": ("restore", "Back up and restore"),
     "docs/COMMAND_LINE_TOOLS.md": ("cli-setup", "Set up Git and Make"),

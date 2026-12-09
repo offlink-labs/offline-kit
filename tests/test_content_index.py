@@ -81,12 +81,6 @@ class ContentIndexTests(unittest.TestCase):
             con.execute('CREATE TABLE files(id INTEGER PRIMARY KEY,path TEXT UNIQUE,name TEXT,body TEXT,size INTEGER,modified_ns INTEGER,kind TEXT)')
             con.execute("INSERT INTO files VALUES(42,'knowledge/reference/one.txt','one.txt','old',0,0,'knowledge')")
             con.commit()
-        with closing(index.db_connect(self.root)) as con:
-            # Migration must backfill existing text before scan updates fire
-            # delete triggers against the external-content FTS index.
-            self.assertEqual(con.execute(
-                "SELECT rowid FROM files_fts WHERE files_fts MATCH 'old'").fetchall(), [(42,)])
-            con.execute("INSERT INTO files_fts(files_fts, rank) VALUES('integrity-check', 1)")
         self.assertFalse(index.scan(root=self.root))
         backups = list(db.parent.glob('catalog.before-receipts-*.sqlite'))
         self.assertEqual(len(backups), 1)

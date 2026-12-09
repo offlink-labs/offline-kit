@@ -1,3 +1,4 @@
+import {useConfirmation} from '../../../packages/ui/src/confirm';
 import React,{useState} from 'react';
 import {Button} from '../../../packages/ui/src/primitives';
 import {api,canPlayTrack,resolveTracks,type Track} from './api';
@@ -15,6 +16,8 @@ function dateLabel(value:string){
 }
 
 function PersonalShelf({name,full,onExpand,onInspect,revision}:{name:ShelfName;full:boolean;onExpand:()=>void;revision:number}&Inspect) {
+  const confirmAction = useConfirmation();
+
   const {favorites}=useBrowseControls();
   const [offset,setOffset]=useState(0);
   const [message,setMessage]=useState('');
@@ -30,7 +33,7 @@ function PersonalShelf({name,full,onExpand,onInspect,revision}:{name:ShelfName;f
   const rows=entries.map(entry=>({key:entry.key,track:page.values?.get(entry.id),note:entry.note}));
   const loading=(name==='Favorites'?!favorites:!history.data&&history.busy)||(!page.values&&page.busy);
   async function clear(){
-    if(!window.confirm('Clear all listening history? Your playlists and favorites will stay in your library.'))return;
+    if(!(await confirmAction("Clear listening history", 'Clear all listening history? Your playlists and favorites will stay in your library.', true)))return;
     setBusy(true);setMessage('');
     try{await api('/api/music/history','DELETE');setOffset(0);notifyPersonalChange();setMessage('Listening history cleared.');}
     catch(reason){setMessage((reason as Error).message);}
@@ -73,6 +76,8 @@ export function Overview({revision,onInspect,openSongs}:{revision:number;openSon
 }
 
 function PlaylistDetail({id,onBack,onInspect,revision}:{id:string;onBack:()=>void;revision:number}&Inspect) {
+  const confirmAction = useConfirmation();
+
   const playlist=useResource<Playlist>(`/api/music/playlists/${encodeURIComponent(id)}`,revision);
   const [offset,setOffset]=useBrowsePage(`playlist-${id}`);
   const [name,setName]=useState<string|null>(null);
@@ -106,7 +111,7 @@ function PlaylistDetail({id,onBack,onInspect,revision}:{id:string;onBack:()=>voi
     void change(list.name,items);
   }
   async function deletePlaylist(){
-    if(!list||!window.confirm(`Delete the playlist “${list.name}”? The songs will stay in your library.`))return;
+    if(!list||!(await confirmAction("Delete playlist", `Delete the playlist “${list.name}”? The songs will stay in your library.`, true)))return;
     setBusy(true);setMessage('');
     try{await api(`/api/music/playlists/${id}?revision=${list.revision}`,'DELETE');notifyPersonalChange();onBack();}
     catch(reason){setMessage((reason as Error).message);playlist.retry();}
@@ -182,7 +187,7 @@ export function Playlists({onInspect,selected,onSelect}:{selected:string|null;on
     {lists.busy&&!lists.data&&<p role="status">Loading playlists…</p>}
     {lists.data?.items.length===0&&<p>You have no playlists yet.</p>}
     <ul className="music-collections">{lists.data?.items.map(list=><li key={list.id}>
-      <button className="music-collection" data-music-target={`playlist-${list.id}`} onClick={()=>onSelect(list.id)}><strong>{list.name}</strong><small>{trackCount(list.count)}</small></button>
+      <Button variant="unstyled" className="music-collection" data-music-target={`playlist-${list.id}`} onClick={()=>onSelect(list.id)}><strong>{list.name}</strong><small>{trackCount(list.count)}</small></Button>
     </li>)}</ul>
   </section>;
 }

@@ -1,15 +1,14 @@
 """Local browser authentication against disposable roots; no HTTP client dependency."""
 import asyncio
 import base64
-from http.cookies import SimpleCookie
+import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from offline_kit.browser_session import BrowserSessions, COOKIE_NAME, SESSION_SECONDS, SessionStorageError
+from offline_kit.browser_session import BrowserLogin, SESSION_SECONDS
 try:
     from fastapi import FastAPI
     from offline_kit.web import protect_browser, create_app
@@ -17,7 +16,7 @@ except ImportError:
     FastAPI = None
 
 
-async def request(app, headers=None, path='/private', method='GET', body=b''):
+async def request(app, headers=None, path='/private', method='GET', body=b'', response_body=False):
     messages = []
     sent_body = False
     async def receive():
@@ -35,6 +34,9 @@ async def request(app, headers=None, path='/private', method='GET', body=b''):
                'headers': [(k.encode(), v.encode()) for k, v in
                            {'host': '127.0.0.1:8011', **(headers or {})}.items()]}, receive, send)
     start = next(message for message in messages if message['type'] == 'http.response.start')
+    if response_body:
+        return json.loads(b''.join(message.get('body', b'') for message in messages
+                                   if message['type'] == 'http.response.body'))
     return start['status'], {k.decode(): v.decode() for k, v in start['headers']}
 
 
@@ -58,113 +60,70 @@ class BrowserSessionTests(unittest.TestCase):
     def call(self, app=None, **kwargs):
         return asyncio.run(request(app or self.app, **kwargs))
 
-    def login(self):
+    def test_basic_auth_issues_no_cookie_and_uses_no_ssd_storage(self):
         status, headers = self.call(headers=self.basic)
         self.assertEqual(status, 200)
-        cookie = SimpleCookie(headers['set-cookie'])[COOKIE_NAME]
-        return cookie.value, cookie
-
-    def test_unauthenticated_and_wrong_password_require_login(self):
-        for headers in ({}, {'authorization': 'Basic wrong'}):
+        self.assertNotIn('set-cookie', headers)
+        self.assertFalse((self.root / 'runtime').exists())
+        for headers in ({}, {'authorization': 'Basic wrong'}, {'cookie': 'offlink_session=retired'}):
             status, response = self.call(headers=headers)
             self.assertEqual(status, 401)
             self.assertIn('www-authenticate', response)
             self.assertNotIn('set-cookie', response)
-        self.assertFalse((self.root / 'runtime').exists())
 
-    def test_cookie_survives_restart_and_stale_basic_header(self):
-        token, cookie = self.login()
-        self.assertTrue(cookie['httponly'])
-        self.assertEqual(cookie['samesite'], 'strict')
-        self.assertEqual(int(cookie['max-age']), SESSION_SECONDS)
-        self.assertEqual(cookie['path'], '/')
-        self.assertFalse(cookie['domain'])
-        restarted = self.application('different-password')
-        for headers in ({'cookie': f'{COOKIE_NAME}={token}'},
-                        {**self.basic, 'cookie': f'{COOKIE_NAME}={token}'}):
-            status, response = self.call(restarted, headers=headers)
+    def test_direct_local_browser_access(self):
+        app = create_app(self.root, cli_reader_ports=(8011, 8012))
+        static = self.root / 'frontend/dist'
+        static.mkdir(parents=True)
+        (static / 'index.html').write_text('<html>Offline Kit</html>')
+        direct = {'sec-fetch-site': 'none', 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'document'}
+        for _ in range(2):
+            status, headers = self.call(app, path='/', headers=direct)
             self.assertEqual(status, 200)
-            self.assertNotIn('www-authenticate', response)
-            self.assertIn('set-cookie', response)
+            self.assertNotIn('www-authenticate', headers)
+        self.assertEqual(self.call(app, path='/api/session', headers={'sec-fetch-site': 'same-origin'})[0], 200)
+        for headers in (direct, {}, {'sec-fetch-site': 'cross-site'}, {'sec-fetch-site': 'same-site'},
+                        {'sec-fetch-site': 'same-origin', 'origin': 'http://localhost:8888'}):
+            self.assertEqual(self.call(app, path='/api/session', headers=headers)[0], 403)
+
+    def test_login_has_absolute_expiry(self):
+        now = [0.0]
+        login = BrowserLogin('first-password', clock=lambda: now[0])
+        now[0] += SESSION_SECONDS - 1
+        self.assertTrue(login.valid(self.basic['authorization']))
+        now[0] += 1
+        self.assertFalse(login.valid(self.basic['authorization']))
+
+    def test_restart_requires_new_password(self):
+        restarted = self.application('new-password')
         self.assertEqual(self.call(restarted, headers=self.basic)[0], 401)
 
-    def test_active_session_is_renewed(self):
-        with patch('offline_kit.browser_session.time.time', return_value=2_000_000_000):
-            token, _ = self.login()
-        with patch('offline_kit.browser_session.time.time', return_value=2_000_086_400):
-            status, headers = self.call(headers={'cookie': f'{COOKIE_NAME}={token}'})
-        self.assertEqual(status, 200)
-        renewed = SimpleCookie(headers['set-cookie'])[COOKIE_NAME].value
-        self.assertEqual(int(renewed.split('.')[0]), 2_000_086_400 + SESSION_SECONDS)
-
-    def test_tampered_malformed_and_expired_cookies_are_rejected(self):
-        token, _ = self.login()
-        signer = BrowserSessions(self.root)
-        with patch('offline_kit.browser_session.time.time', return_value=1):
-            expired = signer.issue(signer.key())
-        for value in (token + 'x', 'invalid', '1.a.bad', expired, 'x' * 200):
-            self.assertEqual(self.call(headers={'cookie': f'{COOKIE_NAME}={value}'})[0], 401)
-
-    def test_cross_site_requests_are_rejected_even_with_credentials(self):
-        token, _ = self.login()
-        for extra in ({'sec-fetch-site': 'cross-site'}, {'origin': 'http://evil.invalid'}):
-            status, headers = self.call(headers={**self.basic, 'cookie': f'{COOKIE_NAME}={token}', **extra})
+    def test_cross_origin_requests_rejected_with_credentials(self):
+        for extra in ({'sec-fetch-site': 'cross-site'}, {'sec-fetch-site': 'same-site'},
+                      {'origin': 'http://127.0.0.1:8012'}):
+            status, headers = self.call(headers={**self.basic, **extra})
             self.assertEqual(status, 403)
             self.assertNotIn('set-cookie', headers)
 
-    def test_key_is_private_persistent_and_revocable(self):
-        token, _ = self.login()
-        path = self.root / 'runtime/browser-auth/session.key'
-        self.assertEqual(path.stat().st_mode & 0o777, 0o600)
-        self.assertEqual(path.read_bytes(), BrowserSessions(self.root).key())
-        path.unlink()
-        self.assertEqual(self.call(headers={'cookie': f'{COOKIE_NAME}={token}'})[0], 401)
+    def test_revoke_requires_csrf_and_prevents_further_requests(self):
+        app = create_app(self.root, login_password='first-password')
+        headers = {**self.basic, 'origin': 'http://127.0.0.1:8011'}
+        revoke = {'method': 'POST', 'path': '/api/session/revoke', 'headers': headers}
+        self.assertEqual(self.call(app, **revoke)[0], 403)
+        session = self.call(app, path='/api/session', headers=headers, response_body=True)
+        headers['x-csrf-token'] = session['csrf_token']
+        self.assertEqual(self.call(app, **revoke, response_body=True)['status'], 'revoked')
+        self.assertEqual(self.call(app, path='/api/session', headers=headers)[0], 403)
 
-    def test_wrong_volume_with_recycled_device_and_inode_cannot_create_key(self):
-        signer = BrowserSessions(self.root)
-        device, inode = signer.identity[:2]
-        signer.identity = (device, inode, bytes.fromhex('01' * 16))
-        replacement = (device, inode, bytes.fromhex('02' * 16))
-        with patch('offline_kit.browser_session.directory_identity', return_value=replacement):
-            with self.assertRaises(SessionStorageError):
-                signer.key()
-        self.assertFalse((self.root / 'runtime/browser-auth/session.key').exists())
-
-    def test_corrupt_or_world_readable_key_fails_closed(self):
-        self.login()
-        path = self.root / 'runtime/browser-auth/session.key'
-        path.chmod(0o644)
-        self.assertEqual(self.call(headers=self.basic)[0], 503)
-        path.chmod(0o600)
-        path.write_bytes(b'corrupt')
-        self.assertEqual(self.call(headers=self.basic)[0], 503)
-
-    def test_symlink_directory_and_key_are_refused(self):
-        outside = self.root / 'outside'
-        outside.mkdir()
-        (self.root / 'runtime').symlink_to(outside, target_is_directory=True)
-        self.assertEqual(self.call(headers=self.basic)[0], 503)
-        self.assertEqual(list(outside.iterdir()), [])
-        (self.root / 'runtime').unlink()
-        self.login()
-        path = self.root / 'runtime/browser-auth/session.key'
-        path.unlink()
-        path.symlink_to(outside / 'key')
-        self.assertEqual(self.call(headers=self.basic)[0], 503)
-        self.assertFalse((outside / 'key').exists())
-
-    def test_changed_root_is_refused(self):
-        signer = BrowserSessions(self.root)
-        signer.identity = (-1, -1)
-        with self.assertRaises(SessionStorageError):
-            signer.key()
-
-    def test_cookie_auth_preserves_real_api_csrf_and_host_checks(self):
-        token, _ = self.login()
-        app = create_app(self.root, login_password='changed')
-        cookie = {'cookie': f'{COOKIE_NAME}={token}'}
-        self.assertEqual(self.call(app, path='/api/session', headers=cookie)[0], 200)
-        self.assertEqual(self.call(app, path='/api/items/1/locate', method='POST', body=b'{"confirm":true}',
-                                   headers={**cookie, 'origin': 'http://127.0.0.1:8011', 'content-type': 'application/json'})[0], 403)
-        self.assertEqual(self.call(app, path='/api/session',
-                                   headers={**cookie, 'host': 'evil.invalid'})[0], 400)
+    def test_real_api_retains_mount_and_host_checks(self):
+        app = create_app(self.root, login_password='first-password')
+        self.assertEqual(self.call(app, path='/api/session', headers=self.basic)[0], 200)
+        self.assertEqual(self.call(app, path='/api/session', headers={**self.basic, 'host': 'other.invalid'})[0], 400)
+        original = self.root.with_name(self.root.name + '-original')
+        self.root.rename(original)
+        self.root.mkdir()
+        try:
+            self.assertEqual(self.call(app, path='/api/session', headers=self.basic)[0], 503)
+        finally:
+            self.root.rmdir()
+            original.rename(self.root)

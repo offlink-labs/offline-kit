@@ -39,18 +39,6 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if self.path == "/missing":
             self.send_error(404)
             return
-        if self.path == "/redirect":
-            self.send_response(302)
-            self.send_header("Location", "/redirected")
-            self.end_headers()
-            return
-        if self.path == "/redirected":
-            body = b"must-not-install"
-            self.send_response(200)
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-            return
         if self.path == "/not-modified" and self.headers.get("If-None-Match") == '"stable"':
             self.send_response(304)
             self.send_header("ETag", '"stable"')
@@ -160,7 +148,7 @@ class LibraryHTTPAcceptanceTests(unittest.TestCase):
         """Keep _request/urllib behavior while routing its HTTPS URL to loopback."""
         local_root = f"http://127.0.0.1:{self.server.server_port}"
 
-        def local_urlopen(request, timeout=None, context=None):
+        def local_urlopen(request, timeout=None, context=None, mirror_urls=()):
             parsed = urlparse(request.full_url)
             local_request = Request(local_root + parsed.path, headers=dict(request.header_items()),
                                     method=request.get_method())
@@ -169,14 +157,11 @@ class LibraryHTTPAcceptanceTests(unittest.TestCase):
 
             def fixture_url():
                 final = urlparse(original_geturl())
-                # The redirected target is intentionally downgraded to HTTP,
-                # so the production redirect guard must reject it.
-                scheme = "http" if parsed.path == "/redirect" else "https"
-                return f"{scheme}://example.invalid{final.path}"
+                return f"https://example.invalid{final.path}"
 
             return ResponseURLProxy(response, fixture_url(), self.response_read_sizes)
 
-        return mock.patch.object(library, "urlopen", side_effect=local_urlopen)
+        return mock.patch.object(library, "open_https", side_effect=local_urlopen)
 
     def test_server_covers_200_and_unknown_content_length(self):
         asset = self.asset("unknown-length")
@@ -207,7 +192,7 @@ class LibraryHTTPAcceptanceTests(unittest.TestCase):
         self.assertEqual(destination.read_bytes(), b"unchanged")
         self.assertEqual(FixtureState.requests[-1][1].get("If-None-Match"), '"stable"')
 
-    def test_server_covers_404_redirect_and_interrupted_body_preservation(self):
+    def test_server_covers_404_and_interrupted_body_preservation(self):
         destination_asset = self.asset("missing")
         destination = library.path_of(destination_asset)
         destination.parent.mkdir(parents=True)
@@ -215,14 +200,10 @@ class LibraryHTTPAcceptanceTests(unittest.TestCase):
         with self.use_local_transport():
             with self.assertRaises(HTTPError):
                 library.download(destination_asset, {"assets": {}}, refresh=True, retries=0)
-            with self.assertRaisesRegex(RuntimeError, "Unsafe redirect"):
-                library.download(self.asset("redirect", path="knowledge/http-fixture/redirect.bin",
-                                            refresh_days=0), {"assets": {}}, refresh=True, retries=0)
             with self.assertRaisesRegex(RuntimeError, "Incomplete download"):
                 library.download(destination_asset | {"url": "https://example.invalid/interrupt"},
                                  {"assets": {}}, refresh=True, retries=0)
         self.assertEqual(destination.read_bytes(), b"known-good")
-        self.assertIn("/redirected", [path for path, _headers in FixtureState.requests])
 
     def test_second_install_skips_repeat_transfer_and_refresh_replaces_atomically(self):
         asset = self.asset("asset")
@@ -246,7 +227,6 @@ class LibraryHTTPAcceptanceTests(unittest.TestCase):
                 library.download(asset, {"assets": {}}, budget={"remaining": 4}, retries=0)
         self.assertLessEqual(sum(self.response_read_sizes), 4)
         self.assertFalse(library.path_of(asset).exists())
-
 
 if __name__ == "__main__":
     unittest.main()

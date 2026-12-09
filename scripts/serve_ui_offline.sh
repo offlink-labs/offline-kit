@@ -21,6 +21,8 @@ PORT_NUMBER=$((10#$PORT))
 [[ -x "$PYTHON" ]] ||
   fail 'SSD Python environment is missing or not executable. Complete offline runtime provisioning first.'
 
+bash "$ROOT_DIR/bootstrap.sh" storage-check || fail 'Storage compatibility check failed; see docs/onboarding/TROUBLESHOOTING.md.'
+
 export PYTHONPATH="$ROOT_DIR/src"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONNOUSERSITE=1
@@ -37,4 +39,4 @@ else
 fi
 
 printf 'OFFLINE-KIT UI: open http://127.0.0.1:%s/ and press Ctrl-C here to stop.\n' "$PORT_NUMBER"
-exec "$PYTHON" -m uvicorn offline_kit.web:app --host 127.0.0.1 --port "$PORT_NUMBER"
+exec "$PYTHON" -m offline_kit.cli_server --port "$PORT_NUMBER"

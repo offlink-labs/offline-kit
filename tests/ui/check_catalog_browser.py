@@ -10,11 +10,9 @@ out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
     page=browser.new_page(http_credentials={'username':'kit','password':'fixture-only'}, viewport={'width':1536,'height':1024})
-    urls=[];errors=[];dialogs=[]
+    urls=[];errors=[]
     page.on('request',lambda r:urls.append(r.url))
     page.on('pageerror',lambda e:errors.append(str(e)))
-    accept_dialogs={'value':True}
-    page.on('dialog',lambda d:(dialogs.append(d.message),d.accept() if accept_dialogs['value'] else d.dismiss()))
     page.add_init_script('window.openedURLs=[]; window.open=(...args)=>{window.openedURLs.push(args);return null;}')
     page.goto('http://127.0.0.1:8019/',wait_until='networkidle')
     nav=page.get_by_role('navigation',name='Main navigation')
@@ -60,13 +58,14 @@ with sync_playwright() as p:
     expect(page.locator('.search-result')).to_have_count(1)
     expect(page.locator('.search-result')).to_contain_text('Regional field atlas')
     page.get_by_role('button',name='Locate',exact=True).click()
+    expect(page.get_by_role('dialog', name='Reveal in Finder', exact=True)).to_contain_text('without running the file')
+    page.get_by_role('dialog', name='Reveal in Finder', exact=True).get_by_role('button', name='Reveal in Finder', exact=True).click()
     expect(page.get_by_text('Revealed in Finder.',exact=True)).to_be_visible()
-    assert 'without running the file' in dialogs[-1]
-    accept_dialogs['value']=False
     before=len([url for url in urls if url.endswith('/locate')])
     page.get_by_role('region',name='Item details').get_by_role('button',name='Locate',exact=True).click()
+    expect(page.get_by_role('dialog', name='Reveal in Finder', exact=True)).to_contain_text('without running the file')
+    page.get_by_role('dialog', name='Reveal in Finder', exact=True).get_by_role('button', name='Cancel', exact=True).click()
     assert len([url for url in urls if url.endswith('/locate')])==before
-    accept_dialogs['value']=True
     page.get_by_label('Source',exact=True).select_option('')
     page.locator('.search-result').filter(has_text='Field guide — reference notes').get_by_role('button',name='Preview',exact=True).click()
     expect(page.get_by_role('region',name='Text preview')).to_contain_text('Field reference notes')
@@ -95,10 +94,9 @@ with sync_playwright() as p:
     media_detail=page.get_by_role('region',name='Item details')
     expect(media_detail).to_contain_text('Ready offline')
     expect(media_detail.get_by_role('combobox',name=re.compile('^Open .* with$'))).to_be_visible()
-    dialog_count=len(dialogs)
     media_detail.get_by_role('combobox',name=re.compile('^Open .* with$')).select_option('vlc')
     expect(page.get_by_text('Sent to the installed local app.',exact=True)).to_be_visible()
-    assert len(dialogs)==dialog_count, 'VLC handoff should not ask for redundant confirmation after the explicit button click'
+    expect(page.locator('.ui-dialog[open]')).to_have_count(0)
     chips.get_by_role('button',name='Movies',exact=True).click()
     page.locator('.library-card').filter(has_text='Unopenable video').click()
     page.get_by_role('combobox',name=re.compile('^Open .* with$')).select_option('vlc')
@@ -112,10 +110,9 @@ with sync_playwright() as p:
     page.get_by_label('Repository ownership').select_option('projects')
     expect(page.locator('.library-card')).to_have_count(1)
     page.locator('.library-card').click()
-    dialog_count=len(dialogs)
     page.get_by_role('combobox',name=re.compile('^Open .* with$')).select_option('vscode')
     expect(page.get_by_text('Sent to the installed local app.',exact=True)).to_be_visible()
-    assert len(dialogs)==dialog_count
+    expect(page.locator('.ui-dialog[open]')).to_have_count(0)
     chips.get_by_role('button',name='All',exact=True).click()
     page.locator('.library-card').filter(has_text='Field guide — reference notes').click()
     detail=page.get_by_role('region',name='Item details')

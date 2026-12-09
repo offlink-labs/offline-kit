@@ -332,7 +332,7 @@ def main(argv=None):
     if not is_target and not args.development:
         parser.error('This is not the target 8 GB M1; no measurement started')
     # Never attach to or stop an existing user's model service.
-    for port in (11434, PORT):
+    for port in (11435, PORT):
         with socket.socket() as sock:
             try:
                 sock.bind(('127.0.0.1', port))
@@ -382,11 +382,11 @@ def main(argv=None):
             for folder in ('scripts', 'src', 'frontend/dist', 'config')
             for p in sorted((workspace / folder).rglob('*')) if p.is_file() and '__pycache__' not in p.parts}
         env = {'HOME': str(workspace / 'home'), 'OLLAMA_MODELS': str(workspace / 'models/ollama'),
-               'OLLAMA_HOST': '127.0.0.1:11434', 'OLLAMA_NO_CLOUD': '1',
+               'OLLAMA_HOST': '127.0.0.1:11435', 'OLLAMA_NO_CLOUD': '1',
                'OLLAMA_MAX_LOADED_MODELS': '1', 'OLLAMA_NUM_PARALLEL': '1', 'OLLAMA_KEEP_ALIVE': '10m'}
         stage = 'ollama_startup'
         ollama = start([str(app / 'Contents/Resources/ollama'), 'serve'], 'ollama.log', env)
-        wait_ready(ollama, 11434, '/api/tags')
+        wait_ready(ollama, 11435, '/api/tags')
         stage = 'ui_startup'
         token = secrets.token_urlsafe(32)
         login_password = secrets.token_urlsafe(24)

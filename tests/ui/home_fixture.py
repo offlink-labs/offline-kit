@@ -10,7 +10,7 @@ with tempfile.TemporaryDirectory(prefix='m6-home-') as tmp:
     root=Path(tmp)
     (root/'index').mkdir()
     (root/'config').mkdir()
-    (root/'config/ai.json').write_text(json.dumps({'rag':{'ollama_host':'127.0.0.1:11434','default_model':'fixture:1b'}}))
+    (root/'config/ai.json').write_text(json.dumps({'rag':{'ollama_host':'127.0.0.1:11435','default_model':'fixture:1b'}}))
     records=[(1,'knowledge/field-reference.txt','Field reference','knowledge','indexed'),(2,'maps/regional-atlas.gpkg','Regional atlas','maps','unsupported'),(3,'projects/field-notes/main.py','Personal project','projects','indexed'),(4,'knowledge/travel-notes.md','Travel notes','knowledge','indexed'),(5,'knowledge/reading-list.md','Reading list','knowledge','indexed')]
     with sqlite3.connect(root/'index/catalog.sqlite') as con:
         con.executescript('CREATE TABLE files(id INTEGER PRIMARY KEY,path TEXT,name TEXT,kind TEXT,source_url TEXT,source_version TEXT,license TEXT,parse_status TEXT,indexed_at REAL,source_id TEXT,duplicate_of INTEGER); CREATE VIRTUAL TABLE files_fts USING fts5(name,path,body);')

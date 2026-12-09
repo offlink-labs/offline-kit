@@ -1,5 +1,6 @@
+import {useConfirmation} from '../../packages/ui/src/confirm';
 import React, {useEffect, useRef, useState} from 'react';
-import {Button} from '../../packages/ui/src/primitives';
+import {Button, SearchForm, SearchInput} from '../../packages/ui/src/primitives';
 import './map-source-browser.css';
 
 type Location = {id:string; name:string; kind:string; aliases?:string[]};
@@ -30,6 +31,8 @@ const size=(bytes:number|null|undefined)=>bytes==null?'Size not verified':bytes>
 
 /** Search reviewed local map metadata, then explicitly download the provider's original bytes. */
 export function MapSourceBrowser({onView,onDownloaded,initialQuery='',compact=false}:{compact?:boolean;initialQuery?:string;onView?:(regionId:string)=>void;onDownloaded?:()=>void}){
+  const confirmAction = useConfirmation();
+
   const [query,setQuery]=useState(initialQuery),[locations,setLocations]=useState<Location[]>([]);
   const [selected,setSelected]=useState<Location|null>(null),[artifacts,setArtifacts]=useState<Artifact[]>([]);
   const [loading,setLoading]=useState(false),[error,setError]=useState(''),[searched,setSearched]=useState(false);
@@ -77,7 +80,7 @@ export function MapSourceBrowser({onView,onDownloaded,initialQuery='',compact=fa
   }
   async function start(artifact:Artifact){
     if(!artifact.enabled||busy||job&&!terminal(job.state))return;
-    const confirmed=window.confirm(`Download ${artifact.name} (${size(artifact.bytes)}) from ${new URL(artifact.source_url).hostname}?\n\nEdition: ${artifact.edition}\nLicense: ${artifact.license}\n\nThe original file will be saved to knowledge/maps on this SSD. It will not be installed automatically.`);
+    const confirmed=(await confirmAction("Download map", `Download ${artifact.name} (${size(artifact.bytes)}) from ${new URL(artifact.source_url).hostname}?\n\nEdition: ${artifact.edition}\nLicense: ${artifact.license}\n\nThe original file will be saved to knowledge/maps on this SSD. It will not be installed automatically.`));
     if(!confirmed)return;
     setBusy(true);setError('');setCancelRequested(false);
     try{const next=await write<DownloadJob>('/api/maps/downloads',{artifact_id:artifact.id,consent:true});if(mounted.current){setWorkflowArtifact(artifact);setInstallJob(null);setJob(next);}}
@@ -93,7 +96,7 @@ export function MapSourceBrowser({onView,onDownloaded,initialQuery='',compact=fa
   }
   async function install(){
     if(!workflowArtifact||job?.state!=='downloaded'||installBusy||installJob&&!installTerminal(installJob.state))return;
-    const confirmed=window.confirm(`Install ${workflowArtifact.name} (${size(workflowArtifact.bytes)})?\n\nThe verified original will remain in knowledge/maps. Installation copies it into the managed map library and registers it for viewing. No conversion is performed.`);
+    const confirmed=(await confirmAction("Install map", `Install ${workflowArtifact.name} (${size(workflowArtifact.bytes)})?\n\nThe verified original will remain in knowledge/maps. Installation copies it into the managed map library and registers it for viewing. No conversion is performed.`));
     if(!confirmed)return;
     setInstallBusy(true);setError('');setInstallCancelRequested(false);
     try{
@@ -141,11 +144,11 @@ export function MapSourceBrowser({onView,onDownloaded,initialQuery='',compact=fa
   return <section className="map-source-browser" aria-labelledby="map-source-title">
     <h3 id="map-source-title">{compact?'Available downloads':'Find a map to download'}</h3>
     <p>Search locations and map-source listings. Downloads are enabled after the exact package is reviewed; available downloads come from the listed provider and are saved to this SSD.</p>
-    {!compact&&<form className="map-region-filter" onSubmit={search}>
+    {!compact&&<SearchForm className="map-region-filter" onSubmit={search}>
       <label htmlFor="map-source-query">Location</label>
-      <input id="map-source-query" type="search" value={query} maxLength={160} autoComplete="off" onChange={event=>setQuery(event.target.value)} placeholder="City, region, or country"/>
+      <SearchInput id="map-source-query" type="search" value={query} maxLength={160} autoComplete="off" onChange={event=>setQuery(event.target.value)} placeholder="City, region, or country"/>
       <Button type="submit" variant="primary" busy={loading}>Search maps</Button>
-    </form>}
+    </SearchForm>}
     {error&&<p role="alert">{error}</p>}
     {searched&&!loading&&locations.length===0&&!error&&<p className="map-empty" role="status">No download available for this location in the current source catalog.</p>}
     {locations.length>0&&<div aria-label="Map locations">{locations.map(location=><article className="map-data-card" key={location.id}>

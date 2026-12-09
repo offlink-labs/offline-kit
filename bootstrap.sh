@@ -5,8 +5,10 @@ ROOT="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODE="${1:-help}"
 export PATH="$HOME/Applications/Ollama.app/Contents/Resources:/Applications/Ollama.app/Contents/Resources:/opt/homebrew/bin:/usr/local/bin:$PATH"
 export OLLAMA_MODELS="$ROOT/models/ollama"
-export OLLAMA_HOST="127.0.0.1:11434"
+export OLLAMA_HOST="127.0.0.1:11435"
 export UV_CACHE_DIR="$ROOT/cache/uv"
+# Portable installs may cross filesystem boundaries; copying avoids hardlink fallback.
+export UV_LINK_MODE=copy
 export UV_PYTHON_INSTALL_DIR="$ROOT/python"
 export UV_PYTHON_BIN_DIR="$ROOT/bin"
 export PATH="$ROOT/bin:$PATH"
@@ -20,12 +22,13 @@ OFFLINE-KIT (macOS Apple Silicon)
  Before using make on a new Mac:
    bash bootstrap.sh developer-tools   Check Git/Make; show offline/online setup steps
    bash bootstrap.sh plan              Read-only plan, even without developer tools
+   bash bootstrap.sh storage-check     Verify APFS permissions and links using temporary files
  make plan          Read-only installation plan
  make setup-online  Install missing apps, Python and local models (internet required)
  make setup-offline Use local tools/models; offer staged Ollama installation, no downloads
  make doctor        Diagnose readiness without changes
  make start         Start SSD-owned Ollama server
- make stop          Stop this checkout's UI and recognized Ollama processes
+ make stop          Stop only this checkout's UI and SSD-owned Ollama
  make chat          Chat with local model
  make offline-test  Verify cached Python packages and local model inference
  make index         Incremental SQLite catalog
@@ -102,6 +105,12 @@ require_ssd() {
   resolve_volume || fail 'Workspace must be below a mounted /Volumes/<volume> SSD.'
   EXPECTED_MOUNT="$(mount_identity)" || fail 'Cannot verify the mounted SSD; no runtime files were changed.'
 }
+storage_preflight() {
+  require_ssd
+  source "$ROOT/scripts/onboarding_storage.sh"
+  storage_metadata || return 1
+  if [[ "$1" == probe ]]; then storage_probe; fi
+}
 folders() {
   require_ssd
   mkdir -p "$ROOT"/{models/ollama,projects,repositories,datasets,maps,knowledge/{docs,repos,maps,apps,kiwix,read,music,movies,games},installers,backups,cache/uv,python,bin,runtime,logs,index}
@@ -127,6 +136,11 @@ status() {
 }
 plan() {
   status
+  if [[ "$ROOT" == /Volumes/* ]]; then
+    storage_preflight metadata
+  else
+    info 'Storage check deferred. Run the plan from the mounted external drive to verify APFS compatibility.'
+  fi
   cat <<EOF
 
 setup-online will:
@@ -135,11 +149,11 @@ setup-online will:
   2. Install missing Homebrew after confirmation; install missing git, uv, ollama.
   3. Install VS Code only if neither VS Code nor Cursor is present.
   4. Install Python 3.12 onto the SSD and create a sample FastAPI/DuckDB env.
-  5. Start localhost-only Ollama with models on the SSD.
+  5. Start localhost-only Ollama on port 11435 with models on the SSD; host Ollama on 11434 can stay running.
   6. Download gemma3:1b (~0.8 GB) and qwen2.5-coder:3b (~1.9 GB).
 
 It will NOT auto-download the large Wikipedia/maps/medical archives.
-Run make library-list and make library-plan PACK=programming when ready.
+After setup-online completes, run make library-list and make library-plan PACK=programming when ready.
 start/setup-offline offer a confirmed, verified staged Ollama installation if missing.
 No other apps or models are installed or downloaded by offline startup.
 EOF
@@ -173,7 +187,7 @@ seed_python() {
   [[ -e "$p/main.py" ]] || cp "$ROOT/templates/main.py" "$p/main.py"
   (cd "$p" && uv python install 3.12 && uv sync --python 3.12)
 }
-server_active() { curl -sS --max-time 2 --fail http://127.0.0.1:11434/api/tags >/dev/null 2>&1; }
+server_active() { curl -sS --max-time 2 --fail http://127.0.0.1:11435/api/tags >/dev/null 2>&1; }
 environment_setting_matches() {
   # ps flattens argv/environment. Require a whole assignment, not a path prefix.
   local data=" $1" setting=" $2=$3" remainder
@@ -183,7 +197,8 @@ environment_setting_matches() {
 }
 server_ours() {
   [[ -f "$PIDFILE" && ! -L "$PIDFILE" ]] || return 1
-  local pid owner executable command environment
+  local pid owner executable command environment expected_host
+  expected_host="${2:-$OLLAMA_HOST}"
   pid="${1:-$(cat "$PIDFILE")}"
   [[ "$pid" =~ ^[0-9]+$ ]] || return 1
   kill -0 "$pid" 2>/dev/null || return 1
@@ -195,7 +210,7 @@ server_ours() {
   [[ "$command" == 'ollama serve' || "$command" == "$executable serve" ]] || return 1
   environment="$(ps eww -p "$pid" -o command=)" || return 1
   environment_setting_matches "$environment" OLLAMA_MODELS "$OLLAMA_MODELS" &&
-    environment_setting_matches "$environment" OLLAMA_HOST "$OLLAMA_HOST"
+    environment_setting_matches "$environment" OLLAMA_HOST "$expected_host"
 }
 ensure_ollama() {
   if has ollama; then return; fi
@@ -206,13 +221,31 @@ ensure_ollama() {
   hash -r
   has ollama || fail 'Ollama setup finished but its command is unavailable. Check your home Applications folder.'
 }
+owned_listener_ready() {
+  server_active && server_ours || return 1
+  local listeners
+  listeners="$(lsof -nP -iTCP:11435 -sTCP:LISTEN -Fp 2>/dev/null | awk '/^p[0-9]+$/')" || return 1
+  [[ "$listeners" == "p$(cat "$PIDFILE")" ]]
+}
+check_ollama_port() {
+  if server_ours "" "127.0.0.1:11434"; then
+    fail 'An older SSD-owned Ollama instance is still running. Run bash bootstrap.sh stop, then retry; host Ollama is not stopped.'
+  fi
+  if owned_listener_ready; then return; fi
+  if server_active || lsof -nP -iTCP:11435 -sTCP:LISTEN >/dev/null 2>&1; then
+    fail 'Offline Kit port 11435 is occupied. Inspect with lsof -nP -iTCP:11435 -sTCP:LISTEN; no process was stopped. Host Ollama on port 11434 can remain running.'
+  fi
+}
 start() {
   folders
-  if server_active; then
-    if server_ours; then info 'SSD-owned Ollama already running'; return; fi
-    fail 'Another Ollama process already uses localhost:11434. Quit the Ollama app or other server first; this prevents models being stored in the wrong place.'
+  check_ollama_port
+  if owned_listener_ready; then info 'SSD-owned Ollama already running'; return; fi
+  if [[ "$MODE" == start-chat ]]; then
+    has ollama || fail "Install Ollama on this Mac to run the SSD model."
+    export OLLAMA_NO_CLOUD=1
+  else
+    ensure_ollama
   fi
-  ensure_ollama
   check_mount
   if ! server_ours; then
     rm -f "$PIDFILE"
@@ -221,18 +254,19 @@ start() {
     echo "$!" > "$PIDFILE"
   fi
   for ((i=0;i<60;i++)); do
-    if server_active; then info 'Ollama running at http://127.0.0.1:11434'; return; fi
+    if owned_listener_ready; then info 'Ollama running at http://127.0.0.1:11435'; return; fi
     sleep 0.5
   done
   fail "Ollama did not start; inspect $ROOT/logs/ollama.log"
 }
 stop() {
   require_ssd
-  local pid='' attempt
+  local pid='' attempt expected_host="$OLLAMA_HOST"
   [[ ! -f "$PIDFILE" ]] || pid="$(cat "$PIDFILE")"
-  if server_ours "$pid"; then
+  if ! server_ours "$pid" && server_ours "$pid" "127.0.0.1:11434"; then expected_host="127.0.0.1:11434"; fi
+  if server_ours "$pid" "$expected_host"; then
     check_mount
-    server_ours "$pid" || fail 'Ollama process identity changed; no signal was sent.'
+    server_ours "$pid" "$expected_host" || fail 'Ollama process identity changed; no signal was sent.'
     info 'Stopping toolkit-managed Ollama process'
     kill "$pid"
     for ((attempt=0; attempt<15; attempt++)); do
@@ -251,7 +285,7 @@ stop() {
 model_available() { ollama show "$1" >/dev/null 2>&1; }
 existing_server_safe_for_test() {
   local listener tags
-  listener="$(lsof -nP -iTCP:11434 -sTCP:LISTEN -F pcun)" || return 1
+  listener="$(lsof -nP -iTCP:11435 -sTCP:LISTEN -F pcun)" || return 1
   OLLAMA_LISTENER="$listener" python3 - <<'PY' || return 1
 import os
 import sys
@@ -264,10 +298,10 @@ for line in os.environ['OLLAMA_LISTENER'].splitlines():
         records[-1][line[0]] = line[1:]
 if len(records) != 1 or records[0].get('c') != 'ollama' or \
         records[0].get('u') != str(os.getuid()) or \
-        records[0].get('n') != '127.0.0.1:11434':
-    sys.exit('port 11434 is not owned by one local-user Ollama loopback listener')
+        records[0].get('n') != '127.0.0.1:11435':
+    sys.exit('port 11435 is not owned by one local-user Ollama loopback listener')
 PY
-  tags="$(curl -fsS --max-time 3 http://127.0.0.1:11434/api/tags)" || return 1
+  tags="$(curl -fsS --max-time 3 http://127.0.0.1:11435/api/tags)" || return 1
   OLLAMA_TAGS="$tags" python3 - "$OLLAMA_MODELS" <<'PY' || return 1
 import hashlib
 import json
@@ -316,8 +350,8 @@ offline_test_server() {
     info 'Existing loopback Ollama service matches the verified SSD Gemma model'
     return
   fi
-  if lsof -nP -iTCP:11434 -sTCP:LISTEN >/dev/null 2>&1; then
-    fail 'Port 11434 is occupied by a service that did not pass the local Ollama API check.'
+  if lsof -nP -iTCP:11435 -sTCP:LISTEN >/dev/null 2>&1; then
+    fail 'Port 11435 is occupied by a service that did not pass the local Ollama API check.'
   fi
   start
 }
@@ -330,7 +364,7 @@ models_online() {
 smoke() {
   model_available gemma3:1b || fail 'gemma3:1b not found in SSD model store.'
   local response
-  response="$(curl -sS --fail --max-time 120 -H 'Content-Type: application/json' -d '{"model":"gemma3:1b","prompt":"Reply READY only","stream":false,"options":{"num_predict":16}}' http://127.0.0.1:11434/api/generate)" || fail 'Local inference failed.'
+  response="$(curl -sS --fail --max-time 120 -H 'Content-Type: application/json' -d '{"model":"gemma3:1b","prompt":"Reply READY only","stream":false,"options":{"num_predict":16}}' http://127.0.0.1:11435/api/generate)" || fail 'Local inference failed.'
   [[ "$response" == *'"response"'* ]] || fail 'No response field from local inference.'
   info 'Local AI response verified.'
 }
@@ -341,6 +375,7 @@ python_offline() {
 case "$MODE" in
   help|--help|-h) usage ;;
   plan) plan ;;
+  storage-check) storage_preflight probe ;;
   developer-tools) developer_tools ;;
   setup-online)
     check_mac
@@ -348,15 +383,18 @@ case "$MODE" in
       developer_tools
       exit 1
     fi
+    storage_preflight probe
     curl --fail --silent --head --connect-timeout 5 --max-time 10 https://brew.sh/ >/dev/null || fail 'Network connection required for setup-online.'
+    check_ollama_port
     folders; install_apps; seed_python; start; models_online; smoke
-    info 'Online setup complete. Next: make library-list; make index; then test with Wi-Fi off.' ;;
+    "$ROOT/projects/offline-lab/.venv/bin/python" "$ROOT/scripts/index.py" run
+    info 'Online setup complete. Open the app and search for Moonberry Express.' ;;
   setup-offline)
-    check_mac; folders; start; smoke; python_offline || warn 'Python environment test incomplete'
+    check_mac; storage_preflight probe; folders; start; smoke; python_offline || warn 'Python environment test incomplete'
     info 'Local AI ready. No downloads initiated.' ;;
   doctor) status; if server_active; then if server_ours; then info 'Local Ollama API: running on SSD'; else warn 'Local Ollama API is not owned by OFFLINE-KIT'; fi; else info 'Local Ollama API: stopped'; fi ;;
   offline-test) offline_test_server; smoke; python_offline ;;
-  start) check_mac; start ;;
+  start|start-chat) check_mac; start ;;
   stop) stop ;;
   chat) check_mac; start; model="${2:-gemma3:1b}"; model_available "$model" || fail "Missing model $model (download while online)."; ollama run "$model" ;;
   *) usage; fail "Unknown command: $MODE" ;;

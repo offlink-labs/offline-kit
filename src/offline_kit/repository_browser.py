@@ -5,6 +5,7 @@ from pathlib import Path
 import secrets
 import shutil
 import stat
+import subprocess
 import threading
 import time
 
@@ -19,6 +20,18 @@ SKIP = {'.git', 'node_modules', '.venv', 'venv', '__pycache__', 'Library',
 ROOTS = ('knowledge/repos', 'repositories', 'projects')
 MAX_BYTES = 2_000_000_000
 MAX_FILES = 100_000
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def choose_local_folder():
+    """Open a native folder chooser without scanning or importing its selection."""
+    try:
+        result = subprocess.run(
+            ['/usr/bin/osascript', str(ROOT / 'scripts/mac_choose_folder.applescript')],
+            check=True, capture_output=True, text=True, timeout=180)
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        raise HTTPException(503, 'The macOS folder browser is unavailable') from None
+    return result.stdout.rstrip('\n')
 
 
 @contextmanager
@@ -246,6 +259,20 @@ def register_repositories(app, root, guard, require_write):
                 item['token'] = token
         return {'items': found, 'warnings': warnings}
 
+    @app.post('/api/repositories/browse')
+    def browse(request: Request):
+        require_write(request)
+        selected = choose_local_folder()
+        if not selected:
+            return {'cancelled': True}
+        base = Path(os.path.abspath(selected))
+        try:
+            with directory(base):
+                pass
+        except OSError:
+            raise HTTPException(400, 'Choose an accessible folder on this computer (not a symbolic link).') from None
+        return {'cancelled': False, 'path': str(base)}
+
     @app.post('/api/repositories/copy', status_code=201)
     def copy(data: CopyRequest, request: Request):
         require_write(request)
@@ -315,3 +342,5 @@ def register_repositories(app, root, guard, require_write):
         except OSError:
             raise HTTPException(400, 'Copy could not finish. Check folder permissions, links, and SSD availability.') from None
         return {'path': f'knowledge/repos/{name}', 'bytes': budget[0], 'files': budget[1]}
+
+    return repositories

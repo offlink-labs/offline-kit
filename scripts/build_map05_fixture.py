@@ -19,7 +19,7 @@ NEW = ('p2', 'poi', 'Example Garden', 'East District', -84.35, 33.78, ['Jardin E
 def build(destination):
     catalog = {'id': REGION, 'name': 'Atlanta demo', 'coverage': 'Synthetic Atlanta addresses and POIs only',
                'bounds': [-84.5, 33.7, -84.3, 33.8], 'snapshot': '2026-11-21',
-               'attribution': 'OFFLINE-KIT synthetic fixture', 'license': 'AGPL-3.0-only',
+               'attribution': 'OFFLINE-KIT synthetic fixture', 'license': 'Project-authored fixture for internal evaluation',
                'schema_version': 1, 'editions': []}
     for edition, rows in [('v1', BASE), ('v2', [*BASE, NEW])]:
         with TemporaryDirectory() as tmp:

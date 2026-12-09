@@ -56,6 +56,15 @@ class ReceiptEvidenceTests(unittest.TestCase):
         self.assertNotIn('Forged',hits[0]['excerpt'])
         self.assertEqual({p['id'] for p in ref['packs']},{'reference','quick-reference'})
 
+    def test_conv_selected_files_filter_receipt_evidence(self):
+        self.prepare_native()
+        rows=ai.fts_retrieve('uniquechecklist',self.config)
+        self.assertTrue(rows)
+        path=ai.receipt_reference(rows[0])['path']
+        self.assertTrue(ai.fts_retrieve('uniquechecklist',self.config,file_paths=[path]))
+        self.assertEqual(ai.fts_retrieve('uniquechecklist',self.config,file_paths=['knowledge/other.txt']),[])
+        self.assertEqual(ai.fts_retrieve('uniquechecklist',self.config,file_paths=[]),[])
+
     def test_live_catalog_cannot_relabel_installed_citations(self):
         self.install();index.scan(root=self.root)
         before=self.passages('first reference')[0]['provenance']
@@ -105,7 +114,7 @@ class ReceiptEvidenceTests(unittest.TestCase):
         prompts=[]
         def opener(req,timeout):
             prompts.append(json.loads(req.data)['prompt'])
-            return type('Response',(),{'read':lambda self:b'{"response":"Synthetic answer"}'})()
+            return type('Response',(),{'read':lambda self:json.dumps({'response':json.dumps({'answer':'Synthetic answer'})}).encode()})()
         _,old=ai.ask('first reference',config=self.config,opener=opener)
         _,new=ai.ask('first reference',config=self.config,opener=opener,structured=True)
         self.assertIsInstance(old[0],str);self.assertEqual(old[0],new[0]['label'])

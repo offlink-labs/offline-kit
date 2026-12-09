@@ -49,7 +49,7 @@ class Evidence:
     def unmanaged(self, path):
         return path not in self.excluded and not path.startswith('knowledge/packs/')
 
-    def rows(self, match=None, *, cutoff=None, currentness=False, versions=(), limit=128):
+    def rows(self, match=None, *, cutoff=None, currentness=False, versions=(), limit=128, document_hash=None, file_paths=None):
         if not self.current: return []
         sql = '''SELECT p.document_id,p.receipt_id,p.representation,p.ordinal,p.body,
                         r.path,r.member,r.format,r.sha256,c.locator,f.indexed_at
@@ -61,6 +61,12 @@ class Evidence:
                    AND c.receipt_id=p.receipt_id AND c.representation=p.representation AND c.ordinal=p.ordinal
                  JOIN files f ON f.id=r.file_id WHERE r.status='indexed' '''
         params = []
+        if file_paths is not None:
+            if not file_paths: return []
+            sql += ' AND r.path IN (' + ','.join('?' for _ in file_paths) + ')'
+            params.extend(file_paths)
+        if document_hash:
+            sql += ' AND p.document_id=?'; params.append(document_hash)
         if match:
             sql += ' AND library_passages_fts MATCH ?'; params.append(match)
         if versions:

@@ -5,7 +5,7 @@ This guide takes you from a fresh checkout to the OFFLINE-KIT browser app on a c
 ## What you need
 
 - An Apple Silicon Mac running macOS 14 or later.
-- A dedicated external SSD. Setup expects the working copy to live somewhere below `/Volumes/<drive-name>`.
+- A dedicated external SSD or USB flash drive formatted as APFS (encryption recommended). Setup expects the working copy to live somewhere below `/Volumes/<drive-name>`.
 - An internet connection for the initial software and model setup.
 - Enough free SSD space for the runtime, local AI models, and any content packs you choose to add. The two default models use about 2.7 GB in total; the starter content profile is optional.
 
@@ -13,7 +13,7 @@ OFFLINE-KIT is designed for a portable SSD workspace. It is not a one-click Mac 
 
 ## 1. Prepare the SSD
 
-If the drive is new or you intend to erase it, use Disk Utility to format the external drive as **APFS (Encrypted)** with the name `OFFLINE-KIT`. Confirm that Disk Utility has selected the external physical disk before erasing.
+FAT32 and exFAT are not supported. Check the existing format with `diskutil info /Volumes/OFFLINE-KIT`. Back up all files before formatting. If the drive is new or you intend to erase it, use Disk Utility to format the external drive as **APFS (Encrypted)** with the name `OFFLINE-KIT`. Confirm that Disk Utility has selected the external physical disk before erasing.
 
 After mounting, the drive should appear at:
 
@@ -23,7 +23,7 @@ After mounting, the drive should appear at:
 
 ## 2. Put the project on the SSD
 
-Download the source archive or release bundle, extract it, and place the project folder on the SSD as:
+Download the named setup archive under Assets on the [GitHub release page](https://github.com/offlink-labs/offline-kit/releases). Extract it into an empty folder on the SSD. These instructions use this example location:
 
 ```text
 /Volumes/OFFLINE-KIT/offline-kit
@@ -40,7 +40,9 @@ cd /Volumes/OFFLINE-KIT/offline-kit
 bash bootstrap.sh plan
 ```
 
-This is a read-only check. It reports the Mac, available tools, and what online setup would install. If the selected Apple Command Line Tools are missing, check without invoking Make:
+Complete the online setup in step 4 before running library, content, or indexing Make targets. Those commands use the provisioned Python when available.
+
+This read-only plan reports the Mac, available tools, and what online setup would install. Run it from the external drive to check the volume metadata. Resolve any storage errors before continuing, then run `bash bootstrap.sh storage-check` to test permissions and links using temporary files. If the selected Apple Command Line Tools are missing, check without invoking Make:
 
 ```sh
 bash bootstrap.sh developer-tools
@@ -57,6 +59,8 @@ bash bootstrap.sh setup-online
 make doctor
 ```
 
+Offline Kit uses its own loopback Ollama endpoint on port 11435. An existing Ollama desktop service on port 11434 can remain running. If port 11435 is occupied, setup stops without terminating any unrelated service.
+
 Setup uses Homebrew for missing host tools and asks before installing Homebrew. It also installs VS Code if neither VS Code nor Cursor is already present. It creates runtime folders on the SSD, sets up the Python sample environment, starts the local Ollama service, downloads `gemma3:1b` and `qwen2.5-coder:3b`, then checks local inference. It does not install the large optional knowledge archives.
 
 ## 5. Open the app
@@ -67,7 +71,9 @@ Start the browser app:
 bash scripts/serve_ui_offline.sh
 ```
 
-Open [http://127.0.0.1:8011/](http://127.0.0.1:8011/) in your browser. Browser access requires username `kit` and the password printed in the launch terminal. The password changes each time the UI server restarts. The app is served from your Mac; it is not a public website. Home, Search, Library, Download, and Settings are available. UI Chat uses the local Ollama model with eligible indexed sources.
+Leave Terminal open. On the same Mac, open the address printed by the launcher (usually [http://127.0.0.1:8011/](http://127.0.0.1:8011/)). The default launcher opens the app directly. Select **Search** to try the sample library. The app is served from your Mac; it is not a public website. Home, Search, Library, Download, and Settings are available. Search, Library, and Chat share offline artist, author, and book passage lookups. Other Chat questions use the local Ollama model with eligible indexed sources.
+
+Your kit includes two introductory exercises. Start with [Start Here](knowledge/START_HERE.md). Go straight to **Find your platform** and search for **Moonberry Express** in the app. Then try [Add Your First File](knowledge/ADD_YOUR_FIRST_FILE.md) with something of your own.
 
 Press **Ctrl-C** in the Terminal window to stop the browser app.
 
@@ -102,6 +108,8 @@ bash /Volumes/OFFLINE-KIT/offline-kit/scripts/eject_offline.sh
 Wait for the terminal to report **Safe to unplug** before removing the drive.
 
 ## Troubleshooting and limits
+
+See [Common onboarding issues](docs/onboarding/TROUBLESHOOTING.md), [Storage compatibility](docs/onboarding/STORAGE_COMPATIBILITY.md), and the [first-run checklist](docs/onboarding/FIRST_RUN_CHECKLIST.md).
 
 - If setup says the checkout is not under `/Volumes`, move the project folder onto the mounted external SSD and rerun it.
 - If `make` prompts you to install developer tools, stop and follow the output of `bash bootstrap.sh developer-tools`.

@@ -1,3 +1,4 @@
+const resultUrl = new URL('result', document.currentScript.src);
 /* Executed only on the disposable loopback fixture; no production UI assets use this. */
 const button = document.querySelector('button');
 const status = document.querySelector('[role="status"]');
@@ -76,7 +77,7 @@ button.addEventListener('click', async () => {
     }
     matrix.push(entry);
   }
-  await json('result', {method: 'POST', headers: {'Content-Type':'application/json'},
+  await json(resultUrl.href, {method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({user_agent:navigator.userAgent, formats:matrix})});
   status.textContent = 'Completed';
 });

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "classification": "synthetic_development_only",
+  "cases": [
+    {"id":"followup-why","questions":["What is alpha?","Why?","Tell me more"],"expected_question":"What is alpha?","expected_clarification":false},
+    {"id":"pair-comparison","questions":["Explain alpha and beta","Compare those","Why?"],"expected_question":"Compare alpha and beta","expected_clarification":false},
+    {"id":"ambiguous-pair","questions":["Explain alpha and beta and gamma","Compare those"],"expected_question":"Compare those","expected_clarification":true},
+    {"id":"empty-context","questions":["Why?"],"expected_question":"Why?","expected_clarification":true},
+    {"id":"topic-switch","questions":["What is alpha?","What is beta?","Tell me more"],"expected_question":"What is beta?","expected_clarification":false},
+    {"id":"ambiguous-pronoun","questions":["Explain alpha and beta","What does it mean?"],"expected_question":"What does it mean?","expected_clarification":true}
+  ],
+  "review_lanes": ["retrieval", "synthesis", "end_to_end"],
+  "resource_ceilings": null,
+  "acceptance_eligible": false
+}

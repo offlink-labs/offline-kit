@@ -18,6 +18,8 @@ def asset_key(asset):
 
 
 def destination(asset):
+    if asset['connector'] == 'bundled':
+        return asset['bundled_destination']
     if 'legacy' in asset:
         return asset['legacy']['destination']
     # Only local policy chooses a path. Never interpret a URL path as a filename.
@@ -163,5 +165,7 @@ def legacy_view(catalog, selections=None):
                 if first[key] is not None: record[key] = first[key]
             if asset['publisher_checksum']:
                 record['publisher_sha256'] = asset['publisher_checksum']['sha256']
+            if asset['sha256']:
+                record['reviewed_sha256'] = asset['sha256']
             sources.append(record)
     return {'schema_version':2, 'packs':packs, 'sources':sources}

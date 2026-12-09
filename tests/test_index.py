@@ -31,6 +31,58 @@ class IndexTests(unittest.TestCase):
         index.ROOT, index.DB = self.old_root, self.old_db
         self.tmp.cleanup()
 
+    def test_pinned_plaintext_reads_without_reopening_or_moving_offset(self):
+        note = self.root / 'note.md'
+        note.write_bytes(b'# Example\nblue travel pouch \xff\n')
+        with note.open('rb') as handle:
+            handle.seek(4)
+            real_pread = index.os.pread
+            def short_read(fd, count, offset):
+                return real_pread(fd, min(count, 3), offset)
+            with mock.patch.object(Path, 'read_bytes', side_effect=AssertionError('No path reopen')), \
+                 mock.patch.object(index.os, 'pread', side_effect=short_read):
+                result = index.extract_text(note, note.stat().st_size, note.name, file_descriptor=handle.fileno())
+            self.assertEqual(result, ('# Example\nblue travel pouch \ufffd\n', 'indexed', 'markdown-v1', None))
+            self.assertEqual(handle.tell(), 4)
+
+    def test_pinned_plaintext_bounds_binary_and_read_errors(self):
+        note = self.root / 'note.txt'
+        note.write_bytes(b'x' * (index.MAX_BYTES + 1))
+        with note.open('rb') as handle:
+            self.assertEqual(index.extract_text(note, 1, note.name, file_descriptor=handle.fileno())[1], 'size_skipped')
+            with mock.patch.object(index.os, 'pread', side_effect=OSError('fixture read failure')):
+                with self.assertRaises(OSError):
+                    index.extract_text(note, 1, note.name, file_descriptor=handle.fileno())
+        note.write_bytes(b'hello\0world')
+        with note.open('rb') as handle:
+            self.assertEqual(index.extract_text(note, 11, note.name, file_descriptor=handle.fileno())[1], 'binary_skipped')
+
+    def test_book_creators_index_offline_and_refresh_when_tags_change(self):
+        from offline_kit.content_evidence import Evidence
+        from offline_kit.library_lookup import indexed_books
+        directory = self.root / 'knowledge/read'
+        directory.mkdir()
+        book = directory / 'one.epub'
+
+        def write(author):
+            with zipfile.ZipFile(book, 'w') as archive:
+                archive.writestr('META-INF/container.xml', '<container><rootfile full-path="content.opf"/></container>')
+                archive.writestr('content.opf', '<package xmlns:dc="http://purl.org/dc/elements/1.1/">'
+                                 '<metadata><dc:title>Test Book</dc:title><dc:creator>' + author +
+                                 '</dc:creator></metadata></package>')
+
+        for author in ('First Author', 'Corrected Author'):
+            write(author)
+            index.scan()
+            with contextlib.closing(index.db_connect()) as con:
+                records = list(indexed_books(con, Evidence(self.root, con)))
+                self.assertEqual([(r['title'], r['authors']) for r in records],
+                                 [('Test Book', [author])])
+        book.unlink()
+        index.scan()
+        with contextlib.closing(index.db_connect()) as con:
+            self.assertEqual(con.execute('SELECT count(*) FROM book_tags').fetchone()[0], 0)
+
     def test_rejects_symlinked_source_group_without_indexing_outside_content(self):
         outside = self.root / 'outside'
         outside.mkdir()
@@ -524,7 +576,6 @@ class IndexTests(unittest.TestCase):
             indexed = {row[0] for row in con.execute('SELECT path FROM files')}
         self.assertEqual(indexed, {'maps/raw/region.osm.pbf', 'projects/example/main.py'})
 
-
     def test_explicit_workspace_scan_does_not_change_default_catalog(self):
         other = self.root / 'rehearsal'
         (other / 'knowledge').mkdir(parents=True)
@@ -535,7 +586,6 @@ class IndexTests(unittest.TestCase):
         with sqlite3.connect(other / 'index/catalog.sqlite') as connection:
             self.assertEqual(connection.execute('SELECT path FROM files').fetchall(),
                              [('knowledge/note.txt',)])
-
 
     def test_explicit_workspace_scan_rejects_symlinked_catalog(self):
         other = self.root / 'rehearsal'

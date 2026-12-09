@@ -5,7 +5,8 @@ SHELL := /bin/bash
 # Use Bash slicing: escaping a hash operator here differs across make versions.
 shell_quote = '$(subst ','"'"',$(1))'
 ROOT := $(shell toolkit_makefile=$(call shell_quote,$(MAKEFILE_LIST)); if [ "$${toolkit_makefile:0:1}" = ' ' ]; then toolkit_makefile=$${toolkit_makefile:1}; fi; CDPATH= cd -- "$$(dirname -- "$$toolkit_makefile")" && pwd -P)
-PYTHON ?= python3
+# Prefer the SSD-managed interpreter; retain explicit PYTHON overrides.
+PYTHON ?= $(shell if [ -x $(call shell_quote,$(ROOT)/projects/offline-lab/.venv/bin/python) ]; then printf '%s' $(call shell_quote,$(call shell_quote,$(ROOT)/projects/offline-lab/.venv/bin/python)); else printf '%s' python3; fi)
 MODEL ?= gemma3:1b
 PACK ?= programming
 NAME ?=
@@ -36,7 +37,7 @@ ui-build:
 ui-serve:
 	@test -x "$(UI_PYTHON)" || { echo "UI Python environment missing: $(ROOT)/projects/offline-lab/.venv; restore it with the offline rebuild steps in docs/OFFLINE_REBUILD.md." >&2; exit 1; }
 	@"$(UI_PYTHON)" -c 'import uvicorn' >/dev/null 2>&1 || { echo "Uvicorn missing from $(UI_PYTHON); restore the locked offline-lab environment before serving." >&2; exit 1; }
-	@PYTHONPATH="$(ROOT)/src" "$(UI_PYTHON)" -m uvicorn offline_kit.web:app --host 127.0.0.1 --port "$(UI_PORT)"
+	@PYTHONPATH="$(ROOT)/src" "$(UI_PYTHON)" -m offline_kit.cli_server --port "$(UI_PORT)"
 product-contract-check:
 	@$(PYTHON) "$(ROOT)/scripts/check_product_contracts.py"
 help:

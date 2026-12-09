@@ -11,7 +11,7 @@ Offline Kit integrates **Ollama** for local inference. The Ollama runtime runs o
 | Semantic embedding model | **Opt-in; disabled by default** | `semantic.enabled` is false and `semantic.models` is empty |
 | LM Studio and direct llama.cpp backends | **Not claimed as shipped integrations** | Ollama support does not establish other backends |
 
-The managed Ollama process binds to `127.0.0.1:11434`. Its startup refuses to attach to an unrelated process occupying that port. Quit a conflicting Ollama desktop app cleanly rather than forcibly killing processes.
+The managed Ollama process binds to `127.0.0.1:11435`. Its startup refuses to attach to an unrelated process occupying that port. Quit a conflicting Ollama desktop app cleanly rather than forcibly killing processes.
 
 ~~~bash
 make doctor
