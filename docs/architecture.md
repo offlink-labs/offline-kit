@@ -7,7 +7,7 @@ Mac browser
   -> FastAPI + built React/Vite UI (127.0.0.1:8011)
      -> SSD SQLite/FTS5 catalog and local content
      -> SSD runtime/ui/ conversation state
-     -> managed Ollama (127.0.0.1:11434)
+     -> managed Ollama (127.0.0.1:11435)
         -> SSD models/ollama/ weights
 ~~~
 

@@ -1,6 +1,6 @@
 # Privacy, local processing and security
 
-Offline Kit is designed so **provisioned local chat, catalog search and reading** do not require a hosted account or remote inference. Its managed Ollama service listens on `127.0.0.1:11434`; the offline browser launcher uses `127.0.0.1:8011`. Browser routes require username `kit` and a fresh password printed in the launch terminal on each server start. This local login does not make the service suitable as a public server; don't expose those services to a LAN or internet without a separately reviewed security design.
+Offline Kit is designed so **provisioned local chat, catalog search and reading** do not require a hosted account or remote inference. Its managed Ollama service listens on `127.0.0.1:11435`; the offline browser launcher uses `127.0.0.1:8011`. The default launcher opens the app directly on the same Mac. Anyone using that browser session can access your library. Keep both services on the local computer.
 
 ## Offline does not mean no network ever
 

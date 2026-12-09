@@ -13,7 +13,7 @@ export default defineConfig({
     sidebar: [
       { label: 'Handbook', items: [
         { label: 'Overview', link: '/' },
-        'first-run', 'onboarding', 'system-requirements', 'storage-compatibility',
+        'first-run', 'start-here', 'add-your-first-file', 'onboarding', 'system-requirements', 'storage-compatibility',
         'installation', 'onboarding-troubleshooting', 'onboarding-recovery', 'first-run-checklist',
         'restore', 'cli-setup', 'commands',
       ] },

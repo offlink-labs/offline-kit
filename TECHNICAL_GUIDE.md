@@ -1,38 +1,40 @@
-# OFFLINE-KIT v1.3.0 — Mac-first portable SSD workspace
+# Offline Kit alpha.3 — Mac-first portable SSD workspace
 
 For initial installation, supported storage and recovery from onboarding errors, see the [onboarding guides](docs/onboarding/README.md).
 
-**Mapping direction accepted — 2026-11-15:** The [Maps roadmap](docs/maps/README.md) adopts a Protomaps/PMTiles + MapLibre viewer with global overview, optional regional detail and separate search/routing capabilities. MAP-01 is implemented for review; target-M1 acceptance and later capabilities remain pending. The established mapping workflow remains the [M4 local query workflow](#offline-maps-and-travel-records).
+The release includes a world overview map. Regional downloads are optional. The [local map queries](#offline-maps-and-travel-records) below use separately prepared data.
 
-
-Designed for an Apple Silicon Mac with macOS 14+ and a USB-C SSD named `OFFLINE-KIT`. Core commands run from the SSD, while applications (Git/Homebrew/uv/Ollama/VS Code or Cursor) run on macOS. Models, development files, Python environments and library resources live on the SSD.
+Designed for an Apple Silicon Mac with macOS 14+ and a writable external APFS drive. Paths below use `OFFLINE-KIT` as an example drive name. Core commands run from the SSD, while applications (Git/Homebrew/uv/Ollama/VS Code or Cursor) run on macOS. Models, development files, Python environments and library resources live on the SSD.
 
 ## First run
 
 For an already provisioned SSD on the M1, use the [normal browser launcher](#typical-maintenance) and [Bash eject command](#stop-services-and-eject-the-ssd). They do not require Command Line Tools. The `make` commands below are development/setup conveniences; on a Mac without developer tools, Apple's `make` can trigger an installation prompt before toolkit code runs.
 
-Before setup or rebuilding on a new Mac, check developer tools **without Make**:
+Follow [Getting Started](GETTING_STARTED.md) to verify the prepared `.tar.gz` archive and move the extracted `offline-kit` folder to your drive. In Terminal, type `cd` followed by a space, drag that folder into Terminal and press Return. Run these commands from the folder containing `bootstrap.sh`.
 
 ```sh
-bash /Volumes/OFFLINE-KIT/offline-kit/bootstrap.sh developer-tools
-```
-
-Use the actual checkout path if different. This checks that the selected Git and
-Make work and gives compatible staged-installer instructions or Apple's simple
-online installation command. Follow [Git and Make setup](docs/COMMAND_LINE_TOOLS.md)
-if tools are missing, then rerun the check. Do this before the `make` examples.
-
-**CAUTION: Formatting erases the drive.** In Disk Utility, select the physical SanDisk disk and Erase with Name `OFFLINE-KIT`, APFS (Encrypted), GUID Partition Map. Keep your encryption password safe. No included script formats disks or deletes user projects.
-
-Extract **the contents** of the ZIP into the root of the mounted drive, so `Makefile` and `bootstrap.sh` are `/Volumes/OFFLINE-KIT/Makefile` and `/Volumes/OFFLINE-KIT/bootstrap.sh`.
-
-```sh
-cd /Volumes/OFFLINE-KIT
+bash bootstrap.sh developer-tools
 bash bootstrap.sh plan
+bash bootstrap.sh storage-check
 bash bootstrap.sh setup-online
 bash bootstrap.sh doctor
+bash scripts/serve_ui_offline.sh
+```
+
+Resolve any errors before continuing. Open the printed address on the same Mac. Online setup indexes the included ticket automatically. Disconnect Wi-Fi and Ethernet and search for **Moonberry Express**.
+
+### Optional downloads
+
+Reconnect and open a second Terminal in the kit folder. Review the programming pack before downloading.
+
+```sh
 make library-list
 make library-plan PACK=programming
+```
+
+If you want the pack, install it and refresh the index.
+
+```sh
 make library-download PACK=programming
 make index
 make search Q='Python'
