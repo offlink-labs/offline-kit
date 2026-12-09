@@ -29,6 +29,7 @@ REQUIRED = {
     'docs/site/src/overview.md', 'docs/manual/reference-files.txt',
     'docs/M7_PORTABILITY_RECOVERY.md', 'tests/ui/check_packaged_manual.py',
     *build_ui.BOUND_INPUTS,
+    *check_release.ONBOARDING_FILES,
 }
 PRIVATE = check_release.PRIVATE_ROOTS
 LOCAL_PATH = re.compile(rb'/(?:Users|home)/[A-Za-z0-9_.-]+/')
