@@ -41,6 +41,11 @@ def digest(path):
 
 
 def verify(archive, out):
+    # Trust the checkout's manifest, never a replacement supplied by the archive.
+    manifest = check_release.ROOT / 'config/map-viewer.json'
+    assets = json.loads(manifest.read_text())['assets']
+    overview = {'maps/packages/global-overview/' + name: metadata
+                for name, metadata in assets.items()}
     files = {}
     review = []
     total = 0
@@ -56,7 +61,8 @@ def verify(archive, out):
                 name = '/'.join(parts[1:])
                 if name in files or '.git' in parts:
                     raise ValueError('Duplicate or private history member')
-                if ((parts[1] in PRIVATE and name not in check_release.ONBOARDING_FILES)
+                if ((parts[1] in PRIVATE and name not in check_release.ONBOARDING_FILES
+                     and name not in overview)
                         or any(p == '.env' or p.startswith('.env.') for p in parts)
                         or Path(name).suffix in ('.key', '.pem', '.p12', '.pfx')):
                     raise ValueError('Private-data archive member: ' + name)
@@ -73,9 +79,14 @@ def verify(archive, out):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(raw)
                 files[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
-        missing = REQUIRED - files.keys()
+        missing = (REQUIRED | overview.keys() | {'config/map-viewer.json'}) - files.keys()
         if missing:
             raise ValueError('Missing release files: ' + ', '.join(sorted(missing)))
+        if files['config/map-viewer.json']['sha256'] != digest(manifest):
+            raise ValueError('Unexpected overview manifest')
+        for name, expected in overview.items():
+            if files[name] != expected:
+                raise ValueError('Incorrect overview asset: ' + name)
         references = {'manual/references/' + name for name in
                       (root / 'docs/manual/reference-files.txt').read_text().splitlines()}
         actual_references = {name for name in files if name.startswith('manual/references/')}
