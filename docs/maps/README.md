@@ -1,5 +1,7 @@
 # OFFLINE-KIT Maps — accepted product direction
 
+**Mac preview, December 9, 2026.** [Download a custom area](CUSTOM_AREAS.md) from the world map. The [product requirements](PRODUCT_SPEC.md) and [architecture](ARCHITECTURE.md) describe selection, transfer limits and offline acceptance.
+
 **2026-11-22 update:** MAP-02 technical acceptance is complete for the tested r7 full-detail 8 GB M1 workload with a 32-tile cache and 1.3 GiB RSS gate. [Sign-off and evidence](../evidence/maps/map02/TECHNICAL_ACCEPTANCE.md). Redistribution and product release approval remain separate; older pending technical-status statements below are historical for this scope.
 
 **Status:** Accepted product direction; MAP-01 implementation awaits target-M1 acceptance. MAP-02 has a hardened lifecycle prototype and three real candidate extracts visibly rendered in desktop Chrome from a disposable local catalog. A disposable browser check confirmed worldwide overview fallback during missing/corrupt Atlanta detail and successful rendering after restoring the archive. Cloudflare R2 is configured under `maps.offlinklabs.com` but its bucket is empty. Final hash-specific counsel clearance, source/component notices, network-isolated acceptance, seam review and target-device performance evidence remain open. **Accepted:** 2026-11-15, by product-owner instruction following review of PR #34.

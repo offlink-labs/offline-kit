@@ -163,3 +163,9 @@ license-metadata checks. Add `--installed-frontend` after a locked npm install t
 check runtime license texts. `scripts/audit_dependencies.py --online` is a
 separate, explicit network advisory lookup; it sends public package coordinates
 only. A passing metadata check is not a comprehensive legal review.
+
+## Worldwide map preview
+
+The packaged city and country index is derived from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain populated places and country data. The builder checks both inputs against the hashes in config/map-gazetteer.json. The release copy is compressed in resources/maps/places.sqlite.gz.
+
+Custom downloads use the [Protomaps basemap](https://docs.protomaps.com/basemaps/downloads), including © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0 and Natural Earth. Each area is assembled on the user's device. Preserve visible attribution when sharing map images. Review applicable database obligations before redistributing archives.

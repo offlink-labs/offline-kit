@@ -1,6 +1,14 @@
 # Technical architecture and migration decision
 
-**Status:** Accepted target architecture; implementation pending. Compatibility and performance remain unproven.
+## Desktop custom maps · December 9, 2026
+
+The React area selector submits WGS84 west, south, east, north to the loopback service. Authenticated, CSRF-protected POST requests under `/api/maps/custom/` handle `estimate`, `download` and `cancel`. GET `status` returns the latest local job. No external fetch runs on startup or during viewing.
+
+The extractor tries the current UTC day and up to four earlier daily Protomaps builds on 404. It reads only the fixed HTTPS origin, requiring HTTP 206, exact ranges and lengths, a stable strong ETag and total size. Later reads use If-Match. It resolves Hilbert tile IDs through v3 root and leaf directories, deduplicates payloads, combines adjacent ranges, rewrites the local directory and header, and samples gzip vector payloads. The SHA-256 is computed locally and checked again by the existing import installer. It verifies the copy, without authenticating the entire remote planet.
+
+One active area job shares map admission control. The server permits 2,048 addressed tiles, 64 leaf requests, 384 payload ranges and 256 MiB of tile payload per selection. The output retains zoom levels 0 through the selected maximum. Status and estimates are transient. Completed files and the registry persist. See [storage and recovery](CUSTOM_AREAS.md).
+
+**Earlier baseline:** Accepted target architecture. Compatibility and performance remain unproven.
 
 ## Target components
 

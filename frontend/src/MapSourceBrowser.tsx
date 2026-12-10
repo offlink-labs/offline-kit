@@ -279,15 +279,15 @@ export function MapSourceBrowser({onView,onDownloaded,initialQuery='',compact=fa
   const installIssue=workflowArtifact&&(compatibility(workflowArtifact)||spaceIssue(workflowArtifact.storage,true));
 
   return <section className="map-source-browser" aria-labelledby="map-source-title">
-    <h3 id="map-source-title">{compact?'Available downloads':'Find a map to download'}</h3>
-    <p>Search locations and map-source listings. Downloads are enabled after the exact package is reviewed; available downloads come from the listed provider and are saved to this SSD.</p>
+    <h3 id="map-source-title">{compact?'Ready-made maps':'Find a map to download'}</h3>
+    <p>These regional files come directly from the listed provider. For other locations, choose Custom area on the world map.</p>
     {!compact&&<SearchForm className="map-region-filter" onSubmit={search}>
       <label htmlFor="map-source-query">Location</label>
       <SearchInput id="map-source-query" type="search" value={query} maxLength={160} autoComplete="off" onChange={event=>setQuery(event.target.value)} placeholder="City, region, or country"/>
       <Button type="submit" variant="primary" busy={loading}>Search maps</Button>
     </SearchForm>}
     {error&&<p role="alert">{error}</p>}
-    {searched&&!loading&&locations.length===0&&!error&&<p className="map-empty" role="status">No download available for this location in the current source catalog.</p>}
+    {searched&&!loading&&locations.length===0&&!error&&<p className="map-empty" role="status">No ready-made map here. Choose Custom area on the world map to save your own rectangle.</p>}
     {locations.length>0&&<div aria-label="Map locations">{locations.map(location=><article className="map-data-card" key={location.id}>
       <h4>{location.name}</h4><p>{location.kind}</p>
       <Button variant="quiet" disabled={loading} aria-expanded={selected?.id===location.id} onClick={()=>void choose(location)}>{selected?.id===location.id?'Refresh map options':'View map options'}</Button>

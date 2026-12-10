@@ -1215,6 +1215,9 @@ def register_region_packages(app, root: Path, catalog_path: Path | None = None, 
             raise HTTPException(503, "Map write confirmation is not configured")
         require_write(request)
 
+    from .maps.world_api import register_world
+    register_world(app, manager, require_map_write)
+
     if open_file is not None and identity is not None:
         @app.api_route("/api/maps/regions/{package_id}/region.pmtiles", methods=["GET", "HEAD"])
         def region_archive(package_id: str, request: Request):

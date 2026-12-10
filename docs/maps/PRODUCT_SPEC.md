@@ -1,6 +1,12 @@
 # Maps product requirements
 
-**Status:** Accepted product requirements (2026-11-15); implementation pending.
+## Worldwide custom areas · Mac preview · December 9, 2026
+
+A user can choose a custom rectangle without a catalog match, with an offline place lookup or with coordinates. The viewer must show the frame, approximate extent, detail level and provider disclosure before online access. Each size check binds one edition, bounds and detail level for 15 minutes. Changes invalidate the displayed offer. Only explicit download and install consent starts the tile transfer.
+
+Acceptance requires local archive validation, space for both copies plus 20 MiB, preservation of existing maps on failure, a visible install result and a cold restart with external traffic denied. Exercise cities on different continents, coordinate-only selection, cancellation, edition drift, excessive bounds and offline zoom. Search is limited to the packaged place index and separately installed indexes. Worldwide coverage describes geographic selection, with the limits in [Custom areas](CUSTOM_AREAS.md). Routing, automatic updates and full-planet downloads are out of scope.
+
+**Earlier baseline:** Accepted product requirements (2026-11-15).
 
 ## Vision
 

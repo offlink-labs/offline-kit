@@ -123,3 +123,7 @@ For the full setup, recovery, privacy, portability, and feature details, see [TE
 ## Questions and recommendations
 
 Email us at [support@offlinekit.org](mailto:support@offlinekit.org).
+
+## Take a map offline
+
+In **Library → Maps**, choose **Custom area** on the world map. Search for a place or enter coordinates, frame the area, check its size and choose **Download and install**. Follow the [custom map guide](docs/maps/CUSTOM_AREAS.md) to verify it after disconnecting.

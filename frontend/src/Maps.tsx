@@ -1,3 +1,4 @@
+import CustomArea from './CustomArea';
 import {useConfirmation} from '../../packages/ui/src/confirm';
 import {Button, SearchForm, SearchInput} from '../../packages/ui/src/primitives';
 import {Icon} from './Home';
@@ -86,6 +87,8 @@ export function OverviewMaps({onFiles,initialQuery='',initialRegion}:{onFiles?:(
   const closeManager = () => { setManager(null); managerTrigger.current?.focus(); };
   useEffect(()=>{ if(manager) managerHeading.current?.focus(); },[manager]);
   const container = useRef<HTMLDivElement>(null);
+  const [frame,setFrame]=useState<[number,number]>([64,60]);
+  const [custom,setCustom]=useState(false);
   const mapRef = useRef<MapInstance|null>(null);
   const [attempt,setAttempt] = useState(0);
   const [status,setStatus] = useState<Status|null>(null);
@@ -169,7 +172,7 @@ export function OverviewMaps({onFiles,initialQuery='',initialRegion}:{onFiles?:(
   const selectPlace=(place:PlaceResult)=>{
     if(!mapRef.current){setSearchMessage('Map unavailable. Restore the verified overview and retry to view this place.');return;}
     setSelectedPlace(place);
-    mapRef.current.flyTo({center:[place.lon,place.lat],zoom:Math.min(place.kind==='city'?4:place.kind==='country'?2.5:14,mapRef.current.getMaxZoom()),essential:true});
+    mapRef.current.flyTo({center:[place.lon,place.lat],zoom:custom?12:Math.min(place.kind==='city'?4:place.kind==='country'?2.5:14,mapRef.current.getMaxZoom()),essential:true});
   };
   const refreshRegions=()=>fetch('/api/maps/regions',{cache:'no-store'}).then(async r=>{if(!r.ok)throw new Error('Regional package list unavailable');const data=await r.json();setRegions(data.packages||[]);setRegionsReady(true);setRegionMessage('');}).catch(e=>setRegionMessage(e instanceof Error?e.message:'Regional package list unavailable'));
   const refreshLocalDownloads=()=>fetch('/api/maps/downloads/local',{cache:'no-store'}).then(async r=>{if(!r.ok)throw new Error('Downloaded map list unavailable');const data=await r.json();setLocalDownloads(data.downloads||[]);setLocalDownloadsMessage(data.truncated?'Some downloads were omitted because the local map list reached its safety limit.':'');}).catch(e=>setLocalDownloadsMessage(e instanceof Error?e.message:'Downloaded map list unavailable'));
@@ -450,6 +453,7 @@ export function OverviewMaps({onFiles,initialQuery='',initialRegion}:{onFiles?:(
         <div className="map-world-heading">
           <h3 id="map-world-title">{selected?.name ?? 'World map'}</h3>
           <div className="map-world-actions">
+            {loaded&&!selected&&!custom&&<Button onClick={()=>{if(selectedPlace)mapRef.current?.jumpTo({center:[selectedPlace.lon,selectedPlace.lat]});setCustom(true)}}>Custom area</Button>}
             {loaded && <span className="map-ready-tag">Available offline</span>}
             {loaded && <Button variant="quiet" onClick={()=>{
               setSelectedPlace(null);
@@ -458,7 +462,10 @@ export function OverviewMaps({onFiles,initialQuery='',initialRegion}:{onFiles?:(
             }}>{selected?'Back to world map':'Reset view'}</Button>}
           </div>
         </div>
-        <div className="map-viewport"><div ref={container} className="map-canvas" data-awaiting-package={!status?.ready} aria-hidden={!status?.ready}/></div>
+        <div className="map-viewport"><div ref={container} className="map-canvas" data-awaiting-package={!status?.ready} aria-hidden={!status?.ready}/>{custom&&!selected&&<div className="area-frame" style={{inset:`${(100-frame[1])/2}% ${(100-frame[0])/2}%`}}/>}</div>
+        {custom&&!selected&&loaded&&mapRef.current&&<CustomArea frame={frame} resize={setFrame} map={mapRef.current} initialName={selectedPlace?.name||''} post={postMapChange}
+          close={()=>{setCustom(false);mapRef.current?.setMaxZoom(status?.max_zoom||5)}}
+          view={async id=>{await refreshRegions();setCustom(false);setActiveRegion(id);}}/>}
         <div className="map-viewer-footer" data-visible={!loaded || !!(selected && outsideCoverage)}>
           <p className="map-overview-status" role="status" data-map-ready={loaded}>{selected&&loaded&&outsideCoverage?`Outside coverage for ${selected.name} · worldwide overview.`:message}</p>
           {mapFailed && <Button onClick={()=>setAttempt(x=>x+1)}>Retry map</Button>}

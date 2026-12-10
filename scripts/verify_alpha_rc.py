@@ -47,6 +47,11 @@ def verify(archive, out):
     assets = json.loads(manifest.read_text())['assets']
     overview = {'maps/packages/global-overview/' + name: metadata
                 for name, metadata in assets.items()}
+    gazetteer_path = check_release.ROOT / 'config/map-gazetteer.json'
+    gazetteer = json.loads(gazetteer_path.read_text())
+    if gazetteer['path'] != 'maps/packages/gazetteer/natural-earth-5.1.2-5.1.1/places.sqlite':
+        raise ValueError('Invalid gazetteer destination')
+    overview[gazetteer['path']] = {k: gazetteer[k] for k in ('bytes', 'sha256')}
     files = {}
     review = []
     total = 0
@@ -83,6 +88,8 @@ def verify(archive, out):
         missing = (REQUIRED | overview.keys() | {'config/map-viewer.json'}) - files.keys()
         if missing:
             raise ValueError('Missing release files: ' + ', '.join(sorted(missing)))
+        if files.get('config/map-gazetteer.json', {}).get('sha256') != digest(gazetteer_path):
+            raise ValueError('Unexpected gazetteer manifest')
         if files['config/map-viewer.json']['sha256'] != digest(manifest):
             raise ValueError('Unexpected overview manifest')
         for name, expected in overview.items():
