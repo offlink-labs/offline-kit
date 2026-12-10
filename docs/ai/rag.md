@@ -9,7 +9,7 @@ Permitted SSD source files
     -> supported extraction + provenance metadata
     -> local SQLite/FTS5 catalog
     -> eligible local passage retrieval + context/source-age limits
-    -> Ollama at 127.0.0.1:11434
+    -> Ollama at 127.0.0.1:11435
     -> answer or refusal + local citations
 ~~~
 

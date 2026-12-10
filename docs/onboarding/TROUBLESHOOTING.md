@@ -20,7 +20,7 @@ Start from the kit directory. Do not reformat or reinstall as a first response.
 
 ## Catalog recovery
 
-**Retry library** checks Home again. If the catalog is missing or its schema needs updating, the button runs the local indexer and refreshes Home and local readiness when it finishes. After reconnecting the original drive, restart Offline Kit before retrying. If your session ended, reopen Offline Kit and use the new local sign-in.
+**Retry library** checks Home again. If the catalog is missing or its schema needs updating, the button runs the local indexer and refreshes Home and local readiness when it finishes. After reconnecting the original drive, restart Offline Kit before retrying. If your session ended, restart the launcher and open the address it prints on the same Mac.
 
 For a missing catalog, run `make index` from the Offline Kit folder, then `make index-verify`. For an unreadable catalog or unsafe path, first confirm the original drive with `bash bootstrap.sh storage-check` and inspect `make index-stats`. If the catalog or index directory is a symlink or the indexer refuses the database, stop and review [general troubleshooting](../troubleshooting.md) before moving or rebuilding anything. Keep your source files and downloaded models in place.
 

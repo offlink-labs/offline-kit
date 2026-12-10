@@ -188,7 +188,7 @@ make semantic-search MODEL=your-pinned-model-id Q='offline catalog'
 
 `make ask Q='question'` retrieves eligible local FTS sources first, refuses when
 there is no suitable source within the configured catalog and known verification age limits, and sends only bounded excerpts to
-`127.0.0.1:11434`. It returns the catalog paths, page markers where available,
+`127.0.0.1:11435`. It returns the catalog paths, page markers where available,
 versions, and source URLs used as citations. The maximum context and output are
 configured in `config/ai.json` for an 8 GB M1. It rejects LAN and hosted Ollama
 endpoints. Run `make ai-evaluate` after indexing representative content; its

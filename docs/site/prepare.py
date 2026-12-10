@@ -18,6 +18,8 @@ PAGES = {
     "docs/onboarding/TROUBLESHOOTING.md": ("onboarding-troubleshooting", "Common onboarding issues"),
     "docs/onboarding/RECOVERY.md": ("onboarding-recovery", "Installation recovery"),
     "docs/onboarding/FIRST_RUN_CHECKLIST.md": ("first-run-checklist", "First-run checklist"),
+    "knowledge/START_HERE.md": ("start-here", "Find the Moonberry Express"),
+    "knowledge/ADD_YOUR_FIRST_FILE.md": ("add-your-first-file", "Add your first file"),
     "GETTING_STARTED.md": ("first-run", "First run"),
     "docs/RECOVERY.md": ("restore", "Back up and restore"),
     "docs/COMMAND_LINE_TOOLS.md": ("cli-setup", "Set up Git and Make"),

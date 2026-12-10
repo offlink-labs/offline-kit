@@ -21,11 +21,12 @@ Follow the [Getting Started guide](GETTING_STARTED.md) to prepare an SSD, instal
 
 The short version:
 
-1. Put the project folder at `/Volumes/OFFLINE-KIT/offline-kit`.
-2. In Terminal, run `cd /Volumes/OFFLINE-KIT/offline-kit`.
+1. Download and verify the prepared [alpha.3 archive](https://github.com/offlink-labs/offline-kit/releases/tag/v0.1.0-alpha.3). Move the extracted `offline-kit` folder to an empty location on the APFS drive.
+2. In Terminal, type `cd` followed by a space, drag that folder into Terminal and press Return.
 3. Review the setup plan with `bash bootstrap.sh plan`.
 4. Run `bash bootstrap.sh setup-online` while connected to the internet.
-5. Start the app with `bash scripts/serve_ui_offline.sh` and open `http://127.0.0.1:8011/`. Sign in as `kit` with the password printed in that terminal; it changes on restart.
+5. Start the app with `bash scripts/serve_ui_offline.sh`. Open the printed address on the same Mac. The app opens directly.
+6. Disconnect Wi-Fi and Ethernet. Search for **Moonberry Express** and open **Start Here**. Setup already indexed the ticket.
 
 Setup installs missing host tools only after its prompts, stores models and runtime data on the SSD, and downloads two local models. Optional reference packs are reviewed and installed separately. The app runs on your Mac at a loopback address; it does not publish your library to a hosted service.
 

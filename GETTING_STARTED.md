@@ -1,6 +1,6 @@
 # Getting started
 
-This guide takes you from a fresh checkout to the OFFLINE-KIT browser app on a compatible Mac.
+This guide takes you from the prepared release archive to the OFFLINE-KIT browser app on a compatible Mac.
 
 ## What you need
 
@@ -13,7 +13,7 @@ OFFLINE-KIT is designed for a portable SSD workspace. It is not a one-click Mac 
 
 ## 1. Prepare the SSD
 
-FAT32 and exFAT are not supported. Check the existing format with `diskutil info /Volumes/OFFLINE-KIT`. Back up all files before formatting. If the drive is new or you intend to erase it, use Disk Utility to format the external drive as **APFS (Encrypted)** with the name `OFFLINE-KIT`. Confirm that Disk Utility has selected the external physical disk before erasing.
+FAT32 and exFAT are not supported. The drive name `OFFLINE-KIT` is an example. Substitute your drive’s name in all paths below. Check the existing format with `diskutil info /Volumes/OFFLINE-KIT`. Back up all files before formatting. If the drive is new or you intend to erase it, use Disk Utility to format the external drive as **APFS (Encrypted)** with the name `OFFLINE-KIT`. Confirm that Disk Utility has selected the external physical disk before erasing.
 
 After mounting, the drive should appear at:
 
@@ -23,7 +23,13 @@ After mounting, the drive should appear at:
 
 ## 2. Put the project on the SSD
 
-Download the named setup archive under Assets on the [GitHub release page](https://github.com/offlink-labs/offline-kit/releases). Extract it into an empty folder on the SSD. These instructions use this example location:
+Download `offline-kit-alpha3-rc3-merged-ui-world-map.tar.gz` and its `.sha256` file from [alpha.3 release assets](https://github.com/offlink-labs/offline-kit/releases/tag/v0.1.0-alpha.3). In Terminal, open the folder containing both files and run
+
+```sh
+shasum -a 256 -c offline-kit-alpha3-rc3-merged-ui-world-map.tar.gz.sha256
+```
+
+Continue only if the archive reports **OK**. Extract it and move the `offline-kit` folder to an empty location on the drive. Example location
 
 ```text
 /Volumes/OFFLINE-KIT/offline-kit
@@ -33,10 +39,9 @@ The folder should contain `bootstrap.sh`, `Makefile`, `scripts/`, and `frontend/
 
 ## 3. Check the setup plan
 
-Open Terminal and run:
+In Terminal, type `cd` followed by a space, drag the extracted folder into Terminal and press Return. Run the plan from that folder.
 
 ```sh
-cd /Volumes/OFFLINE-KIT/offline-kit
 bash bootstrap.sh plan
 ```
 
@@ -73,13 +78,15 @@ bash scripts/serve_ui_offline.sh
 
 Leave Terminal open. On the same Mac, open the address printed by the launcher (usually [http://127.0.0.1:8011/](http://127.0.0.1:8011/)). The default launcher opens the app directly. Select **Search** to try the sample library. The app is served from your Mac; it is not a public website. Home, Search, Library, Download, and Settings are available. Search, Library, and Chat share offline artist, author, and book passage lookups. Other Chat questions use the local Ollama model with eligible indexed sources.
 
-Your kit includes two introductory exercises. Start with [Start Here](knowledge/START_HERE.md). Go straight to **Find your platform** and search for **Moonberry Express** in the app. Then try [Add Your First File](knowledge/ADD_YOUR_FIRST_FILE.md) with something of your own.
+Online setup automatically indexes the ticket in [Start Here](knowledge/START_HERE.md). Disconnect Wi-Fi and Ethernet, search for **Moonberry Express** and open the matching passage. Look for the blue clock on platform 7 and the 09:40 departure.
+
+For an optional next step, [add your first file](knowledge/ADD_YOUR_FIRST_FILE.md) and refresh the index. Reconnect before downloading any packs.
 
 Press **Ctrl-C** in the Terminal window to stop the browser app.
 
 ## 6. Add optional starter content
 
-Review the starter pack plan before downloading anything:
+Allow about 2.1 GB of free space for the alpha.3 starter pack. Review the plan before downloading anything:
 
 ```sh
 make content-plan PROFILE=starter

@@ -2,12 +2,11 @@
 
 The canonical setup and first-use instructions are in the root
 [Getting Started guide](../GETTING_STARTED.md). Use that guide for fresh setup,
-launch, browser login, source-grounded Chat and safe shutdown.
+launch, offline search, source-grounded Chat and safe shutdown.
 
 An already provisioned workspace can be launched with
 `bash scripts/serve_ui_offline.sh` from the checkout containing `bootstrap.sh`.
-Open `http://127.0.0.1:8011/` and sign in as `kit` with the password printed in
-that terminal. The password changes each time the server restarts.
+Leave Terminal open and visit the printed address on the same Mac. The default launcher opens the app directly.
 
 A clean source clone is not a complete offline installer: the compatible Python
 environment, compiled UI, host tools and model weights must be provisioned first.
