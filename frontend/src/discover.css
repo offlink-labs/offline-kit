@@ -1,0 +1,6 @@
+.discover-panel{margin:0 0 1rem;padding:1rem;border:1px solid var(--line,currentColor);border-radius:1rem;overflow-wrap:anywhere}
+.discover-panel summary{cursor:pointer;font-weight:600}
+.discover-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-bottom:1rem}
+.discover-cards article{border-top:1px solid var(--line,currentColor);padding-top:1rem}
+.discover-cards h3{margin:.35rem 0}
+.discover-cards a{color:inherit;text-decoration:underline}

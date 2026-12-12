@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INPUTS = (
     'bootstrap.sh', 'Makefile', 'GETTING_STARTED.md', 'TECHNICAL_GUIDE.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md',
     'docs/onboarding', 'docs/RECOVERY.md', 'docs/OFFLINE_REBUILD.md', 'docs/troubleshooting.md',
-    'docs/releases/v0.1.0-alpha.3-rc.3.md',
+    'docs/releases/v0.1.0-alpha.4.md', 'docs/knowledge/knowledge-index.md',
     'scripts', 'src', 'templates', 'config', 'schemas', 'packages/contracts', 'resources/sample-library',
     'frontend', 'packages/ui', 'docs/product/fixtures/alpha/catalog.json',
     'docs/site', 'docs/manual/reference-files.txt', 'docs/M7_PORTABILITY_RECOVERY.md',

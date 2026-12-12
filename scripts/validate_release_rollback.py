@@ -229,14 +229,16 @@ def rehearse(root, baseline, parent=None, python=sys.executable):
         commit, old_files = export_baseline(root, baseline, old)
         candidate_files = export_candidate(root, candidate)
         workspace = scratch / 'synthetic workspace'
-        for folder in ('knowledge', 'projects/demo', 'config', 'index'):
+        for folder in ('knowledge', 'projects/demo', 'config', 'index', 'models/ollama/blobs'):
             (workspace / folder).mkdir(parents=True, exist_ok=True)
         (workspace / 'knowledge/reference.txt').write_text('Rollback reference: synthetic original source.\n')
         (workspace / 'projects/demo/note.txt').write_text('Rollback project: preserve this original.\n')
         (workspace / 'config/ai.json').write_text(json.dumps({'rag': {'default_model': 'fixture:1b', 'ollama_host': '127.0.0.1:11435'}}))
         (workspace / 'index/library-state.json').write_text('{"state_schema_version": 2, "assets": {}}\n')
+        model = 'models/ollama/blobs/synthetic-model'
+        (workspace / model).write_bytes(b'alpha upgrade model sentinel')
         protected = {name: digest(workspace / name) for name in (
-            'knowledge/reference.txt', 'projects/demo/note.txt', 'config/ai.json', 'index/library-state.json')}
+            'knowledge/reference.txt', 'projects/demo/note.txt', 'config/ai.json', 'index/library-state.json', model)}
         state_file = scratch / 'synthetic-control.json'
         phases = []
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1')

@@ -6,6 +6,8 @@ import type {SearchPassage} from '../../packages/contracts/src/contracts';
 import {useConfirmation} from '../../packages/ui/src/confirm';
 import type {OnboardingEvidence} from './Onboarding';
 import {ContentDiscovery} from './ContentDiscovery';
+import {InstalledPacks} from './InstalledPacks';
+import {KnowledgeIndex, KnowledgeMatches} from './KnowledgeIndex';
 import {Translate} from './Translate';
 import {Music} from './music/Music';
 import {BrowseControls} from './music/BrowseControls';
@@ -34,7 +36,10 @@ import {categories,categoryFormats} from '../../packages/ui/src/presentation';
 
 const importFormats:Record<string,string[]> = Object.fromEntries(Object.entries(categoryFormats.categories).map(([name,rule])=>[name,rule.extensions]));
 const readinessOptions = ['Ready offline','App needed','Limited support','Unavailable','Download needed'];
+const origins = ['Personal','Downloaded','Bundled','Unknown'];
+const originLabel = (value?:string) => origins.find(label=>label.toLowerCase()===value) ?? 'Unknown';
 type CatalogItem = SearchPassage & {
+  origin?:string;
   track?:Track;
   id:number|string; name:string; path:string|null; kind:string; entry_type:'file'|'app'|'installer';
   categories:string[]; readiness:string; ready_action:string; app_state?:string|null;
@@ -157,6 +162,7 @@ export function Catalog({view,packagedRuntime=false,intent={},onDownload,onMusic
   const [kind,setKind]=useState(intent.kind||'');
   const [readiness,setReadiness]=useState('');
   const [source,setSource]=useState('');
+  const [origin,setOrigin]=useState('');
   const [sort,setSort]=useState('relevance');
   const [lookup,setLookup]=useState<LibraryLookup|null>(null);
   const [items,setItems]=useState<CatalogItem[]>([]);
@@ -221,6 +227,7 @@ export function Catalog({view,packagedRuntime=false,intent={},onDownload,onMusic
     if(offset===0){setDetailStale(true);setLookup(null);}
     try {
       const params=new URLSearchParams({q:submitted,category,readiness,source,kind,scope:view==='library'&&category&&!showMoreCategoryFiles?'folder':'all',offset:String(offset),unified:String(view==='search'),sort});
+      if(view==='library'&&origin)params.set('origin',origin);
       const data=await read<CatalogPage>(`/api/catalog?${params}`,signal);
       if(signal?.aborted)return;
       setLookup(data.lookup??null);setResultEvidence(data.onboarding_evidence||{});
@@ -230,15 +237,15 @@ export function Catalog({view,packagedRuntime=false,intent={},onDownload,onMusic
   }
   useEffect(()=>{
     request.current?.abort();const controller=new AbortController();request.current=controller;
-    const scope=JSON.stringify([submitted,category,kind,readiness,source,showMoreCategoryFiles,sort]);
+    const scope=JSON.stringify([submitted,category,kind,readiness,source,origin,showMoreCategoryFiles,sort]);
     if(scope!==previousScope.current){
       previousScope.current=scope;detailRequest.current?.abort();selectedId.current=null;actionVersion.current++;setBusy(false);
       setSelected(null);setPreview(null);setDetailError('');setDetailLoading(false);setActionMessage('');setItems([]);setNextOffset(null);
     }
-    if(!showBooks&&(view!=='library'||category!=='Translate'))void load(0,controller.signal);
+    if(!showBooks&&(view!=='library'||!['Translate','Knowledge Index'].includes(category)))void load(0,controller.signal);
     if(initialItem.current!=null){const id=initialItem.current;initialItem.current=undefined;void choose({id} as CatalogItem,intent.preview?'open':undefined);}
     return()=>{controller.abort();};
-  },[submitted,category,kind,readiness,source,showMoreCategoryFiles,sort,retry,showBooks]);
+  },[submitted,category,kind,readiness,source,origin,showMoreCategoryFiles,sort,retry,showBooks]);
   useEffect(()=>{
     setResume(false);if(!selected?.reader_available)return;
     const abort=new AbortController();
@@ -270,7 +277,8 @@ export function Catalog({view,packagedRuntime=false,intent={},onDownload,onMusic
     selectedId.current=candidate.id;actionVersion.current++;setBusy(false);setDetailLoading(true);setDetailError('');
     setSelected(null);setPreview(null);setActionMessage('');setActionError(false);focusDetail.current=true;
     try {
-      const item=await read<CatalogItem>(apiPath(candidate),controller.signal);
+      const detailPath=apiPath(candidate)+(view==='library'?'?include_origin=true':'');
+      const item=await read<CatalogItem>(detailPath,controller.signal);
       if(controller.signal.aborted)return;
       setSelected(item);setDetailLoading(false);setDetailStale(false);
       if(typeof item.id==='number'&&item.locate_available){
@@ -322,7 +330,7 @@ export function Catalog({view,packagedRuntime=false,intent={},onDownload,onMusic
     }catch(reason){if(version===actionVersion.current){setActionMessage(reason instanceof Error?reason.message:'Delete or library refresh failed.');setActionError(true);}}
     finally{if(version===actionVersion.current)setBusy(false);}
   }
-  function resetFilters(){setViewedRegion(undefined);setCategory('');setKind('');setReadiness('');setSource('');setShowMoreCategoryFiles(false);}
+  function resetFilters(){setViewedRegion(undefined);setCategory('');setKind('');setReadiness('');setSource('');setOrigin('');setShowMoreCategoryFiles(false);}
   async function importFiles(selection?:FileList|null){
     const files=Array.from(selection||[]);
     if(!files.length)return;
@@ -440,7 +448,7 @@ export function Catalog({view,packagedRuntime=false,intent={},onDownload,onMusic
           onClick={()=>{setActionMessage('');detailHeading.current?.focus();}}><Icon name="close"/></Button>
       </div>}
       {busy&&<p role="status">Opening local item…</p>}
-      <ProvenanceDetails value={{source:selected.source_url,license:selected.license,edition:selected.source_version,
+      <ProvenanceDetails origin={view==='library'?originLabel(selected.origin):undefined} value={{source:selected.source_url,license:selected.license,edition:selected.source_version,
         application:selected.entry_type!=='file'||selected.categories.includes('Apps'),website:selected.website_url,download:selected.download_url,licenseUrl:selected.license_url,
         reviewed:selected.source_verified_at==null?null:date(selected.source_verified_at),integrity:selected.last_verified==null?null:date(selected.last_verified),path:selected.path}}/>
       <p className="support-note">{showDuration ? `Time: ${playbackTime(selected.duration_seconds)}` : `Size: ${bytes(selected.size)}`}</p>
@@ -475,6 +483,7 @@ export function Catalog({view,packagedRuntime=false,intent={},onDownload,onMusic
     {categoryStatus}
     <Suspense fallback={<p role="status">Loading map viewer…</p>}><Maps onFiles={()=>setShowMapFiles(true)} initialQuery={intent.query}/></Suspense>
   </div>;
+  if(view==='library'&&category==='Knowledge Index')return <KnowledgeIndex back={()=>changeCategory('')}/>;
   if(showBooks)return <Books onLibrary={()=>changeCategory('')} onFiles={()=>setShowBookFiles(true)}/>;
   if(view==='library'&&category==='Translate')return <Translate onBack={()=>changeCategory('')} onSetup={()=>onDownload('translation','English ↔ Spanish')} packaged={packagedRuntime}/>;
   if(view==='library'&&category==='Music'&&!showMusicFiles)return <Music onFiles={()=>setShowMusicFiles(true)} onBack={()=>changeCategory('')} trackId={intent.musicTrack} initialQuery={intent.query}/>;
@@ -482,7 +491,7 @@ export function Catalog({view,packagedRuntime=false,intent={},onDownload,onMusic
     <div className="repos-hero">
       <header className="page-header repos-hero-copy"><h1 id="view-title" tabIndex={-1}>Your repositories</h1><p>Keep code on your SSD, find local repositories, and browse source files offline.</p></header>
       <aside className="repos-hero-side">
-        <div className="category-chips repos-category-chips" role="group" aria-label="Library categories"><h2>Browse by category</h2><div className="category-buttons">{['All',...visibleCategories,'Translate'].map(value=><FilterChip data-category={value} key={value} selected={category===(value==='All'?'':value)} onClick={()=>changeCategory(value==='All'?'':value)}>{value}</FilterChip>)}</div></div>
+        <div className="category-chips repos-category-chips" role="group" aria-label="Library categories"><h2>Browse by category</h2><div className="category-buttons">{['All',...visibleCategories,'Translate','Knowledge Index'].map(value=><FilterChip data-category={value} key={value} selected={category===(value==='All'?'':value)} onClick={()=>changeCategory(value==='All'?'':value)}>{value}</FilterChip>)}</div></div>
       </aside>
     </div>
     {categoryStatus}
@@ -503,8 +512,10 @@ export function Catalog({view,packagedRuntime=false,intent={},onDownload,onMusic
       </div>
       <h2 className="results-title">Search results</h2>
     </>:searchForm}
+    {view==='search'&&submitted.trim()&&!lookup&&<KnowledgeMatches query={submitted}/>}
     {view==='search'&&!packagedRuntime&&!lookup&&<ContentDiscovery query={submitted}/>}
-    {view==='library'&&<div className="category-chips" role="group" aria-label="Library categories"><h2>Browse by category</h2><div className="category-buttons">{['All',...visibleCategories,'Translate'].map(value=><FilterChip data-category={value} key={value} selected={category===(value==='All'?'':value)} onClick={()=>changeCategory(value==='All'?'':value)}>{value}</FilterChip>)}</div></div>}
+    {view==='library'&&category!=='Apps'&&<InstalledPacks refreshKey={retry} onOpen={id=>void choose({id} as CatalogItem)} onComplete={()=>setRetry(value=>value+1)}/>}
+    {view==='library'&&<div className="category-chips" role="group" aria-label="Library categories"><h2>Browse by category</h2><div className="category-buttons">{['All',...visibleCategories,'Translate','Knowledge Index'].map(value=><FilterChip data-category={value} key={value} selected={category===(value==='All'?'':value)} onClick={()=>changeCategory(value==='All'?'':value)}>{value}</FilterChip>)}</div></div>}
 
     {view==='library'&&category==='Maps'&&showMapFiles&&<Button onClick={()=>{closeDetails();setViewedRegion(undefined);setShowMapFiles(false);}}>Back to Maps</Button>}
     {viewedRegion&&<Suspense fallback={<p role="status">Loading map viewer…</p>}><Maps regionId={viewedRegion} onClose={()=>setViewedRegion(undefined)}/></Suspense>}
@@ -515,6 +526,12 @@ export function Catalog({view,packagedRuntime=false,intent={},onDownload,onMusic
       {view==='search'&&<label><span className="sr-only">Content type</span><Dropdown aria-label="Content type" value={category} onChange={event=>changeCategory(event.target.value)}><option value="">All types</option>{visibleCategories.map(value=><option key={value}>{value}</option>)}</Dropdown></label>}
       <label><span className="sr-only">Readiness</span><Dropdown aria-label="Readiness" value={readiness} onChange={event=>setReadiness(event.target.value)}><option value="">Any readiness</option>{readinessOptions.map(value=><option key={value}>{value}</option>)}</Dropdown></label>
       <label><span className="sr-only">Source</span><Dropdown aria-label="Source" value={source} onChange={event=>setSource(event.target.value)}><option value="">All sources</option>{sources.map(value=><option key={value} value={value}>{sourceLabel(value)}</option>)}</Dropdown></label>
+      {view==='library'&&<label className="library-origin"><span className="sr-only">Origin</span>
+        <Dropdown aria-label="Origin" value={origin} onChange={event=>setOrigin(event.target.value)}>
+          <option value="">All origins</option>
+          {origins.map(label=><option key={label} value={label.toLowerCase()}>{label}</option>)}
+        </Dropdown>
+      </label>}
       {view==='search'&&<label><span className="sr-only">Sort results</span><Dropdown aria-label="Sort results" value={sort} onChange={event=>setSort(event.target.value)}><option value="relevance">Relevance</option><option value="title">Title A–Z</option></Dropdown></label>}
       {!showAppActions&&<ViewToggle label={view==='search'?'Search layout':'Library layout'} value={resultLayout} onChange={setResultLayout}/>}
       {view==='library'&&<label className="secondary-button zim-import-button">{zimBusy?'Adding…':'Add files'}<input type="file" aria-label="Add files" accept={(importFormats[category]||[...new Set(Object.values(importFormats).flat())]).join(',')} multiple disabled={zimBusy} onChange={event=>{void importFiles(event.currentTarget.files);event.currentTarget.value='';}}/></label>}

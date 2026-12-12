@@ -27,6 +27,7 @@ class Onboarding:
         self.clock = clock
         self.lock = threading.RLock()
         self.proofs = {}
+        self.ask_lock = threading.Lock()
         self.store = InstallStore(context.workspace_root, guard=context._guard,
                                   expected_identity=context._identity)
         if sample_factory is None:
@@ -72,12 +73,32 @@ class Onboarding:
                           'query':sample.get('query','blue travel pouch'), 'documents':sample.get('documents',[])},
                 'completed':[step for step in STEPS if step in progress['completed']],
                 'skipped':progress['skipped'], 'finished':progress['finished'],
+                'can_ask':all(ready.values()) and progress['completed'] == list(STEPS),
                 'ai':'Not configured — optional'}
 
     def status(self):
         with self.lock:
             sample, progress, _ = self._snapshot()
             return self._public(sample, progress)
+
+    def ask(self):
+        from .sample_answer import ask_packing_list
+        if not self.ask_lock.acquire(blocking=False):
+            raise OnboardingError('A local answer is already in progress.')
+        try:
+            with self.lock:
+                sample, progress, binding = self._snapshot()
+                if not self._public(sample, progress)['can_ask']:
+                    raise OnboardingError('Complete the three verified examples before asking.')
+                document = next(d for d in sample['documents'] if d['id'] == 'packing-list')
+            answer = ask_packing_list(self.samples, document)
+            with self.lock:
+                sample, progress, current = self._snapshot()
+                if current != binding or not self._public(sample, progress)['can_ask']:
+                    raise OnboardingError('The sample workspace changed. Reopen the example and try again.')
+            return answer
+        finally:
+            self.ask_lock.release()
 
     def install(self, cancelled=lambda:False):
         def checkpoint(_phase):

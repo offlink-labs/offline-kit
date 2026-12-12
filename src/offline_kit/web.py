@@ -34,6 +34,7 @@ from .browser_session import BrowserLogin
 from .game_player import launch_game, verified_core
 from .ui_memory import UIMemory, MemoryErrorSafe, local_answer
 from .runtime_context import RuntimeContext, packaged_route_allowed
+from .paths import PathError, Paths, checkout_guard, writer_paths
 
 SCRIPTS = Path(__file__).resolve().parents[2] / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
@@ -225,9 +226,13 @@ def _legacy_categories(path, kind):
     return ['Docs']
 
 
-def _catalog_select(con):
+# These fields are inputs to the evidence check only. Never serialize them.
+_ORIGIN_FIELDS = CATALOG_FIELDS + ('sha256', 'size', 'modified_ns')
+
+
+def _catalog_select(con, fields=CATALOG_FIELDS):
     columns = {row[1] for row in con.execute('PRAGMA table_info(files)')}
-    return ','.join(f'files.{name}' if name in columns else f'NULL AS {name}' for name in CATALOG_FIELDS)
+    return ','.join(f'files.{name}' if name in columns else f'NULL AS {name}' for name in fields)
 
 
 class LocateRequest(BaseModel):
@@ -252,10 +257,10 @@ class DownloadRequest(BaseModel):
     pack: str
     plan_id: str | None = None
     edition: str | None = None
-    include_optional: bool = True
-    confirm: bool = False
-    max_bytes: int | None = None
-    enable_kiwix: bool = False
+    include_optional: bool = Field(True, strict=True)
+    confirm: bool = Field(False, strict=True)
+    max_bytes: int | None = Field(None, strict=True)
+    enable_kiwix: bool = Field(False, strict=True)
 
 
 class OnboardingEventRequest(BaseModel):
@@ -588,12 +593,12 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     reader_origin = (launcher_sessions.reader_origin if launcher_sessions is not None else
                      f'http://127.0.0.1:{cli_reader_ports[1]}' if cli_reader_ports else None)
     if packaged:
-        runtime_context.check_workspace()
-        root = runtime_context.workspace_root
-        static_dir = runtime_context.static_root
+        packaged_paths = Paths.packaged(runtime_context)
+        root = packaged_paths.resolve('workspace')
+        static_dir = packaged_paths.resolve('static')
     root = Path(root).absolute()
     identity = _root_identity(root)
-    db = root / 'index/catalog.sqlite'
+    db = packaged_paths.resolve('catalog') if packaged else root / 'index/catalog.sqlite'
     static_dir = Path(static_dir) if static_dir else root / 'frontend/dist'
     default_apps = {name: Path(path) for name, path in (DEFAULT_APP_PATHS if app_paths is None else app_paths).items()
             if name in DEFAULT_APP_PATHS}
@@ -610,6 +615,23 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     reveal = revealer or _reveal_file
     csrf_token = secrets.token_urlsafe(32)
     memory = UIMemory(root)
+    # A job must never reselect a replacement drive, even on its error path.
+    try:
+        job_paths = (packaged_paths if packaged else
+                     writer_paths(root, WorkspaceGuard(root) if root == ROOT else checkout_guard(root)))
+        if job_paths.workspace_identity != identity:
+            job_paths = None
+    except (ValueError, OSError, RuntimeError):
+        job_paths = None
+
+    def check_jobs():
+        if job_paths is None:
+            raise HTTPException(503, 'Job workspace unavailable. Restart the app.')
+        try:
+            job_paths.check()
+        except PathError:
+            raise HTTPException(503, 'Job workspace changed. Restart the app.') from None
+
     jobs = {}
     jobs_lock = threading.Lock()
     active = {'id': None}
@@ -627,6 +649,8 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     async def catalog_error(request, exc):
         return JSONResponse({'detail': exc.detail, 'code': exc.code}, status_code=exc.status_code)
     app.state.runtime_context = runtime_context
+    if packaged:
+        app.state.packaged_paths = packaged_paths
     if launcher_sessions is not None:
         def stop_launcher_jobs():
             stopping.set()
@@ -655,7 +679,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         @app.middleware('http')
         async def packaged_boundary(request, call_next):
             try:
-                runtime_context.check_workspace()
+                packaged_paths.check()
             except (OSError, ValueError, StorageError):
                 if launcher_sessions is not None:
                     invalidate_launcher_workspace()
@@ -750,6 +774,36 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             raise HTTPException(404, 'Map source artifact unavailable')
         return map_previews(matches)[0]
 
+    from .workspace_observations import register_workspace_observations
+
+    def check_observation_session(request):
+        # Middleware authenticates before dispatch. Recheck after the worker returns.
+        if cli_login is not None and (cli_login.revoked.is_set() or
+                                      ('authorization' in request.headers and cli_login.ended())):
+            raise HTTPException(403, 'Browser session ended')
+        try:
+            if packaged:
+                if stopping.is_set() or (launcher_sessions is not None and launcher_sessions.closed):
+                    raise StorageError('Session ended')
+                owner = getattr(app.state, 'check_owner', None)
+                if owner is not None:
+                    owner()
+                packaged_paths.check()
+            os.close(_open_root(root, identity))
+        except Exception:
+            if launcher_sessions is not None:
+                invalidate_launcher_workspace()
+            raise HTTPException(503, 'Workspace unavailable. Reopen the workspace.') from None
+
+        if launcher_sessions is not None:
+            # A bearer can expire or be evicted without closing the launcher.
+            scheme, _, token = request.headers.get('authorization', '').partition(' ')
+            if scheme.lower() != 'bearer' or not launcher_sessions.valid(token):
+                raise HTTPException(401, 'Open library from Offline Kit to sign in',
+                                    headers={'X-Offline-Kit-Launcher': '1'})
+
+    register_workspace_observations(app, root, identity, check_observation_session)
+
     @app.get('/api/health')
     def health():
         try:
@@ -790,7 +844,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
 
     @app.get('/api/session')
     def session():
-        return {'csrf_token': csrf_token, 'reader_origin': reader_origin}
+        return {'csrf_token': csrf_token, 'reader_origin': reader_origin, 'workspace_size': 1}
 
     def require_write(request: Request):
         host = request.headers.get('host', '')
@@ -800,6 +854,10 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             raise HTTPException(403, 'Same-origin confirmation and session token required')
         fd = _open_root(root, identity)
         os.close(fd)
+
+    from .workspace_observations import register_workspace_size
+    register_workspace_size(app, root, identity, 'packaged' if packaged else 'legacy',
+                            require_write, check_observation_session)
 
     if cli_login is not None:
         @app.post('/api/session/revoke')
@@ -866,6 +924,11 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         require_write(request)
         return onboarding_call(lambda:onboarding.event(data.action, data.proof))
 
+    @app.post('/api/onboarding/ask')
+    def onboarding_ask(request: Request):
+        require_write(request)
+        return onboarding_call(lambda: onboarding.ask())
+
     @app.post('/api/onboarding/install')
     def onboarding_install(request: Request):
         require_write(request)
@@ -892,6 +955,9 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     def guard_map_root():
         fd = _open_root(root, identity)
         os.close(fd)
+
+    from .knowledge_index import register_knowledge_index
+    register_knowledge_index(app, root, identity, require_write)
 
     from .repository_browser import register_repositories
     local_repositories = register_repositories(app, root, guard_map_root, require_write)
@@ -958,27 +1024,50 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             raise HTTPException(400, f'Choose an existing, non-symlink {expected_name} application folder')
         return path
 
+    # Bind legacy discovery once. Packaged sessions never select checkout models.
+    model_paths = None
+    if not packaged:
+        from scripts.path_bootstrap import read_paths
+        try:
+            model_paths = read_paths(root)
+        except PathError:
+            pass
+
+    def check_model_paths():
+        try:
+            model_paths.check()
+        except PathError:
+            raise HTTPException(503, 'Model workspace changed. Restart the app.') from None
+
+    def model_relative(role, relative=None):
+        # Keep the existing root identity and no-follow descriptor walk for opens.
+        target = model_paths.resolve(role, relative)
+        return target.relative_to(model_paths.resolve('workspace')).as_posix()
+
     def model_state():
-        if packaged:
+        if packaged or model_paths is None:
             return {'model': '', 'models': [], 'service_available': False, 'model_available': False}
         try:
             selected = memory_call(memory.runtime_preferences).get('model', '')
         except HTTPException:
             selected = ''
         configured = ''
+        ollama_port = 11434
         try:
-            with _item_file(root, identity, 'config/ai.json', 'config', {'config'}) as (fd, _, st):
+            with _item_file(root, identity, model_relative('ai_config'), 'config', {'config'}) as (fd, _, st):
                 if st.st_size > 1_000_000:
                     raise ValueError('Oversized model configuration')
                 rag = json.loads(os.read(fd, 1_000_001))['rag']
             if not isinstance(rag, dict) or rag.get('ollama_host') != '127.0.0.1:11435':
                 raise ValueError('Local runtime configuration unavailable')
+            ollama_port = int(rag['ollama_host'].rsplit(':', 1)[1])
             model = rag.get('default_model')
             if not isinstance(model, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}', model):
                 raise ValueError('Local model configuration unavailable')
             configured = model
         except (HTTPException, ValueError, KeyError, TypeError):
             pass
+        check_model_paths()
         selected = selected or configured
         models, available = [], False
         try:
@@ -1005,6 +1094,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             available = True
         except (OSError, ValueError, TypeError, AttributeError, http.client.HTTPException):
             models = []
+        check_model_paths()
         return {'model': selected, 'models': models, 'service_available': available,
                 'model_available': bool(selected and selected in models)}
 
@@ -1026,7 +1116,10 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             parts.insert(0, 'registry.ollama.ai')
         if not all(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]*', part) for part in [*parts, tag]):
             raise HTTPException(409, 'Choose an installed SSD model in Settings.')
-        manifest = '/'.join(['models/ollama/manifests', *parts, tag])
+        try:
+            manifest = model_relative('models', '/'.join(['ollama/manifests', *parts, tag]))
+        except PathError:
+            raise HTTPException(409, 'The selected model is missing from this SSD. Check Model settings.') from None
         try:
             with _item_file(root, identity, manifest, 'models', {'models'}) as (fd, _, _):
                 # Serialize launches across tabs and app processes sharing this SSD.
@@ -1543,6 +1636,21 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         except (OSError, ValueError, AttributeError):
             return {}
 
+    from . import signed_downloads as signed
+
+    @app.get('/api/discover')
+    def discover_libraries():
+        return signed.discover(content_store(), content_catalog())
+
+    @app.post('/api/discover/refresh')
+    def refresh_discover(request: Request):
+        require_write(request)
+        try:
+            refreshed = signed.update(content_store())
+        except signed.INVALID + (StorageError,) as exc:
+            raise HTTPException(409, 'Could not verify the update. Check the connection and try again.') from exc
+        return {'profiles_updated': refreshed}
+
     @app.get('/api/packs')
     def packs():
         catalog = content_catalog()
@@ -1552,18 +1660,33 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             raise HTTPException(503, 'Source registry requires explicit edition selection') from exc
         state = asset_state()
         result = []
-        for pack in registry['packs']:
-            plan = build_plan(catalog, [{'id':pack['id']}])
+        managed, _ = signed.available(content_store(), catalog)
+        plans = [] if packaged else [(pack, build_plan(catalog, [{'id':pack['id']}]), registry['sources'])
+                 for pack in registry['packs']]
+        for plan in managed.values():
+            view = legacy_view(plan['catalog'])
+            plans.append((view['packs'][0], plan, view['sources']))
+        for pack, plan, sources in plans:
             assets = []
             content_paths = pack.get('hide_when_content_at', [])
             has_local_content = any(_has_local_content(root, identity, path) for path in content_paths)
-            for source in registry['sources']:
+            entries = {entry['destination']: entry for entry in plan['assets']}
+            estimates = {}
+            for source in sources:
                 if source['pack'] != pack['id']:
                     continue
+                entry = entries[source['destination']]
+                asset = entry['asset']
+                estimate = asset['bytes'] if asset['bytes'] is not None else source.get('estimated_bytes', source['max_bytes'])
+                # Match build_plan's transfer deduplication. Each destination still needs storage.
+                token = asset['sha256'] or entry['key']
+                estimates[token] = max(estimates.get(token, 0), estimate)
+                notices = [plan['documents'][key]['document']['notice'] for key in entry['documents']]
                 record = state.get(source['id'], {})
                 assets.append({'id': source['id'], 'edition': source.get('edition') or source.get('version'),
-                    'license': source['license'], 'notice': source.get('notice'),
-                    'estimated_bytes': source.get('estimated_bytes', source['max_bytes']),
+                    'connector': source['connector'],
+                    'license': source['license'], 'notice': '\n'.join(dict.fromkeys(n for n in notices if n)) or None,
+                    'estimated_bytes': estimate,
                     'max_bytes': source['max_bytes'], 'destination': source['destination'],
                     'source_url': source['source_url'], 'source_page': source.get('source_page'),
                     'refresh_days': source.get('refresh_days'), 'publisher_sha256': source.get('publisher_sha256'),
@@ -1576,7 +1699,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             result.append({'id': pack['id'], 'description': pack['description'], 'assets': assets,
                 **({'manual_url': pack['manual_url']} if pack.get('manual_url') else {}),
                 'plan_id': plan['id'], 'storage_bytes':plan['storage_bytes'],
-                'estimated_bytes': sum(a['estimated_bytes'] for a in assets),
+                'estimated_bytes': sum(estimates.values()),
                 'max_bytes': plan['max_bytes'],
                 'has_local_content': has_local_content})
         return {'packs': result}
@@ -1628,36 +1751,49 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         return await copy_upload(root, identity, relative_folder + music_subfolder(subfolder),
                                  filename, request, expected, max_bytes)
 
-    def default_runner(kind, args, cancel, progress):
+    def default_runner(kind, args, cancel, progress, check):
         if cancel.is_set():
             return False
-        if packaged and kind != 'index':
+        if packaged and kind not in ('index', 'download'):
             raise RuntimeError('Job capability unavailable in packaged mode')
         if not packaged and root != ROOT:
             raise RuntimeError('Web jobs require the tracked OFFLINE-KIT root')
+        check()
         if kind == 'repository_clone':
             from .repository_library import clone_remote
             return bool(clone_remote(root, args['url'], args['name'], args['job_id'], cancel,
-                                     progress, guard_map_root, args.get('commit')))
+                                     progress, check, args.get('commit'), paths=job_paths))
+        version, token = job_paths.handoff()
         if kind in {'index', 'repository_index'}:
-            command = [sys.executable, str(SCRIPTS / 'index.py'), 'run']
+            script = job_paths.resolve('scripts', 'index.py')
+            if packaged and script != runtime_context.resource('scripts/index.py'):
+                raise PathError('conflicting_roots')
+            command = [sys.executable, *(['-I', '-B'] if packaged else []), str(script),
+                       'run', '--workspace', str(root)]
             if packaged:
-                command = [sys.executable, '-I', '-B', str(runtime_context.resource('scripts/index.py')),
-                           'run', '--workspace', str(root), '--resource-root', str(runtime_context.resource_root),
-                           '--expected-workspace-identity', runtime_context.workspace_identity_token]
+                command.extend(['--resource-root', str(runtime_context.resource_root)])
+        elif packaged:
+            script = runtime_context.resource('scripts/install_signed.py')
+            if not args['pack'].startswith(signed.PREFIX):
+                raise ValueError('A signed selection is required')
+            command = [sys.executable, '-I', '-B', str(script), '--workspace', str(root),
+                       '--plan-id', args['plan_id'], '--max-bytes', str(args['max_bytes'])]
         else:
-            command = [sys.executable, str(SCRIPTS / 'library.py'), 'download', '--plan-id', args['plan_id'],
-                       '--max-bytes', str(args['max_bytes'])]
+            command = [sys.executable, str(job_paths.resolve('scripts', 'library.py')),
+                       'download', '--plan-id', args['plan_id'], '--max-bytes', str(args['max_bytes'])]
             if args.get('enable_kiwix'):
                 command.append('--enable-kiwix-download')
+        command.extend(['--expected-layout-version', str(version), '--expected-workspace-identity', token])
         process_options = {'cwd': root, 'stdout': subprocess.DEVNULL, 'stderr': subprocess.DEVNULL}
         if packaged:
             process_options['env'] = {'PATH': '/usr/bin:/bin', 'HOME': str(runtime_context.host_state_root),
                                       'TMPDIR': '/tmp', 'LANG': 'C', 'PYTHONDONTWRITEBYTECODE': '1',
                                       'PYTHONNOUSERSITE': '1'}
+        check()
         process = subprocess.Popen(command, **process_options)
         try:
             while process.poll() is None:
+                check()
                 if cancel.is_set():
                     process.send_signal(2)
                     try:
@@ -1677,6 +1813,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                 process.wait()
 
     def start_job(kind, args, total, frozen_plan=None):
+        check_jobs()
         with jobs_lock:
             if stopping.is_set():
                 raise HTTPException(503, 'The application is stopping')
@@ -1701,22 +1838,57 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
 
         def run():
             record, cancel = jobs[job_id]
+            directories = []
+            indexing = not packaged and kind in {'index', 'repository_index'}
+
+            def check():
+                job_paths.check()
+                for directory in directories:
+                    directory.check()
+
+            def index_status(state, error=None):
+                from .repository_library import set_index_status
+                check()
+                set_index_status(root, args.get('repository_id'), state, error, paths=job_paths)
+                check()
+
             try:
-                with jobs_lock:
-                    record['state'] = 'running'
-                if not packaged and kind in {'index', 'repository_index'}:
-                    from .repository_library import set_index_status
-                    set_index_status(root, args.get('repository_id'), 'indexing')
-                def progress(done):
+                with ExitStack() as pins:
+                    check()
+                    if indexing or kind == 'repository_clone':
+                        directories.append(pins.enter_context(job_paths.pin('index', create=True)))
+                    if kind == 'repository_clone':
+                        directories.append(pins.enter_context(job_paths.pin('knowledge_repos', create=True)))
+                    if kind == 'download':
+                        directories.append(pins.enter_context(job_paths.pin('content')))
                     with jobs_lock:
-                        record['done'] = min(done, total)
-                        record['progress'] = round(100 * record['done'] / max(total, 1))
-                success = (job_runner or default_runner)(kind, args, cancel, progress)
-                if kind == 'download' and job_runner is None:
-                    operation = content_store().read(f"{CONTENT_STORE}/operations/{args['plan_id']}.json", {})
-                    record['installation_state'] = operation.get('state')
-                    if operation.get('receipt_id'):
-                        record['receipt_id'] = operation['receipt_id']
+                        record['state'] = 'running'
+                    if indexing:
+                        index_status('indexing')
+                    def progress(done):
+                        check()
+                        with jobs_lock:
+                            record['done'] = min(done, total)
+                            record['progress'] = round(100 * record['done'] / max(total, 1))
+                    check()
+                    try:
+                        success = (job_runner(kind, args, cancel, progress) if job_runner else
+                                   default_runner(kind, args, cancel, progress, check))
+                    except Exception:
+                        if indexing:
+                            index_status('failed', 'Indexing did not complete; retry it.')
+                        raise
+                    check()
+                    if kind == 'download' and job_runner is None:
+                        operation = content_store().read(f"{CONTENT_STORE}/operations/{args['plan_id']}.json", {})
+                        record['installation_state'] = operation.get('state')
+                        if operation.get('receipt_id'):
+                            record['receipt_id'] = operation['receipt_id']
+                    check()
+                    if indexing:
+                        indexed = success and not cancel.is_set()
+                        index_status('indexed' if indexed else 'failed',
+                                     None if indexed else 'Indexing did not complete; retry it.')
                 with jobs_lock:
                     record['state'] = 'cancelled' if cancel.is_set() else ('completed' if success else 'failed')
                     if success and not cancel.is_set():
@@ -1728,20 +1900,12 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                             'projection_pending':'Files verified; local publication needs recovery. Retry the saved plan.'
                         }.get(record.get('installation_state')) or
                             'Local job failed; inspect source availability and retry.')
-                if not packaged and kind in {'index', 'repository_index'}:
-                    from .repository_library import set_index_status
-                    final_state = 'indexed' if success and not cancel.is_set() else 'failed'
-                    set_index_status(root, args.get('repository_id'), final_state,
-                                     None if final_state == 'indexed' else 'Indexing did not complete; retry it.')
             except Exception as exc:
                 with jobs_lock:
                     record['state'] = 'cancelled' if cancel.is_set() else 'failed'
                     if not cancel.is_set():
                         from .repository_library import CloneFailure
                         record['error'] = str(exc) if isinstance(exc, CloneFailure) else 'Local job failed; check the drive and retry.'
-                if not packaged and kind in {'index', 'repository_index'}:
-                    from .repository_library import set_index_status
-                    set_index_status(root, args.get('repository_id'), 'failed', 'Indexing did not complete; retry it.')
             finally:
                 with jobs_lock:
                     active['id'] = None
@@ -1768,25 +1932,74 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                     return dict(existing)
         return start_job('repository_index', {'repository_id': repository_id}, 1)
 
+    @app.post('/api/jobs/signed-download', status_code=202)
+    def signed_download_job(data: DownloadRequest, request: Request):
+        require_write(request)
+        if not data.pack.startswith(signed.PREFIX) or not data.plan_id or data.enable_kiwix:
+            raise HTTPException(400, 'Choose a verified download plan')
+        return download_job(data, request)
+
     @app.post('/api/jobs/download', status_code=202)
     def download_job(data: DownloadRequest, request: Request):
         require_write(request)
+        if packaged and not data.pack.startswith(signed.PREFIX):
+            raise HTTPException(403, 'Only signed selections are available')
         if not data.confirm:
             raise HTTPException(400, 'Confirm the selected pack and network transfer')
+
+        def stale_plan():
+            return JSONResponse({'code': 'stale_plan', 'detail': 'The pack changed. Review its current download plan.'},
+                                status_code=409)
+
         try:
-            plan = build_plan(content_catalog(), [{'id':data.pack, **({'edition':data.edition} if data.edition else {})}],
-                              include_optional=data.include_optional)
+            if data.pack.startswith(signed.PREFIX):
+                plans, _ = signed.available(content_store(), content_catalog())
+                if not data.plan_id or data.pack not in plans or data.edition or not data.include_optional:
+                    return stale_plan()
+                plan = plans[data.pack]
+            else:
+                plan = build_plan(content_catalog(), [{'id':data.pack, **({'edition':data.edition} if data.edition else {})}],
+                                  include_optional=data.include_optional)
         except ValueError as exc:
+            if data.plan_id is not None:
+                return stale_plan()
             raise HTTPException(400, 'Choose a registered downloadable pack and edition') from exc
+        if data.plan_id is not None and data.plan_id != plan['id']:
+            return stale_plan()
         if not plan['assets']:
             raise HTTPException(400, 'Choose a registered downloadable pack')
-        if data.plan_id is not None and data.plan_id != plan['id']:
-            raise HTTPException(409, 'The pack changed; review its current download plan')
+        # Catalog validation already enforces HTTPS and mirror rights. A bundled
+        # asset is installed by sample setup, never by the network job.
+        if any(e['asset']['connector'] == 'bundled' for e in plan['assets']):
+            raise HTTPException(400, 'Choose a pack with downloadable sources')
+        for document in plan['documents'].values():
+            license_text = document['document']['rights']['license']
+            if not license_text or any(part.strip().casefold() in ('', 'not recorded', 'unknown', 'missing')
+                                       for part in license_text.split(';')):
+                raise HTTPException(400, 'Review the missing source license before downloading')
         if any(e['asset']['connector']=='kiwix_zim' for e in plan['assets']) and not data.enable_kiwix:
             raise HTTPException(400, 'Kiwix edition requires separate confirmation')
         budget = data.max_bytes if data.max_bytes is not None else plan['max_bytes']
         if isinstance(budget, bool) or budget < plan['max_bytes'] or budget > 2_000_000_000:
             raise HTTPException(400, 'Transfer budget must cover the selected pack and be at most 2 GB')
+        # Recheck the selected volume before persisting a plan or launching a
+        # worker. The frozen allowance already includes the installer reserve.
+        from .workspace_health import _capacity
+        fd = _open_root(root, identity)
+        try:
+            volume = os.fstatvfs(fd)
+            capacity = None if volume.f_flag & os.ST_RDONLY else _capacity(volume)
+        except OSError:
+            capacity = None
+        finally:
+            os.close(fd)
+        check_jobs()
+        if capacity is None:
+            return JSONResponse({'code': 'storage_unavailable', 'detail': 'Writable storage could not be verified.'},
+                                status_code=409)
+        if capacity['free_bytes'] < plan['storage_bytes']:
+            return JSONResponse({'code': 'insufficient_storage', 'detail': 'Not enough space for the storage allowance.'},
+                                status_code=409)
         return start_job('download', {'pack':data.pack, 'plan_id':plan['id'], 'max_bytes':budget,
                          'source_ids':[e['asset'].get('legacy',{}).get('source_id',e['key']) for e in plan['assets']],
                          'enable_kiwix':data.enable_kiwix}, len(plan['assets']), frozen_plan=plan)
@@ -1824,14 +2037,19 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                 item[1].set()
             return dict(item[0])
 
-    def lookup(item_id: int):
+    def origin_resolver():
+        from .library_origin import library_origins
+        return library_origins(root, identity, resource_root=runtime_context.resource_root if packaged else None)
+
+    def lookup(item_id: int, *, include_origin=False):
         if item_id < 1:
             raise HTTPException(404, 'Item not found')
         fd = _open_root(root, identity)
         os.close(fd)
         with closing(_connect(db)) as con:
             try:
-                row = con.execute('SELECT ' + _catalog_select(con) + ' FROM files WHERE id=? AND duplicate_of IS NULL AND visible_catalog_path(path)=1',
+                fields = _ORIGIN_FIELDS if include_origin else CATALOG_FIELDS
+                row = con.execute('SELECT ' + _catalog_select(con, fields) + ' FROM files WHERE id=? AND duplicate_of IS NULL AND visible_catalog_path(path)=1',
                     (item_id,)).fetchone()
             except sqlite3.Error as exc:
                 raise HTTPException(503, 'Catalog requires reindexing') from exc
@@ -1840,6 +2058,8 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         record = dict(zip(CATALOG_FIELDS, row))
         if record['path'].lower().startswith('maps/packages/'):
             raise HTTPException(404, 'Item not found')
+        if include_origin:
+            record['origin'] = origin_resolver()(dict(zip(fields, row)))
         return record
 
     @app.get('/api/search')
@@ -1883,8 +2103,8 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         return onboarding_evidence({'items': [_record(row) for row in rows]}, query=q)
 
     @app.get('/api/items/{item_id}')
-    def item(item_id: int):
-        return enrich(lookup(item_id))
+    def item(item_id: int, include_origin: bool = False):
+        return enrich(lookup(item_id, include_origin=include_origin))
 
     def enrich(record):
         record = dict(record)
@@ -2102,11 +2322,12 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                 'warnings': warnings}
 
     @app.get('/api/registered/{record_id}')
-    def registered_item(record_id: str):
+    def registered_item(record_id: str, include_origin: bool = False):
         records, _ = registered_inventory()
         for record in records:
             if record['id'] == record_id:
-                return record
+                # App registrations carry no indexed file or enrollment evidence.
+                return {**record, 'origin': 'unknown'} if include_origin else record
         raise HTTPException(404, 'Registered item unavailable')
 
     @app.get('/api/categories')
@@ -2151,11 +2372,14 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     def catalog(q: str = Query('', max_length=200), category: str = '', readiness: str = '',
                 source: str = Query('', max_length=200), kind: str = '', scope: str = 'all',
                 music_results: bool = False, unified: bool = False, sort: str = 'relevance',
+                origin: str = 'all',
                 offset: int = Query(0, ge=0, le=1_000_000), limit: int = Query(24, ge=1, le=48)):
         fd = _open_root(root, identity)
         os.close(fd)
         if category and category not in CATEGORIES:
             raise HTTPException(400, 'Unknown catalog category')
+        if origin not in {'all', 'personal', 'downloaded', 'bundled', 'unknown'} or (unified and origin != 'all'):
+            raise HTTPException(400, 'Unknown Library origin filter')
         if scope not in {'all', 'folder'}:
             raise HTTPException(400, 'Unknown catalog scope')
         if scope == 'folder' and not category:
@@ -2168,7 +2392,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             raise HTTPException(400, 'Unknown search sort')
         intent = library_lookup.classify(q)
         lookup_categories = ('Music',) if intent and intent[0] in ('artists', 'albums') else ('Docs', 'Read')
-        if intent and not (readiness or source or kind) and (not category or category in lookup_categories):
+        if intent and origin == 'all' and not (readiness or source or kind) and (not category or category in lookup_categories):
             folders = _category_directories(category) if scope == 'folder' else ()
             return {'lookup': library_answer(intent, folders), 'items': [], 'registered_items': [],
                     'next_offset': None, 'sources': [], 'warnings': []}
@@ -2201,15 +2425,23 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                 # Keep generic Library file actions available (including VLC).
                 if music_results and con.execute("SELECT 1 FROM sqlite_master WHERE name='music_tracks'").fetchone():
                     clauses.append('files.path NOT IN (SELECT relative_path FROM music_tracks)')
-                sql = 'SELECT ' + _catalog_select(con) + ',' + excerpt + ' FROM files' + join + ' WHERE ' + ' AND '.join(clauses) + ' ORDER BY ' + order + ' LIMIT 101 OFFSET ?'
+                fields = CATALOG_FIELDS if origin == 'all' else _ORIGIN_FIELDS
+                sql = 'SELECT ' + _catalog_select(con, fields) + ',' + excerpt + ' FROM files' + join + ' WHERE ' + ' AND '.join(clauses) + ' ORDER BY ' + order + ' LIMIT 101 OFFSET ?'
                 rows = con.execute(sql, (*params, offset)).fetchall()
                 sources = [row[0] for row in con.execute("SELECT DISTINCT COALESCE(source_id,'local') FROM files WHERE duplicate_of IS NULL AND visible_catalog_path(path)=1 AND path NOT LIKE 'maps/packages/%' ORDER BY 1 LIMIT 1000")]
             except sqlite3.Error as exc:
                 raise HTTPException(503, 'Catalog requires reindexing') from exc
+        # Keep the existing bounded scan cursor. Rejected rows advance the
+        # offset but do not consume a result slot, just like Readiness.
+        resolve_origin = origin_resolver() if origin != 'all' and rows else None
         items, processed = [], 0
         for row in rows[:100]:
             processed += 1
-            record = enrich(dict(zip(CATALOG_FIELDS, row[:-1])))
+            if resolve_origin and resolve_origin(dict(zip(fields, row))) != origin:
+                continue
+            record = enrich(dict(zip(CATALOG_FIELDS, row)))
+            if resolve_origin:
+                record['origin'] = origin
             record['excerpt'] = row[-1][:500] if record['parse_status'] == 'indexed' else ''
             if readiness and record['readiness'] != readiness:
                 continue
@@ -2217,6 +2449,10 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             if len(items) == limit:
                 break
         registered, warnings = registered_inventory()
+        if origin == 'unknown':
+            registered = [{**record, 'origin': 'unknown'} for record in registered]
+        elif origin != 'all':
+            registered = []
         registered = [record for record in registered if (scope == 'all' or category == 'Apps') and (not category or (category == 'Apps' or (record.get('path') and _category_accepts(record['path'], category)))) and (not category or category == 'Apps') and not kind
                       and (not source or record['source_id'] == source)
                       and (not readiness or record['readiness'] == readiness)

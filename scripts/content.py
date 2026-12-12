@@ -15,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from manifest import load_manifest
 from offline_kit.content_catalog import load_catalog
+from offline_kit.paths import PathError, checkout_guard, writer_paths
+from scripts.storage import StorageError, WorkspaceGuard
 from offline_kit.content_plans import build_plan, legacy_view
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,7 +28,25 @@ PROFILES = {
 }
 DEFAULT_CAP_GB = 2.0
 
+def _run_worker(paths, command, **kwargs):
+    script = paths.resolve('scripts', 'library.py')
+    command = [sys.executable, str(script), *command]
+    version, token = paths.handoff()
+    command.extend(['--expected-layout-version', str(version), '--expected-workspace-identity', token])
+    result = subprocess.run(command, cwd=ROOT, check=False, **kwargs)
+    paths.check()
+    return result
+
+
 def main():
+    try:
+        return _main()
+    except (PathError, StorageError) as error:
+        print('ERROR:', error, file=sys.stderr)
+        return 1
+
+
+def _main():
     parser = argparse.ArgumentParser(description="OFFLINE-KIT content pack manager")
     parser.add_argument("command", choices=["list", "plan", "install", "update", "verify", "status"])
     group = parser.add_mutually_exclusive_group()
@@ -43,13 +63,17 @@ def main():
     parser.add_argument('--save-plan', action='store_true')
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
+    if args.command in ('install', 'update'):
+        # The launcher can plan from a local checkout. Only the child writes,
+        # and it always requires an independently validated mounted workspace.
+        paths = writer_paths(ROOT, checkout_guard(ROOT))
     if args.plan_id:
         if args.command not in ('install', 'update'):
             parser.error('--plan-id is for install/update retries')
-        command = [sys.executable, str(ROOT / 'scripts/library.py'), 'download', '--plan-id', args.plan_id,
+        command = ['download', '--plan-id', args.plan_id,
                    '--max-bytes', str(int(args.max_gb * 1_000_000_000))]
         if args.enable_kiwix_download: command.append('--enable-kiwix-download')
-        return subprocess.run(command, cwd=ROOT, check=False).returncode
+        return _run_worker(paths, command).returncode
     catalog = load_catalog(args.catalog or MANIFEST)
     if args.edition:
         if not args.pack: parser.error('--edition requires --pack')
@@ -88,7 +112,6 @@ def main():
         if args.command != 'plan': parser.error('--json/--save-plan require plan')
         if args.save_plan:
             from offline_kit.content_install import InstallStore
-            from storage import WorkspaceGuard
             store = InstallStore(ROOT, WorkspaceGuard(ROOT))
             with store.locked(): store.save_plan(plan)
         print(json.dumps(plan, indent=2) if args.json else 'Plan: ' + plan['id'])
@@ -117,7 +140,7 @@ def main():
         print("Choose --pack or explicitly raise --max-gb after reviewing the plan.", file=sys.stderr)
         return 2
     old_command = {"install": "download", "update": "update", "verify": "verify", "status": "status"}[args.command]
-    command = [sys.executable, str(ROOT / "scripts/library.py"), old_command]
+    command = [old_command]
     for name in chosen:
         command.extend(["--pack", name])
     if args.command in ("install", "update"):
@@ -128,9 +151,9 @@ def main():
     if args.edition: command.extend(['--edition', args.edition])
     if args.command in ('install', 'update'):
         command.append('--plan-stdin')
-        result = subprocess.run(command, cwd=ROOT, check=False, input=json.dumps(plan), text=True)
+        result = _run_worker(paths, command, input=json.dumps(plan), text=True)
     else:
-        result = subprocess.run(command, cwd=ROOT, check=False)
+        result = subprocess.run([sys.executable, str(ROOT / "scripts/library.py"), *command], cwd=ROOT, check=False)
     if result.returncode:
         print("Content operation failed; see detailed output above.", file=sys.stderr)
         return 1

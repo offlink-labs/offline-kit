@@ -15,9 +15,12 @@ import uuid
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from storage import StorageError, WorkspaceGuard
+from path_bootstrap import PathError, read_paths, writer_paths
+from scripts.storage import StorageError, WorkspaceGuard, directory_identity, path_identity
 
 ROOT = Path(__file__).resolve().parent.parent
+BACKUP_ROLES = ('config', 'projects', 'library_state', 'product_identities', 'previous_identities')
+# Schema 1 uses these stable names, independent of any future physical layout.
 INCLUDED = ('config', 'projects', 'index/library-state.json',
             'metadata/product/identities.json', 'metadata/product/identities.previous.json')
 SKIP_DIRS = {'.venv', 'venv', 'node_modules', '__pycache__', '.cache'}
@@ -57,10 +60,19 @@ def _open_directory(path, create=False):
     canonical = Path(os.path.abspath(path))
     if sys.platform == 'darwin' and len(canonical.parts) > 1 and canonical.parts[1] in ('tmp', 'var'):
         canonical = Path('/private').joinpath(*canonical.parts[1:])
+    # Never create a missing external volume as a directory on the host.
+    volume = None
+    if create and len(canonical.parts) > 1 and canonical.parts[1].casefold() == 'volumes':
+        if len(canonical.parts) < 3 or canonical.parts[1] != 'Volumes':
+            raise RecoveryError('Backup volume is unavailable')
+        mount = Path('/Volumes') / canonical.parts[2]
+        if mount.is_symlink() or not mount.is_mount():
+            raise RecoveryError('Backup volume is unavailable')
+        volume = path_identity(mount)
     fd = os.open('/', os.O_RDONLY | os.O_DIRECTORY)
     try:
-        for part in canonical.parts[1:]:
-            if create:
+        for depth, part in enumerate(canonical.parts[1:], 1):
+            if create and (volume is None or depth > 2):
                 try:
                     os.mkdir(part, 0o700, dir_fd=fd)
                 except FileExistsError:
@@ -68,6 +80,8 @@ def _open_directory(path, create=False):
             next_fd = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
             os.close(fd)
             fd = next_fd
+            if volume is not None and depth == 2 and directory_identity(fd) != volume:
+                raise RecoveryError('Backup volume changed')
         return fd
     except BaseException:
         os.close(fd)
@@ -79,13 +93,17 @@ def _open_file(root_fd, relative):
     parts = _safe_relative(str(relative)).parts
     fd = os.dup(root_fd)
     file_fd = None
+    device = os.fstat(root_fd).st_dev
     try:
         for part in parts[:-1]:
             next_fd = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
             os.close(fd)
             fd = next_fd
+            if os.fstat(fd).st_dev != device:
+                raise RecoveryError('Backup input crosses a filesystem')
         file_fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
-        if not stat.S_ISREG(os.fstat(file_fd).st_mode):
+        info = os.fstat(file_fd)
+        if info.st_dev != device or not stat.S_ISREG(info.st_mode):
             raise RecoveryError('Backup input must be a regular file')
         yield file_fd
     finally:
@@ -100,15 +118,18 @@ def _fingerprint(info):
 
 
 def _check_directory(path, fd):
-    current = os.stat(path, follow_symlinks=False)
-    pinned = os.fstat(fd)
-    if not stat.S_ISDIR(current.st_mode) or (current.st_dev, current.st_ino) != (pinned.st_dev, pinned.st_ino):
-        raise RecoveryError('Backup or restore directory changed during operation')
+    current = _open_directory(path)
+    try:
+        if directory_identity(current) != directory_identity(fd):
+            raise RecoveryError('Backup or restore directory changed during operation')
+    finally:
+        os.close(current)
 
 
 @contextmanager
 def _new_file(root_fd, relative):
     parts = _safe_relative(str(relative)).parts
+    device = os.fstat(root_fd).st_dev
     parent = os.dup(root_fd)
     fd = None
     try:
@@ -120,6 +141,8 @@ def _new_file(root_fd, relative):
             child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
             os.close(parent)
             parent = child
+            if os.fstat(parent).st_dev != device:
+                raise RecoveryError('Staged destination crosses a filesystem')
         fd = os.open(parts[-1], os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
                      0o600, dir_fd=parent)
         yield fd
@@ -129,12 +152,15 @@ def _new_file(root_fd, relative):
         os.close(parent)
 
 
-def _copy_file(root_fd, relative, stage_fd, expected=None):
+def _copy_file(root_fd, relative, stage_fd, expected=None, *, paths, fingerprint=None):
     with _open_file(root_fd, relative) as source, _new_file(stage_fd, relative) as destination:
         before = os.fstat(source)
+        if fingerprint is not None and _fingerprint(before) != fingerprint:
+            raise RecoveryError('Backup source changed after selection')
         digest = hashlib.sha256()
         size = 0
         while block := os.read(source, 1024 * 1024):
+            paths.check()
             digest.update(block)
             size += len(block)
             remaining = memoryview(block)
@@ -175,13 +201,31 @@ def _publish(parent_fd, stage_name, target_name):
 def _stage(parent_fd, prefix):
     name = prefix + uuid.uuid4().hex
     os.mkdir(name, 0o700, dir_fd=parent_fd)
-    return name, os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent_fd)
+    fd = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent_fd)
+    if os.fstat(fd).st_dev != os.fstat(parent_fd).st_dev:
+        os.close(fd)
+        raise RecoveryError('Staging directory crosses a filesystem')
+    return name, fd
 
 
-def selected_files(root):
-    root = Path(root)
-    for name in INCLUDED:
-        source = root / name
+def _discard_stage(parent, parent_fd, name, stage_fd, paths=None):
+    # Never delete another operation's directory if a name was reused.
+    try:
+        if paths is not None:
+            paths.check()
+        _check_directory(parent, parent_fd)
+        _check_directory(parent / name, stage_fd)
+    except (OSError, PathError, RecoveryError, StorageError):
+        return
+    shutil.rmtree(name, dir_fd=parent_fd, ignore_errors=True)
+
+
+def selected_files(root, *, paths=None):
+    paths = paths or read_paths(Path(os.path.abspath(root)))
+    root = paths.resolve('workspace')
+    device = root.stat().st_dev
+    for role in BACKUP_ROLES:
+        source = paths.resolve(role)
         if not source.exists() and not source.is_symlink():
             continue
         if source.is_symlink():
@@ -202,24 +246,33 @@ def selected_files(root):
                 child = base / dirname
                 if child.is_symlink():
                     raise RecoveryError(f'Refusing symlink in backup: {child}')
+                if child.stat().st_dev != device:
+                    raise RecoveryError('Backup selection crosses a filesystem')
             for filename in files:
                 child = base / filename
                 if child.is_symlink():
                     raise RecoveryError(f'Refusing symlink in backup: {child}')
+                if child.stat().st_dev != device:
+                    raise RecoveryError('Backup selection crosses a filesystem')
                 if not child.is_file():
                     raise RecoveryError('Unsupported nonregular file in backup')
                 yield child.relative_to(root)
 
 
 def plan(root):
-    files = sorted(selected_files(root))
-    return {'files': [path.as_posix() for path in files],
-            'bytes': sum((Path(root) / path).stat().st_size for path in files)}
+    paths = read_paths(Path(os.path.abspath(root)))
+    root = paths.resolve('workspace')
+    files = sorted(selected_files(root, paths=paths))
+    size = sum((root / path).stat().st_size for path in files)
+    paths.check()
+    return {'files': [path.as_posix() for path in files], 'bytes': size}
 
 
 def create(root, output, guard=None):
-    root, output = Path(root), Path(output)
+    root, output = Path(os.path.abspath(root)), Path(output)
     guard = guard or MountGuard(root)
+    paths = writer_paths(root, guard)
+    root = paths.resolve('workspace')
     if output.exists() or output.is_symlink():
         raise RecoveryError('Backup destination already exists')
     if output.resolve().is_relative_to(root.resolve()):
@@ -234,21 +287,32 @@ def create(root, output, guard=None):
         root_fd = _open_directory(root)
         if getattr(guard, 'require_mount', False) and os.fstat(parent_fd).st_dev == os.fstat(root_fd).st_dev:
             raise RecoveryError('Backup destination must be on a separate volume')
+        paths.check()
+        _check_directory(root, root_fd)
+        _check_directory(output.parent, parent_fd)
         stage_name, stage_fd = _stage(parent_fd, '.offline-kit-backup-')
         entries = []
-        for relative in sorted(selected_files(root)):
-            guard.check()
+        selected = {path: _fingerprint((root / path).lstat())
+                    for path in selected_files(root, paths=paths)}
+        for relative in sorted(selected):
+            paths.check()
             _check_directory(root, root_fd)
             _check_directory(output.parent, parent_fd)
-            entries.append(_copy_file(root_fd, relative, stage_fd))
-            guard.check()
+            _check_directory(output.parent / stage_name, stage_fd)
+            entries.append(_copy_file(root_fd, relative, stage_fd, paths=paths, fingerprint=selected[relative]))
+            paths.check()
+        paths.check()
+        _check_directory(output.parent, parent_fd)
+        _check_directory(output.parent / stage_name, stage_fd)
         data = json.dumps({'schema_version': 1, 'entries': entries}, indent=2) + '\n'
         with _new_file(stage_fd, 'manifest.json') as fd:
             with os.fdopen(os.dup(fd), 'w') as stream:
                 stream.write(data)
                 stream.flush()
                 os.fsync(stream.fileno())
-        guard.check()
+        if any(_fingerprint((root / path).lstat()) != fingerprint for path, fingerprint in selected.items()):
+            raise RecoveryError('Backup source changed before publication')
+        paths.check()
         _check_directory(root, root_fd)
         _check_directory(output.parent, parent_fd)
         _check_directory(output.parent / stage_name, stage_fd)
@@ -257,9 +321,9 @@ def create(root, output, guard=None):
         return len(entries)
     finally:
         if stage_fd is not None:
+            if stage_name is not None:
+                _discard_stage(output.parent, parent_fd, stage_name, stage_fd)
             os.close(stage_fd)
-        if stage_name is not None:
-            shutil.rmtree(stage_name, dir_fd=parent_fd, ignore_errors=True)
         if root_fd is not None:
             os.close(root_fd)
         os.close(parent_fd)
@@ -308,27 +372,35 @@ def verify(source):
 
 
 def restore(source, target, guard=None):
-    target = Path(target)
+    target = Path(os.path.abspath(target))
     if target.is_symlink() or (target.exists() and (not target.is_dir() or any(target.iterdir()))):
         raise RecoveryError('Restore target must be absent or empty')
     original = target.stat() if target.exists() else None
     guard = guard or MountGuard(target.parent)
-    guard.check()
-    parent_fd = _open_directory(target.parent)
+    # A legacy local rehearsal may supply a guard for the source fixture.
+    # Always bind the writer to the actual destination parent as well.
+    if getattr(guard, 'require_mount', None) is False and getattr(guard, 'root', target.parent) != target.parent:
+        guard.check()
+        guard = MountGuard(target.parent, require_mount=False)
+    paths = writer_paths(target.parent, guard)
+    parent_fd = _open_directory(paths.resolve('workspace'))
     source_fd = None
     stage_fd = None
     stage_name = None
     try:
         source_fd = _open_directory(source)
         entries = _manifest_entries(source_fd)
+        paths.check()
+        _check_directory(target.parent, parent_fd)
         stage_name, stage_fd = _stage(parent_fd, '.offline-kit-restore-')
         for entry in entries:
-            guard.check()
+            paths.check()
+            _check_directory(target.parent / stage_name, stage_fd)
             _check_directory(source, source_fd)
             _check_directory(target.parent, parent_fd)
             relative = _safe_relative(entry['path'])
-            _copy_file(source_fd, relative, stage_fd, expected=entry)
-        guard.check()
+            _copy_file(source_fd, relative, stage_fd, expected=entry, paths=paths)
+        paths.check()
         _check_directory(source, source_fd)
         _check_directory(target.parent, parent_fd)
         _check_directory(target.parent / stage_name, stage_fd)
@@ -337,14 +409,16 @@ def restore(source, target, guard=None):
             if (current.st_dev, current.st_ino) != (original.st_dev, original.st_ino):
                 raise RecoveryError('Restore target changed during operation')
             os.rmdir(target.name, dir_fd=parent_fd)  # Fails if it acquired content.
+            paths.check()
+            _check_directory(target.parent / stage_name, stage_fd)
         _publish(parent_fd, stage_name, target.name)
         stage_name = None
         return len(entries)
     finally:
         if stage_fd is not None:
+            if stage_name is not None:
+                _discard_stage(target.parent, parent_fd, stage_name, stage_fd, paths)
             os.close(stage_fd)
-        if stage_name is not None:
-            shutil.rmtree(stage_name, dir_fd=parent_fd, ignore_errors=True)
         if source_fd is not None:
             os.close(source_fd)
         os.close(parent_fd)

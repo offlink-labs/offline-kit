@@ -6,7 +6,7 @@
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
 }
-.onboarding-heading, .onboarding-next, .onboarding-collapsed {
+.onboarding-heading, .onboarding-next, .onboarding-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -80,8 +80,13 @@
 .onboarding-error p {flex-basis: 100%; color: var(--ui-danger);}
 .onboarding .onboarding-rehearsal, .onboarding-collapsed p {font-size: .85rem; margin-top: .5rem;}
 .onboarding-collapsed {padding: 1rem 1.25rem;}
+.sample-question {margin-top: 1rem; border-top: 1px solid var(--ui-border); overflow-wrap: anywhere;}
+.sample-question summary {padding: 1rem 0 .5rem; font-weight: 600; cursor: pointer;}
+.sample-question p, .sample-question button {margin-top: .75rem;}
+.sample-question blockquote {margin: .5rem 0; padding-left: .75rem; border-left: 3px solid var(--ui-selected); line-height: 1.55;}
+.sample-question [role="alert"] {color: var(--ui-danger);}
 @media (max-width: 760px) {
-  .onboarding-heading, .onboarding-next, .onboarding-collapsed {flex-direction: column; align-items: flex-start;}
+  .onboarding-heading, .onboarding-next, .onboarding-summary {flex-direction: column; align-items: flex-start;}
   .onboarding-steps {grid-template-columns: 1fr; gap: .5rem;}
   .onboarding button {max-width: 100%;}
 }

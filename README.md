@@ -17,6 +17,8 @@ OFFLINE-KIT runs on Apple Silicon Macs and keeps its working files, local models
 
 ## Start here
 
+[Alpha.4 download and release notes](docs/releases/v0.1.0-alpha.4.md) cover the browser release, Knowledge Index, storage checks and custom maps.
+
 Follow the [Getting Started guide](GETTING_STARTED.md) to prepare an SSD, install the local runtime, open the app, and try it without internet.
 
 The short version:

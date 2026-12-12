@@ -1,3 +1,4 @@
+import {Icon} from './Home';
 import {useConfirmation} from '../../packages/ui/src/confirm';
 import React, {useEffect, useRef, useState} from 'react';
 import {Button, SearchForm, SearchInput} from '../../packages/ui/src/primitives';
@@ -338,6 +339,7 @@ type ListedInstallJob = InstallJob & {message?:string};
 export function MapDownloadJobs({onManageMaps}:{onManageMaps?:()=>void}){
   const [jobs,setJobs]=useState<ListedMapJob[]>([]),[error,setError]=useState(''),[busyId,setBusyId]=useState<string|null>(null);
   const [installJobs,setInstallJobs]=useState<ListedInstallJob[]>([]);
+  const [loaded,setLoaded]=useState(false);
   const [canceling,setCanceling]=useState<string|null>(null);
   const mounted=useRef(true);
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
@@ -355,7 +357,7 @@ export function MapDownloadJobs({onManageMaps}:{onManageMaps?:()=>void}){
           read<{jobs:ListedInstallJob[]}>('/api/maps/regions/jobs',controller.signal),
         ]);
         if(!mountedEffect||controller.signal.aborted)return;
-        setJobs(data.jobs||[]);setInstallJobs(installData.jobs||[]);setError('');
+        setJobs(data.jobs||[]);setInstallJobs(installData.jobs||[]);setLoaded(true);setError('');
       }catch(reason){
         if(!mountedEffect||controller.signal.aborted)return;
         setError(String((reason as Error).message));
@@ -386,10 +388,17 @@ export function MapDownloadJobs({onManageMaps}:{onManageMaps?:()=>void}){
   }
 
   return <section className="map-download-jobs" aria-labelledby="map-download-jobs-title">
-    <h2 id="map-download-jobs-title">Map downloads</h2>
-    <p>Map downloads are saved to this SSD. Install and View are managed in Maps.</p>
-    {error&&<p role="alert">{error}</p>}
-    {!jobs.length&&!installJobs.length&&!error&&<p role="status">No map downloads or installations yet.</p>}
+    <header className="download-map-header">
+      <div className="download-pack-cover"><Icon name="map"/></div>
+      <div>
+        <h2 id="map-download-jobs-title">Map downloads</h2>
+        {!error&&<p role="status">{!loaded?'Checking map activity…':active?'Manage installation and viewing in Maps.':
+          'No active downloads. Open Maps to install or view offline maps.'}</p>}
+        {error&&<p role="alert">{error}</p>}
+      </div>
+      {onManageMaps&&<Button onClick={onManageMaps}>Open Maps <span aria-hidden="true">→</span></Button>}
+    </header>
+    {jobs.length>0&&<p>Raw map downloads need installation in Maps before offline viewing.</p>}
     {installJobs.map(job=>{
       const isActive=['queued','downloading','copying','verifying','activating'].includes(job.state);
       const label=job.package_id.split('-').map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join(' ');

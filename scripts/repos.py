@@ -8,13 +8,18 @@ import re
 import subprocess
 import sys
 import stat
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from storage import WorkspaceGuard
+from path_bootstrap import read_paths
 
 _GUARD = None
 
 ROOT=Path(__file__).resolve().parent.parent
-CONFIG=ROOT/'config/repositories.json'
+CONFIG = _DEFAULT_CONFIG = ROOT / 'config/repositories.json'
 NAME_RE=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$')
 GITHUB_RE=re.compile(r'^(?:https://github\.com/|git@github\.com:)[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:\.git)?$')
 
@@ -155,8 +160,9 @@ def git(*parts, expected_url=None):
     return p.stdout.strip()
 
 
-def records():
-    arr=json.loads(CONFIG.read_text())['repositories']
+def records(paths=None):
+    config = CONFIG if paths is None or CONFIG != _DEFAULT_CONFIG else paths.resolve('repository_registry')
+    arr=json.loads(config.read_text())['repositories']
     seen=set()
     for item in arr:
         name=item['name']; url=item['url']; branch=item.get('branch','auto')
@@ -194,8 +200,14 @@ def _validate_location(path):
         raise RuntimeError('Repository path escapes workspace')
 
 
-def location(item):
-    p=ROOT/('repositories' if item['kind']=='reference' else 'projects')/item['name']
+def location(item, paths=None):
+    role = 'repositories' if item['kind']=='reference' else 'projects'
+    if paths is None:
+        p = ROOT / role / item['name']
+    else:
+        # Keep the caller's /tmp or /var spelling for Git's independent checks.
+        selected = paths.resolve(role, item['name'])
+        p = ROOT / selected.relative_to(paths.resolve('workspace'))
     _validate_location(p)
     return p
 
@@ -243,14 +255,21 @@ def update(item):
     print('UPDATED' if git('-C',p,'rev-parse','HEAD')!=before else 'CURRENT',item['name'])
 
 
-def status(items):
+def status(items, paths=None):
+    paths = paths or read_paths(ROOT)
     for r in items:
         try:
-            p=location(r)
-            if not p.exists(): print(r['kind'],r['name'],'NOT CLONED'); continue
-            checked(r)
-            print(r['kind'],r['name'],current(p),'CLEAN' if clean(p) else 'MODIFIED')
-        except Exception as ex: print(r['name'], 'ERROR',ex)
+            p = location(r, paths)
+            if p.exists():
+                _check_origin(_checkout_config(p, _git_env()), r['url'])
+                row = (r['kind'], r['name'], current(p), 'CLEAN' if clean(p) else 'MODIFIED')
+            else:
+                row = (r['kind'], r['name'], 'NOT CLONED')
+        except Exception as ex:
+            row = (r['name'], 'ERROR', ex)
+        paths.check()
+        print(*row)
+    paths.check()
 
 
 def write(item, args):
@@ -296,8 +315,9 @@ def main():
     args=ap.parse_args()
     try:
         _GUARD = WorkspaceGuard(ROOT) if args.cmd != 'status' else None
-        items=records()
-        if args.cmd=='status': status(items)
+        paths = read_paths(ROOT) if args.cmd == 'status' else None
+        items=records(paths)
+        if args.cmd=='status': status(items, paths)
         elif args.cmd=='update':
             failed=0
             for item in items:

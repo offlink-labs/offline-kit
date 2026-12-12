@@ -1,6 +1,6 @@
 """Disposable current-file navigation and explicit no-results recovery checks."""
 from pathlib import Path
-import sys,json
+import os,sys,json
 sys.path[:0]=[str(Path(__file__).resolve().parents[2]),str(Path(__file__).resolve().parents[2]/'src'),str(Path(__file__).resolve().parent)]
 from check_search_passages_browser import sources
 from check_music_views_browser import fixture
@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright,expect
 def main():
  results=[]
  with fixture(source_builder=sources) as url,sync_playwright() as play:
-  browser=play.chromium.launch()
+  browser=play.chromium.launch(executable_path=os.getenv('CHROME_PATH'))
   for width in [1440,390]:
    context=browser.new_context(http_credentials={'username':'kit','password':'fixture-only'},viewport={'width':width,'height':900})
    page=context.new_page();errors=[];external=[]
