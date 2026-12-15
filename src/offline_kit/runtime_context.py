@@ -121,7 +121,9 @@ def packaged_route_allowed(method, path):
     if method == 'POST' and path == '/api/workspace/size':
         return True
     if method == 'POST':
-        return path in ('/api/knowledge-index/preview', '/api/knowledge-index/apply', '/api/jobs/index', '/api/onboarding/install', '/api/onboarding/ask', '/api/onboarding/events') or bool(
+        return path in ('/api/diagnostics/report', '/api/knowledge-index/preview', '/api/knowledge-index/apply', '/api/jobs/index', '/api/onboarding/install', '/api/onboarding/ask', '/api/onboarding/events') or bool(
             re.fullmatch(r'/api/jobs/[A-Za-z0-9_-]+/cancel', path) or
             re.fullmatch(r'/api/items/\d+/recent', path))
+    if method == 'DELETE' and path == '/api/diagnostics':
+        return True
     return method == 'PUT' and (path == '/api/books/import' or bool(re.fullmatch(r'/api/items/\d+/reading-state', path)))

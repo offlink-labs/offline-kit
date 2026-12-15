@@ -17,6 +17,8 @@ ADDITIONS = (
     'scripts/upgrade_alpha4.py', 'config/alpha4-upgrade.json', 'docs/releases/v0.1.0-alpha.5.md',
     'docs/releases/v0.1.0-alpha.6-rc.1.md', 'config/release-acceptance.json',
     'scripts/run_release_acceptance.py', 'scripts/validate_release_acceptance.py', 'scripts/traffic.mjs',
+    'src/offline_kit/diagnostics.py', 'frontend/src/Diagnostics.tsx', 'frontend/src/diagnostics.css',
+    'docs/privacy.md', 'docs/UI_PRIVACY_AND_RETENTION.md', 'docs/ui/LOCAL_DIAGNOSTICS.md',
 )
 
 
@@ -83,6 +85,7 @@ def upgrade(target, rollback=False):
         src = checked(SOURCE, name)
         dest = checked(backup, name)
         require(src.is_file(), 'Use the extracted release archive.')
+        dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dest)
         require(digest(src) == digest(dest), 'Copy failed.')
     for name in ('frontend/dist', 'manual'):

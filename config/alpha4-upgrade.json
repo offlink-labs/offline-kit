@@ -1,4 +1,6 @@
 {
+  "frontend/src/Settings.tsx": "446af76b9da481ae05c9843ebf6c475a80d23d320b0961ebc051e3ec50a47206",
+  "docs/troubleshooting.md": "b345c53fdd3f70ebcf3eb3f4c443a199b086ed96968e0cb2756cb60791cca77d",
   "scripts/library.py": "06ebd7a15bc9348bc09f00c82d0fc4e117ed966ccb74e7b162c7eeb4347244db",
   "scripts/package_setup_bundle.py": "c0eebb44b588076a066a4562934134d3f782a4b2899432399ba64a276aa31a8e",
   "scripts/verify_alpha_rc.py": "d3240adfdfe2cdc7b839e92471bd61cc6f5f2dd732b8b0b2dfb146dee6645b96",
