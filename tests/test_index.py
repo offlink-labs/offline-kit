@@ -31,6 +31,27 @@ class IndexTests(unittest.TestCase):
         index.ROOT, index.DB = self.old_root, self.old_db
         self.tmp.cleanup()
 
+    def test_unsupported_vocab_cached_until_changed_or_supported(self):
+        vocab = self.root / "knowledge" / "vocab.spm.gz"
+        vocab.write_bytes(b"synthetic vocabulary")
+        self.assertFalse(index.scan())
+        with sqlite3.connect(index.DB) as con:
+            first = con.execute("SELECT indexed_at,sha256 FROM files").fetchone()
+        with mock.patch.object(index, 'sha256', side_effect=AssertionError('unchanged file rehashed')):
+            with io.StringIO() as output, contextlib.redirect_stdout(output):
+                self.assertFalse(index.scan())
+                self.assertIn('new/modified 0, unchanged 1', output.getvalue())
+        with sqlite3.connect(index.DB) as con:
+            self.assertEqual(first, con.execute("SELECT indexed_at,sha256 FROM files").fetchone())
+        vocab.write_bytes(b"changed synthetic vocabulary")
+        self.assertFalse(index.scan())
+        with sqlite3.connect(index.DB) as con:
+            self.assertNotEqual(first[1], con.execute("SELECT sha256 FROM files").fetchone()[0])
+        with mock.patch.object(index, 'TEXT_EXT', index.TEXT_EXT | {'.gz'}):
+            self.assertFalse(index.scan())
+        with sqlite3.connect(index.DB) as con:
+            self.assertEqual(con.execute("SELECT parse_status FROM files").fetchone()[0], 'indexed')
+
     def test_pinned_plaintext_reads_without_reopening_or_moving_offset(self):
         note = self.root / 'note.md'
         note.write_bytes(b'# Example\nblue travel pouch \xff\n')
