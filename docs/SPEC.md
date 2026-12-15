@@ -90,7 +90,7 @@ The Mac-first UI is a React + TypeScript single-page application built with
 Vite. Keep frontend and FastAPI source in tracked repository paths; FastAPI
 serves the verified compiled bundle and local API from the same loopback origin.
 Node/npm are build-time tools only. Runtime assets are local and include no CDN,
-remote image, telemetry, hosted-AI fallback, or cloud synchronization. The
+remote image, remote telemetry, hosted-AI fallback, or cloud synchronization. The
 precise build, package, API, app-handoff, CSRF, cache-control, and offline
 requirements are normative in [UI technical architecture](ui/TECHNICAL_ARCHITECTURE.md).
 
@@ -175,7 +175,8 @@ Use pagination and resource limits. Default HTTP bind is `127.0.0.1`, not `0.0.0
 ### 6.1 UI privacy and retention
 
 The browser UI is account-free, with no cloud sync, hosted authentication,
-analytics, telemetry, or third-party credentials. UI chat/activity persistence,
+analytics, remote telemetry, or third-party credentials. Local diagnostics and
+explicit, previewed support-report exports use the same privacy boundary. UI chat/activity persistence,
 the one global 90-day default retention control, deletion semantics, SSD-local
 storage boundary, redaction, and M7 backup exclusion rules are normative in
 [UI_PRIVACY_AND_RETENTION.md](UI_PRIVACY_AND_RETENTION.md). Browser storage is

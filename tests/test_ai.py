@@ -66,6 +66,45 @@ class AITests(unittest.TestCase):
         ai.ROOT, ai.DB, ai.VECTORS = self.old_root, self.old_db, self.old_vectors
         self.tmp.cleanup()
 
+    def test_weekday_questions_retrieve_the_cited_schedule(self):
+        body = ("Brindlehaven Observatory field guide\n\n"
+                "The Brindlehaven Observatory stores its calibration lens in a cobalt cabinet. "
+                "The cabinet is in the main observatory. The calibration lens is checked every Tuesday.")
+        with sqlite3.connect(ai.DB) as con:
+            con.execute("UPDATE files SET body=? WHERE id=1", (body,))
+            con.execute("UPDATE files_fts SET body=? WHERE rowid=1", (body,))
+        settings = config()
+        settings["rag"]["max_context_chars"] = 2048
+        for question in ("Which weekday is the calibration lens checked at Brindlehaven Observatory?",
+                         "What day is the calibration lens checked every week?",
+                         "When is the calibration lens checked?"):
+            with self.subTest(question=question):
+                def opener(request, timeout):
+                    prompt = json.loads(request.data)['prompt']
+                    self.assertIn(question, prompt)
+                    self.assertIn("checked every Tuesday", prompt)
+                    return io.BytesIO(json.dumps({"response": json.dumps({"answer": "Tuesday"})}).encode())
+                answer, sources = ai.ask(question, config=settings, opener=opener)
+                self.assertEqual(answer, "Tuesday")
+                self.assertIn("knowledge/guide.txt", sources[0])
+
+    def test_day_questions_preserve_constraints_and_require_schedule_evidence(self):
+        for question in ("Which weekday is the offline guide updated?",
+                         "What day is the offline guide available every week?",
+                         "Which weekday is the offline guide?"):
+            with self.assertRaises(ai.NoMatchingContent):
+                ai.ask(question, config=config(), opener=lambda *a, **kw: self.fail("model called"))
+        self.assertEqual(ai.query_terms("Which weekday is the lens not checked at North Station?"),
+                         ["lens", "not", "checked", "north", "station"])
+        self.assertEqual(ai.query_terms("How does the weekday sensor work?"), ["weekday", "sensor", "work"])
+        self.assertEqual(ai.query_terms("What weekday is it?"), [])
+        with sqlite3.connect(ai.DB) as con:
+            con.execute("UPDATE files SET body='The offline guide was updated last Tuesday.' WHERE id=1")
+            con.execute("UPDATE files_fts SET body='The offline guide was updated last Tuesday.' WHERE rowid=1")
+        with self.assertRaises(ai.NoMatchingContent):
+            ai.ask("What day was the offline guide updated every week?", config=config(),
+                   opener=lambda *a, **kw: self.fail("one date does not establish recurrence"))
+
     def test_color_questions_retrieve_by_the_qualified_subject(self):
         self.assertEqual(ai.query_terms("What color is the Marigold beacon?"), ["marigold", "beacon"])
         self.assertEqual(ai.query_terms("Which colour are the northern beacons?"), ["northern", "beacons"])
