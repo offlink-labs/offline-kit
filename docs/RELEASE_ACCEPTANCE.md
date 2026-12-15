@@ -42,7 +42,11 @@ The version 1 schema follows the [generated record](evidence/releases/v0.1.0-alp
 
 ## Hosted enforcement
 
-[Workflow](../.github/workflows/release-acceptance.yml) runs policy tests on PRs and release pushes. The distribution job is an explicit dispatch from the protected release branch for an existing candidate tag. Configure a repository read-only token as RELEASE_READ_TOKEN for the authorized publishing account, with access to release assets, checks and branch rules. Restrict changes to the repository variable APPROVED_RELEASE_REVIEW_ID to authorized reviewers. After reviewing evidence, set it independently to the approved hash. Never place the token in an evidence file.
+[Workflow](../.github/workflows/release-acceptance.yml) runs policy tests on PRs and release pushes. The distribution job is an explicit dispatch from the protected release branch for an existing candidate tag. Only `arelis-offlink` may dispatch or rerun distribution. The job verifies that `RELEASE_READ_TOKEN` belongs to that account before checkout. Use a fine-grained token scoped to this repository with read-only Contents and Metadata for checkout, release downloads and branch rules. Checkout does not persist credentials.
+
+The distribution job grants its built-in `GITHUB_TOKEN` only `checks: read`. A separate step uses it to list check runs for the resolved tag commit. Neither token has publishing duties. The PR policy test job keeps its own read-only checkout and requires no release secret.
+
+Restrict changes to the repository variable APPROVED_RELEASE_REVIEW_ID to authorized reviewers. After reviewing evidence, set it independently to the approved hash. Never place the token in an evidence file.
 
 The job resolves the actual tag, downloads the exact asset and sidecar, checks live protection requirements and GitHub Actions results, reruns verification, and compares the independent approval. Missing settings, changed rules or truncated check responses block the job. Local JSON alone cannot authorize hosted distribution. Require a successful distribution run for these bytes before promotion. The job does not publish, revoke assets or change repository rules. Direct GitHub release creation remains possible outside this workflow.
 
