@@ -14,6 +14,15 @@ Two separate agent reviews examined privacy and actual bundled licenses/source.
 These are scoped technical reviews, not independent human approval or blanket
 legal clearance. Rebuilt bytes require a fresh inventory and acceptance record.
 
+## Integration status
+
+The corrections and bounded storage-verb retrieval fix are integrated on an
+isolated branch based on shared release `7390882`, including PR #26's indexing
+fix and PR #24/#25 release authorization work. PR #27's evidence branch remains
+unchanged. [Corrected-candidate USB evidence](../evidence/releases/v0.1.0-alpha.6-rc.1/privacy-storage-fix/RESULTS.md)
+is preserved under its original source and archive hashes. The combined artifact
+requires its own inventory, technical review, CI and acceptance record.
+
 ## Privacy findings and corrections
 
 The original archive contained no runtime state, logs, project data, `.git`, or

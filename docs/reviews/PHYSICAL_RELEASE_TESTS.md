@@ -18,6 +18,18 @@ Historical details: [SSD/USB matrix](../evidence/releases/v0.1.0-alpha.4/pr21/re
 [earlier RC1 trial plan](../evidence/releases/v0.1.0-alpha.6-rc.1/local-trial/TEST-PLAN.md).
 That RC1 trial predates integrated diagnostics and notice corrections.
 
+## Completed corrected-candidate USB evidence
+
+[Corrected candidate report](../evidence/releases/v0.1.0-alpha.6-rc.1/privacy-storage-fix/RESULTS.md)
+records source `f53dd349d42f770fe8b882eb46f7881fd7358e03`, archive
+`87434d4cefd669a72be27340fb429f223a5973259b3c17e755da30acbae7d810`.
+Normal and process-network-denied runs, safe eject and user-performed physical
+reconnect passed with unchanged model/index/Chat/source hashes and no reindexing.
+The original storage-verb retrieval failure was fixed and retested with the same
+fixture. Host-wide network disconnection, fresh sign-in and real model-transfer
+cancellation remain distinct gaps. This evidence is historical for any integrated
+candidate that includes later shared-branch changes; do not relabel its digest.
+
 ## Ten checks per row
 
 1. Clean installation through documented prompts, or existing-runtime coexistence:

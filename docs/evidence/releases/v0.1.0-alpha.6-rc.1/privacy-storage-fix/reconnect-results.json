@@ -1,0 +1,126 @@
+{
+  "phase": "reconnect",
+  "classification": "owned synthetic USB trial",
+  "models": [
+    {
+      "model": "gemma3:1b",
+      "seconds": 0.591,
+      "load_ms": 530,
+      "response_received": true,
+      "before": {
+        "pressure": "2",
+        "swap": "total = 15360.00M  used = 13852.00M  free = 1508.00M  (encrypted)"
+      },
+      "after": {
+        "pressure": "2",
+        "swap": "total = 15360.00M  used = 13852.00M  free = 1508.00M  (encrypted)"
+      }
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "seconds": 1.896,
+      "load_ms": 1794,
+      "response_received": true,
+      "before": {
+        "pressure": "2",
+        "swap": "total = 15360.00M  used = 13852.00M  free = 1508.00M  (encrypted)"
+      },
+      "after": {
+        "pressure": "2",
+        "swap": "total = 15360.00M  used = 13852.00M  free = 1508.00M  (encrypted)"
+      }
+    }
+  ],
+  "checks": {
+    "search_unique": true,
+    "opened_correct_source_passage": true,
+    "conversation_state_preserved": true,
+    "conversation_count_preserved": 12,
+    "diagnostics_actual_preview_export_clear_cancel": true,
+    "map_attribution_visible": true,
+    "map_attribution_narrow_visible": true
+  },
+  "simulations": {
+    "preview_clock_expiry": true,
+    "stale_workspace_blocks_export": true
+  },
+  "passed": true,
+  "chat": [
+    {
+      "question": "What color is the cabinet that stores the calibration lens at Brindlehaven Observatory?",
+      "expected_fact": "cobalt",
+      "verified": true,
+      "http": 200,
+      "answer": "The cobalt cabinet stores the calibration lens.",
+      "citations": [
+        {
+          "path": "knowledge/docs/brindlehaven.txt",
+          "support": {
+            "sha256": "8ba590907429a6547f786c7174d4b079e02e592ae09c1628845d0f6319a71801",
+            "excerpt": "Brindlehaven Observatory maintenance record. The calibration lens is checked every Tuesday. The calibration lens is stored in the cobalt cabinet. The recurring weekly check happens on Tuesday."
+          }
+        }
+      ]
+    },
+    {
+      "question": "Which weekday is the calibration lens checked at Brindlehaven Observatory?",
+      "expected_fact": "tuesday",
+      "verified": true,
+      "http": 200,
+      "answer": "Tuesday",
+      "citations": [
+        {
+          "path": "knowledge/docs/brindlehaven.txt",
+          "support": {
+            "sha256": "8ba590907429a6547f786c7174d4b079e02e592ae09c1628845d0f6319a71801",
+            "excerpt": "Brindlehaven Observatory maintenance record. The calibration lens is checked every Tuesday. The calibration lens is stored in the cobalt cabinet. The recurring weekly check happens on Tuesday."
+          }
+        }
+      ]
+    },
+    {
+      "question": "What day is the calibration lens checked every week?",
+      "expected_fact": "tuesday",
+      "verified": true,
+      "http": 200,
+      "answer": "The calibration lens is checked every Tuesday.",
+      "citations": [
+        {
+          "path": "knowledge/docs/brindlehaven.txt",
+          "support": {
+            "sha256": "8ba590907429a6547f786c7174d4b079e02e592ae09c1628845d0f6319a71801",
+            "excerpt": "Brindlehaven Observatory maintenance record. The calibration lens is checked every Tuesday. The calibration lens is stored in the cobalt cabinet. The recurring weekly check happens on Tuesday."
+          }
+        }
+      ]
+    },
+    {
+      "question": "When is the calibration lens checked?",
+      "expected_fact": "tuesday",
+      "verified": true,
+      "http": 200,
+      "answer": "The calibration lens is checked every Tuesday.",
+      "citations": [
+        {
+          "path": "knowledge/docs/brindlehaven.txt",
+          "support": {
+            "sha256": "8ba590907429a6547f786c7174d4b079e02e592ae09c1628845d0f6319a71801",
+            "excerpt": "Brindlehaven Observatory maintenance record. The calibration lens is checked every Tuesday. The calibration lens is stored in the cobalt cabinet. The recurring weekly check happens on Tuesday."
+          }
+        }
+      ]
+    },
+    {
+      "question": "What is the classified inventory number of the Zyrnovexa hydrofoil?",
+      "expected_fact": null,
+      "verified": true,
+      "http": 503,
+      "answer": "No matching catalog content found. Search the library for relevant text, or add and index suitable documents, then ask about that content.",
+      "citations": []
+    }
+  ],
+  "chat_failures": [],
+  "browser": "159.0.8154.59",
+  "blocked_external_requests": [],
+  "page_error_count": 0
+}
