@@ -661,6 +661,17 @@ def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=Fals
                             (path.suffix.lower() != '.zip' or prev[8] == 'zip-text-v2')):
                         unchanged += 1
                         continue
+                    # Cache stable unsupported files without freezing parser failures
+                    # or suppressing extraction when support is added later.
+                    if (prev and prev[:8] == (st.st_size, st.st_mtime_ns, provenance.get('source_url'),
+                            provenance.get('source_version'), provenance.get('license'),
+                            provenance.get('source_published_at'), provenance.get('source_verified_at'), 'unsupported')
+                            and prev[8] is None and st.st_size <= MAX_BYTES
+                            and path.suffix.lower() not in TEXT_EXT | {'.zip', '.pdf'}
+                            and filename.lower() not in TEXT_NAME
+                            and provenance.get('index_policy') not in ('metadata_only', 'metadata-only', 'none')):
+                        unchanged += 1
+                        continue
                     if provenance.get('index_policy') in ('metadata_only', 'metadata-only', 'none'):
                         body, parse_status, adapter, parse_error = '', 'metadata_only', None, None
                     else:
