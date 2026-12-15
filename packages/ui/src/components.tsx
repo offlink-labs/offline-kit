@@ -24,12 +24,13 @@ function ProvenanceLink({url,label}:{url?:string|null;label?:string|null}) {
   const safe=!!url&&/^https:\/\/[^\s]+$/i.test(url);
   return safe?<a href={url!} target="_blank" rel="noopener noreferrer">{label||url}</a>:<>{label||url||'Not recorded'}</>;
 }
-export function ProvenanceDetails({value}:{value:Provenance}) {
+export function ProvenanceDetails({value,origin}:{value:Provenance;origin?:string}) {
   return <dl className="ui-provenance">
     {value.application?<>
       <dt>Official website</dt><dd><ProvenanceLink url={value.website}/></dd>
       <dt>Download source</dt><dd><ProvenanceLink url={value.download}/></dd>
     </>:<><dt>Source</dt><dd>{value.source||'Source not recorded'}</dd></>}
+    {origin&&<><dt>Origin</dt><dd>{origin}</dd></>}
     <dt>License</dt><dd><ProvenanceLink url={value.licenseUrl} label={value.license||'License not recorded'}/></dd>
     <dt>{value.application?'Version':'Edition'}</dt><dd>{value.edition||(value.application?'Version unavailable':'Edition not recorded')}</dd>
     <dt>Publication date</dt><dd>{value.published||'Publication date unknown'}</dd>

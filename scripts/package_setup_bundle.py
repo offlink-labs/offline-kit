@@ -21,14 +21,14 @@ ROOT = Path(__file__).resolve().parents[1]
 INPUTS = (
     'bootstrap.sh', 'Makefile', 'GETTING_STARTED.md', 'TECHNICAL_GUIDE.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md',
     'docs/onboarding', 'docs/RECOVERY.md', 'docs/OFFLINE_REBUILD.md', 'docs/troubleshooting.md',
-    'docs/releases/v0.1.0-alpha.3-rc.3.md',
+    'docs/releases/v0.1.0-alpha.4.md', 'docs/knowledge/knowledge-index.md',
     'scripts', 'src', 'templates', 'config', 'schemas', 'packages/contracts', 'resources/sample-library',
     'frontend', 'packages/ui', 'docs/product/fixtures/alpha/catalog.json',
     'docs/site', 'docs/manual/reference-files.txt', 'docs/M7_PORTABILITY_RECOVERY.md',
     'tests/ui/check_packaged_manual.py', *build_ui.BOUND_INPUTS,
     'docs/COMMAND_LINE_TOOLS.md', 'docs/OLLAMA_OFFLINE_SETUP.md', 'docs/CONTENT.md',
     'knowledge/ADD_YOUR_FIRST_FILE.md', 'knowledge/DOWNLOAD_YOUR_FIRST_CONTENT_PACK.md',
-    'docs/ai/local-chat.md', 'docs/ai/models.md', 'docs/knowledge/search.md', 'knowledge/START_HERE.md',
+    'docs/maps/CUSTOM_AREAS.md', 'docs/ai/local-chat.md', 'docs/ai/models.md', 'docs/knowledge/search.md', 'knowledge/START_HERE.md',
 )
 REQUIRED = {'src/offline_kit/search_navigation.py', 'knowledge/START_HERE.md',
             'bootstrap.sh', 'scripts/serve_ui_offline.sh', 'scripts/onboarding_storage.sh',
@@ -58,6 +58,10 @@ def build(output, *, prepared=False):
     if missing:
         raise ValueError('Missing tracked release inputs: ' + ', '.join(sorted(missing)))
     map_assets = overview_assets(ROOT)
+    gazetteer = json.loads((ROOT / 'config/map-gazetteer.json').read_text())
+    if gazetteer['path'] != 'maps/packages/gazetteer/natural-earth-5.1.2-5.1.1/places.sqlite':
+        raise ValueError('Unexpected gazetteer path')
+    map_assets[gazetteer['path']] = gazetteer
     names.update(map_assets)
     if not prepared:
         subprocess.run(['make', 'ui-build'], cwd=ROOT, check=True)
@@ -66,6 +70,14 @@ def build(output, *, prepared=False):
         with gzip.GzipFile(fileobj=temporary, filename='', mode='wb', mtime=0) as compressed:
             with tarfile.open(fileobj=compressed, mode='w|') as archive:
                 for name in sorted(names):
+                    if name == gazetteer['path']:
+                        with gzip.open(ROOT / 'resources/maps/places.sqlite.gz', 'rb') as stream:
+                            data = stream.read(gazetteer['bytes'] + 1)
+                        if (len(data) != gazetteer['bytes'] or
+                                hashlib.sha256(data).hexdigest() != gazetteer['sha256']):
+                            raise ValueError('Incorrect Natural Earth gazetteer')
+                        package_ui_bundle._add_bytes(archive, 'offline-kit/' + name, data)
+                        continue
                     path = ROOT / name
                     if path.resolve() != path or not path.is_file():
                         raise ValueError(f'Expected a regular release file: {name}')

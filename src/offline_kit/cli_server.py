@@ -7,7 +7,8 @@ import socket
 
 import uvicorn
 
-from .web import create_app
+from .paths import PathError, ReadPaths
+from .web import ROOT, create_app
 
 
 def listen(port):
@@ -46,6 +47,10 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error('port must be between 1 and 65535')
+    try:
+        ReadPaths.checkout(ROOT).check()
+    except PathError as exc:
+        parser.error(f'Unavailable workspace ({exc.code})')
     login_fd = os.environ.pop('OFFLINE_KIT_LOGIN_OUTPUT_FD', None)
 
     def application(ports):

@@ -208,6 +208,12 @@
         "location_id": {
           "$ref": "#/$defs/id"
         },
+        "overlap_ids": {
+          "type": "array",
+          "maxItems": 500,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        },
         "provider_id": {
           "$ref": "#/$defs/id"
         },

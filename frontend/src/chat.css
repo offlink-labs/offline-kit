@@ -154,3 +154,6 @@
 .chat-source-results label > span { min-width:0; overflow-wrap:anywhere; }
 .chat-source-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
 .chat-source-actions .ui-button.chat-source-pill { border-radius:999px; }
+.chat-history .drive-services {border-top:0;padding-top:0;width:100%}
+
+.chat-history .chat-model {margin-bottom:.75rem}

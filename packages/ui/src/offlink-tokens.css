@@ -23,10 +23,9 @@
   --ui-signature-hover:#2b2f34; --ui-signature-border:#6d7077;
   --ui-tint:#e8f2dd; --ui-on-tint:#0b0b0c;
   --ui-card-radius:1.25rem; --ui-panel-radius:1.5rem; --ui-input-radius:.625rem;
-  --ui-button-radius:.5rem;
+  --ui-button-radius:.5rem; --ui-primary-radius:999px;
   --ui-button-shadow:0 1px 2px #0b0b0c0d,inset 0 1px 0 #ffffff80;
   --ui-button-hover-shadow:0 2px 5px #0b0b0c14,inset 0 1px 0 #ffffff80;
-  --ui-button-primary-shadow:0 2px 0 #0b0b0c26,inset 0 1px 0 #ffffff66;
   --ui-button-primary-hover-shadow:0 3px 8px #0b0b0c24,inset 0 1px 0 #ffffff80;
   --ui-duration:120ms; --ui-easing:ease-out;
   --ui-font-body:Lexend,system-ui,-apple-system,sans-serif;
@@ -52,7 +51,6 @@
   --ui-tint:#ffffff; --ui-on-tint:#000000;
   --ui-action-text:#000000; --ui-focus:#003c91;
   --ui-button-shadow:none; --ui-button-hover-shadow:none;
-  --ui-button-primary-shadow:none; --ui-button-primary-hover-shadow:none;
   --ui-success:#173b0d; --ui-success-surface:#e1eddc;
   --ui-warning:#573400; --ui-warning-surface:#fff0d4;
   --ui-danger:#780d00; --ui-danger-surface:#ffe7df;

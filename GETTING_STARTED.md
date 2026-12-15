@@ -2,6 +2,12 @@
 
 This guide takes you from a fresh checkout to the OFFLINE-KIT browser app on a compatible Mac.
 
+## Alpha.4 download
+
+Use [offline-kit-alpha4.tar.gz and its checksum](https://github.com/offlink-labs/offline-kit/releases/tag/v0.1.0-alpha.4). From the folder holding both files, run `shasum -a 256 -c offline-kit-alpha4.tar.gz.sha256`. Stop if verification fails. GitHub’s source archives omit the built interface and the offline world map.
+
+If you already have a kit, stop it and back it up. Extract into a separate empty folder and keep your earlier installation intact. See the [release notes and rollback instructions](docs/releases/v0.1.0-alpha.4.md).
+
 ## What you need
 
 - An Apple Silicon Mac running macOS 14 or later.
@@ -123,3 +129,7 @@ For the full setup, recovery, privacy, portability, and feature details, see [TE
 ## Questions and recommendations
 
 Email us at [support@offlinekit.org](mailto:support@offlinekit.org).
+
+## Take a map offline
+
+In **Library → Maps**, choose **Custom area** on the world map. Search for a place or enter coordinates, frame the area, check its size and choose **Download and install**. Follow the [custom map guide](docs/maps/CUSTOM_AREAS.md) to verify it after disconnecting.

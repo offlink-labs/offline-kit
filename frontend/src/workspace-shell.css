@@ -51,9 +51,8 @@
 }
 .shell .home-search .search-input {padding-inline: .85rem .1rem; border: 0; background: transparent; gap: .5rem;}
 .shell .home-search input {min-width: 0; min-height: 48px; color: var(--ui-text);}
-.shell .home-search .ui-button--signature {align-self: center; border-radius: 2rem; min-width: auto; gap: .8rem;}
+.shell .home-search .ui-button--signature {align-self: center; min-width: auto; gap: .8rem;}
 .shell .home-search .ui-button-orb {transform: rotate(-45deg);}
-:root[data-theme="dark"] .home-search {--ui-signature-background: #d2ef8a; --ui-signature-text: #101510; --ui-signature-accent: #101510; --ui-signature-on-accent: #d2ef8a; --ui-signature-hover: #e1f7b6;}
 .shell .activity-button {border-radius: 1.5rem; border-color: var(--ui-border); background: var(--ui-subtle);}
 .shell .activity-button:hover {background: var(--ui-tint); border-color: var(--ui-control-border);}
 @media (max-width: 58rem) {

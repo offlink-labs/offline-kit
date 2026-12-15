@@ -156,7 +156,7 @@ class StoragePortabilityTests(unittest.TestCase):
 
     def test_backup_guard_infers_source_and_restore_target_volumes_separately(self):
         recovery = load('recovery')
-        with mock.patch('storage.expected_mount', return_value=self.mount) as resolve:
+        with mock.patch('scripts.storage.expected_mount', return_value=self.mount) as resolve:
             with mock.patch.object(Path, 'is_mount', return_value=True):
                 guard = recovery.MountGuard(self.root)
                 guard.check()
@@ -164,7 +164,7 @@ class StoragePortabilityTests(unittest.TestCase):
         self.assertEqual(guard.mount, self.mount)
         destination = self.base / 'Replacement disk'
         destination.mkdir()
-        with mock.patch('storage.expected_mount', return_value=destination) as resolve:
+        with mock.patch('scripts.storage.expected_mount', return_value=destination) as resolve:
             with mock.patch.object(Path, 'is_mount', return_value=True):
                 restore_guard = recovery.MountGuard(destination)
                 restore_guard.check()

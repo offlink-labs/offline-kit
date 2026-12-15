@@ -9,15 +9,17 @@ import '../../packages/ui/src/components.css';
 import './workspace-shell.css';
 import {Chat} from './Chat';
 import {Settings} from './Settings';
+import {DriveStatus} from './DriveStatus';
+import {StorageDetail} from './StorageDetail';
+import {useWorkspace} from './useWorkspace';
+import {useStorageNavigation} from './useStorageNavigation';
 import {Downloads} from './Downloads';
 import {Catalog, type CatalogIntent} from './Catalog';
 import {Home, Icon, type View} from './Home';
-import {catalogLabel, driveLabel, readLocal, ReadinessError, type Health} from './readiness';
+import {readLocal, ReadinessError, type Health} from './readiness';
 import {MusicProvider} from './music/Player';
 import {useNetworkStatus} from './useNetworkStatus';
 import {Onboarding,useOnboarding} from './Onboarding';
-
-import './library.css';
 
 import './library.css';
 
@@ -30,7 +32,7 @@ export function App() {
   });
   const [initialCategory] = useState(()=>new URLSearchParams(window.location.search).get('category')||'');
   const [initialQuery] = useState(()=>new URLSearchParams(window.location.search).get('query')||'');
-  const [view,setView] = useState<View>(initialItem||initialCategory?'library':'home');
+  const [view,setView] = useState<View>(initialItem||initialCategory?'library':location.hash==='#settings/storage'?'settings':'home');
   const [menuOpen,setMenuOpen] = useState(false);
   const [health,setHealth] = useState<Health|null>(null);
   const [signInRequired,setSignInRequired] = useState(false);
@@ -42,10 +44,17 @@ export function App() {
   const [downloadPack,setDownloadPack] = useState<string|undefined>();
   const [recentSearches,setRecentSearches] = useState<string[]>([]);
   const priorView = useRef(view);
-  const storageTotal=health?.total_bytes;
-  const storageFree=health?.free_bytes;
-  const storageUsed=health?.used_bytes??(storageTotal!=null&&storageFree!=null?storageTotal-storageFree:undefined);
-  const storagePercent=storageTotal!=null&&storageUsed!=null&&storageTotal>0?Math.max(0,Math.min(100,100*storageUsed/storageTotal)):undefined;
+  const storage=useStorageNavigation(view,setView,menuOpen,setMenuOpen);
+  const workspace=useWorkspace(storage.detail);
+  const {invalidate}=workspace;
+  // Discard the navigation payload too. Remounting Catalog must not reopen a
+  // previously selected item after the original drive has been disconnected.
+  React.useEffect(()=>{
+    if (!workspace.invalidated) return;
+    setIntent({});
+    setRecentSearches([]);
+    setDownloadPack(undefined);
+  },[workspace.invalidated]);
   const healthRequest = useRef<AbortController | null>(null);
   const refreshHealth = React.useCallback(async (): Promise<Health | null> => {
     healthRequest.current?.abort();
@@ -55,6 +64,7 @@ export function App() {
     let next: Health;
     try {
       next = await readLocal<Health>('/api/health', controller, response => {
+        if(response.status===503) invalidate();
         launcherSignIn = response.status === 401 && response.headers.get('X-Offline-Kit-Launcher') === '1';
       });
     } catch (error) {
@@ -63,9 +73,10 @@ export function App() {
     if (healthRequest.current !== controller) return null;
     healthRequest.current = null;
     setSignInRequired(launcherSignIn);
+    if(next.status==='mount_changed'||next.status==='session_ended')invalidate();
     setHealth(next);
     return next;
-  }, []);
+  }, [invalidate]);
   React.useEffect(() => {
     void refreshHealth();
     const timer = window.setInterval(() => {
@@ -83,6 +94,12 @@ export function App() {
     if(term)setRecentSearches(previous=>[term,...previous.filter(q=>q.toLowerCase()!==term.toLowerCase())].slice(0,8));
   }
   function navigate(next:View,nextIntent:CatalogIntent={},nextPack?:string) {
+    if(storage.detail && next===view) {
+      storage.leave();
+      requestAnimationFrame(()=>document.getElementById('view-title')?.focus());
+      return;
+    }
+    storage.leave();
     if(next==='search' && nextIntent.query?.trim())rememberSearch(nextIntent.query);
     setDownloadPack(nextPack);setView(next);setMenuOpen(false);setIntent(nextIntent);setCatalogVisit(value=>value+1);
   }
@@ -94,18 +111,27 @@ export function App() {
     <a className="skip-link" href="#main-content">Skip to content</a>
     <aside className="sidebar" data-brand="offlink" aria-label="Workspace navigation">
       <div className="sidebar-top"><span className="brand-lockup"><img className="brand-icon" src={brandIconUrl} alt="" /><span className="brand">Offline Kit</span></span><Button variant="unstyled" className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={()=>setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'}/>{menuOpen ? 'Close' : 'Menu'}</Button></div>
-      <nav id="main-navigation" className={`side-nav ${menuOpen?'is-open':''}`} aria-label="Main navigation" onKeyDown={event=>{if(event.key==='Escape'){setMenuOpen(false);document.querySelector<HTMLButtonElement>('.menu-toggle')?.focus();}}}>{(['home','chat','search','library','downloads','settings'] as const).map(name=><Button variant="unstyled" key={name} type="button" aria-current={view===name?'page':undefined} onClick={()=>navigate(name)}><Icon name={name}/><span>{name==='downloads'?'Download':name[0].toUpperCase()+name.slice(1)}</span></Button>)}</nav>
-      <div className="workspace-tools"><Button variant="unstyled" type="button" className="workspace-trigger" popoverTarget="workspace-status"><Icon name="drive"/>Drive status</Button>
-      <div id="workspace-status" popover="auto" className="sidebar-status"><span><Icon name="drive"/><strong>Local workspace</strong></span><div className="sidebar-connectivity" role="status"><span title="Connection status reported by your browser"><Icon name={online?'network':'networkOff'}/>{online?'Online':'Offline'}</span><span><Icon name="drive"/>{driveLabel(health)}</span><span><Icon name="library"/>{catalogLabel(health)}</span></div>{storageUsed!=null&&storageFree!=null&&storagePercent!=null?<><small className="sidebar-storage-label">{`${Math.round(storageUsed/1e9)} GB used · ${Math.round(storageFree/1e9)} GB available`}</small><div className="sidebar-storage-meter" role="meter" aria-label="Drive storage used" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(storagePercent)} aria-valuetext={`${Math.round(storageUsed/1e9)} GB used, ${Math.round(storageFree/1e9)} GB available`}><span style={{width:`${storagePercent}%`}}/></div></>:<small className="sidebar-storage-label">Storage capacity unavailable</small>}<small>On this Mac and SSD</small></div></div>
+      <nav id="main-navigation" className={`side-nav ${menuOpen?'is-open':''}`} aria-label="Main navigation" onKeyDown={event=>{if(event.key==='Escape'){setMenuOpen(false);document.querySelector<HTMLButtonElement>('.menu-toggle')?.focus();}}}>{(['home','chat','search','library','downloads','settings'] as const).map(name=><Button variant="unstyled" key={name} type="button" aria-current={(storage.detail?'settings':view)===name?'page':undefined} onClick={()=>navigate(name)}><Icon name={name}/><span>{name==='downloads'?'Download':name[0].toUpperCase()+name.slice(1)}</span></Button>)}</nav>
+      <DriveStatus workspace={workspace} online={online} onStorage={()=>storage.open('drive-trigger')}/>
     </aside>
     <main data-brand="offlink" className="shell" id="main-content" tabIndex={-1}>
+    {storage.detail&&<StorageDetail workspace={workspace} onBack={storage.back} onDownload={storage.backToDownload}
+      onReviewDownloads={()=>navigate('downloads')}/>}
+    <div hidden={storage.detail} style={{display:storage.detail?'none':'contents'}}>
     <Onboarding guide={onboarding} home={view==='home'} onNavigate={navigate}/>
-    {view==='home'&&<Home health={health} onRefreshHealth={refreshHealth} onChat={()=>navigate('chat')} onSearch={query=>navigate('search',{query})} onBrowse={(filter,note)=>navigate('library',{category:({knowledge:'Read',maps:'Maps',projects:'Repos',repositories:'Repos',music:'Music',movies:'Movies',games:'Games',translation:'Translate'} as Record<string,string>)[filter]||'',kind:['projects','repositories'].includes(filter)?filter:'',note})} onOpen={item=>navigate('library',{item})}/>}
-    {(view==='library'||view==='search')&&<Catalog packagedRuntime={onboarding.status?.enabled===true} onOnboardingEvidence={onboarding.evidence} recentSearches={recentSearches} onRemember={rememberSearch} onForget={term=>setRecentSearches(previous=>previous.filter(q=>q!==term))} key={`${view}-${catalogVisit}`} view={view} intent={intent} onBook={item=>navigate('library',{item})} onMusic={track=>navigate('library',{category:'Music',musicTrack:track})} onDownload={(pack,name)=>navigate('downloads',{note:`Review the ${pack} pack for ${name}. No download starts until you confirm it.`},pack)}/>}
+    {view==='home'&&<Home onRefreshHealth={refreshHealth} workspace={workspace} onStorage={()=>storage.open('home-storage')} health={health} onChat={()=>navigate('chat')} onSearch={query=>navigate('search',{query})} onBrowse={(filter,note)=>navigate('library',{category:({knowledge:'Read',maps:'Maps',projects:'Repos',repositories:'Repos',music:'Music',movies:'Movies',games:'Games',translation:'Translate'} as Record<string,string>)[filter]||'',kind:['projects','repositories'].includes(filter)?filter:'',note})} onOpen={item=>navigate('library',{item})}/>}
+    {(view==='library'||view==='search')&&workspace.invalidated&&<section className="panel">
+      <h1 id="view-title" tabIndex={-1}>{view==='library'?'Library':'Search'}</h1>
+      <p role="status">{workspace.message}</p>
+      {workspace.retryable&&<Button onClick={workspace.refresh} disabled={!!workspace.busy}>Retry</Button>}
+    </section>}
+    {(view==='library'||view==='search')&&!workspace.invalidated&&<Catalog packagedRuntime={onboarding.status?.enabled===true} onOnboardingEvidence={onboarding.evidence} recentSearches={recentSearches} onRemember={rememberSearch} onForget={term=>setRecentSearches(previous=>previous.filter(q=>q!==term))} key={`${view}-${catalogVisit}`} view={view} intent={intent} onBook={item=>navigate('library',{item})} onMusic={track=>navigate('library',{category:'Music',musicTrack:track})} onDownload={(pack,name)=>navigate('downloads',{note:`Review the ${pack} pack for ${name}. No download starts until you confirm it.`},pack)}/>}
     {view==='downloads'&&intent.note&&<p className="catalog-notice" role="status">{intent.note}</p>}
-    {view==='downloads'&&<Downloads initialPack={downloadPack} onBrowse={category=>navigate('library',{category})}/>}
+    {view==='downloads'&&<Downloads initialPack={downloadPack} storageOpen={storage.detail}
+      onStorage={()=>storage.open('download-storage')} workspace={workspace} onBrowse={category=>navigate('library',{category})}/>}
     {view==='chat'&&<Chat onBook={item=>navigate('library',{item})} onSettings={()=>navigate('settings')} onMusic={()=>navigate('library',{category:'Music'})}/>}
-    {view==='settings'&&<Settings/>}
+    {view==='settings'&&<Settings key={String(workspace.invalidated)} workspace={workspace} onStorage={()=>storage.open('settings-storage')}/>}
+    </div>
     <footer>Local catalog · Sources stay on your SSD</footer>
   </main></div></MusicProvider></ConfirmationProvider>;
 }

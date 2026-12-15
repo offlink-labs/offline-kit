@@ -46,17 +46,12 @@ def inspect_archive(path, sha, tag):
         if entry:
             meta, name = entry.split(b'\t', 1)
             tree[name.decode()] = meta.split()[-1].decode()
-    required = (rc.REQUIRED - {'docs/releases/v0.1.0-alpha.3-rc.3.md'}) | {
+    required = ({name for name in rc.REQUIRED if not name.startswith('docs/releases/')}) | {
         f'docs/releases/{tag}.md', 'frontend/dist/THIRD_PARTY_NOTICES.txt',
         'manual/THIRD-PARTY-NOTICES.txt', 'schemas/product/UNICODE-LICENSE.txt'}
-    assets = {}
-    manifest = 'config/map-gazetteer.json'
-    if manifest in tree:
-        required.add(manifest)
-        data = json.loads(git('cat-file', 'blob', tree[manifest]))
-        assets[data['path']] = {key: data[key] for key in ('bytes', 'sha256')}
+    required.add('config/map-gazetteer.json')
     with tempfile.TemporaryDirectory() as tmp:
-        info = rc.verify(path, Path(tmp), required=required, extra_assets=assets, source_commit=sha)
+        info = rc.verify(path, Path(tmp), required=required, source_commit=sha)
     if info['local_path_review'] or digest != info['sha256']:
         raise ValueError('Archive changed or contains local path findings')
     policy = json.loads(git('cat-file', 'blob', tree['config/picomatch-mitigation-review.json']))

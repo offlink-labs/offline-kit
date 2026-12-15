@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Convert reviewed OSM extracts and query local GeoPackages without a network."""
 import argparse
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -72,7 +73,7 @@ def query(item, command, value, args):
     if not derived.is_file():
         raise ValueError(f"local derived map is missing for {item['id']}: {derived}")
     uri = f"file:{derived.as_posix()}?mode=ro"
-    with sqlite3.connect(uri, uri=True) as connection:
+    with closing(sqlite3.connect(uri, uri=True)) as connection:
         if command == "name":
             if not value or not value.strip():
                 raise ValueError("name query requires a non-empty search value")

@@ -28,11 +28,23 @@ html {background:var(--ui-canvas);color:var(--ui-text);font-family:var(--ui-font
 [data-brand="offlink"] .ui-button {min-height:48px;padding:.75rem 1.25rem;border-radius:var(--ui-button-radius);font-weight:550;letter-spacing:-.015em;line-height:1.4;box-shadow:var(--ui-button-shadow);transition:box-shadow var(--ui-duration) var(--ui-easing);}
 [data-brand="offlink"] .ui-button:hover:not(:disabled) {background:var(--ui-subtle);box-shadow:var(--ui-button-hover-shadow);}
 [data-brand="offlink"] .ui-button:active:not(:disabled) {box-shadow:inset 0 1px 3px #00000024;}
-.ui-button--primary,
-[data-brand="offlink"] .ui-button--primary {background:#0b0b0b;color:#fff;border-color:#0b0b0b;border-radius:999px;font-weight:650;box-shadow:none;}
-.ui-button--primary:hover:not(:disabled),
-[data-brand="offlink"] .ui-button--primary:hover:not(:disabled) {background:#292929;border-color:#292929;box-shadow:none;}
-[data-brand="offlink"] .ui-button--primary:active:not(:disabled) {box-shadow:inset 0 2px 3px #00000030;}
+/* Ordinary and signature primary actions share one silhouette and palette. */
+[data-brand="offlink"] :is(.ui-button--primary,.ui-button--signature) {
+  border-radius:var(--ui-primary-radius);
+  background:var(--ui-signature-background);
+  color:var(--ui-signature-text);
+  border-color:var(--ui-signature-border);
+  box-shadow:none;
+}
+[data-brand="offlink"] .ui-button--primary {font-weight:650;}
+[data-brand="offlink"] :is(.ui-button--primary,.ui-button--signature):hover:not(:disabled) {
+  background:var(--ui-signature-hover);
+  box-shadow:none;
+}
+[data-brand="offlink"] :is(.ui-button--primary,.ui-button--signature):active:not(:disabled) {
+  background:var(--ui-signature-background);
+  box-shadow:inset 0 0 0 2px var(--ui-signature-border);
+}
 [data-brand="offlink"] .ui-button--quiet {background:transparent;border-color:transparent;color:var(--ui-action-text);box-shadow:none;}
 [data-brand="offlink"] :is(.ui-button--destructive,.ui-button.ui-danger) {background:var(--ui-danger-surface);color:var(--ui-danger);border-color:var(--ui-danger);}
 [data-brand="offlink"] .ui-button:disabled {opacity:1;color:var(--ui-muted);background:var(--ui-subtle);border:1px solid var(--ui-border);box-shadow:none;}
@@ -66,8 +78,7 @@ html {background:var(--ui-canvas);color:var(--ui-text);font-family:var(--ui-font
 }
 
 /* v0.3 signature action: one native target; arrow is purely decorative. */
-[data-brand="offlink"] .ui-button--signature {display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;padding:.375rem .375rem .375rem 1.25rem;border-radius:999px;background:var(--ui-signature-background);color:var(--ui-signature-text);border-color:var(--ui-signature-border);}
-[data-brand="offlink"] .ui-button--signature:hover:not(:disabled) {background:var(--ui-signature-hover);}
+[data-brand="offlink"] .ui-button--signature {display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;padding:.375rem .375rem .375rem 1.25rem;}
 [data-brand="offlink"] .ui-button-label {min-width:0;text-align:left;}
 [data-brand="offlink"] .ui-button-orb {display:grid;place-items:center;flex:0 0 2.125rem;width:2.125rem;height:2.125rem;border-radius:50%;background:var(--ui-signature-accent);color:var(--ui-signature-on-accent);font-size:1.25rem;line-height:1;}
 [data-brand="offlink"] .ui-button--signature:disabled {background:var(--ui-subtle);color:var(--ui-muted);border-color:var(--ui-border);}

@@ -1,8 +1,9 @@
+import CustomArea from './CustomArea';
 import {useConfirmation} from '../../packages/ui/src/confirm';
 import {Button, SearchForm, SearchInput} from '../../packages/ui/src/primitives';
 import {Icon} from './Home';
 import RegionalMap from './RegionalMap';
-import {MapSourceBrowser} from './MapSourceBrowser';
+import {MapSourceBrowser, installationPreview} from './MapSourceBrowser';
 import React, {useEffect, useRef, useState} from 'react';
 import * as maplibregl from 'maplibre-gl';
 import type {Map as MapInstance, StyleSpecification, ExpressionSpecification} from 'maplibre-gl';
@@ -75,7 +76,7 @@ function newerSearchEditions(index: NamedPointIndex) {
   ));
 }
 
-function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?:string}) {
+export function OverviewMaps({onFiles,initialQuery='',initialRegion}:{onFiles?:()=>void;initialQuery?:string;initialRegion?:string}) {
   const confirmAction = useConfirmation();
 
   const [manager,setManager] = useState<'find'|'regions'|'search'|'imports'|null>(null);
@@ -86,6 +87,8 @@ function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?
   const closeManager = () => { setManager(null); managerTrigger.current?.focus(); };
   useEffect(()=>{ if(manager) managerHeading.current?.focus(); },[manager]);
   const container = useRef<HTMLDivElement>(null);
+  const [frame,setFrame]=useState<[number,number]>([64,60]);
+  const [custom,setCustom]=useState(false);
   const mapRef = useRef<MapInstance|null>(null);
   const [attempt,setAttempt] = useState(0);
   const [status,setStatus] = useState<Status|null>(null);
@@ -104,7 +107,7 @@ function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?
   const [regionMessage,setRegionMessage] = useState('');
   const [regionBusy,setRegionBusy] = useState<string|null>(null);
   const [regionTransfer,setRegionTransfer] = useState<RegionTransfer|null>(null);
-  const [activeRegion,setActiveRegion] = useState<string|null>(null);
+  const [activeRegion,setActiveRegion] = useState<string|null>(initialRegion??null);
   const [importScan,setImportScan] = useState<ImportScan|null>(null);
   const [importBusy,setImportBusy] = useState(false);
   const [importInstallId,setImportInstallId] = useState<string|null>(null);
@@ -169,7 +172,7 @@ function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?
   const selectPlace=(place:PlaceResult)=>{
     if(!mapRef.current){setSearchMessage('Map unavailable. Restore the verified overview and retry to view this place.');return;}
     setSelectedPlace(place);
-    mapRef.current.flyTo({center:[place.lon,place.lat],zoom:Math.min(place.kind==='city'?4:place.kind==='country'?2.5:14,mapRef.current.getMaxZoom()),essential:true});
+    mapRef.current.flyTo({center:[place.lon,place.lat],zoom:custom?12:Math.min(place.kind==='city'?4:place.kind==='country'?2.5:14,mapRef.current.getMaxZoom()),essential:true});
   };
   const refreshRegions=()=>fetch('/api/maps/regions',{cache:'no-store'}).then(async r=>{if(!r.ok)throw new Error('Regional package list unavailable');const data=await r.json();setRegions(data.packages||[]);setRegionsReady(true);setRegionMessage('');}).catch(e=>setRegionMessage(e instanceof Error?e.message:'Regional package list unavailable'));
   const refreshLocalDownloads=()=>fetch('/api/maps/downloads/local',{cache:'no-store'}).then(async r=>{if(!r.ok)throw new Error('Downloaded map list unavailable');const data=await r.json();setLocalDownloads(data.downloads||[]);setLocalDownloadsMessage(data.truncated?'Some downloads were omitted because the local map list reached its safety limit.':'');}).catch(e=>setLocalDownloadsMessage(e instanceof Error?e.message:'Downloaded map list unavailable'));
@@ -245,10 +248,10 @@ function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?
   };
   const installLocalDownload=async(item:LocalDownload)=>{
     if(item.state!=='downloaded'||!item.installable||regionBusy)return;
-    const installedBytes=item.inner_bytes||item.bytes;
-    if(!(await confirmAction("Install map", `Install ${item.name} (${(installedBytes/1e6).toFixed(1)} MB)?\nEdition: ${item.edition}\nLicense: ${item.license}\n\nThe original download remains at ${item.path}. The verified map will be copied into managed storage for viewing.`, false, true)))return;
     setRegionBusy(item.id);setRegionMessage('');
     try{
+      const preview=await installationPreview(item);
+      if(!(await confirmAction("Install map", `${preview}\n\nThe original remains at ${item.path}.`, false, true)))return;
       const response=await postMapChange(`/api/maps/downloads/${encodeURIComponent(item.id)}/${encodeURIComponent(item.edition)}/install`,{consent:true,sha256:item.sha256});
       let transfer:RegionTransfer=await response.json();if(!response.ok)throw new Error((transfer as any).detail||'Map installation failed');
       setRegionTransfer(transfer);
@@ -338,7 +341,14 @@ function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?
         if(!controller.signal.aborted&&container.current?.clientWidth&&container.current.clientHeight)map?.resize();
       });
       resizeObserver.observe(container.current!);
-      if(selected)map.fitBounds([[selected.bounds[0],selected.bounds[1]],[selected.bounds[2],selected.bounds[3]]],{padding:32,duration:0});
+      if(selected){
+        // The provider rectangle includes territorial waters south of Monaco.
+        // Frame the city on open while retaining the full coverage for panning.
+        const [w,s,e,n]=selected.bounds;
+        const city=selected.id==='monaco-shortbread-pmtiles' &&
+          w<=7.409 && s<=43.727 && e>=7.44 && n>=43.751;
+        map.fitBounds(city ? [[7.409,43.727],[7.44,43.751]] : [[w,s],[e,n]],{padding:32,duration:0});
+      }
       map.addControl(new maplibregl.AttributionControl({compact:false}),'bottom-left');
       map.addControl(new maplibregl.NavigationControl({visualizePitch:false}),'top-right');
       map.getCanvas().setAttribute('aria-label','Offline world map. Use arrow keys to pan and plus or minus to zoom.');
@@ -443,6 +453,7 @@ function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?
         <div className="map-world-heading">
           <h3 id="map-world-title">{selected?.name ?? 'World map'}</h3>
           <div className="map-world-actions">
+            {loaded&&!selected&&!custom&&<Button onClick={()=>{if(selectedPlace)mapRef.current?.jumpTo({center:[selectedPlace.lon,selectedPlace.lat]});setCustom(true)}}>Custom area</Button>}
             {loaded && <span className="map-ready-tag">Available offline</span>}
             {loaded && <Button variant="quiet" onClick={()=>{
               setSelectedPlace(null);
@@ -451,7 +462,10 @@ function OverviewMaps({onFiles,initialQuery=''}:{onFiles?:()=>void;initialQuery?
             }}>{selected?'Back to world map':'Reset view'}</Button>}
           </div>
         </div>
-        <div className="map-viewport"><div ref={container} className="map-canvas" data-awaiting-package={!status?.ready} aria-hidden={!status?.ready}/></div>
+        <div className="map-viewport"><div ref={container} className="map-canvas" data-awaiting-package={!status?.ready} aria-hidden={!status?.ready}/>{custom&&!selected&&<div className="area-frame" style={{inset:`${(100-frame[1])/2}% ${(100-frame[0])/2}%`}}/>}</div>
+        {custom&&!selected&&loaded&&mapRef.current&&<CustomArea frame={frame} resize={setFrame} map={mapRef.current} initialName={selectedPlace?.name||''} post={postMapChange}
+          close={()=>{setCustom(false);mapRef.current?.setMaxZoom(status?.max_zoom||5)}}
+          view={async id=>{await refreshRegions();setCustom(false);setActiveRegion(id);}}/>}
         <div className="map-viewer-footer" data-visible={!loaded || !!(selected && outsideCoverage)}>
           <p className="map-overview-status" role="status" data-map-ready={loaded}>{selected&&loaded&&outsideCoverage?`Outside coverage for ${selected.name} · worldwide overview.`:message}</p>
           {mapFailed && <Button onClick={()=>setAttempt(x=>x+1)}>Retry map</Button>}
