@@ -40,8 +40,17 @@ jobs:
       - name: Install FFmpeg test tools
         run: |
           if [ "${{ runner.os }}" = "Linux" ]; then
-            sudo apt-get update
-            sudo apt-get install --yes ffmpeg
+            # FFmpeg only needs Ubuntu packages. Hosted runners also configure
+            # unrelated third-party repositories whose outages must not block it.
+            ubuntu_sources=/etc/apt/sources.list.d/ubuntu.sources
+            test -s "$ubuntu_sources"
+            apt_sources="$(mktemp -d "$RUNNER_TEMP/ubuntu-apt-sources.XXXXXX")"
+            cp "$ubuntu_sources" "$apt_sources/ubuntu.sources"
+            apt_options=(-o Dir::Etc::sourcelist=/dev/null
+                         -o "Dir::Etc::sourceparts=$apt_sources"
+                         -o Acquire::Retries=2)
+            sudo apt-get "${apt_options[@]}" update
+            sudo apt-get "${apt_options[@]}" install --yes ffmpeg
           else
             # Intel Homebrew can compile the entire build chain from source.
             # Isolate the two test utilities from the kit and the system PATH.
