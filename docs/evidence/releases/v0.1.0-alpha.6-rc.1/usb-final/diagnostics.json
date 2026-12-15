@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "Preview and exact JSON export",
+    "Exclude/restore events",
+    "Discard and expiry",
+    "Clear cancellation and confirmation",
+    "Unavailable and retry",
+    "Light/dark/contrast and 200% text reflow",
+    "No external requests or diagnostic browser storage",
+    "Workspace replacement blocks stale export and pending clear confirmation"
+  ],
+  "errors": [],
+  "external_requests": []
+}
