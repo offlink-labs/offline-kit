@@ -34,6 +34,8 @@ jobs:
   distribution:
     if: github.event_name == 'workflow_dispatch'
     needs: policy-tests
+    permissions:
+      checks: read
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -44,27 +46,32 @@ jobs:
         run: |
           test "$GITHUB_REF" = refs/heads/release
           test "$GITHUB_ACTOR" = arelis-offlink
+          test "$GITHUB_TRIGGERING_ACTOR" = arelis-offlink
           [[ "$RECORD_FILE" =~ ^[a-zA-Z0-9_][a-zA-Z0-9._-]*\.json$ ]]
           [[ "$TAG" =~ ^v[0-9][a-zA-Z0-9._-]*$ ]]
+      - name: Verify release credential before checkout
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_READ_TOKEN }}
+        run: |
+          test -n "$GH_TOKEN"
+          test "$(gh api --hostname github.com user --jq .login)" = arelis-offlink
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           fetch-depth: 0
+          token: ${{ secrets.RELEASE_READ_TOKEN }}
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: '3.13'
-      - name: Retrieve candidate and checks for the exact tag
+      - name: Retrieve candidate and verify release branch rules
         env:
           GH_TOKEN: ${{ secrets.RELEASE_READ_TOKEN }}
         run: |
-          test "$(gh api --hostname github.com user --jq .login)" = arelis-offlink
           record="docs/evidence/releases/$TAG/$RECORD_FILE"
           sha="$(git rev-parse --verify "refs/tags/$TAG^{commit}")"
           asset="$(jq -er .build.artifact "$record")"
           [[ "$asset" =~ ^[a-zA-Z0-9_][a-zA-Z0-9._-]*\.tar\.gz$ ]]
           gh release download "$TAG" -p "$asset" -p "$asset.sha256" -D "$RUNNER_TEMP"
-          gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?per_page=100" > "$RUNNER_TEMP/checks.json"
-          jq -e '.total_count == (.check_runs | length)' "$RUNNER_TEMP/checks.json"
           gh api "repos/$GITHUB_REPOSITORY/rules/branches/release" > "$RUNNER_TEMP/rules.json"
           jq -e --slurpfile policy config/release-acceptance.json '
             [.[] | select(.type=="required_status_checks") | .parameters.required_status_checks[]] |
@@ -73,6 +80,14 @@ jobs:
           echo "BUILD_SHA=$sha" >> "$GITHUB_ENV"
           echo "ARCHIVE=$RUNNER_TEMP/$asset" >> "$GITHUB_ENV"
           echo "RECORD=$record" >> "$GITHUB_ENV"
+      - name: Read CI checks for the exact tag commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -n "$GH_TOKEN"
+          test -n "$BUILD_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$BUILD_SHA/check-runs?per_page=100" > "$RUNNER_TEMP/checks.json"
+          jq -e '.total_count == (.check_runs | length)' "$RUNNER_TEMP/checks.json"
       - name: Require independent authorization of the exact review
         env:
           APPROVED: ${{ vars.APPROVED_RELEASE_REVIEW_ID }}

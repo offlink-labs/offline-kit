@@ -1,6 +1,7 @@
 import datetime
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -121,3 +122,51 @@ class AcceptanceTests(unittest.TestCase):
             Path(str(path) + '.sha256').write_text('bad')
             with self.assertRaisesRegex(ValueError, 'Sidecar'):
                 runner.inspect_archive(path, 'a' * 40, 'v1')
+
+
+class DistributionWorkflowTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        workflow = (ROOT / '.github/workflows/release-acceptance.yml').read_text()
+        cls.job = workflow.split('\n  distribution:\n', 1)[1]
+
+    def step(self, name):
+        return self.job.split('      - name: ' + name + '\n', 1)[1].split('\n      - ', 1)[0]
+
+    def test_distribution_credential_boundaries(self):
+        permissions = self.job.split('    permissions:\n', 1)[1].split('\n    runs-on:', 1)[0]
+        self.assertEqual(permissions.strip(), 'checks: read')
+        self.assertIn("if: github.event_name == 'workflow_dispatch'", self.job)
+        self.assertLess(self.job.index('Verify release credential'), self.job.index('actions/checkout'))
+        self.assertIn('token: ${{ secrets.RELEASE_READ_TOKEN }}', self.job)
+        self.assertIn('persist-credentials: false', self.job)
+        candidate = self.step('Retrieve candidate and verify release branch rules')
+        self.assertIn('GH_TOKEN: ${{ secrets.RELEASE_READ_TOKEN }}', candidate)
+        self.assertIn('gh release download', candidate)
+        self.assertIn('/rules/branches/release', candidate)
+        checks = self.step('Read CI checks for the exact tag commit')
+        self.assertIn('GH_TOKEN: ${{ github.token }}', checks)
+        self.assertEqual(self.job.count('github.token'), 1)
+        self.assertNotIn('RELEASE_READ_TOKEN', checks)
+        self.assertIn('/commits/$BUILD_SHA/check-runs', checks)
+        self.assertEqual(self.job.count('/check-runs'), 1)
+        self.assertIn('vars.APPROVED_RELEASE_REVIEW_ID', self.job)
+
+    def test_dispatch_and_rerun_require_publisher(self):
+        guard = self.step('Require the reviewed branch and publisher').split('run: |', 1)[1]
+        env = dict(GITHUB_REF='refs/heads/release', GITHUB_ACTOR='arelis-offlink',
+                   GITHUB_TRIGGERING_ACTOR='arelis-offlink', TAG='v1', RECORD_FILE='acceptance.json')
+        for key in (None, 'GITHUB_REF', 'GITHUB_ACTOR', 'GITHUB_TRIGGERING_ACTOR'):
+            with self.subTest(key=key):
+                result = subprocess.run(['bash', '-ec', guard], env={**env, **({key: 'other'} if key else {})})
+                self.assertEqual(result.returncode == 0, key is None)
+
+    def test_release_secret_requires_correct_owner(self):
+        step = self.step('Verify release credential before checkout')
+        self.assertIn('GH_TOKEN: ${{ secrets.RELEASE_READ_TOKEN }}', step)
+        script = 'gh() { echo "$LOGIN"; }\n' + step.split('run: |', 1)[1]
+        for token, login, allowed in [('fixture', 'arelis-offlink', True), ('fixture', 'other', False),
+                                      ('', 'arelis-offlink', False)]:
+            with self.subTest(login=login, allowed=allowed):
+                result = subprocess.run(['bash', '-ec', script], env=dict(GH_TOKEN=token, LOGIN=login))
+                self.assertEqual(result.returncode == 0, allowed)
