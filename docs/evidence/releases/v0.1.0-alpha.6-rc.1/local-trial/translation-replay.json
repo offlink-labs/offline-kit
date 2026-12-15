@@ -1,0 +1,46 @@
+{
+  "translations": [
+    {
+      "pair": "en-es",
+      "input": "The library opens at eight in the morning.",
+      "output": "La biblioteca abre a las ocho de la mañana.",
+      "seconds": 0.805
+    },
+    {
+      "pair": "es-en",
+      "input": "La biblioteca está cerrada los domingos.",
+      "output": "The library is closed on Sundays.",
+      "seconds": 0.312
+    },
+    {
+      "pair": "en-es",
+      "input": "The train leaves at 7:30 from platform 4.",
+      "output": "El tren sale a las 7:30 desde la plataforma 4.",
+      "seconds": 0.104
+    },
+    {
+      "pair": "es-en",
+      "input": "Necesito dos billetes para Madrid, por favor.",
+      "output": "I need two tickets to Madrid, please.",
+      "seconds": 0.095
+    },
+    {
+      "pair": "en-es",
+      "input": "Please do not open the red door.",
+      "output": "Por favor, no abras la puerta roja.",
+      "seconds": 0.096
+    },
+    {
+      "pair": "es-en",
+      "input": "El agua está fría, pero el café está caliente.",
+      "output": "The water is cold, but the coffee is hot.",
+      "seconds": 0.095
+    }
+  ],
+  "chat": {
+    "answer": "The cabinet is cobalt.",
+    "source": "knowledge/docs/brindlehaven.txt",
+    "excerpt_verified": true
+  },
+  "saved_after_reload": true
+}

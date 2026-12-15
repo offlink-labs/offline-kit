@@ -1,0 +1,11 @@
+{'wifi_off': True, 'ipv4_default_absent': False, 'ipv6_default_absent': False}
+{'gemma3:1b': {'seconds': 2.09, 'load_ms': 2039, 'response_received': True, 'pressure_level': 1}}
+{'qwen2.5-coder:3b': {'seconds': 4.156, 'load_ms': 4047, 'response_received': True, 'pressure_level': 2}}
+{'browser': '159.0.8154.59', 'launch': True, 'ui_search': True}
+{'unique_result': True}
+{'answer': 'The calibration lens is stored in a cobalt cabinet.', 'citation_verified': True}
+{'unsupported_http': 503, 'unsupported_answer': 'No matching catalog content found. Search the library for relevant text, or add and index suitable documents, then ask about that content.', 'unsupported_citations': 0}
+Restored Wi-Fi, elapsed seconds 17.5
+
+[OFFLINE-KIT] Stopping toolkit-managed Ollama process
+Host service preserved, trial stopped, Wi-Fi on: True

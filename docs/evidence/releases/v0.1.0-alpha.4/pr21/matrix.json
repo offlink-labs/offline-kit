@@ -1,0 +1,374 @@
+{
+  "schema": 1,
+  "build": {
+    "tag": "v0.1.0-alpha.4",
+    "build_sha": "0b271f248d89a2ce21018fc268c70d7da7483a06",
+    "artifact": "candidate-final.tar.gz",
+    "sha256": "89670a6ba26cca14993ecb0497a64747bbbabb27d16acc7e6798eb93d5f7e151",
+    "files": 1651,
+    "tracked_matches": 544,
+    "mitigation_expires": "2026-12-24",
+    "advisory_expires": "2026-12-24",
+    "inventory_sha256": "916a54b32451f3f35d7683894f51ad15b698b9a19c5129693f4b8b6851c42e5a",
+    "policy_sha256": "9be6b1aac44b8ae5025e30835096a49bb0f109c8dacc1903f57a1dfc7ed0ddfb"
+  },
+  "ci": {
+    "tests (ubuntu-24.04)": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49443469311/job/152198498677"
+    ],
+    "tests (macos-15-intel)": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49443469311/job/152198499119"
+    ],
+    "ui": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49443469456/job/152198499657"
+    ],
+    "advisories": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49443469186/job/152198498315"
+    ],
+    "Packaged manual release gate": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49443469308/job/152198498614"
+    ],
+    "author-identity": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49443469274/job/152198498388"
+    ],
+    "release-bundle-verification": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49443469274/job/152198498711"
+    ]
+  },
+  "collected": "2026-12-14",
+  "environments": {
+    "A": {
+      "target": [
+        "M1",
+        8,
+        14,
+        "APFS SSD",
+        "clean"
+      ],
+      "os_version": "",
+      "machine": "",
+      "browser": "",
+      "runtime": ""
+    },
+    "B": {
+      "target": [
+        "M1",
+        8,
+        14,
+        "APFS USB flash",
+        "clean"
+      ],
+      "os_version": "",
+      "machine": "",
+      "browser": "",
+      "runtime": ""
+    },
+    "C": {
+      "target": [
+        "M5",
+        24,
+        26,
+        "encrypted APFS SSD",
+        "existing"
+      ],
+      "os_version": "26.4.1",
+      "machine": "MacBook Air M5 24 GB arm64",
+      "browser": "Chrome 159.0.8154.59",
+      "runtime": "Ollama 0.40.21, Python 3.12.16"
+    },
+    "D": {
+      "target": [
+        "M5",
+        24,
+        26,
+        "APFS USB flash",
+        "existing"
+      ],
+      "os_version": "26.4.1",
+      "machine": "MacBook Air M5 24 GB arm64",
+      "browser": "Chrome 159.0.8154.59",
+      "runtime": "Ollama 0.40.21, Python 3.12.16"
+    }
+  },
+  "checks": {
+    "privacy": {
+      "expected": "Review actual archive inventory and generated assets for private data.",
+      "observed": "No completed review or test evidence for this exact archive.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "licenses": {
+      "expected": "Review distribution rights, corresponding source and bundled notices for this exact artifact.",
+      "observed": "No completed review or test evidence for this exact archive.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "clean-first-use": {
+      "expected": "An independent tester completes first setup on a genuinely clean supported Mac.",
+      "observed": "No completed review or test evidence for this exact archive.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "unsupported-media": {
+      "expected": "On disposable unsupported media confirm rejection before any installation or data writes.",
+      "observed": "No completed review or test evidence for this exact archive.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "disconnect-recovery": {
+      "expected": "Review unexpected disconnect recovery on disposable media under an approved fault test plan.",
+      "observed": "No completed review or test evidence for this exact archive.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "A/clean": {
+      "expected": "On a clean Mac follow the documented prompts from an empty external folder. No undocumented tools or prior kit required.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "A/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "A/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "A/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "A/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "A/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "A/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "A/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "A/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "A/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "B/clean": {
+      "expected": "On a clean Mac follow the documented prompts from an empty external folder. No undocumented tools or prior kit required.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "B/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "B/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "B/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "B/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "B/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "B/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "B/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "B/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "B/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "No clean M1 trial for this candidate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "C/existing": {
+      "expected": "Existing Ollama on 11434 survives setup and shutdown. Kit uses 11435. A separate 11435 collision stops setup safely.",
+      "observed": "Host Ollama survived kit startup and shutdown. No retained SSD port-collision result.",
+      "status": "deferred",
+      "evidence": "ssd/m5-cycle.log"
+    },
+    "C/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "Chrome reached the local UI on the signed-in Mac. Automatic browser opening was not independently captured.",
+      "status": "deferred",
+      "evidence": "ssd/m5-online.json"
+    },
+    "C/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "Separate Wi-Fi-off replies took 2.090 s for Gemma and 4.156 s for Qwen. Pressure readings were 1 and 2.",
+      "status": "pass",
+      "evidence": "ssd/m5-wifi-off.json"
+    },
+    "C/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "Four files indexed. Four unchanged on repeat, no errors. Catalog verified.",
+      "status": "pass",
+      "evidence": "ssd/m5-index2.log"
+    },
+    "C/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "Unique Brindlehaven search result matched the cited document and support excerpt.",
+      "status": "pass",
+      "evidence": "ssd/m5-online.json"
+    },
+    "C/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "Cobalt cabinet answer and citation verified. Unsupported question produced HTTP 503 and no citations.",
+      "status": "pass",
+      "evidence": "ssd/m5-restricted.json"
+    },
+    "C/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "Wi-Fi-off restart and a separate outbound-denied run passed both models, search and cited Chat. Default routes persisted during Wi-Fi-off.",
+      "status": "pass",
+      "evidence": "ssd/m5-restricted.json"
+    },
+    "C/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "No retained SSD cancellation and retry evidence. USB transfer evidence is separate.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "C/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "Prior SSD ejection reported. No retained SSD script output and service check for this step.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "C/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "No physical SSD reconnect and unlock evidence. A software relaunch is insufficient.",
+      "status": "deferred",
+      "evidence": "README.md"
+    },
+    "D/existing": {
+      "expected": "Existing Ollama on 11434 survives setup and shutdown. Kit uses 11435. A separate 11435 collision stops setup safely.",
+      "observed": "Occupied kit port refused startup. Host Ollama on 11434 retained its original PID before, during and after kit use on 11435.",
+      "status": "pass",
+      "evidence": "../m5-usb/M5-USB-final.json"
+    },
+    "D/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "Default launcher opened the local app directly in a new Chrome session on a signed-in Mac. No logout or optional login configuration exercised.",
+      "status": "pass",
+      "evidence": "../m5-usb/M5-USB-final.json"
+    },
+    "D/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "Gemma 3 1B and Qwen 2.5 Coder 3B answered after separate unloads and reloads in all three runs.",
+      "status": "pass",
+      "evidence": "../m5-usb/M5-USB-final.json"
+    },
+    "D/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "Four documents indexed. Second run recorded four unchanged, zero new, zero deleted and zero errors. Catalog verification passed before and after testing.",
+      "status": "pass",
+      "evidence": "../m5-usb/M5-USB-final.json"
+    },
+    "D/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "Browser search for Brindlehaven found exactly one matching document, knowledge/docs/brindlehaven.txt.",
+      "status": "pass",
+      "evidence": "../m5-usb/M5-USB-final.json"
+    },
+    "D/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "The browser session sent a question through the Chat API. The answer identified the cobalt cabinet. The citation matched the file, excerpt, SHA-256 and current evidence endpoint. An unrelated question returned HTTP 503 with a no-match message and zero citations.",
+      "status": "pass",
+      "evidence": "../m5-usb/M5-USB-final.json"
+    },
+    "D/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "Standard launcher restarted with Wi-Fi powered off. Both models, search and Chat passed. Default routes persisted, so a separate run blocked outbound IPv4 and IPv6 for the app and Ollama and limited Chrome to loopback. Both runs passed.",
+      "status": "pass",
+      "evidence": "../m5-usb/M5-USB-final.json"
+    },
+    "D/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "Cancelled a local upload to the kit Ollama blob API at 8 MiB. HEAD returned 404 after cancellation. Retry returned 201, then HEAD returned 200. Both model manifests and all layers verified. The synthetic file stayed intact. This covers local transfer recovery only. Online installer cancellation remains untested.",
+      "status": "pass",
+      "evidence": "../m5-usb/M5-USB-final.json"
+    },
+    "D/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "The kit eject script reported safe removal. The volume disappeared and the original host Ollama listener survived.",
+      "status": "pass",
+      "evidence": "../m5-usb/M5-USB-final.json"
+    },
+    "D/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "After physical reinsertion the APFS volume ID and saved file hashes matched. No unlock was needed. Both models, search and cited chat worked offline without reindexing.",
+      "status": "pass",
+      "evidence": "../m5-usb/M5-USB-final.json"
+    }
+  },
+  "decision": "reject",
+  "approval": null
+}

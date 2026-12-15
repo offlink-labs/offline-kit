@@ -1,0 +1,33 @@
+{
+  "translations": [],
+  "extra": [
+    {
+      "question": "Which weekday is the calibration lens checked at Brindlehaven Observatory?",
+      "http": 503,
+      "answer": "No matching catalog content found. Search the library for relevant text, or add and index suitable documents, then ask about that content.",
+      "references": []
+    },
+    {
+      "question": "When is the calibration lens checked?",
+      "http": 200,
+      "answer": "The calibration lens is checked every Tuesday.",
+      "references": [
+        "knowledge/docs/brindlehaven.txt"
+      ]
+    },
+    {
+      "question": "What day is the calibration lens checked every week?",
+      "http": 503,
+      "answer": "No matching catalog content found. Search the library for relevant text, or add and index suitable documents, then ask about that content.",
+      "references": []
+    },
+    {
+      "question": "What color is the cabinet that stores the calibration lens at Brindlehaven Observatory?",
+      "http": 200,
+      "answer": "The calibration lens is stored in a cobalt cabinet.",
+      "references": [
+        "knowledge/docs/brindlehaven.txt"
+      ]
+    }
+  ]
+}
