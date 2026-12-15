@@ -2,11 +2,9 @@
 
 This guide takes you from a fresh checkout to the OFFLINE-KIT browser app on a compatible Mac.
 
-## Alpha.4 download
+## Alpha.6 RC1 physical test build
 
-Use [offline-kit-alpha4.tar.gz and its checksum](https://github.com/offlink-labs/offline-kit/releases/tag/v0.1.0-alpha.4). From the folder holding both files, run `shasum -a 256 -c offline-kit-alpha4.tar.gz.sha256`. Stop if verification fails. GitHub’s source archives omit the built interface and the offline world map.
-
-If you already have a kit, stop it and back it up. Extract into a separate empty folder and keep your earlier installation intact. See the [release notes and rollback instructions](docs/releases/v0.1.0-alpha.4.md).
+From the folder containing both supplied files, run `shasum -a 256 -c offline-kit-alpha6-rc1.tar.gz.sha256`. Stop if verification fails. Extract the verified archive into an empty folder. Keep your earlier installation intact. See the [candidate notes](docs/releases/v0.1.0-alpha.6-rc.1.md).
 
 ## What you need
 

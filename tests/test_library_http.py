@@ -5,6 +5,7 @@ HTTP, then maps the response URL back to its HTTPS identity. No external
 network is used; these tests exercise urllib's HTTP parsing and the downloader
 state/stream handling together.
 """
+import hashlib
 import http.server
 import importlib.util
 import tempfile
@@ -218,6 +219,23 @@ class LibraryHTTPAcceptanceTests(unittest.TestCase):
             library.download(asset | {"refresh_days": 0}, state, refresh=True)
         self.assertEqual(library.path_of(asset).read_bytes(), b"version-two")
         self.assertIn("If-None-Match", FixtureState.requests[-1][1])
+
+    def test_pinned_stream_without_length_accepts_exact_budget_only_after_hash_check(self):
+        body = b"unknown-length-body"
+        for expected in (body+b"missing", b"x"*len(body), body):
+            with self.subTest(expected=expected), self.use_local_transport():
+                asset = self.asset("unknown-length", max_bytes=len(expected),
+                                   expected_bytes=len(expected),
+                                   expected_sha256=hashlib.sha256(expected).hexdigest())
+                budget = {"remaining": len(expected)}
+                if expected != body:
+                    with self.assertRaisesRegex(RuntimeError, "SHA256 mismatch"):
+                        library.download(asset, {"assets": {}}, budget=budget, retries=0)
+                    self.assertFalse(library.path_of(asset).exists())
+                else:
+                    library.download(asset, {"assets": {}}, budget=budget, retries=0)
+                    self.assertEqual(library.path_of(asset).read_bytes(), body)
+                    self.assertEqual(budget["remaining"], 0)
 
     def test_unknown_length_budget_never_reads_or_publishes_over_budget(self):
         asset = self.asset("unknown-length")

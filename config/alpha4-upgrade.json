@@ -1,0 +1,14 @@
+{
+  "scripts/library.py": "06ebd7a15bc9348bc09f00c82d0fc4e117ed966ccb74e7b162c7eeb4347244db",
+  "scripts/package_setup_bundle.py": "c0eebb44b588076a066a4562934134d3f782a4b2899432399ba64a276aa31a8e",
+  "scripts/verify_alpha_rc.py": "d3240adfdfe2cdc7b839e92471bd61cc6f5f2dd732b8b0b2dfb146dee6645b96",
+  "src/offline_kit/runtime_context.py": "18c80792d3429fa43a8471e23a26e1e533bdd145aaab9999a31af9bb9bc30907",
+  "src/offline_kit/web.py": "fd6be0626e52faaeb77e4e8eeb1378dbd18d6c694d0e1bf23598ba368cbcb9cc",
+  "frontend/src/Downloads.tsx": "4e008e6acb984800e2804c7108cf575dc62069b54db55835640e2f97975fbbb2",
+  "GETTING_STARTED.md": "edd03579d262465544b1d13901f3359dff3adc61c4bde03c7d17c9ba22d88529",
+  "docs/site/src/overview.md": "b185fd33d41bb7cb1761279a9dc54d653209e83d5705465472ba48d21f5d4d92",
+  "config/dependency-advisory-review.json": "a883deab0a71b7228e63a4f9caeb72f5acbd216be1d3b3ffe916fa139006be24",
+  "config/picomatch-mitigation-review.json": "31ca910f9e4f3ab14a62c1967d38a81adddbdd0a78dbf7cd09d72d0fcf9e2c61",
+  "scripts/ai.py": "d868e30ce6e9a1bed1848952ab854c0d276053a4840f8f47048c84e8be066abd",
+  "THIRD_PARTY_NOTICES.md": "b24026037742cefa8b36efacac94467392e0416a7ff8ca68fdbcb44770f59026"
+}

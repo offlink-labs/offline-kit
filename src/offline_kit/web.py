@@ -253,6 +253,11 @@ class HandoffRequest(BaseModel):
     app: str
 
 
+class LibrarySelection(BaseModel):
+    selection: str = Field(max_length=65536)
+    us_use: bool = Field(False, strict=True)
+
+
 class DownloadRequest(BaseModel):
     pack: str
     plan_id: str | None = None
@@ -1641,6 +1646,36 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     @app.get('/api/discover')
     def discover_libraries():
         return signed.discover(content_store(), content_catalog())
+
+    @app.post('/api/discover/preview')
+    def preview_library(data: LibrarySelection, request: Request):
+        require_write(request)
+        from . import library_selection
+        plans, doc = signed.available(content_store(), content_catalog())
+        if not doc:
+            raise HTTPException(409, 'Open Discover offline libraries and update the catalog first.')
+        try:
+            selection = library_selection.parse(data.selection.encode('utf-8'))
+            preview = library_selection.resolve(selection, doc, plans, data.us_use)
+            from .content_install import object_path
+            store = content_store()
+            state = asset_state()
+            for item in preview['packs']:
+                plan = plans[item['id']]
+                item['installed'] = False
+                try:
+                    sources = legacy_view(plan['catalog'])['sources']
+                    if sources and all(state.get(s['id'], {}).get('download_status') == 'VERIFIED' for s in sources):
+                        item['installed'] = all(
+                            store.hash(object_path(a['sha256'])) == (a['sha256'], a['bytes'])
+                            for a in (entry['asset'] for entry in plan['assets']))
+                except (OSError, StorageError, ValueError):
+                    pass
+            return preview
+        except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+            raise HTTPException(400, 'Choose a valid Offline Kit library file.') from exc
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
 
     @app.post('/api/discover/refresh')
     def refresh_discover(request: Request):

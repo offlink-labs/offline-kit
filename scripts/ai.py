@@ -473,6 +473,15 @@ def normalized_question(question):
     return question
 
 
+# Day names answer these prompts without the literal words "weekday" or
+# "every week". Never strip those words from unrelated subjects or conditions.
+DAY_PROMPT = re.compile(
+    r'^\s*(?:on\s+)?(?:what|which)\s+(?:weekday|day\s+of\s+the\s+week|day(?=.*\s(?:each|every)\s+week[?!.]*\s*$))'
+    r'\s+(?:is|are|was|were|do|does|did)\s+', re.I)
+WEEKLY_SUFFIX = re.compile(r'\s+(?:each|every)\s+week[?!.]*\s*$', re.I)
+DAY_NAME = r'(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)'
+
+
 def query_terms(question):
     # Explicit API-version comparisons need both editions, including the one
     # lacking the parameter being compared. Retrieve by API, keep the complete
@@ -483,6 +492,8 @@ def query_terms(question):
             question = api.group()
     question = normalized_question(question)
     _, question = question_intent(question)
+    if DAY_PROMPT.match(question):
+        question = WEEKLY_SUFFIX.sub('', DAY_PROMPT.sub('', question))
     # The subject must match; its color may be stated without the word "color".
     question = re.sub(r'^\s*(?:what|which) colou?r (?:is|are|was|were)\s+', '', question, flags=re.I)
     question = re.sub(r'^\s*what is (?:the )?name of\s+', '', question, flags=re.I)
@@ -924,6 +935,14 @@ def exclusion_attached(question, body):
 
 def matching_excerpt(row, question, limit):
     result = _matching_excerpt(row, question, limit)
+    # Check the actual bounded excerpt, including after citation space is reserved.
+    if result and DAY_PROMPT.match(normalized_question(question)):
+        if not re.search(r'\b' + DAY_NAME + r's?\b', result[0], re.I):
+            return None
+        if WEEKLY_SUFFIX.search(question) and not re.search(
+                rf'\b(?:(?:each|every)\s+{DAY_NAME}|{DAY_NAME}s|weekly|(?:each|every)\s+week)\b',
+                result[0], re.I):
+            return None
     ref = receipt_reference(row)
     return (result[0], ref['label']) if result and ref else result
 

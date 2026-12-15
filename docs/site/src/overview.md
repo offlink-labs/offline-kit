@@ -18,3 +18,7 @@ description: Set up your kit, recover your files, and use the command-line tools
 ## Questions and recommendations
 
 Email us at [support@offlinekit.org](mailto:support@offlinekit.org).
+
+## Import a Builder file
+
+In Download → Import library, choose your .offlinekit.json file. Preview checks for catalog updates online. Review the storage allowance and confirm your downloads. Keep Download open until the queue finishes. Preview the same file again to skip verified packs. For upgrade and rollback instructions, open docs/releases/v0.1.0-alpha.5.md in the extracted kit.
