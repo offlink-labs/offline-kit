@@ -1,0 +1,9 @@
+{
+  "normal_eject_passed": true,
+  "mount_absent": true,
+  "host_ollama_preserved": true,
+  "approved_solidcraft_helper_cleanup": true,
+  "physical_reconnect": "passed",
+  "post_reconnect_host_ollama_preserved": true,
+  "owned_services_stopped": true
+}

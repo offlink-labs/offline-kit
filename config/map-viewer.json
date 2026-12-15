@@ -8,7 +8,8 @@
   "attribution": "\u00a9 OpenStreetMap contributors \u00b7 Protomaps \u00b7 Natural Earth",
   "license": "ODbL (OSM); Natural Earth public domain; glyphs SIL OFL; sprites MIT",
   "asset_commit": "028c18f713baecad011301ff7a69acc39bcc2ae7",
-  "build_recipe": "pmtiles 1.31.2 extract https://build.protomaps.com/20261206.pmtiles world.pmtiles --maxzoom=5",
+  "build_tool": "go-pmtiles 1.31.2",
+  "build_recipe": "pmtiles extract https://build.protomaps.com/20261206.pmtiles world.pmtiles --maxzoom=5",
   "assets": {
     "fonts/Noto Sans Devanagari Regular v1/0-255.pbf": {
       "bytes": 76044,

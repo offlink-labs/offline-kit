@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "cancelled_after_bytes": 8388608,
+  "retry_http": 201,
+  "blob_sha256": "012f33c7cf00965eafd58ebd5ee4f4fae934bcd4be145a62f93b0ae414cd4419",
+  "synthetic_fixture_unchanged": true,
+  "model_manifests_unchanged": true,
+  "scope": "Local synthetic blob upload, not installer interruption"
+}

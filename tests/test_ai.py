@@ -88,6 +88,60 @@ class AITests(unittest.TestCase):
                 self.assertEqual(answer, "Tuesday")
                 self.assertIn("knowledge/guide.txt", sources[0])
 
+    def test_storage_inflections_retrieve_the_original_usb_fixture(self):
+        body = ("Brindlehaven Observatory maintenance record. The calibration lens is checked every Tuesday. "
+                "The calibration lens is stored in the cobalt cabinet. The recurring weekly check happens on Tuesday.\n")
+        with sqlite3.connect(ai.DB) as con:
+            con.execute("UPDATE files SET body=? WHERE id=1", (body,))
+            con.execute("UPDATE files_fts SET body=? WHERE rowid=1", (body,))
+        settings = config()
+        settings["rag"]["max_context_chars"] = 2048
+        question = "What color is the cabinet that stores the calibration lens at Brindlehaven Observatory?"
+        evidence = []
+        def opener(request, timeout):
+            prompt = json.loads(request.data)["prompt"]
+            self.assertIn(question, prompt)
+            self.assertIn("is stored in the cobalt cabinet", prompt)
+            return io.BytesIO(json.dumps({"response": json.dumps({"answer": "cobalt"})}).encode())
+        answer, sources = ai.ask(question, config=settings, opener=opener, evidence_sink=evidence)
+        self.assertEqual(answer, "cobalt")
+        self.assertIn("knowledge/guide.txt", sources[0])
+        self.assertEqual(len(evidence), 1)
+        self.assertIn("is stored in the cobalt cabinet", evidence[0]["excerpt"])
+
+    def test_storage_inflections_match_in_both_directions(self):
+        for source_word in ("store", "stores", "stored", "storing"):
+            body = f"Brindlehaven cabinet {source_word} calibration lens"
+            with sqlite3.connect(ai.DB) as con:
+                con.execute("UPDATE files SET body=? WHERE id=1", (body,))
+                con.execute("UPDATE files_fts SET body=? WHERE rowid=1", (body,))
+            for query_word in ("store", "stores", "stored", "storing"):
+                with self.subTest(source=source_word, query=query_word):
+                    rows = ai.fts_retrieve(f"Brindlehaven cabinet {query_word} calibration lens", config())
+                    self.assertEqual(len(rows), 1)
+                    self.assertEqual(rows[0][0], "knowledge/guide.txt")
+
+    def test_storage_inflections_keep_qualifiers_and_negation_required(self):
+        body = "Brindlehaven cabinet stored calibration lens"
+        with sqlite3.connect(ai.DB) as con:
+            con.execute("UPDATE files SET body=? WHERE id=1", (body,))
+            con.execute("UPDATE files_fts SET body=? WHERE rowid=1", (body,))
+        for question in ("Brindlehaven northern cabinet stores calibration lens",
+                         "Brindlehaven cabinet not stored calibration lens",
+                         "Zyrnovexa cabinet stores calibration lens"):
+            with self.subTest(question=question), self.assertRaises(ai.NoMatchingContent):
+                ai.ask(question, config=config(), opener=lambda *a, **kw: self.fail("model called"))
+
+    def test_storage_inflections_do_not_match_similar_unrelated_words(self):
+        for word in ("storehouse", "restored", "storage"):
+            body = f"Brindlehaven cabinet {word} calibration lens"
+            with sqlite3.connect(ai.DB) as con:
+                con.execute("UPDATE files SET body=? WHERE id=1", (body,))
+                con.execute("UPDATE files_fts SET body=? WHERE rowid=1", (body,))
+            with self.subTest(word=word), self.assertRaises(ai.NoMatchingContent):
+                ai.ask("Brindlehaven cabinet stores calibration lens", config=config(),
+                       opener=lambda *a, **kw: self.fail("model called"))
+
     def test_day_questions_preserve_constraints_and_require_schedule_evidence(self):
         for question in ("Which weekday is the offline guide updated?",
                          "What day is the offline guide available every week?",

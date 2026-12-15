@@ -1,0 +1,200 @@
+{
+  "models_before_eject": {
+    "gemma3:1b": {
+      "seconds": 1.829,
+      "load_ms": 1783,
+      "response_received": true,
+      "pressure_level": 2
+    },
+    "qwen2.5-coder:3b": {
+      "seconds": 3.888,
+      "load_ms": 3790,
+      "response_received": true,
+      "pressure_level": 2
+    },
+    "browser": "159.0.8154.59",
+    "launch": true,
+    "ui_search": true,
+    "unique_result": true,
+    "answer": "The calibration lens is stored in a cobalt cabinet.",
+    "citation_verified": true,
+    "unsupported_http": 503,
+    "unsupported_answer": "No matching catalog content found. Search the library for relevant text, or add and index suitable documents, then ask about that content.",
+    "unsupported_citations": 0
+  },
+  "offline_reconnect": {
+    "wifi_off": true,
+    "network_state": "Network information\n\nIPv4 network interface information\n   No IPv4 states found\n\n   REACH : flags 0x00000000 (Not Reachable)\n\nIPv6 network interface information\n   No IPv6 states found\n\n\n   REACH : flags 0x00000000 (Not Reachable)\n",
+    "route4": "route: writing to routing socket: not in table\n",
+    "route6": "route: writing to routing socket: not in table\n",
+    "vpn_connected": false,
+    "external_connection_results": {
+      "1.1.1.1": 51,
+      "2606:4700:4700::1111": 65
+    },
+    "default_routes_absent_verified": true,
+    "gemma3:1b": {
+      "seconds": 1.842,
+      "load_ms": 1787,
+      "response_received": true,
+      "pressure_level": 1
+    },
+    "qwen2.5-coder:3b": {
+      "seconds": 3.66,
+      "load_ms": 3562,
+      "response_received": true,
+      "pressure_level": 1
+    },
+    "browser": "159.0.8154.59",
+    "launch": true,
+    "ui_search": true,
+    "unique_result": true,
+    "answer": "The cabinet is cobalt.",
+    "citation_verified": true,
+    "unsupported_http": 503,
+    "unsupported_answer": "No matching catalog content found. Search the library for relevant text, or add and index suitable documents, then ask about that content.",
+    "unsupported_citations": 0
+  },
+  "actual_model_transfer": {
+    "model": "all-minilm:22m",
+    "publisher": "https://ollama.com/library/all-minilm:22m",
+    "manifest_bytes": 45960996,
+    "scope": "Actual official model pull via Ollama CLI; SIGINT partial transfer then one retry; separate store with APFS-cloned existing models",
+    "cancel_exit": -2,
+    "cancel_observed_allocated_bytes": 4292608,
+    "cancelled_before_model_publication": true,
+    "retry_success": true,
+    "model_hashes_verified": true,
+    "existing_files_unchanged": 17,
+    "embedding_dimensions": 384,
+    "elapsed_seconds": 12.34,
+    "passed": true,
+    "host_service_unchanged": true,
+    "trial_server_stopped": true
+  },
+  "sign_in": {
+    "source": "9c7029b5814336cd9779b5cadaf735401441e656",
+    "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+    "automatic_browser_home": "pass: user reports Home opened automatically",
+    "fresh_macos_logout_signin": "pass: explicitly confirmed by the user",
+    "launch_log": "startup complete; no browser-handler warning",
+    "search": "pass: automated against user-launched server, unique source and Tuesday passage",
+    "chat": "pass: four retrieval questions with correct facts and references",
+    "recorded_at": "2026-12-15T19:25:18.992909+00:00",
+    "check_status": "pass",
+    "evidence_basis": {
+      "macos_logout_and_signin": "user-confirmed",
+      "automatic_browser_opening_to_home": "user-observed",
+      "candidate_inventory_and_successful_startup": "locally verified handoff log",
+      "search_and_four_grounded_chat_prompts": "automated checks against the user-launched candidate"
+    },
+    "confirmed_at": "2026-12-15T21:06:50.048273+00:00"
+  },
+  "reconnect": {
+    "source": "9c7029b5814336cd9779b5cadaf735401441e656",
+    "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+    "physical_reconnect": "user-confirmed unplug/replug and unlock",
+    "volume_uuid_verified": true,
+    "pre_eject_files_matched": [
+      "knowledge/docs/brindlehaven.txt",
+      "index/catalog.sqlite",
+      "models/ollama/manifests/registry.ollama.ai/library/qwen2.5-coder/3b",
+      "models/ollama/manifests/registry.ollama.ai/library/gemma3/1b"
+    ],
+    "packaged_files_verified": 1665,
+    "reindex_performed": false,
+    "checked_at": "2026-12-15T21:27:28.180055+00:00",
+    "passed": true,
+    "offline_relaunch_passed": true,
+    "wifi_restored": true,
+    "vpn_remains_disconnected": true,
+    "host_service_preserved": true,
+    "trial_services_stopped": true
+  },
+  "search_after_signin": {
+    "passed": true,
+    "unique_result": true,
+    "matching_passage_opened": true,
+    "expected_fact_visible": "Tuesday",
+    "browser": "159.0.8154.59",
+    "scope": "Automated browser against user-launched server; separate automation browser profile"
+  },
+  "chat_after_signin": {
+    "translations": [],
+    "extra": [
+      {
+        "question": "Which weekday is the calibration lens checked at Brindlehaven Observatory?",
+        "http": 200,
+        "answer": "Tuesday",
+        "references": [
+          "knowledge/docs/brindlehaven.txt"
+        ]
+      },
+      {
+        "question": "When is the calibration lens checked?",
+        "http": 200,
+        "answer": "The calibration lens is checked every Tuesday.",
+        "references": [
+          "knowledge/docs/brindlehaven.txt"
+        ]
+      },
+      {
+        "question": "What day is the calibration lens checked every week?",
+        "http": 200,
+        "answer": "The calibration lens is checked every Tuesday.",
+        "references": [
+          "knowledge/docs/brindlehaven.txt"
+        ]
+      },
+      {
+        "question": "What color is the cabinet that stores the calibration lens at Brindlehaven Observatory?",
+        "http": 200,
+        "answer": "The calibration lens is stored in a cobalt cabinet.",
+        "references": [
+          "knowledge/docs/brindlehaven.txt"
+        ]
+      }
+    ]
+  },
+  "diagnostics": {
+    "passed": true,
+    "checks": [
+      "Preview and exact JSON export",
+      "Exclude/restore events",
+      "Discard and expiry",
+      "Clear cancellation and confirmation",
+      "Unavailable and retry",
+      "Light/dark/contrast and 200% text reflow",
+      "No external requests or diagnostic browser storage",
+      "Workspace replacement blocks stale export and pending clear confirmation"
+    ],
+    "errors": [],
+    "external_requests": []
+  },
+  "collision": {
+    "passed": true,
+    "exit_code": 1,
+    "host_unchanged": true,
+    "occupied_listener_preserved": true
+  },
+  "eject": {
+    "source": "9c7029b5814336cd9779b5cadaf735401441e656",
+    "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+    "passed": true,
+    "normal_eject_script": true,
+    "force_used": false,
+    "unmounted_verified": true,
+    "host_ollama_unchanged": true,
+    "initial_blocker": "two idle SolidCraft cwd-only sessions, closed with SIGTERM",
+    "recorded_at": "2026-12-15T21:16:44.742991+00:00"
+  },
+  "index_first": "Catalog: total 10, new/modified 10, unchanged 0, deleted 0, errors 0",
+  "index_repeat": "Catalog: total 10, new/modified 0, unchanged 10, deleted 0, errors 0",
+  "scope_notes": [
+    "Actual macOS logout/sign-in, automatic browser Home and physical replug/unlock are user observations; other listed checks were measured by tools.",
+    "Models/Search/Chat were restarted with Wi-Fi off and VPN disconnected; external IPv4/IPv6 controls failed; networking restored.",
+    "macOS route returns zero even for not-in-table, so route text and scutil reachability were verified.",
+    "Initial safe eject refused idle SolidCraft directory holders; specific holders closed, then ordinary eject succeeded. No force-eject.",
+    "The actual 45.96 MB embedding model pull is transfer-integrity evidence, not additional generative-answer-quality coverage."
+  ]
+}

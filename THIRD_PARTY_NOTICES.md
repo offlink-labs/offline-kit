@@ -11,6 +11,23 @@ and includes all three font notices in the static assets. Poppins, Lexend and
 JetBrains Mono use OFL-1.1; their license texts are in
 [`frontend/public/assets/licenses`](frontend/public/assets/licenses).
 
+The interface also bundles MapLibre, PMTiles, Protomaps styling and their runtime
+dependencies. Preserve [map runtime notices](frontend/public/assets/licenses/Map-runtime-NOTICES.txt),
+[PMTiles](frontend/public/assets/licenses/PMTiles-LICENSE.txt),
+[Protomaps styling](frontend/public/assets/licenses/Protomaps-basemaps-LICENSE.txt),
+[murmurhash](frontend/public/assets/licenses/murmurhash-js-LICENSE.txt), and
+[sprite notices](frontend/public/assets/licenses/Map-sprites-LICENSE.txt).
+The packager copies these files into `frontend/dist/assets/licenses/`.
+
+The ebook reader includes vendored Foliate, fflate and zip.js. Their source,
+revision, local changes and license texts are in
+[frontend/vendor/foliate-js](frontend/vendor/foliate-js/PROVENANCE.json).
+Generated `frontend/dist/reader-notices.txt` retains those MIT and BSD notices.
+The handbook carries [Astro/Starlight notices](docs/site/public/THIRD-PARTY-NOTICES.txt)
+as `manual/THIRD-PARTY-NOTICES.txt`; its build source is under `docs/site/`.
+Map glyph and database terms are separate from the software licenses; see
+[map data notices](resources/maps/DATA_NOTICE.md).
+
 Development dependencies are build inputs, not part of the static runtime
 archive by default. Preserve their notices when distributing tool caches or
 source packages. MPL-2.0 components (including build-tool binaries/certifi) and
@@ -27,7 +44,10 @@ the same data. See the [data provenance](schemas/product/README.md) and bundled
 
 Exact public package versions, scopes and license provenance are recorded in
 [`config/release-dependencies.json`](config/release-dependencies.json).
-Frontend declarations come from the committed package lock. Python declarations
+Frontend declarations come from the committed package lock. The table below is
+a historical toolchain summary, not the complete current runtime inventory;
+use the versioned JSON inventory and bundled component notices above for the
+current distribution. Python declarations
 were checked against each exact PyPI version's metadata on 2026-11-13. The
 operational-runtime list describes the staged runtime snapshot, separate from
 the fully pinned CI environment. CI checks reject drift in frontend/CI entries.
@@ -133,7 +153,9 @@ artifact does not grant permission to redistribute every artifact publicly.
 Gemma model weights retain the Gemma terms and bundled license/notice components.
 Downloaded library items retain their recorded licenses and provenance in
 `config/library-packs.json`; the source release excludes downloaded content,
-models, installers, project files and private UI state. Source metadata alone is
+models, installers, project files and private UI state, except for the explicitly
+bundled map overview, glyphs, sprites and Natural Earth gazetteer described below.
+Source metadata alone is
 not an independent license grant or a blanket redistribution clearance.
 
 ## Translation evaluation artifacts
@@ -143,7 +165,7 @@ The proposed Bergamot translation engine is `@browsermt/bergamot-translator`
 `docs/M5_TRANSLATION_ASSET_MANIFEST.md`. The selected Mozilla Translations
 `en-es` and `es-en` model files are also MPL-2.0; Mozilla states this in its
 README and confirmed it for released weights in issue #1434, resolved by merged
-PR #1454. See the [notice review](docs/evidence/translation/M5_TRANSLATION_NOTICE_REVIEW.md).
+PR #1454. See the [notice review](https://github.com/offlink-labs/offline-kit/blob/7390882ace115a69999abc3f4993776312b54c06/docs/evidence/translation/M5_TRANSLATION_NOTICE_REVIEW.md).
 The local npm package copy does not contain a standalone MPL license file.
 Before any distribution, include the official MPL-2.0 text, preserve upstream
 notices and attribution, and provide a reasonable way to obtain corresponding
@@ -164,6 +186,13 @@ separate, explicit network advisory lookup; it sends public package coordinates
 only. A passing metadata check is not a comprehensive legal review.
 
 ## Worldwide map preview
+
+The kit archive includes `maps/packages/global-overview/world.pmtiles`, a
+Protomaps OpenStreetMap-derived worldwide overview. It is distributed map data,
+not only a reference to a future download. Preserve the adjacent `NOTICE.md`
+and [tracked map data notice](resources/maps/DATA_NOTICE.md), which identify
+OpenStreetMap attribution, the ODbL 1.0 license, source snapshot and extraction
+recipe. Preserve `fonts/OFL.txt` for the bundled Noto glyphs and the sprite notice.
 
 The packaged city and country index is derived from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain populated places and country data. The builder checks both inputs against the hashes in config/map-gazetteer.json. The build reads `resources/maps/places.sqlite.gz` from the source tree and verifies the decompressed data. The release archive contains `maps/packages/gazetteer/natural-earth-5.1.2-5.1.1/places.sqlite`.
 

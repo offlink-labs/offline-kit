@@ -19,6 +19,7 @@ ADDITIONS = (
     'scripts/run_release_acceptance.py', 'scripts/validate_release_acceptance.py', 'scripts/traffic.mjs',
     'src/offline_kit/diagnostics.py', 'frontend/src/Diagnostics.tsx', 'frontend/src/diagnostics.css',
     'docs/privacy.md', 'docs/UI_PRIVACY_AND_RETENTION.md', 'docs/ui/LOCAL_DIAGNOSTICS.md',
+    'resources/maps/DATA_NOTICE.md',
 )
 
 

@@ -1,6 +1,8 @@
 # Privacy, local processing and security
 
-Offline Kit is designed so **provisioned local chat, catalog search and reading** do not require a hosted account or remote inference. Its managed Ollama service listens on `127.0.0.1:11434`; the offline browser launcher uses `127.0.0.1:8011`. Browser routes require username `kit` and a fresh password printed in the launch terminal on each server start. This local login does not make the service suitable as a public server; don't expose those services to a LAN or internet without a separately reviewed security design.
+Offline Kit is designed so **provisioned local chat, catalog search and reading** do not require a hosted account or remote inference. Its managed Ollama service listens on `127.0.0.1:11435`; an existing host Ollama service on `11434` stays separate. The offline browser launcher uses `127.0.0.1:8011` by default.
+
+The standard browser launcher opens directly without a password prompt and checks the application origin and browser request context. Explicit password-login configurations use username `kit` and a local password; the packaged app instead uses a launcher-owned bearer session. These controls do not protect against every process running on an unlocked Mac or make the service suitable as a public server. Do not expose these services to a LAN or internet without a separately reviewed security design.
 
 ## Offline does not mean no network ever
 
@@ -42,6 +44,6 @@ GitHub is not a backup for personal data. Existing project/configuration backups
 
 ## Public release review
 
-The GitHub repo remains **private**. Before publication, audit all docs, code, git history, screenshots, commits, manifests, linked accounts, contributor identities, secrets and asset licensing. Publishing a sanitized README does not erase historical metadata or private identity exposure.
+The project has a public source repository. Review each release's actual archive, generated assets, screenshots and corresponding source for private data and licensing before distribution. Keep personal content and local runtime state out of release artifacts. An archive review does not establish that all repository history, linked accounts or contributor metadata have been reviewed; changing a README does not erase earlier exposure.
 
 See [recovery](RECOVERY.md), [getting started](getting-started.md), [contributing](contributing.md).

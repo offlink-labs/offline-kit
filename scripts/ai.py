@@ -386,7 +386,8 @@ def question_intent(question):
 
 def term_forms(term):
     """Small inflection expansions, not synonyms or unrestricted prefix matching."""
-    for family in ('take takes took taken taking', 'write writes wrote written writing'):
+    for family in ('take takes took taken taking', 'write writes wrote written writing',
+                   'store stores stored storing'):
         words = family.split()
         if term in words:
             return frozenset(words)

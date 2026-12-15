@@ -75,11 +75,13 @@ Start the browser app:
 bash scripts/serve_ui_offline.sh
 ```
 
-Leave Terminal open. On the same Mac, open the address printed by the launcher (usually [http://127.0.0.1:8011/](http://127.0.0.1:8011/)). The default launcher opens the app directly. Select **Search** to try the sample library. The app is served from your Mac; it is not a public website. Home, Search, Library, Download, and Settings are available. Search, Library, and Chat share offline artist, author, and book passage lookups. Other Chat questions use the local Ollama model with eligible indexed sources.
+Leave Terminal open. When launched interactively in Terminal, the app opens in your default browser after the local server is ready. If no browser opens, use the printed address (usually [http://127.0.0.1:8011/](http://127.0.0.1:8011/)). Select **Search** to try the sample library. The app is served from your Mac; it is not a public website. Home, Search, Library, Download, and Settings are available. Search, Library, and Chat share offline artist, author, and book passage lookups. Other Chat questions use the local Ollama model with eligible indexed sources.
 
 Your kit includes two introductory exercises. Start with [Start Here](knowledge/START_HERE.md). Go straight to **Find your platform** and search for **Moonberry Express** in the app. Then try [Add Your First File](knowledge/ADD_YOUR_FIRST_FILE.md) with something of your own.
 
 Press **Ctrl-C** in the Terminal window to stop the browser app.
+
+To start without opening a browser, run `OFFLINE_KIT_NO_BROWSER=1 bash scripts/serve_ui_offline.sh`. Redirected/noninteractive launches and private login-FD handoffs do not open a browser. Direct CLI users can also pass `--no-browser` to `python -m offline_kit.cli_server`. Existing authentication still applies; credentials are never placed in the opened URL.
 
 ## 6. Add optional starter content
 
