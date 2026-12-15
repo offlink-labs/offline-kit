@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline, incremental SQLite FTS5 index. No downloads and no external packages."""
 import argparse
+from contextlib import closing, nullcontext
 import datetime as dt
 import hashlib
 from html.parser import HTMLParser
@@ -27,6 +28,9 @@ from offline_kit.content_catalog import load_catalog
 from offline_kit.content_plans import legacy_view
 from offline_kit.content_install import InstallStore, BASE
 from offline_kit import content_index
+from offline_kit.catalog_writer import open_catalog as _open_catalog
+from offline_kit.paths import LAYOUT_VERSION
+from scripts.path_bootstrap import PathError, read_paths, checkout_guard, writer_paths
 from scripts.storage import StorageError, WorkspaceGuard, identity_token, path_identity
 
 try:
@@ -48,10 +52,11 @@ PARSER_TIMEOUT = 10
 class ExpectedWorkspaceGuard:
     """Keep the parent's volume identity pinned across process creation and scan."""
 
-    def __init__(self, guard, workspace, expected_identity):
+    def __init__(self, guard, workspace, expected_identity, version=LAYOUT_VERSION):
         self.guard = guard
         self.root = workspace
         self.expected_identity = expected_identity
+        self.version = version
         self.check()
 
     def check(self):
@@ -117,36 +122,58 @@ def _validate_catalog_path(root, db):
         except FileNotFoundError:
             continue
         expected = stat.S_ISDIR if path == db.parent else stat.S_ISREG
-        if not expected(info.st_mode) or info.st_dev != root_stat.st_dev:
+        if (not expected(info.st_mode) or info.st_dev != root_stat.st_dev or
+                (path != db.parent and info.st_nlink != 1)):
             raise StorageError('Catalog path is unsafe; symlinks and other filesystems are not allowed')
 
 
 def _read_catalog():
+    # Retain the indexer's SQLite sidecar checks alongside role validation.
     _validate_catalog_path(ROOT, DB)
-    return sqlite3.connect(f'file:{quote(str(DB))}?mode=ro', uri=True)
+    paths = read_paths(ROOT)
+    db = paths.resolve('catalog')
+    if not db.exists():
+        return paths, None
+    return paths, sqlite3.connect(f'file:{quote(str(db))}?mode=ro', uri=True)
 
 
-def db_connect(root=None):
+def db_connect(root=None, *, paths=None):
     db = DB if root is None else root / 'index/catalog.sqlite'
     root = ROOT if root is None else root
     _validate_catalog_path(root, db)
-    db.parent.mkdir(exist_ok=True)
-    _validate_catalog_path(root, db)
-    con = sqlite3.connect(db)
+    try:
+        paths = paths or writer_paths(root, checkout_guard(root))
+        if not os.path.samestat(root.stat(follow_symlinks=False), paths.resolve('workspace').stat()):
+            raise StorageError('Catalog workspace mismatch')
+        con = _open_catalog(paths, db.name)
+        try:
+            _initialize_catalog(con, paths)
+            con.check()
+            return con
+        except BaseException:
+            con.close()
+            raise
+    except PathError as exc:
+        raise StorageError('Catalog location unavailable') from exc
+
+
+def _initialize_catalog(con, paths):
     con.execute('PRAGMA busy_timeout=5000')
     had_file_fts = bool(con.execute(
         "SELECT 1 FROM sqlite_master WHERE name='files_fts'").fetchone())
     if con.execute("SELECT 1 FROM sqlite_master WHERE name='files'").fetchone() and not con.execute(
             "SELECT 1 FROM sqlite_master WHERE name='library_passages_fts'").fetchone():
-        # Exclusive creation avoids replacing any previous recovery copy.
-        backup = db.parent / ('catalog.before-receipts-' + str(time.time_ns()) + '.sqlite')
-        fd = os.open(backup, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
-        os.close(fd)
-        target = sqlite3.connect(backup)
-        try:
-            con.backup(target)
-        finally:
-            target.close()
+        name = 'catalog.before-receipts-' + str(time.time_ns()) + '.sqlite'
+        con.check()
+        with closing(_open_catalog(paths, name, backup_of=con)) as target:
+            def check_backup(status, remaining, total):
+                con.check()
+                target.check()
+
+            con.check()
+            con.backup(target, pages=256, progress=check_backup)
+            target.check()
+    con.check()
     con.executescript('BEGIN;\n' + content_index.SCHEMA + '\nCOMMIT;')
     con.executescript('''
         CREATE TABLE IF NOT EXISTS files (
@@ -203,7 +230,6 @@ def db_connect(root=None):
         # External-content FTS needs the old rows before its first update trigger.
         con.execute("INSERT INTO files_fts(files_fts) VALUES('rebuild')")
         con.commit()
-    return con
 
 
 def chunk_rows(body, adapter):
@@ -247,14 +273,15 @@ def _source_registry_path(root=None, *, resource_root=None):
     return manifest_path
 
 
-def source_registry(root=None, *, resource_root=None):
+def source_registry(root=None, *, resource_root=None, paths=None):
     """Read bundled defaults separately from SSD-owned content and receipts.
 
     Legacy CLI callers retain checkout-local configuration. Packaged callers
     explicitly supply the immutable backend resource tree; an SSD configuration
     file must not override those defaults.
     """
-    manifest_path = _source_registry_path(root, resource_root=resource_root)
+    manifest_path = (paths.resolve('source_registry') if paths is not None
+                     else _source_registry_path(root, resource_root=resource_root))
     if not manifest_path.exists():
         return {}
     manifest = legacy_view(load_catalog(manifest_path))
@@ -514,7 +541,7 @@ def _extract_text(path, size, filename, *, member=None, file_descriptor=None):
 def scan(guard=None, *, root=None, rebuild=False, resource_root=None):
     # Internal fixture callers still pin the directory; the CLI requires a real volume.
     workspace = ROOT if root is None else root
-    guard = guard or WorkspaceGuard(workspace, require_mount=False)
+    guard = guard or checkout_guard(workspace)
     guard.check()
     if resource_root is not None:
         _source_registry_path(workspace, resource_root=resource_root)
@@ -526,27 +553,35 @@ def scan(guard=None, *, root=None, rebuild=False, resource_root=None):
             continue
         if not stat.S_ISDIR(source.st_mode) or source.st_dev != workspace.stat().st_dev:
             raise StorageError(f'Unsafe source directory: {group}')
+    try:
+        paths = writer_paths(workspace, guard, resources=resource_root)
+        if isinstance(guard, ExpectedWorkspaceGuard):
+            paths.verify_handoff(guard.version, guard.expected_identity)
+        paths.resolve('source_registry')
+        managed = paths.resolve('install_registry').exists()
+    except PathError as exc:
+        raise StorageError(exc.code) from exc
     store = InstallStore(workspace, guard)
-    from contextlib import nullcontext
-    managed = (workspace / BASE / 'registry.json').exists()
     with store.locked() if managed else nullcontext():
         state = content_index.snapshot(store) if managed else None
-        con = db_connect(root)
+        con = db_connect(root, paths=paths)
         try:
             if state:
                 store.write(f'{BASE}/index.json', {'state':'running', 'fingerprint':state['fingerprint'], 'updated_at':time.time()})
             result = _scan(con, guard, workspace, store=store, receipt_state=state,
-                           rebuild=rebuild, resource_root=resource_root)
+                           rebuild=rebuild, resource_root=resource_root, paths=paths)
             if result:
                 if state:
                     store.write(f'{BASE}/index.json', {'state':'failed', 'updated_at':time.time()})
                 return result
+            con.check()
             if state:
                 content_index.acknowledge(store, state)
             return result
         except BaseException:
             con.rollback()
             if state:
+                con.check()
                 store.write(f'{BASE}/index.json', {'state':'failed', 'fingerprint':state['fingerprint'], 'updated_at':time.time()})
             raise
         finally:
@@ -554,18 +589,21 @@ def scan(guard=None, *, root=None, rebuild=False, resource_root=None):
 
 
 def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=False,
-          resource_root=None, selected_paths=None):
+          resource_root=None, selected_paths=None, paths=None):
     def walk_error(error):
         raise error
 
     try:
-        registry = source_registry(workspace, resource_root=resource_root) if selected_paths is None else {}
+        registry = source_registry(workspace, resource_root=resource_root, paths=paths) if selected_paths is None else {}
+    except PathError as exc:
+        raise StorageError('Source registry location changed') from exc
     except ValueError:
         if not receipt_state: raise
         registry = {}
     if receipt_state:
         registry.update(content_index.provenance(receipt_state, store))
     found, count_new, unchanged, errors = set(), 0, 0, 0
+    con.check()
     con.execute('BEGIN')
     if rebuild:
         con.execute('UPDATE files SET modified_ns=-1')
@@ -629,6 +667,7 @@ def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=Fals
                         body, parse_status, adapter, parse_error = extract_text(path, st.st_size, filename)
                     content_id = provenance.get('content_id', f'path:{relative}')
                     digest = sha256(path)
+                    con.check()
                     verified_at = time.time()
                     archive_path = relative if path.suffix.lower() == '.zip' else None
                     canonical = con.execute('SELECT id FROM files WHERE sha256=? AND COALESCE(source_id, "")=COALESCE(?, "") AND path<>? AND duplicate_of IS NULL LIMIT 1',
@@ -666,6 +705,7 @@ def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=Fals
                     errors += 1
                     print(f'Error indexing {path}: {ex}', file=sys.stderr)
     guard.check()
+    con.check()
     deleted = 0
     if not errors:
         old = [r[0] for r in con.execute('SELECT path FROM files') if r[0] not in found and
@@ -689,8 +729,10 @@ def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=Fals
         con.rollback()
     else:
         guard.check()
+        con.check()
         if receipt_state:
             content_index.project(con, store, receipt_state, extract_text, chunk_rows, partial=selected_paths is not None)
+            store.check()
         con.commit()
     total = con.execute('SELECT count(*) FROM files').fetchone()[0]
     print(f'Catalog: total {total}, new/modified {count_new}, unchanged {unchanged}, deleted {deleted}, errors {errors}')
@@ -698,13 +740,13 @@ def _scan(con, guard, workspace, *, store=None, receipt_state=None, rebuild=Fals
 
 
 def search(query, source=None, kind=None, after=None, json_output=False):
-    if not DB.exists():
-        print('Run make index first.'); return 1
     tokens = re.findall(r'[^\W_]+', query, re.UNICODE)[:12]
+    paths, con = _read_catalog()
+    if con is None:
+        print('Run make index first.'); return 1
     if not tokens:
-        print('Enter a search phrase.'); return 1
+        con.close(); print('Enter a search phrase.'); return 1
     sql = ' OR '.join('"' + x + '"' for x in tokens)
-    con = _read_catalog()
     columns = {row[1] for row in con.execute('PRAGMA table_info(files)')}
     if not columns:
         con.close(); print('Run make index first.'); return 1
@@ -738,32 +780,40 @@ def search(query, source=None, kind=None, after=None, json_output=False):
                    for term in terms):
                 locations.append(locator)
         results.append((path, snippet, url, license_name, status, locations))
+    con.close()
+    paths.check()
     if json_output:
         print(json.dumps([{'path': path, 'snippet': snippet, 'source_url': url, 'license': license_name,
                            'parse_status': status, 'locations': locations}
                           for path, snippet, url, license_name, status, locations in results], indent=2))
-        con.close()
         return 0
     for path, snippet, url, license_name, status, locations in results:
         location_text = f'; locations {", ".join(locations)}' if locations else ''
         print(f'{path}\n    {snippet[:200].replace(chr(10)," ")}\n    {status}{location_text}; {url or "local"}; {license_name or "unregistered"}')
     if not results: print('No results.')
-    con.close()
     return 0
 
 
 def verify():
-    if not DB.exists(): print('No catalog yet.'); return 1
-    con = _read_catalog()
-    columns = {row[1] for row in con.execute('PRAGMA table_info(files)')}
-    if 'sha256' not in columns:
-        con.close(); print('Catalog verification requires a refreshed catalog.'); return 1
-    failures = 0
-    for path, digest in con.execute('SELECT path,sha256 FROM files WHERE sha256 IS NOT NULL'):
-        target = ROOT / path
-        if not target.is_file() or sha256(target) != digest:
-            failures += 1; print('MISMATCH:', path)
-    con.close(); print('Catalog verification:', 'failed' if failures else 'OK')
+    paths, con = _read_catalog()
+    if con is None: print('No catalog yet.'); return 1
+    try:
+        columns = {row[1] for row in con.execute('PRAGMA table_info(files)')}
+        if 'sha256' not in columns:
+            print('Catalog verification requires a refreshed catalog.'); return 1
+        failures = 0
+        for path, digest in con.execute('SELECT path,sha256 FROM files WHERE sha256 IS NOT NULL'):
+            role, _, relative = path.partition('/')
+            if role not in SOURCES or not relative:
+                failures += 1; print('MISMATCH:', path)
+                continue
+            target = paths.resolve(role, relative)
+            if not target.is_file() or sha256(target) != digest:
+                failures += 1; print('MISMATCH:', path)
+    finally:
+        con.close()
+    paths.check()
+    print('Catalog verification:', 'failed' if failures else 'OK')
     return int(bool(failures))
 
 
@@ -777,15 +827,19 @@ def main():
                     help='Immutable backend resources for run/rebuild source-catalog defaults')
     ap.add_argument('--expected-workspace-identity',
                     help='Parent-pinned volume identity required for packaged indexing')
+    ap.add_argument('--expected-layout-version', type=int, default=None,
+                    help='Layout generation selected by the parent indexing job')
     ap.add_argument('--source'); ap.add_argument('--type', dest='kind'); ap.add_argument('--after', type=float); ap.add_argument('--json', action='store_true')
     args=ap.parse_args()
     if args.cmd not in ('run', 'rebuild') and any(value is not None for value in
-            (args.workspace, args.resource_root, args.expected_workspace_identity)):
+            (args.workspace, args.resource_root, args.expected_workspace_identity, args.expected_layout_version)):
         ap.error('Workspace/resource identity flags apply only to run/rebuild')
     if args.resource_root is not None and args.workspace is None:
         ap.error('--resource-root requires an explicit --workspace')
     if args.resource_root is not None and args.expected_workspace_identity is None:
         ap.error('--resource-root requires --expected-workspace-identity')
+    if args.expected_layout_version is not None and args.expected_workspace_identity is None:
+        ap.error('--expected-layout-version requires --expected-workspace-identity')
     if args.expected_workspace_identity is not None and args.workspace is None:
         ap.error('--expected-workspace-identity requires an explicit --workspace')
     try:
@@ -793,15 +847,18 @@ def main():
             workspace = args.workspace.absolute() if args.workspace is not None else ROOT
             guard = WorkspaceGuard(workspace)
             if args.expected_workspace_identity is not None:
-                guard = ExpectedWorkspaceGuard(guard, workspace, args.expected_workspace_identity)
+                version = LAYOUT_VERSION if args.expected_layout_version is None else args.expected_layout_version
+                guard = ExpectedWorkspaceGuard(guard, workspace, args.expected_workspace_identity, version)
             return int(scan(guard, root=workspace,
                             rebuild=args.cmd=='rebuild', resource_root=args.resource_root))
         if args.cmd=='search': return search(args.query, args.source, args.kind, args.after, args.json)
         if args.cmd=='verify': return verify()
-        if not DB.exists(): print('No catalog yet.'); return 0
-        con=_read_catalog()
+        paths, con = _read_catalog()
+        if con is None: print('No catalog yet.'); return 0
         try:
-            print('Files indexed:', con.execute('SELECT count(*) FROM files').fetchone()[0])
+            count = con.execute('SELECT count(*) FROM files').fetchone()[0]
+            paths.check()
+            print('Files indexed:', count)
         finally:
             con.close()
         return 0

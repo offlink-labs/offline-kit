@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "advisory_id": "GHSA-fc5q-39xc-vjpf",
-  "reviewed_at": "2026-12-04",
-  "expires_at": "2026-12-13",
+  "reviewed_at": "2026-12-15",
+  "expires_at": "2026-12-24",
   "purpose": "Enforced exact-artifact build-only restriction, not a version waiver. Raw findings remain. Both current builds and executable controls are mandatory.",
   "bound_inputs_sha256": {
     "frontend/reader/build.mjs": "3dab09aa067442946b03a69e387e0aa6ba6129646e31b8f62211758d3eeab5e4",

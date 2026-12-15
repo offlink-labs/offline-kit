@@ -129,7 +129,6 @@
 .reader-error { padding: clamp(1rem, 3vw, 2.5rem); flex: 1; }
 .reader-error button, .reader-error a { margin-inline-end: .75rem; }
 .offlink-reader a { color: inherit; }
-.reader-read-action { background: var(--ui-selected) !important; color: var(--ui-selected-text) !important; }
 
 @media (max-width: 760px) {
   .reader-toolbar { flex-wrap: wrap; }

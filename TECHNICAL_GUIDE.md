@@ -59,6 +59,8 @@ make stop
 
 ## Offline maps and travel records
 
+Use [Custom area](docs/maps/CUSTOM_AREAS.md) in Library → Maps for worldwide PMTiles downloads. The app builds the selected area locally from Protomaps ranges. The legacy raw data commands below are independent of this viewer.
+
 M4 map files are opt-in content and stay out of Git. After the reviewed regional
 PBFs have been installed and converted with QGIS/GDAL, query them locally:
 

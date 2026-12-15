@@ -1,0 +1,10 @@
+{
+  "platform": "darwin",
+  "python": "3.13.7",
+  "tests_run": 1527,
+  "failures": 0,
+  "errors": 1,
+  "allowed_platform_skips": 0,
+  "unexpected_skips": [],
+  "status": "failed"
+}

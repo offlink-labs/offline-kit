@@ -22,7 +22,9 @@ REQUIRED = {
     'frontend/dist/index.html', 'manual/index.html',
     'docs/onboarding/TROUBLESHOOTING.md',
     'docs/onboarding/STORAGE_COMPATIBILITY.md',
-    'docs/releases/v0.1.0-alpha.3-rc.3.md',
+    'docs/releases/v0.1.0-alpha.4.md', 'docs/knowledge/knowledge-index.md',
+    'src/offline_kit/knowledge_index_seed.py', 'schemas/dir-ui-observation.schema.json',
+    'src/offline_kit/maps/world_api.py', 'scripts/path_bootstrap.py', 'docs/maps/CUSTOM_AREAS.md',
     'frontend/src/App.tsx', 'frontend/index.html', 'packages/ui/src/primitives.tsx',
     'docs/product/fixtures/alpha/catalog.json',
     'docs/site/build_volume.py', 'docs/site/prepare.py', 'docs/site/package-lock.json',
@@ -41,12 +43,17 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def verify(archive, out):
+def verify(archive, out, *, required=REQUIRED, source_commit=None):
     # Trust the checkout's manifest, never a replacement supplied by the archive.
     manifest = check_release.ROOT / 'config/map-viewer.json'
     assets = json.loads(manifest.read_text())['assets']
     overview = {'maps/packages/global-overview/' + name: metadata
                 for name, metadata in assets.items()}
+    gazetteer_path = check_release.ROOT / 'config/map-gazetteer.json'
+    gazetteer = json.loads(gazetteer_path.read_text())
+    if gazetteer['path'] != 'maps/packages/gazetteer/natural-earth-5.1.2-5.1.1/places.sqlite':
+        raise ValueError('Invalid gazetteer destination')
+    overview[gazetteer['path']] = {k: gazetteer[k] for k in ('bytes', 'sha256')}
     files = {}
     review = []
     total = 0
@@ -80,9 +87,11 @@ def verify(archive, out):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(raw)
                 files[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
-        missing = (REQUIRED | overview.keys() | {'config/map-viewer.json'}) - files.keys()
+        missing = (required | overview.keys() | {'config/map-viewer.json'}) - files.keys()
         if missing:
             raise ValueError('Missing release files: ' + ', '.join(sorted(missing)))
+        if files.get('config/map-gazetteer.json', {}).get('sha256') != digest(gazetteer_path):
+            raise ValueError('Unexpected gazetteer manifest')
         if files['config/map-viewer.json']['sha256'] != digest(manifest):
             raise ValueError('Unexpected overview manifest')
         for name, expected in overview.items():
@@ -100,7 +109,7 @@ def verify(archive, out):
         shutil.copyfile(root / 'config/release-dependencies.json', out / 'release-dependencies.json')
     sha = digest(archive)
     (out / (archive.name + '.sha256')).write_text(f'{sha}  {archive.name}\n')
-    source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    source = source_commit or subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     report = {'source_commit': source, 'archive': archive.name, 'sha256': sha,
               'files': files, 'local_path_review': review, 'automated_checks': 'passed',
               'human_privacy_and_license_review': 'pending',

@@ -1,0 +1,9 @@
+.sidebar #workspace-status:popover-open {
+  max-height: calc(100dvh - 7rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+#workspace-status small {display: block; margin-block: .65rem; font-size: .875rem;}
+#workspace-status p {margin-block: .65rem; font-size: .875rem;}
+#workspace-status .sidebar-connectivity {font-size: .875rem;}
+.drive-card #home-storage {justify-self: start;}

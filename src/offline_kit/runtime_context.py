@@ -102,18 +102,26 @@ class RuntimeContext:
 
 def packaged_route_allowed(method, path):
     """Fail closed: optional integrations remain unavailable in MAC-01."""
+    if method == 'GET' and path in ('/api/discover', '/api/packs'):
+        return True
+    if method == 'POST' and path in ('/api/discover/refresh', '/api/jobs/signed-download'):
+        return True
+    if method == 'GET' and path in ('/api/workspace/status', '/api/workspace/verify'):
+        return True
     if method in ('GET', 'HEAD'):
         if path in ('/', '/reader', '/api/health', '/api/session', '/api/capabilities',
                     '/api/home', '/api/settings', '/api/runtime', '/api/categories',
-                    '/api/catalog', '/api/search', '/api/books', '/api/library/packs', '/api/onboarding'):
+                    '/api/knowledge-index', '/api/catalog', '/api/search', '/api/books', '/api/library/packs', '/api/onboarding'):
             return True
         if path.startswith('/assets/'):
             return True  # StaticFiles retains containment checks.
         return bool(re.fullmatch(r'/api/items/\d+(?:/(?:preview|book|book-cover|reading-state))?', path) or
                     re.fullmatch(r'/api/jobs/[A-Za-z0-9_-]+', path) or
                     re.fullmatch(r'/api/content/receipts/[A-Za-z0-9_-]+', path))
+    if method == 'POST' and path == '/api/workspace/size':
+        return True
     if method == 'POST':
-        return path in ('/api/jobs/index', '/api/onboarding/install', '/api/onboarding/events') or bool(
+        return path in ('/api/knowledge-index/preview', '/api/knowledge-index/apply', '/api/jobs/index', '/api/onboarding/install', '/api/onboarding/ask', '/api/onboarding/events') or bool(
             re.fullmatch(r'/api/jobs/[A-Za-z0-9_-]+/cancel', path) or
             re.fullmatch(r'/api/items/\d+/recent', path))
     return method == 'PUT' and (path == '/api/books/import' or bool(re.fullmatch(r'/api/items/\d+/reading-state', path)))

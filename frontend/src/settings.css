@@ -262,3 +262,4 @@
 
 .settings-session-actions {display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
 .settings-session-actions .ui-button {border-radius:999px}
+.shell .settings-page .settings-save-name {width:fit-content;margin-top:20px;}

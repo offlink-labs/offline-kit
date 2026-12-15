@@ -22,7 +22,7 @@ from offline_kit.content_catalog import load_catalog
 from offline_kit.content_plans import build_plan, legacy_view, validate_plan
 from offline_kit.content_install import InstallStore, install_plan, recover_projection
 from offline_kit.download_transport import open_https
-from storage import StorageError, WorkspaceGuard, expected_mount, PinnedDirectory
+from scripts.storage import StorageError, WorkspaceGuard, expected_mount, PinnedDirectory
 
 ROOT = Path(__file__).resolve().parent.parent
 try:
@@ -110,11 +110,19 @@ def load_state():
         raise RuntimeError(f'Malformed download state: {exc.msg}') from exc
 
 
+def _writer_directory(destination, guard):
+    relative = destination.relative_to(ROOT)
+    if hasattr(guard, 'pin_destination'):
+        return guard.pin_destination(relative, root=ROOT)
+    # Standalone downloader callers can supply a check-only cancellation guard.
+    return PinnedDirectory(ROOT, relative.parent, create=True)
+
+
 def save(state, guard=None):
     _validate_state_path()
     if guard:
         guard.check()
-    with PinnedDirectory(ROOT, 'index', create=True) as directory:
+    with _writer_directory(STATEFILE, guard) as directory:
         temporary = STATEFILE.with_suffix('.tmp').name
         with directory.open(temporary, 'w') as handle:
             handle.write(json.dumps(_normalise_state(state), indent=2, sort_keys=True) + '\n')
@@ -265,7 +273,7 @@ def _download_once(asset, state, refresh, budget, guard=None, persist=None):
     if guard:
         guard.check()
     key, destination = asset['id'], path_of(asset)
-    with PinnedDirectory(ROOT, destination.parent.relative_to(ROOT), create=True) as directory:
+    with _writer_directory(destination, guard) as directory:
         record = _record(asset, state)
         recovery_part = destination.name + '.part'
         if persist and record.get('download_status') == 'VERIFYING' and directory.exists(recovery_part):
@@ -480,8 +488,11 @@ def planned_command(args, catalog_path):
     if args.plan_id and args.plan_stdin:
         raise ValueError('Choose one saved plan input')
     store = None
-    if args.plan_id:
+    if args.plan_id or args.expected_workspace_identity is not None:
         store = InstallStore(ROOT, WorkspaceGuard(ROOT))
+        if args.expected_workspace_identity is not None:
+            store.paths.verify_handoff(args.expected_layout_version, args.expected_workspace_identity)
+    if args.plan_id:
         plan = store.plan(args.plan_id)
     elif args.plan_stdin:
         raw = sys.stdin.read(16 * 1024 * 1024 + 1)
@@ -500,7 +511,7 @@ def planned_command(args, catalog_path):
         require_current_legacy_pins(plan, catalog_path)
     if args.cmd in ('download','update') and any(e['asset']['connector']=='kiwix_zim' for e in plan['assets']) and not args.enable_kiwix_download:
         raise RuntimeError('Kiwix downloads require --enable-kiwix-download after reviewing the edition and storage budget')
-    if args.cmd in ('download','update') or args.save_plan:
+    if args.cmd in ('download', 'update') or args.save_plan:
         store = store or InstallStore(ROOT, WorkspaceGuard(ROOT))
     if args.cmd not in ('download','update'):
         if args.save_plan:
@@ -532,9 +543,15 @@ def main():
     parser.add_argument('--skip-optional', action='store_true')
     parser.add_argument('--plan-id', default=None)
     parser.add_argument('--plan-stdin', action='store_true')
+    parser.add_argument('--expected-layout-version', type=int, help=argparse.SUPPRESS)
+    parser.add_argument('--expected-workspace-identity', help=argparse.SUPPRESS)
     parser.add_argument('--save-plan', action='store_true')
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
+    if (args.expected_layout_version is None) != (args.expected_workspace_identity is None):
+        parser.error('Worker identity and layout version must be provided together')
+    if args.expected_workspace_identity is not None and args.cmd not in ('download', 'update'):
+        parser.error('Worker identity requires download or update')
     if (args.json or args.save_plan) and args.cmd != 'plan':
         parser.error('--json and --save-plan require plan')
     if args.plan_stdin and args.cmd not in ('download', 'update'):

@@ -1,0 +1,75 @@
+{
+  "checked_at_utc": "2026-12-15T01:43:51.463962+00:00",
+  "status": "no_applicable_advisories_with_verified_build_mitigation",
+  "scope": "Pinned npm, CI Python and recorded operational registry packages; public names/versions only; verified WordNet noun data excluded from OSV queries",
+  "input_sha256": {
+    "frontend/package-lock.json": "602fcbb761f9ceefd91404ca71eb3436c891c532767fd0d4fc3f2512ef2facd0",
+    "requirements-ci.txt": "deb6ec2cadb3bedee4486fc1cc3e02e349d303fe6dc3a709527d5104457eaa7a",
+    "config/release-dependencies.json": "9b28319ed5ac4d92d9e8956389b8d7a7712c18d7e2581b847eaf81502776cbda"
+  },
+  "blocking_matches": 0,
+  "picomatch_mitigation": {
+    "advisory_id": "GHSA-fc5q-39xc-vjpf",
+    "expires_at": "2026-12-24",
+    "build_report_sha256": {
+      "online": "cecc13dbfea699ffa1f5614b5e0d9473978ab91f827066aa568fda00f0abe23f",
+      "offline": "bd2b8d361a8d00b880f1232021012325efd3f5e6c960c25d4979bb4a7f122f1f"
+    },
+    "restriction": "All parenthesized glob inputs rejected before parser compilation; exact verified build artifacts only"
+  },
+  "applicability_review": {
+    "expires_at": "2026-12-24",
+    "policy_sha256": "45132c944ec6f064a7dbc7c7ea506e024b63c52727c924ec66b8d089a6047687",
+    "tool": {
+      "name": "npm",
+      "version": "11.21.2",
+      "artifact_path": "installers/staged/npm-11.21.2.tgz",
+      "artifact_sha256": "8ad8563b81e71b90ef405b140bccf3ba9b5e7884ab210bd49ee4e2f4bc6f61f5"
+    },
+    "evidence": {
+      "path": "docs/evidence/toolchain/npm-qualification.json",
+      "sha256": "cd3ab57a0593101bc8c3f88ca594dcc3316ccda95a7e3369a772fa94aea81211"
+    },
+    "classifications": []
+  },
+  "queries": 255,
+  "raw_matches": 0,
+  "node": "22.23.5",
+  "npm": "11.21.2",
+  "target": "Alpha.4 source with corrected distribution notices",
+  "builds": {
+    "online": {
+      "status": "passed",
+      "fresh_empty_cache": true,
+      "review_modes": [
+        "review",
+        "screen-review"
+      ],
+      "reachability": {
+        "calls": [],
+        "loads": 8,
+        "positive_controls": [
+          "glob.glob",
+          "minimatch.Minimatch",
+          "minimatch.minimatch"
+        ]
+      }
+    },
+    "offline": {
+      "status": "passed",
+      "fresh_empty_cache": false,
+      "review_modes": [],
+      "reachability": {
+        "calls": [],
+        "loads": 8,
+        "positive_controls": [
+          "glob.glob",
+          "minimatch.Minimatch",
+          "minimatch.minimatch"
+        ]
+      }
+    }
+  },
+  "cache_preparation": "Nine missing package tarballs were fetched from the registry and checked against SHA-512 lockfile values before the successful offline npm ci. No lifecycle scripts were enabled.",
+  "limits": "Build-only review through 2026-12-24 UTC. No exception granted. Physical acceptance and human distribution review remain open. This record does not change the published artifact."
+}

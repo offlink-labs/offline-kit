@@ -1,0 +1,20 @@
+.oki-view,.oki-results{min-width:0;grid-column:1/-1;overflow-wrap:anywhere}
+.oki-head{margin:1rem 0;padding:clamp(1.3rem,3vw,2.5rem);background:linear-gradient(115deg,var(--ui-tint),var(--ui-subtle));border:1px solid var(--ui-border);border-radius:1.6rem}
+.shell .oki-head h1{font-size:clamp(2rem,5vw,3.7rem);letter-spacing:-.055em;line-height:1.12;margin:0}
+.oki-head p{max-width:65ch;margin:.75rem 0}
+.oki-tools{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.3rem 0;align-items:center}
+.oki-tools>*{max-width:100%;min-width:0}
+.oki-tools input.ui-search-input{flex:2 1 16rem;padding:.7rem 1rem;border-radius:2rem;background:var(--ui-surface);color:var(--ui-text);border:1px solid var(--ui-control-border);min-height:44px}
+.oki-tools select.ui-dropdown{width:auto;max-width:100%;flex:1 1 10rem}
+.oki-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin:1rem 0}
+.oki-card{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;border-radius:1.25rem;padding:1.2rem;background:var(--ui-surface);border:1px solid var(--ui-border)}
+.oki-card small,.oki-meta{font-size:.86rem;color:var(--ui-muted);font-weight:550}
+.oki-card h3{margin:.65rem 0 0;font-size:1.25rem;line-height:1.2}
+.oki-card p{margin:.7rem 0 1rem}
+.oki-meta{margin-top:auto;padding:.6rem 0;border-top:1px solid var(--ui-border)}
+.oki-card summary,.oki-results summary,.oki-update summary{cursor:pointer;font-weight:600;padding:.55rem 0}
+.oki-card a{color:inherit;text-underline-offset:.2rem}
+.oki-update{padding:.4rem 1.2rem;border:1px solid var(--ui-border);border-radius:1.2rem;background:var(--ui-subtle)}
+.oki-update input{max-width:100%}
+.oki-update code{display:block;overflow-wrap:anywhere;margin:1rem 0}
+.oki-update button{margin:.3rem}

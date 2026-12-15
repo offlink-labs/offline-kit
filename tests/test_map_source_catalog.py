@@ -26,12 +26,12 @@ class MapSourceCatalogTests(unittest.TestCase):
         before = catalog.DEFAULT_CATALOG.read_bytes()
         with patch('socket.socket', side_effect=AssertionError('network access')):
             value = catalog.load_catalog()
-            self.assertEqual([item['id'] for item in value['locations']], ['malta'])
-            self.assertEqual([item['id'] for item in value['artifacts']], ['malta-shortbread-pmtiles'])
+            self.assertEqual([item['id'] for item in value['locations']], ['malta', 'andorra', 'liechtenstein', 'monaco'])
+            self.assertEqual([item['id'] for item in value['artifacts']], [row['id'] + '-shortbread-pmtiles' for row in value['locations']])
             self.assertTrue(value['artifacts'][0]['enabled'])
             self.assertEqual(value['artifacts'][0]['verification']['status'], 'verified')
             self.assertEqual([item['id'] for item in catalog.artifacts_for_location('malta', downloadable_only=True)], ['malta-shortbread-pmtiles'])
-            self.assertEqual(value['artifacts'][0]['sha256'], '1f913925f9cb75b6ddea7451ae251d21d495ca9b7e72cfc68a99ade04e9d4062')
+            self.assertEqual(value['artifacts'][0]['sha256'], '9d538eb6e2605ce57c2da8117bb92ade51fba544266ecda6fefbb6810874290d')
             first = value['locations'][0]['coverage']['coordinates'][0][0]
             self.assertEqual(first, [14, 35.7517])
             self.assertEqual(catalog.artifacts_for_location('malta')[0]['coverage']['coordinates'][0][0], [14, 35.7517])

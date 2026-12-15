@@ -1,4 +1,6 @@
 import {catalogLabel, driveLabel, readLocal, ReadinessError, recoveryMessage, type Health} from './readiness';
+import {formatBytes, type WorkspaceView} from './useWorkspace';
+import {localApi} from './localApi';
 import {useItemLayout, type ItemLayout} from './useItemLayout';
 import {useNetworkStatus} from './useNetworkStatus';
 import React, {useEffect, useRef, useState} from 'react';
@@ -68,7 +70,9 @@ export function ViewToggle({label,value,onChange}:{label:string;value:ItemLayout
             </div>;
 }
 
-export function Home({health,onRefreshHealth,onSearch,onBrowse,onOpen,onChat}:{health:Health|null;onRefreshHealth:()=>Promise<Health|null>;onSearch:(query:string)=>void;onBrowse:(kind:string,note:string)=>void;onOpen:(id:number)=>void;onChat:()=>void}) {
+export function Home({onRefreshHealth,workspace,onStorage,health,onSearch,onBrowse,onOpen,onChat}:{onRefreshHealth:()=>Promise<Health|null>;workspace:WorkspaceView;onStorage:()=>void;health:Health|null;onSearch:(query:string)=>void;onBrowse:(kind:string,note:string)=>void;onOpen:(id:number)=>void;onChat:()=>void}) {
+  const capacity=workspace.observation?.capacity;
+  const [free,unit]=capacity?formatBytes(capacity.free_bytes).split(' '):[];
   const online=useNetworkStatus();
   const [readyView,setReadyView] = useItemLayout('home');
   const [query,setQuery] = useState('');
@@ -133,19 +137,18 @@ export function Home({health,onRefreshHealth,onSearch,onBrowse,onOpen,onChat}:{h
     <section className="drive-card" aria-label="Local readiness">
       <div className="drive-card-heading"><Icon name="drive"/><strong>Local readiness</strong></div>
       <div className="drive-capacity">
-        {health?.free_bytes != null ? <>
-          <strong>{(health.free_bytes / 1e9).toFixed(1)} <small>GB</small></strong>
-          {health.total_bytes != null && health.total_bytes > 0 && (
-            <div className="drive-free-meter" role="meter" aria-label="Available drive space"
-              aria-valuetext={`${(health.free_bytes / 1e9).toFixed(1)} GB free of ${(health.total_bytes / 1e9).toFixed(1)} GB`}
-              aria-valuemin={0} aria-valuemax={health.total_bytes} aria-valuenow={health.free_bytes}>
-              <span className="drive-free-fill" style={{width:`${100 * health.free_bytes / health.total_bytes}%`}}/>
-            </div>
-          )}
-          <span>Free on your drive{health.total_bytes != null && <> · {(health.total_bytes / 1e9).toFixed(1)} GB total</>}</span>
-        </> : <span>{health ? 'Storage unavailable' : 'Checking storage…'}</span>}
+        {capacity ? <>
+          <strong>{free} <small>{unit}</small></strong>
+          <div className="drive-free-meter" role="meter" aria-label="Available drive space"
+            aria-valuetext={workspace.capacity} aria-valuemin={0} aria-valuemax={capacity.total_bytes} aria-valuenow={capacity.free_bytes}>
+            <span className="drive-free-fill" style={{width:100*capacity.free_bytes/capacity.total_bytes+'%'}}/>
+          </div>
+          <span>Free on your drive · {formatBytes(capacity.total_bytes)} total</span>
+        </> : <span>{workspace.capacity}</span>}
+        {workspace.summary && <span role="status">{workspace.summary}</span>}
       </div>
       <ReadinessStatus health={health} online={online}/>
+      <Button id="home-storage" type="button" variant="primary" onClick={onStorage}>View storage</Button>
     </section>
     </div>
     <section className="home-section home-activities" aria-labelledby="activities-title"><h2 id="activities-title">What would you like to do?</h2><div className="activity-grid" role="region" aria-label="Activities" tabIndex={0}>{activities.map(activity=><Button variant="unstyled" className="activity-button" key={activity.label} onClick={activity.action}><Icon name={activity.icon}/><span>{activity.label}</span></Button>)}</div></section>

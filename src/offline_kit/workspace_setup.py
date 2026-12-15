@@ -1,5 +1,6 @@
 """Non-destructive native-launcher workspace preparation on an external APFS SSD."""
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
+import errno
 import fcntl
 import json
 import os
@@ -15,6 +16,7 @@ import tempfile
 import uuid
 from urllib.parse import quote
 
+from .paths import PathError, writer_paths
 from .sqlite_snapshot import readonly_snapshot, SnapshotLimitError
 
 from scripts.storage import directory_identity, identity_token, path_identity, WorkspaceGuard, StorageError, expected_mount
@@ -28,6 +30,26 @@ class SetupError(Exception):
     def __init__(self, code, message):
         super().__init__(message)
         self.code = code
+
+
+def verify_packaged_runtime(resources):
+    """Exercise the required local stack without starting a server or opening a kit."""
+    try:
+        import uvicorn
+        from .web import create_app
+        index = resources / 'ui/index.html'
+        if (not callable(create_app) or not callable(uvicorn.run) or index.parent.is_symlink()
+                or index.is_symlink() or not index.is_file() or not index.stat().st_size):
+            raise ValueError('Missing application resources')
+        with closing(sqlite3.connect(':memory:')) as database:
+            database.execute('CREATE VIRTUAL TABLE probe USING fts5(content)')
+    except (ImportError, OSError, AttributeError, ValueError, sqlite3.Error):
+        raise SetupError('runtime_unavailable', 'The app could not load its built-in tools. Reinstall Offline Kit and try again.') from None
+
+
+def _free_bytes(path):
+    usage = os.statvfs(path)
+    return usage.f_bavail * usage.f_frsize
 
 
 def checked_path(value):
@@ -149,6 +171,8 @@ class WorkspaceSetup:
         if path.is_relative_to(self.resource_root) or self.resource_root.is_relative_to(path):
             raise SetupError('application_folder', 'Choose storage outside the application resource folder.')
         volume = self.volume_inspector(path)
+        if not os.access(path, os.R_OK | os.W_OK | os.X_OK):
+            raise SetupError('permission_denied', 'Allow Offline Kit to read and write this folder or select another folder.')
         guard = WorkspaceGuard(path, require_mount=self.require_mount)
         pin = path_identity(path)
         if self.require_mount:
@@ -158,16 +182,22 @@ class WorkspaceSetup:
                 matches = False
             if not matches:
                 raise SetupError('drive_changed', 'The drive changed during inspection. Select it again.')
-        return path, volume, guard, pin
+        try:
+            selection = writer_paths(path, guard, resources=self.resource_root)
+        except PathError as exc:
+            raise SetupError(exc.code, 'Setup cannot use this layout. Check the selected folder.') from None
+        if selection.workspace_identity != pin:
+            raise SetupError('drive_changed', 'The selected workspace changed. Select it again.')
+        return path, volume, selection, pin
 
     def inspect(self, request):
         path, volume, guard, pin = self._inspect(request.get('path'))
         guard.check()
-        free = os.statvfs(path).f_bavail * os.statvfs(path).f_frsize
+        free = _free_bytes(path)
         from .sample_library import bundle_path, load_bundle
         samples = bundle_path(self.resource_root)
         details = {}
-        if samples.exists() or samples.is_symlink():
+        if self.require_mount or samples.exists() or samples.is_symlink():
             manifest = load_bundle(samples)
             details = {'sample_bytes':sum(d['bytes'] for d in manifest['documents']), 'sample_count':len(manifest['documents'])}
         return {**volume, 'path':str(path), 'parent_identity':identity_token(pin),
@@ -177,7 +207,7 @@ class WorkspaceSetup:
     def _pinned(self, path, guard, pin):
         fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         try:
-            guard.check()
+            self._check(path, guard, pin)
             if directory_identity(fd) != pin:
                 raise SetupError('drive_changed', 'The selected drive changed. Select it again.')
             yield fd
@@ -185,7 +215,10 @@ class WorkspaceSetup:
             os.close(fd)
 
     def _check(self, path, guard, pin):
-        guard.check()
+        try:
+            guard.check()
+        except PathError as exc:
+            raise StorageError('The selected workspace changed. Select it again.') from exc
         if path_identity(path) != pin:
             raise SetupError('drive_changed', 'The selected workspace changed. Select it again.')
 
@@ -396,7 +429,7 @@ class WorkspaceSetup:
         if (not isinstance(name, str) or not name.strip() or len(name.encode('utf-8')) > 180 or
                 name in ('.', '..') or name.startswith('.') or re.search(r'[/\\\x00-\x1f:]', name)):
             raise SetupError('invalid_name', 'Use a simple folder name without slashes or special path characters.')
-        if os.statvfs(parent).f_bavail * os.statvfs(parent).f_frsize < RESERVE_BYTES:
+        if _free_bytes(parent) < RESERVE_BYTES:
             raise SetupError('insufficient_space', 'At least 256 MiB of free space is required to prepare a kit.')
         self.progress('prepare', 'Creating the workspace folder')
         with _initial_claim(), self._pinned(parent, parent_guard, parent_pin) as parent_fd:
@@ -459,7 +492,9 @@ class WorkspaceSetup:
             data = self._kit(root_fd)
             if request.get('expected_kit_id') and request['expected_kit_id'] != data['kit_id']:
                 raise SetupError('kit_changed', 'This folder contains a different kit.')
-            if data['state'] == 'ready' and self._ready(root_fd):
+            if data['state'] == 'ready':
+                if not self._ready(root_fd):
+                    raise SetupError('catalog_needs_repair', 'The catalog could not be verified. Restore a known-good catalog or choose another kit.')
                 return self._result(path, volume, pin, data, True)
             usage = os.fstatvfs(root_fd)
             if usage.f_bavail * usage.f_frsize < RESERVE_BYTES:
@@ -479,6 +514,7 @@ class WorkspaceSetup:
                 finally:
                     os.close(fd)
             self.progress('catalog', 'Preparing the local search catalog')
+            self._check(path, guard, pin)
             index_fd = os.open('index', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=root_fd)
             try:
                 if not self._ready(root_fd):
@@ -507,13 +543,14 @@ class WorkspaceSetup:
             self._check(path, guard, pin)
             from .sample_library import SampleLibrary, bundle_path
             samples = bundle_path(self.resource_root)
-            if samples.exists() or samples.is_symlink():
+            if self.require_mount or samples.exists() or samples.is_symlink():
                 prepared = SampleLibrary(self.resource_root,path,guard=guard,expected_identity=pin).install(progress=self.progress)
                 data['sample_pack_version'] = prepared['version']
                 self._check(path,guard,pin)
+            # Publish the authoritative ready marker last so journal failures remain resumable.
+            _write_json(root_fd, 'setup-state.json', {'version':1, 'kit_id':data['kit_id'], 'phase':'ready'})
             data['state'] = 'ready'
             _write_json(root_fd, 'kit.json', data)
-            _write_json(root_fd, 'setup-state.json', {'version':1, 'kit_id':data['kit_id'], 'phase':'ready'})
             return self._result(path, volume, pin, data, True)
 
     def repair_samples(self, request):
@@ -558,4 +595,22 @@ class WorkspaceSetup:
     def dispatch(self, request):
         if not isinstance(request, dict) or request.get('action') not in ('inspect','create','open','resume','repair_samples'):
             raise SetupError('invalid_request', 'Choose a supported setup action.')
-        return getattr(self, request['action'])(request)
+        from .sample_library import SampleError, load_bundle
+        try:
+            if self.require_mount:
+                verify_packaged_runtime(self.resource_root.parent)
+                if request['action'] in ('create', 'resume', 'repair_samples'):
+                    load_bundle(self.resource_root.parent / 'samples')
+            return getattr(self, request['action'])(request)
+        except SampleError as error:
+            raise SetupError(error.code, str(error)) from None
+        except subprocess.TimeoutExpired:
+            raise SetupError('volume_unavailable', 'Drive inspection timed out. Reconnect the drive and try again.') from None
+        except PermissionError:
+            raise SetupError('permission_denied', 'Allow Offline Kit to read and write this folder or select another folder.') from None
+        except OSError as error:
+            if error.errno in (errno.ENOSPC, errno.EDQUOT):
+                raise SetupError('insufficient_space', 'Free at least 256 MiB on this drive and retry setup.') from None
+            if error.errno == errno.EROFS:
+                raise SetupError('read_only_drive', 'This drive is read-only. Choose a writable APFS volume.') from None
+            raise

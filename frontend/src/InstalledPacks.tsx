@@ -1,3 +1,4 @@
+import './installed-packs.css';
 import {localApi, hasLauncherSession} from './localApi';
 import {Button, SearchInput} from '../../packages/ui/src/primitives';
 import React,{useEffect,useId,useRef,useState} from 'react';
@@ -51,26 +52,33 @@ export function InstalledPacks({compact=false,onOpen,onComplete,refreshKey=0}:{c
   if(!data?.packs.length)return null;
   const pending=!data.index_current||data.index_state==='failed';
   return <section className="panel installed-packs" aria-label="Installed packs">
-    {(pending||data.index_state==='running')&&<div role="status"><p>{data.index_state==='running'?'Updating installed packs in Library…':data.index_state==='failed'?'Library indexing needs a retry. Downloaded files are retained.':'Downloaded packs are waiting for Library indexing.'}</p><Button disabled={busy||data.index_state==='running'} onClick={()=>void refresh()}>Retry Library indexing</Button><p>Uses local files; no download is needed.</p></div>}
-    {!compact&&<details><summary>Installed packs · {data.packs.length}</summary>
-      <label htmlFor={packInput}>Pack</label> <select id={packInput} value={pack} onChange={e=>{setPack(e.target.value);setOffset(0);}}><option value="">All installed packs</option>{data.packs.map(p=><option key={p.id} value={p.id}>{p.title} · {p.document_count} documents{p.complete?'':' · incomplete'}</option>)}</select>
-      <label>Search installed documents <SearchInput value={query} onChange={e=>{setQuery(e.target.value);setOffset(0);}}/></label>
-      <p>{data.total} documents{data.index_current?'':' · text search will be available after indexing'}</p>
-      {data.documents.map(item=><article key={item.id} className="panel"><h3>{item.document.title}</h3><p>Edition {item.document.edition} · {status(item.status)}</p>
+    {(pending||data.index_state==='running')&&<div className="installed-packs-status" role="status"><p>{data.index_state==='running'?'Updating installed packs in Library…':data.index_state==='failed'?'Library indexing needs a retry. Downloaded files are retained.':'Downloaded packs are waiting for Library indexing.'}</p><Button disabled={busy||data.index_state==='running'} onClick={()=>void refresh()}>Retry Library indexing</Button><p>Uses local files; no download is needed.</p></div>}
+    {!compact&&<details className="installed-packs-disclosure"><summary className="installed-packs-heading"><span>Installed packs</span><span className="installed-packs-count">{data.packs.length}</span></summary>
+      <div className="installed-packs-body"><div className="installed-packs-filters">
+      <div className="installed-packs-field">
+      <label htmlFor={packInput}>Pack</label> <select id={packInput} value={pack} onChange={e=>{setPack(e.target.value);setOffset(0);}}><option value="">All installed packs</option>{data.packs.map(p=><option key={p.id} value={p.id}>{p.title} · {p.document_count} documents{p.complete?'':' · incomplete'}</option>)}</select></div>
+      <label className="installed-packs-field">Search installed documents <SearchInput placeholder="Search documents…" value={query} onChange={e=>{setQuery(e.target.value);setOffset(0);}}/></label></div>
+      <p className="installed-packs-results" role="status">{data.total} {data.total===1?'document':'documents'}{data.index_current?'':' · text search will be available after indexing'}</p>
+      {data.total===0&&<p className="installed-packs-empty">No documents match these filters. Try another pack or search term.</p>}
+      <div className="installed-packs-list">{data.documents.map(item=><article key={item.id} className="installed-pack-card"><header className="installed-pack-header"><h3>{item.document.title}</h3><span className="installed-pack-status">{status(item.status)}</span></header><p className="installed-pack-edition">Edition {item.document.edition}</p>
+        <div className="installed-pack-provenance">
         {item.document.credits.map((credit,i)=><p key={i}>{credit.name} — {credit.role}</p>)}
         <p>{item.document.rights.license||'License not recorded'}</p>
         {[item.document.rights.attribution,item.document.rights.copyright,item.document.rights.modifications,item.document.notice].filter(Boolean).map((text,i)=><p key={i}>{text}</p>)}
         {item.document.source_page&&<a href={item.document.source_page} target="_blank" rel="noopener noreferrer">Original source (online)</a>}
-        {item.representations.map((rep,i)=><div key={i}><p>{rep.format.toUpperCase()}{rep.member?` · ${rep.member}`:''} · {status(rep.status)}</p>
-          {rep.preview&&<details><summary>Read extracted text</summary><pre style={{whiteSpace:'pre-wrap'}}>{rep.preview}</pre><small>Preview limited to 12,000 characters.</small></details>}
-          {rep.file_id!==null&&!rep.member&&onOpen&&<Button onClick={()=>onOpen(rep.file_id!)}>Open Library item</Button>}
+        </div>
+        {item.representations.map((rep,i)=><div key={i} className="installed-pack-representation"><p className="installed-pack-format">{rep.format.toUpperCase()}{rep.member?` · ${rep.member}`:''} · {status(rep.status)}</p>
+          {rep.preview&&<details><summary>Read extracted text</summary><pre>{rep.preview}</pre><small>Preview limited to 12,000 characters.</small></details>}
+          <div className="installed-pack-actions">{rep.file_id!==null&&!rep.member&&onOpen&&<Button onClick={()=>onOpen(rep.file_id!)}>Open Library item</Button>}
           {hasLauncherSession()
             ? <Button variant="quiet" onClick={()=>void downloadReceipt(rep.receipt_id)}>Download installation receipt</Button>
             : <a href={`/api/content/receipts/${encodeURIComponent(rep.receipt_id)}`} target="_blank" rel="noopener noreferrer">Installation receipt</a>}
-        </div>)}
-      </article>)}
+        </div></div>)}
+      </article>)}</div>
+      <div className="installed-packs-pagination">
       {offset>0&&<Button onClick={()=>setOffset(Math.max(0,offset-50))}>Previous documents</Button>}
       {data.next_offset!==null&&<Button onClick={()=>setOffset(data.next_offset!)}>More documents</Button>}
+      </div></div>
     </details>}
   </section>;
 }

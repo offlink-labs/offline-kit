@@ -1,8 +1,7 @@
 # Third-party notices and license inventory
 
-Original OFFLINE-KIT code is AGPL-3.0-only under [LICENSE](LICENSE). The repository
-and release candidate remain private. Third-party materials retain their own
-licenses; project licensing does not replace their notices or terms.
+Original OFFLINE-KIT code is AGPL-3.0-only under [LICENSE](LICENSE).
+Third-party materials retain their own licenses. Preserve their notices and terms.
 
 ## Static UI and fonts
 
@@ -163,3 +162,9 @@ license-metadata checks. Add `--installed-frontend` after a locked npm install t
 check runtime license texts. `scripts/audit_dependencies.py --online` is a
 separate, explicit network advisory lookup; it sends public package coordinates
 only. A passing metadata check is not a comprehensive legal review.
+
+## Worldwide map preview
+
+The packaged city and country index is derived from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain populated places and country data. The builder checks both inputs against the hashes in config/map-gazetteer.json. The build reads `resources/maps/places.sqlite.gz` from the source tree and verifies the decompressed data. The release archive contains `maps/packages/gazetteer/natural-earth-5.1.2-5.1.1/places.sqlite`.
+
+Custom downloads use the [Protomaps basemap](https://docs.protomaps.com/basemaps/downloads), including © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0 and Natural Earth. Each area is assembled on the user's device. Preserve visible attribution when sharing map images. Review applicable database obligations before redistributing archives.

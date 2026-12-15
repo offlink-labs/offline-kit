@@ -1,0 +1,444 @@
+{
+  "populated": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000001",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "size",
+    "coverage": "complete",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [],
+    "categories": {
+      "personal": {
+        "allocated_bytes": 84000000000,
+        "logical_bytes": 84000000000
+      },
+      "downloaded": {
+        "allocated_bytes": 126000000000,
+        "logical_bytes": 126000000000
+      },
+      "maps": {
+        "allocated_bytes": 42000000000,
+        "logical_bytes": 42000000000
+      },
+      "models": {
+        "allocated_bytes": 18000000000,
+        "logical_bytes": 18000000000
+      },
+      "system": {
+        "allocated_bytes": 3000000000,
+        "logical_bytes": 3000000000
+      }
+    }
+  },
+  "empty": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000002",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "size",
+    "coverage": "complete",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [],
+    "categories": {
+      "personal": {
+        "allocated_bytes": 0,
+        "logical_bytes": 0
+      },
+      "downloaded": {
+        "allocated_bytes": 0,
+        "logical_bytes": 0
+      },
+      "maps": {
+        "allocated_bytes": 0,
+        "logical_bytes": 0
+      },
+      "models": {
+        "allocated_bytes": 0,
+        "logical_bytes": 0
+      },
+      "system": {
+        "allocated_bytes": 0,
+        "logical_bytes": 0
+      }
+    }
+  },
+  "partial": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000003",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "size",
+    "coverage": "partial",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [
+      {
+        "code": "partial",
+        "severity": "warning",
+        "action": "retry"
+      }
+    ],
+    "categories": {
+      "personal": {
+        "allocated_bytes": 84000000000,
+        "logical_bytes": 84000000000
+      },
+      "downloaded": {
+        "allocated_bytes": 126000000000,
+        "logical_bytes": 126000000000
+      },
+      "maps": {
+        "allocated_bytes": 42000000000,
+        "logical_bytes": 42000000000
+      },
+      "models": {
+        "allocated_bytes": 18000000000,
+        "logical_bytes": 18000000000
+      },
+      "system": null
+    }
+  },
+  "disconnected": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000004",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "status",
+    "coverage": "unavailable",
+    "connection": "disconnected",
+    "catalog": "unavailable",
+    "read_only": true,
+    "capacity": null,
+    "issues": [
+      {
+        "code": "disconnected",
+        "severity": "error",
+        "action": "retry"
+      }
+    ]
+  },
+  "workspace_changed": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000005",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "status",
+    "coverage": "unavailable",
+    "connection": "changed",
+    "catalog": "unavailable",
+    "read_only": true,
+    "capacity": null,
+    "issues": [
+      {
+        "code": "workspace_changed",
+        "severity": "error",
+        "action": "reopen_workspace"
+      }
+    ]
+  },
+  "unselected": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000006",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "status",
+    "coverage": "unavailable",
+    "connection": "unselected",
+    "catalog": "unavailable",
+    "read_only": true,
+    "capacity": null,
+    "issues": [
+      {
+        "code": "unselected",
+        "severity": "error",
+        "action": "choose_workspace"
+      }
+    ]
+  },
+  "catalog_missing": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000007",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "verify",
+    "coverage": "partial",
+    "connection": "connected",
+    "catalog": "missing",
+    "read_only": true,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [
+      {
+        "code": "catalog_missing",
+        "severity": "warning",
+        "action": "catalog_guidance"
+      }
+    ]
+  },
+  "catalog_unsafe": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000008",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "verify",
+    "coverage": "partial",
+    "connection": "connected",
+    "catalog": "unsafe",
+    "read_only": true,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [
+      {
+        "code": "catalog_unsafe",
+        "severity": "error",
+        "action": "recovery_guidance"
+      }
+    ]
+  },
+  "access_denied": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000009",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "verify",
+    "coverage": "unavailable",
+    "connection": "connected",
+    "catalog": "unavailable",
+    "read_only": true,
+    "capacity": null,
+    "issues": [
+      {
+        "code": "access_denied",
+        "severity": "error",
+        "action": "recovery_guidance"
+      }
+    ]
+  },
+  "interrupted_activation": {
+    "schema_version": 1,
+    "request_id": "0000000000000000000000000000000a",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "verify",
+    "coverage": "unavailable",
+    "connection": "connected",
+    "catalog": "unavailable",
+    "read_only": true,
+    "capacity": null,
+    "issues": [
+      {
+        "code": "interrupted_activation",
+        "severity": "error",
+        "action": "recovery_guidance"
+      }
+    ]
+  },
+  "cancelled": {
+    "schema_version": 1,
+    "request_id": "0000000000000000000000000000000b",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "size",
+    "coverage": "unavailable",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [
+      {
+        "code": "cancelled",
+        "severity": "info",
+        "action": "retry"
+      }
+    ]
+  },
+  "timed_out": {
+    "schema_version": 1,
+    "request_id": "0000000000000000000000000000000c",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "size",
+    "coverage": "unavailable",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [
+      {
+        "code": "timed_out",
+        "severity": "warning",
+        "action": "retry"
+      }
+    ]
+  },
+  "unsupported": {
+    "schema_version": 1,
+    "request_id": "0000000000000000000000000000000d",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "size",
+    "coverage": "unavailable",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [
+      {
+        "code": "unsupported",
+        "severity": "info",
+        "action": "retry"
+      }
+    ]
+  },
+  "low_space": {
+    "schema_version": 1,
+    "request_id": "0000000000000000000000000000000e",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "verify",
+    "coverage": "complete",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": {
+      "free_bytes": 2000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [
+      {
+        "code": "low_space",
+        "severity": "warning",
+        "action": "view_plan"
+      }
+    ]
+  },
+  "interrupted_download": {
+    "schema_version": 1,
+    "request_id": "0000000000000000000000000000000f",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "verify",
+    "coverage": "complete",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [
+      {
+        "code": "interrupted_download",
+        "severity": "warning",
+        "action": "view_downloads"
+      }
+    ]
+  },
+  "capacity_unknown": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000010",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "status",
+    "coverage": "partial",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": null,
+    "issues": [
+      {
+        "code": "capacity_unknown",
+        "severity": "warning",
+        "action": "retry"
+      }
+    ]
+  },
+  "stale_plan": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000011",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "verify",
+    "coverage": "complete",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [
+      {
+        "code": "stale_plan",
+        "severity": "warning",
+        "action": "view_plan"
+      }
+    ]
+  },
+  "logical_only": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000012",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "size",
+    "coverage": "complete",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": [],
+    "categories": {
+      "personal": {
+        "allocated_bytes": null,
+        "logical_bytes": 84000000000
+      },
+      "downloaded": {
+        "allocated_bytes": null,
+        "logical_bytes": 126000000000
+      },
+      "maps": {
+        "allocated_bytes": null,
+        "logical_bytes": 42000000000
+      },
+      "models": {
+        "allocated_bytes": null,
+        "logical_bytes": 18000000000
+      },
+      "system": {
+        "allocated_bytes": null,
+        "logical_bytes": 3000000000
+      }
+    }
+  },
+  "ready": {
+    "schema_version": 1,
+    "request_id": "00000000000000000000000000000013",
+    "observed_utc": "2026-12-09T14:41:00Z",
+    "scope": "status",
+    "coverage": "complete",
+    "connection": "connected",
+    "catalog": "available",
+    "read_only": false,
+    "capacity": {
+      "free_bytes": 282000000000,
+      "total_bytes": 1000000000000
+    },
+    "issues": []
+  }
+}

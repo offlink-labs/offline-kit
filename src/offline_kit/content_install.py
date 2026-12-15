@@ -16,9 +16,10 @@ import secrets
 import shutil
 import time
 
-from scripts.storage import PinnedDirectory, WorkspaceGuard
+from scripts.storage import PinnedDirectory, StorageError, WorkspaceGuard
 from .content_catalog import CatalogError
 from .content_plans import digest, validate_plan
+from .paths import PathError, writer_paths
 
 BASE = 'runtime/content'
 MAX_STATE = 32 * 1024 * 1024
@@ -39,29 +40,75 @@ class InstallStore:
     def __init__(self, root, guard=None, expected_identity=None):
         self.root = Path(root)
         self.guard = guard or WorkspaceGuard(root)
-        self.expected_identity = expected_identity
+        self.paths = writer_paths(self.root, self.guard)
+        self.expected_identity = self.paths.workspace_identity
+        if expected_identity is not None and self.expected_identity != expected_identity:
+            raise PathError('selection_changed')
+        self._lock = None
+        self._lock_lost = False
+
+    def check(self):
+        self.paths.check()
+        if self._lock_lost:
+            raise StorageError('Installation lock changed')
+        if self._lock is not None:
+            directory, handle = self._lock
+            try:
+                directory.check()
+                if not os.path.samestat(directory.stat('install.lock'), os.fstat(handle.fileno())):
+                    raise StorageError('Installation lock changed')
+            except (OSError, StorageError):
+                self._lock_lost = True
+                raise
+
+    def pin_destination(self, relative, *, root=None):
+        """Map existing portable filenames to authorized publication directories."""
+        self.check()
+        if root is not None and Path(root) != self.root:
+            raise PathError('conflicting_roots')
+        name = str(relative)
+        if name.startswith(BASE + '/'):
+            role, child = 'content', name[len(BASE) + 1:]
+            section, _, tail = child.partition('/')
+            if section in ('plans', 'operations', 'transfers', 'objects', 'receipts'):
+                role, child = section, tail
+        else:
+            role, _, child = name.partition('/')
+            if role not in ('knowledge', 'datasets', 'maps', 'installers') and name not in (
+                    'index/library-state.json', 'runtime/onboarding/progress.json'):
+                raise PathError('invalid_reference')
+        # Validate the unnormalized leaf as well as the directory. The descriptor
+        # remains the authority during open, replacement and cleanup.
+        self.paths.resolve(role, child)
+        return self.paths.pin(role, child.rpartition('/')[0] or None, create=True)
 
     @contextmanager
     def locked(self):
-        self.guard.check()
-        with PinnedDirectory(self.root, BASE, create=True, expected_identity=self.expected_identity) as directory:
+        self.check()
+        # Keep the existing filesystem failure for a redirected install lock.
+        if (self.root / BASE).is_symlink():
+            raise OSError('Unsafe content directory')
+        with self.paths.pin('content', create=True) as directory:
             with directory.open('install.lock', 'ab') as handle:
                 try:
                     fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError as exc:
                     raise CatalogError('Another content operation is running') from exc
+                self._lock = directory, handle
                 try:
                     yield self
-                    self.guard.check(); directory.check()
+                    self.check()
                 finally:
+                    self._lock = None
                     fcntl.flock(handle, fcntl.LOCK_UN)
 
     def read(self, relative, default=None):
+        self.check()
         try:
             with PinnedDirectory(self.root, Path(relative).parent, expected_identity=self.expected_identity) as directory:
                 with directory.open(Path(relative).name, 'rb') as handle:
                     raw = handle.read(MAX_STATE + 1)
-                directory.check(); self.guard.check()
+                directory.check(); self.check()
             if len(raw) > MAX_STATE:
                 raise CatalogError('Install state exceeds size limit')
             value = json.loads(raw)
@@ -76,8 +123,8 @@ class InstallStore:
         data = value if text else json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + '\n'
         if len(data.encode()) > MAX_STATE:
             raise CatalogError('Installation record exceeds size limit')
-        self.guard.check()
-        with PinnedDirectory(self.root, Path(relative).parent, create=True, expected_identity=self.expected_identity) as directory:
+        self.check()
+        with self.pin_destination(relative) as directory:
             name = Path(relative).name
             if immutable and directory.exists(name):
                 with directory.open(name, 'rb') as existing:
@@ -88,7 +135,7 @@ class InstallStore:
             try:
                 with directory.open(temporary, 'w') as handle:
                     handle.write(data); handle.flush(); os.fsync(handle.fileno())
-                self.guard.check(); directory.replace(temporary, name)
+                self.check(); directory.replace(temporary, name)
                 os.fsync(directory.fds[-1])
             finally:
                 directory.unlink(temporary)
@@ -140,28 +187,28 @@ class InstallStore:
             with directory.open(Path(relative).name, 'rb') as handle:
                 before = os.fstat(handle.fileno()); sha = hashlib.sha256(); size = 0
                 for chunk in iter(lambda:handle.read(1024 * 1024), b''):
-                    self.guard.check();sha.update(chunk);size += len(chunk)
+                    self.check();sha.update(chunk);size += len(chunk)
                 after = os.fstat(handle.fileno())
             signature = lambda st:(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns)
             if signature(before) != signature(after) or signature(after) != signature(directory.stat(Path(relative).name)):
                 raise CatalogError('Content changed during verification')
-            self.guard.check();directory.check()
+            self.check();directory.check()
             return sha.hexdigest(), size
 
     def copy(self, source, target, expected, size):
         """Publish a verified copy; source files and previous objects stay intact."""
         with PinnedDirectory(self.root, Path(source).parent, expected_identity=self.expected_identity) as src, \
-             PinnedDirectory(self.root, Path(target).parent, create=True, expected_identity=self.expected_identity) as dst:
+             self.pin_destination(target) as dst:
             temporary = '.' + Path(target).name + '.' + secrets.token_hex(8)
             try:
                 sha = hashlib.sha256(); count = 0
                 with src.open(Path(source).name, 'rb') as incoming, dst.open(temporary, 'wb') as outgoing:
                     for chunk in iter(lambda:incoming.read(1024 * 1024), b''):
-                        self.guard.check(); count += len(chunk)
+                        self.check(); count += len(chunk)
                         if count > size: raise CatalogError('Content grew during publication')
                         outgoing.write(chunk);sha.update(chunk)
                     outgoing.flush();os.fsync(outgoing.fileno())
-                src.check();dst.check();self.guard.check()
+                src.check();dst.check();self.check()
                 if sha.hexdigest() != expected or count != size:
                     raise CatalogError('Content changed during publication')
                 dst.replace(temporary, Path(target).name);os.fsync(dst.fds[-1])
@@ -258,7 +305,7 @@ def _project(store, receipt, library):
             'etag':result['etag'],'last_modified':result['last_modified'],
             'source_version':asset.get('legacy',{}).get('version',asset['version']),
             'license':'; '.join(dict.fromkeys(receipt['documents'][d]['document']['rights']['license'] or 'Not recorded' for d in entry['documents']))}
-        library.save(state, store.guard)
+        library.save(state, store)
 
 
 def install_plan(store, plan, library, *, max_bytes=None, enable_kiwix=False, cancel=None, progress=None, checkpoint=None):
@@ -268,6 +315,8 @@ def install_plan(store, plan, library, *, max_bytes=None, enable_kiwix=False, ca
     No catalog is reread. Retry the same ID to resume interrupted staging files.
     """
     plan = validate_plan(plan)
+    from .signed_downloads import check_install
+    check_install(store, plan)
     budget = plan['max_bytes'] if max_bytes is None else max_bytes
     if type(budget) is not int or budget < plan['max_bytes']:
         raise CatalogError('Transfer budget must cover the frozen plan')
@@ -306,7 +355,7 @@ def install_plan(store, plan, library, *, max_bytes=None, enable_kiwix=False, ca
     store.write(journal_path, journal)
     budget = {'remaining':budget}
     def check():
-        store.guard.check()
+        store.check()
         if cancel and cancel(): raise KeyboardInterrupt('Cancelled')
     def persist(state, guard=None):
         store.write(transfer_path, library._normalise_state(state))
@@ -367,6 +416,8 @@ def install_plan(store, plan, library, *, max_bytes=None, enable_kiwix=False, ca
                         if publisher and publisher['evidence']: downloader['sha256'] = publisher['sha256']
                         class TransferGuard:
                             def check(self): check()
+                            def pin_destination(self, relative, *, root):
+                                return store.pin_destination(relative, root=root)
                         library.download(downloader, transfer, refresh=plan['mode']=='update', budget=budget,
                                          guard=TransferGuard(), persist=persist)
                         point('after_download')
@@ -398,6 +449,7 @@ def install_plan(store, plan, library, *, max_bytes=None, enable_kiwix=False, ca
         store.write(f'{BASE}/receipts/{receipt["id"]}/SOURCES.json', credits, immutable=True)
         store.write(f'{BASE}/receipts/{receipt["id"]}/SOURCES.md', attribution_markdown(credits), immutable=True, text=True)
         point('before_activation');check()
+        check_install(store, plan)
         for selection in plan['selections']:
             registry['active'][selection['id']] = {'edition':selection['edition'],'receipt_id':receipt['id'], 'index_pending':True}
         registry['history'].append(receipt['id'])

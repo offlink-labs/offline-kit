@@ -17,6 +17,8 @@ OFFLINE-KIT runs on Apple Silicon Macs and keeps its working files, local models
 
 ## Start here
 
+[Alpha.4 download and release notes](docs/releases/v0.1.0-alpha.4.md) cover the browser release, Knowledge Index, storage checks and custom maps.
+
 Follow the [Getting Started guide](GETTING_STARTED.md) to prepare an SSD, install the local runtime, open the app, and try it without internet.
 
 The short version:
@@ -64,6 +66,7 @@ Wait for **Safe to unplug** before removing the SSD.
 - [Getting Started](GETTING_STARTED.md) — first setup and first offline use.
 - [Technical guide](TECHNICAL_GUIDE.md) — architecture, commands, recovery, and project status.
 - [Content packs](docs/CONTENT.md) — planning, receipt provenance, and indexing recovery.
+- [Download a custom map for offline viewing](docs/maps/CUSTOM_AREAS.md)
 - [Maps roadmap](docs/maps/README.md)
 - [Mobile planning](docs/mobile/README.md)
 - [Product acceptance package](docs/product/README.md)

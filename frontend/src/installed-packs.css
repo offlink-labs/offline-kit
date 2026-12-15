@@ -1,0 +1,36 @@
+/* Receipt-backed documents share the Library's surfaces and controls. */
+.shell .installed-packs { margin:1.25rem 0; padding:0; border-radius:1.4rem; min-width:0; }
+.installed-packs-heading { display:flex; align-items:center; gap:.65rem; min-height:44px; padding:1rem 1.25rem; cursor:pointer; list-style:none; font-weight:600; font-size:1.1rem; border-radius:1.4rem; }
+.installed-packs-heading::-webkit-details-marker { display:none; }
+.installed-packs-heading::after { content:''; width:.45rem; height:.45rem; margin-left:auto; margin-right:.25rem; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); }
+.installed-packs-disclosure[open]>.installed-packs-heading::after { transform:rotate(225deg); }
+.installed-packs-heading:hover { background:var(--ui-subtle); }
+.installed-packs-heading:focus-visible { outline:2px solid var(--ui-control-border); outline-offset:3px; }
+.installed-packs-count { display:inline-flex; align-items:center; justify-content:center; min-width:1.7rem; padding:.12rem .45rem; border-radius:999px; background:var(--ui-tint); font-size:.8rem; }
+.installed-packs-body { padding:0 1.25rem 1.25rem; }
+.installed-packs-filters { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:1rem; padding-top:1rem; border-top:1px solid var(--ui-border); }
+.installed-packs-field { display:flex; flex-direction:column; gap:.4rem; min-width:0; font-size:.8rem; font-weight:600; }
+.shell .installed-packs-field select,.shell .installed-packs-field input { box-sizing:border-box; width:100%; min-width:0; max-width:100%; min-height:44px; margin:0; padding:.65rem .85rem; border:1px solid var(--ui-control-border); border-radius:.75rem; background:var(--ui-surface); color:var(--ui-text); font:inherit; font-size:.9rem; font-weight:400; }
+.installed-packs-results { margin:1rem 0 .75rem; color:var(--ui-muted); font-size:.8rem; }
+.installed-packs-list { display:grid; gap:.75rem; }
+.installed-pack-card { min-width:0; padding:1.1rem; border:1px solid var(--ui-border); border-radius:1rem; overflow-wrap:anywhere; }
+.installed-pack-header { display:flex; align-items:start; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
+.shell .installed-pack-header h3 { margin:0; font-size:1rem; line-height:1.4; }
+.installed-pack-status { padding:.2rem .55rem; border:1px solid var(--ui-border); border-radius:999px; background:var(--ui-subtle); font-size:.7rem; }
+.installed-pack-edition { margin:.3rem 0 .8rem; color:var(--ui-muted); font-size:.72rem; }
+.installed-pack-provenance { color:var(--ui-muted); font-size:.8rem; line-height:1.55; }
+.installed-pack-provenance p { margin:.4rem 0; }
+.installed-packs a { color:var(--ui-text); text-underline-offset:3px; }
+.installed-pack-representation { margin-top:.85rem; padding-top:.85rem; border-top:1px solid var(--ui-border); font-size:.8rem; }
+.installed-pack-format { margin:0 0 .35rem; color:var(--ui-muted); }
+.installed-pack-representation summary { min-height:44px; display:list-item; align-content:center; cursor:pointer; }
+.installed-pack-representation pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:20rem; overflow:auto; padding:.85rem; background:var(--ui-subtle); border-radius:.65rem; }
+.installed-pack-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin-top:.5rem; }
+.installed-pack-actions a { display:inline-flex; align-items:center; min-height:44px; }
+.installed-packs-pagination { display:flex; flex-wrap:wrap; gap:.75rem; }
+.installed-packs-pagination:not(:empty) { margin-top:1rem; }
+.installed-packs-empty,.installed-packs-status { padding:1rem 1.25rem; background:var(--ui-subtle); border-radius:1rem; font-size:.9rem; }
+.installed-packs-status { margin:1rem; }
+@media(max-width:650px) { .installed-packs-filters { grid-template-columns:minmax(0,1fr); gap:.75rem; } .installed-packs-body { padding:0 .85rem .85rem; } .installed-packs-heading { padding:.85rem; } .installed-pack-card { padding:.85rem; } }
+.shell .installed-packs-field,.shell .installed-packs-field>label { margin:0; }
+.shell .installed-pack-header { margin:0; padding:0; }

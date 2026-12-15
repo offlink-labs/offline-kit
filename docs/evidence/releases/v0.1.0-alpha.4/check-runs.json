@@ -1,0 +1,24 @@
+{
+  "check_runs": [
+    {
+      "app": {
+        "id": 15368
+      },
+      "conclusion": "success",
+      "head_sha": "9e4ee54df77c12d867cca53679ab39e86aeee227",
+      "html_url": "https://github.com/offlink-labs/offline-kit/actions/runs/49041131872/job/150847547940",
+      "id": 150847547940,
+      "name": "Packaged manual release gate"
+    },
+    {
+      "app": {
+        "id": 15368
+      },
+      "conclusion": "success",
+      "head_sha": "9e4ee54df77c12d867cca53679ab39e86aeee227",
+      "html_url": "https://github.com/offlink-labs/offline-kit/actions/runs/49041007117/job/150847134622",
+      "id": 150847134622,
+      "name": "Packaged manual release gate"
+    }
+  ]
+}

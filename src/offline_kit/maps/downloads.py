@@ -21,10 +21,10 @@ from urllib.parse import urlsplit
 from fastapi import APIRouter, HTTPException, Request
 
 from ..download_transport import open_https
+from .preview import HEADROOM, MAX_ARTIFACT_BYTES, compatibility_reason, storage_for
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 EDITION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
-MAX_ARTIFACT_BYTES = 2 * 1024 * 1024 * 1024
 CHUNK_SIZE = 1024 * 1024
 MAX_LOCAL_DOWNLOADS = 256
 RECEIPT_LIMIT = 64 * 1024
@@ -101,12 +101,28 @@ def _ensure_workspace(root: Path, guard):
     return fd
 
 
+def _check_download_space(root, artifact, *, require_installer=False):
+    try:
+        free = shutil.disk_usage(root).free
+    except OSError as exc:
+        raise HTTPException(503, "Map storage availability could not be checked") from exc
+    plan = storage_for(artifact, free)
+    if plan is None and require_installer:
+        raise HTTPException(409, "No bounded, supported installer for this map edition")
+    # Older download-only requests may still save raw data, without preparing it.
+    required = plan["download_required"] if plan else artifact["bytes"] + HEADROOM
+    if free < required:
+        raise HTTPException(507, f"Insufficient space: need {required} bytes including map storage and reserve")
+
+
 def _download(root, artifact, expected, maximum, expected_sha, extension, cancel, progress, opener=None, root_guard=None):
     root_fd = _ensure_workspace(root, root_guard)
     device = os.fstat(root_fd).st_dev
     partial_name = f".{artifact['id']}-{artifact['edition']}.part"
     final_name = f"{artifact['id']}-{artifact['edition']}{extension}"
     try:
+        # The job may have waited for another transfer since its preview.
+        _check_download_space(root, artifact)
         knowledge_fd = _open_directory(root_fd, "knowledge", True, device)
         try:
             maps_fd = _open_directory(knowledge_fd, "maps", True, device)
@@ -123,17 +139,18 @@ def _download(root, artifact, expected, maximum, expected_sha, extension, cancel
     except FileNotFoundError as exc:
         os.close(root_fd)
         raise HTTPException(409, "The knowledge folder is unavailable") from exc
+    except Exception:
+        os.close(root_fd)
+        raise
     try:
         if root_guard:
             root_guard()
-        try:
-            existing = os.stat(final_name, dir_fd=edition_fd, follow_symlinks=False)
-        except FileNotFoundError:
-            existing = None
-        if existing:
-            if not stat.S_ISREG(existing.st_mode):
-                raise HTTPException(409, "Map destination is unsafe")
-            raise HTTPException(409, "A map file already exists; review it before retrying")
+        for name in (final_name, "download-receipt.json", ".download-receipt.part"):
+            try:
+                os.stat(name, dir_fd=edition_fd, follow_symlinks=False)
+            except FileNotFoundError:
+                continue
+            raise HTTPException(409, "Map file or receipt already exists. Review the saved edition before retrying.")
         request = urllib.request.Request(artifact["source_url"], headers={"User-Agent": "OFFLINE-KIT map downloader"})
         request_source = opener.open if opener else open_https
         flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
@@ -169,8 +186,6 @@ def _download(root, artifact, expected, maximum, expected_sha, extension, cancel
                 raise DownloadCancelled("Download cancelled")
             if root_guard:
                 root_guard()
-            os.rename(partial_name, final_name, src_dir_fd=edition_fd, dst_dir_fd=edition_fd)
-            os.fsync(edition_fd)
             receipt = {"schema_version": 1, "artifact_id": artifact["id"], "edition": artifact["edition"],
                        "name": artifact["name"], "provider_id": artifact["provider_id"],
                        "source_url": artifact["source_url"], "source_page": artifact["source_page"],
@@ -185,14 +200,22 @@ def _download(root, artifact, expected, maximum, expected_sha, extension, cancel
                 with os.fdopen(receipt_fd, "w", encoding="utf-8") as out:
                     json.dump(receipt, out, sort_keys=True, indent=2)
                     out.write("\n"); out.flush(); os.fsync(out.fileno())
-                os.rename(receipt_tmp, "download-receipt.json", src_dir_fd=edition_fd, dst_dir_fd=edition_fd)
-                os.fsync(edition_fd)
-            except Exception:
-                try: os.unlink(receipt_tmp, dir_fd=edition_fd)
-                except FileNotFoundError: pass
-                try: os.unlink(final_name, dir_fd=edition_fd)
-                except FileNotFoundError: pass
-                raise
+                # A second process can publish during the transfer. Never replace
+                # either file, including a receipt for another format or digest.
+                os.link(partial_name, final_name, src_dir_fd=edition_fd,
+                        dst_dir_fd=edition_fd, follow_symlinks=False)
+                try:
+                    os.link(receipt_tmp, "download-receipt.json", src_dir_fd=edition_fd,
+                            dst_dir_fd=edition_fd, follow_symlinks=False)
+                except Exception:
+                    if os.path.samestat(os.stat(partial_name, dir_fd=edition_fd, follow_symlinks=False),
+                                        os.stat(final_name, dir_fd=edition_fd, follow_symlinks=False)):
+                        os.unlink(final_name, dir_fd=edition_fd)
+                    raise
+                os.unlink(partial_name, dir_fd=edition_fd)
+            finally:
+                os.unlink(receipt_tmp, dir_fd=edition_fd)
+            os.fsync(edition_fd)
             return receipt
         except Exception:
             try:
@@ -216,19 +239,24 @@ class MapDownloads:
         self.jobs, self.active = {}, None
         self.lock = threading.RLock()
 
-    def start(self, artifact_id, consent):
+    def start(self, artifact_id, consent, *, edition=None, sha256=None):
         if consent is not True:
             raise HTTPException(400, "Explicit consent is required for this map download")
         catalog = self.catalog_loader()
         item, expected, maximum, digest, extension = _artifact(catalog, artifact_id)
+        if (edition, sha256) != (None, None) and (edition, sha256) != (item['edition'], digest):
+            raise HTTPException(409, "Map edition changed. Refresh the map options before downloading.")
         provider = next((entry for entry in catalog.get('providers', [])
                          if isinstance(entry, dict) and entry.get('id') == item['provider_id']), {})
         with self.lock:
             if self.active:
                 job = self.jobs[self.active]
-                if job["artifact_id"] == artifact_id:
+                if (job["artifact_id"], job["edition"], job["sha256"]) == (artifact_id, item["edition"], digest):
                     return {k:v for k,v in job.items() if not k.startswith("_")}
                 raise HTTPException(409, "Another map transfer is active; wait for it to finish")
+            if self.root_guard:
+                self.root_guard()
+            _check_download_space(self.root, item, require_installer=edition is not None)
             for key in list(self.jobs):
                 if self.jobs[key]["state"] in {"downloaded", "failed", "cancelled"}:
                     del self.jobs[key]
@@ -236,7 +264,7 @@ class MapDownloads:
             if self.admission:
                 self.admission.reserve(job_id)
             cancel = threading.Event()
-            job = {"job_id":job_id,"artifact_id":artifact_id,"name":item['name'],"source_name":provider.get('name'),"state":"queued","bytes_done":0,"bytes_total":expected,"error":None,"_cancel":cancel}
+            job = {"job_id":job_id,"artifact_id":artifact_id,"edition":item["edition"],"sha256":digest,"name":item['name'],"source_name":provider.get('name'),"state":"queued","bytes_done":0,"bytes_total":expected,"error":None,"_cancel":cancel}
             self.jobs[job_id] = job; self.active = job_id
             def run():
                 try:
@@ -273,7 +301,7 @@ class MapDownloads:
 
     def list_jobs(self):
         """Return bounded, presentation-safe transfer summaries for Downloads."""
-        fields = ("job_id", "artifact_id", "name", "source_name", "state", "bytes_done", "bytes_total", "error")
+        fields = ("job_id", "artifact_id", "edition", "sha256", "name", "source_name", "state", "bytes_done", "bytes_total", "error")
         with self.lock:
             return [{key: job.get(key) for key in fields} for job in self.jobs.values()]
 
@@ -310,7 +338,9 @@ class MapDownloads:
             from ..map_source_catalog import is_downloadable
             providers = {p.get("id"): p for p in catalog.get("providers", []) if isinstance(p, dict)}
             for item in catalog.get("artifacts", []):
-                if isinstance(item, dict) and item.get("id") and is_downloadable(item, providers.get(item.get("provider_id"))):
+                if (isinstance(item, dict) and item.get("id")
+                        and is_downloadable(item, providers.get(item.get("provider_id")))
+                        and compatibility_reason(item) is None):
                     current.setdefault(item["id"], []).append(item)
             required = ("schema_version", "artifact_id", "edition", "name", "provider_id", "source_url",
                         "source_page", "source_snapshot_date", "format", "bytes", "sha256", "integrity_basis",
@@ -401,8 +431,10 @@ class MapDownloads:
                             finally:
                                 os.close(file_fd)
                         matches = [candidate for candidate in current.get(artifact_id, [])
-                                   if candidate.get("edition") == edition and candidate.get("sha256") == receipt["sha256"]
-                                   and candidate.get("bytes") == receipt["bytes"]]
+                                   if all(candidate.get(k) == receipt[k] for k in (
+                                       "edition", "sha256", "bytes", "format", "provider_id", "name",
+                                       "source_url", "source_page", "source_snapshot_date", "license",
+                                       "attribution", "integrity_basis"))]
                         source = matches[0] if len(matches) == 1 else None
                         results.append({
                             "id": artifact_id, "artifact_id": artifact_id, "edition": edition,
@@ -411,7 +443,7 @@ class MapDownloads:
                             "bytes": receipt["bytes"], "file_bytes": file_bytes, "sha256": receipt["sha256"],
                             "license": receipt.get("license"), "attribution": receipt.get("attribution"),
                             "source_page": receipt.get("source_page"), "path": relative, "state": state,
-                            "installable": bool(source),
+                            "installable": bool(source) and state == "downloaded",
                             "renderer_profile": source.get("renderer_profile") if source else None,
                             "inner_bytes": source.get("inner_bytes") if source else None,
                         })
@@ -535,7 +567,7 @@ class _DownloadRequest:
             value = await request.json()
         except Exception:
             raise HTTPException(400, "Invalid map download request") from None
-        if not isinstance(value, dict) or set(value) != {"artifact_id", "consent"}:
+        if not isinstance(value, dict) or set(value) not in ({"artifact_id", "consent"}, {"artifact_id", "consent", "edition", "sha256"}):
             raise HTTPException(400, "Choose a map artifact and confirm its download")
         return value
 
@@ -550,7 +582,7 @@ def register_map_downloads(app, root, catalog_loader, *, require_write, root_gua
     async def start_download(request: Request):
         require_write(request)
         data = await _DownloadRequest.read(request)
-        return manager.start(data["artifact_id"], data["consent"])
+        return manager.start(**data)
 
     @router.get("/api/maps/downloads/jobs/{job_id}")
     def download_status(job_id: str):

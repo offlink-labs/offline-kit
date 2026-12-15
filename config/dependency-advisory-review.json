@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "build-tool-npm",
-  "reviewed_at": "2026-12-04",
-  "expires_at": "2026-12-13",
+  "reviewed_at": "2026-12-15",
+  "expires_at": "2026-12-24",
   "purpose": "Exact build-command reachability classification, not a vulnerability waiver; raw advisory matches remain visible. Reassess when any bound file, tool artifact, scope or advisory changes.",
   "bound_inputs_sha256": {
     "frontend/package.json": "1f0b1acb4612b472c3d16f96f517eb8a4c5105d52324eb1aa6b1e400743aa071",

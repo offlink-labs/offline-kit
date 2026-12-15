@@ -20,6 +20,9 @@ from fastapi import HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
 from .repository_browser import ROOTS, directory, marker
+from .catalog_writer import open_catalog
+from .paths import PathError, checkout_guard, writer_paths
+from scripts.storage import StorageError
 
 MAX_BYTES = 2_000_000_000
 MAX_FILES = 100_000
@@ -149,26 +152,25 @@ def validate_commit(value: str | None) -> str | None:
     return commit
 
 
-def _catalog(root: Path):
-    path = root / 'index' / 'catalog.sqlite'
-    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    info = os.lstat(path.parent)
-    if not stat.S_ISDIR(info.st_mode) or info.st_dev != os.stat(root).st_dev:
-        raise CloneFailure('The SSD catalog location is unsafe.')
+def _catalog(root: Path, *, paths=None):
     try:
-        db_info = os.lstat(path)
-        if not stat.S_ISREG(db_info.st_mode) or db_info.st_dev != info.st_dev:
-            raise CloneFailure('The SSD catalog location is unsafe.')
-    except FileNotFoundError:
-        pass
-    con = sqlite3.connect(path, timeout=5)
-    con.execute('PRAGMA busy_timeout=5000')
-    con.execute('''CREATE TABLE IF NOT EXISTS repo_library (
+        if paths is None:
+            paths = writer_paths(root, checkout_guard(root))
+        if not root.samefile(paths.resolve('workspace')):
+            raise PathError('conflicting_roots')
+        con = open_catalog(paths)
+    except (PathError, StorageError, OSError) as exc:
+        raise CloneFailure('The SSD catalog location is unsafe.') from exc
+    try:
+        con.execute('''CREATE TABLE IF NOT EXISTS repo_library (
         repository_id TEXT PRIMARY KEY, path TEXT NOT NULL UNIQUE,
         source_kind TEXT NOT NULL, source_url TEXT, commit_hash TEXT,
         shallow INTEGER NOT NULL DEFAULT 0, bytes INTEGER NOT NULL DEFAULT 0,
         acquisition_status TEXT NOT NULL, indexing_status TEXT NOT NULL DEFAULT 'not_indexed',
         acquired_at REAL NOT NULL, error TEXT)''')
+    except BaseException:
+        con.close()
+        raise
     return con
 
 
@@ -190,15 +192,17 @@ def by_id(root: Path, repository_id: str) -> dict | None:
     return next((item for item in records(root).values() if item['repository_id'] == repository_id), None)
 
 
-def set_index_status(root: Path, repository_id: str | None, status: str, error: str | None = None):
+def set_index_status(root: Path, repository_id: str | None, status: str, error: str | None = None, *, paths=None):
     try:
-        with closing(_catalog(root)) as con, con:
+        with closing(_catalog(root, paths=paths)) as con, con:
             if repository_id:
                 con.execute('UPDATE repo_library SET indexing_status=?, error=? WHERE repository_id=?',
                             (status, error, repository_id))
             else:
                 con.execute('UPDATE repo_library SET indexing_status=?, error=? WHERE acquisition_status="ready"',
                             (status, error))
+            if paths:
+                paths.check()
     except sqlite3.Error:
         pass
 
@@ -343,21 +347,34 @@ def _run_clone(url: str, stage: Path, cancel, progress, guard):
             process.stderr.close()
 
 
-def clone_remote(root: Path, url: str, name: str, job_id: str, cancel, progress, guard, commit_pin=None):
+def clone_remote(root: Path, url: str, name: str, job_id: str, cancel, progress, guard, commit_pin=None, *, paths=None):
     """Clone to same-volume staging, validate, then publish behind a completion marker."""
+    guard()
     base = _safe_dirs(root)
     stage = base / f'.repo-stage-{job_id}'
     final = base / name
     if final.exists() or final.is_symlink() or stage.exists() or stage.is_symlink():
         raise CloneFailure('That repository folder already exists. Choose another name.')
     reserved = False
+    staged = published = None
+    parent = base.lstat()
+
+    def check_clone():
+        guard()
+        if (not os.path.samestat(base.lstat(), parent)
+                or (staged is not None and not os.path.samestat(stage.lstat(), staged))
+                or (reserved and not os.path.samestat(final.lstat(), published))):
+            raise CloneFailure('Repository destination changed. Restart the job.')
+
     try:
         os.mkdir(stage, 0o700)
-        guard()
+        staged = stage.lstat()
+        check_clone()
         _require_public_addresses(url)
         if shutil.disk_usage(base).free < 64 * 1024 * 1024:
             raise CloneFailure('At least 64 MB of free SSD space is required to start a clone.')
-        _run_clone(url, stage, cancel, progress, guard)
+        _run_clone(url, stage, cancel, progress, check_clone)
+        check_clone()
         if cancel.is_set():
             raise CloneFailure('Clone cancelled.')
         top = Path(_git('-C', stage, 'rev-parse', '--show-toplevel'))
@@ -367,17 +384,20 @@ def clone_remote(root: Path, url: str, name: str, job_id: str, cancel, progress,
         if origin != url:
             raise CloneFailure('The clone origin did not match the requested URL.')
         if commit_pin:
+            check_clone()
             _git('-C', stage, 'fetch', '--depth=1', '--no-tags', 'origin', commit_pin)
+            check_clone()
             _git('-C', stage, 'checkout', '--detach', commit_pin)
         commit = _git('-C', stage, 'rev-parse', 'HEAD')
         if commit_pin and commit.lower() != commit_pin:
             raise CloneFailure('The fetched commit did not match the requested pin.')
         size, _ = _tree_size(stage)
-        guard()
+        check_clone()
         if cancel.is_set():
             raise CloneFailure('Clone cancelled.')
         try:
             os.mkdir(final, 0o700)
+            published = final.lstat()
             reserved = True
         except FileExistsError:
             raise CloneFailure('That repository folder appeared during cloning. Choose another name.') from None
@@ -385,18 +405,23 @@ def clone_remote(root: Path, url: str, name: str, job_id: str, cancel, progress,
         marker.mkdir(mode=0o700)
         try:
             for child in stage.iterdir():
-                guard()
+                check_clone()
                 os.rename(child, final / child.name)
+            check_clone()
             repository_id = secrets.token_urlsafe(18)
-            with closing(_catalog(root)) as con, con:
+            with closing(_catalog(root, paths=paths)) as con, con:
                 con.execute('''INSERT INTO repo_library(repository_id,path,source_kind,source_url,commit_hash,
                     shallow,bytes,acquisition_status,indexing_status,acquired_at,error)
                     VALUES(?,?,?,?,?,1,?,'ready','not_indexed',?,NULL)''',
                     (repository_id, f'knowledge/repos/{name}', 'remote', url, commit, size, time.time()))
+                check_clone()
+            check_clone()
             marker.rmdir()
             stage.rmdir()
+            staged = None
             progress(100)
         except BaseException:
+            check_clone()
             # Preserve any unexpected user-created data in the reserved folder.
             if marker.exists() and all(child == marker for child in final.iterdir()):
                 marker.rmdir(); final.rmdir(); reserved = False
@@ -408,9 +433,12 @@ def clone_remote(root: Path, url: str, name: str, job_id: str, cancel, progress,
     except (OSError, sqlite3.Error):
         raise CloneFailure('Repository could not be published safely. Check the SSD and retry.') from None
     finally:
-        if stage.exists() and not stage.is_symlink():
+        guard()
+        if (staged is not None and stage.exists() and os.path.samestat(stage.lstat(), staged)
+                and os.path.samestat(base.lstat(), parent)):
             shutil.rmtree(stage, ignore_errors=True)
-        if reserved and final.exists() and not final.is_symlink():
+        if (reserved and final.exists() and os.path.samestat(final.lstat(), published)
+                and os.path.samestat(base.lstat(), parent)):
             try:
                 marker = final / '.clone-in-progress'
                 if marker.is_dir() and all(child == marker for child in final.iterdir()):

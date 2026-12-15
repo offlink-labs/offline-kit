@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DIR-UI workspace observation v1 (proposed)",
+  "description": "One terminal observation of the current workspace. No operator report or session identity is public. Reject duplicate JSON keys. Validate calendar dates, safe aggregate byte counts and free_bytes <= total_bytes separately. The client discards results from inactive requests and invalidated sessions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "observed_utc", "scope", "coverage", "connection", "catalog", "read_only", "capacity", "issues"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "request_id": {
+      "description": "Opaque per-request random token. Never derive it from an identity, path or device.",
+      "type": "string", "pattern": "^[0-9a-f]{32}$", "maxLength": 32
+    },
+    "observed_utc": {
+      "type": "string", "format": "date-time", "maxLength": 20,
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+    },
+    "scope": {"enum": ["status", "verify", "size"]},
+    "coverage": {"enum": ["complete", "partial", "unavailable"]},
+    "connection": {"enum": ["connected", "disconnected", "changed", "unselected"]},
+    "catalog": {"enum": ["available", "missing", "unsafe", "unavailable"]},
+    "read_only": {"type": "boolean"},
+    "capacity": {
+      "description": "Volume capacity in bytes, or null when unknown. Never derive workspace usage from volume usage.",
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["free_bytes", "total_bytes"],
+      "properties": {
+        "free_bytes": {"$ref": "#/$defs/bytes"},
+        "total_bytes": {"$ref": "#/$defs/bytes", "minimum": 1}
+      }
+    },
+    "categories": {
+      "description": "A size observation only. Null denotes an unchecked category. Zero denotes a measured empty category.",
+      "type": "object", "additionalProperties": false,
+      "not": {"additionalProperties": {"type": "null"}},
+      "required": ["personal", "downloaded", "maps", "models", "system"],
+      "properties": {
+        "personal": {"$ref": "#/$defs/category"},
+        "downloaded": {"$ref": "#/$defs/category"},
+        "maps": {"$ref": "#/$defs/category"},
+        "models": {"$ref": "#/$defs/category"},
+        "system": {"$ref": "#/$defs/category"}
+      }
+    },
+    "issues": {
+      "type": "array", "uniqueItems": true, "maxItems": 15,
+      "items": {
+        "description": "Closed tuples bind issue codes to safe local guidance. An action is a navigation or review hint, never a grant to execute a command.",
+        "enum": [
+          {"code": "unselected", "severity": "error", "action": "choose_workspace"},
+          {"code": "disconnected", "severity": "error", "action": "retry"},
+          {"code": "workspace_changed", "severity": "error", "action": "reopen_workspace"},
+          {"code": "catalog_missing", "severity": "warning", "action": "catalog_guidance"},
+          {"code": "catalog_unsafe", "severity": "error", "action": "recovery_guidance"},
+          {"code": "access_denied", "severity": "error", "action": "recovery_guidance"},
+          {"code": "interrupted_activation", "severity": "error", "action": "recovery_guidance"},
+          {"code": "partial", "severity": "warning", "action": "retry"},
+          {"code": "cancelled", "severity": "info", "action": "retry"},
+          {"code": "timed_out", "severity": "warning", "action": "retry"},
+          {"code": "unsupported", "severity": "info", "action": "retry"},
+          {"code": "low_space", "severity": "warning", "action": "view_plan"},
+          {"code": "interrupted_download", "severity": "warning", "action": "view_downloads"},
+          {"code": "capacity_unknown", "severity": "warning", "action": "retry"},
+          {"code": "stale_plan", "severity": "warning", "action": "view_plan"}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "bytes": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "category": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["allocated_bytes", "logical_bytes"],
+      "properties": {
+        "allocated_bytes": {"anyOf": [{"$ref": "#/$defs/bytes"}, {"type": "null"}]},
+        "logical_bytes": {"$ref": "#/$defs/bytes"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"connection": {"const": "connected"}}},
+      "else": {
+        "properties": {
+          "read_only": {"const": true}, "catalog": {"const": "unavailable"},
+          "coverage": {"const": "unavailable"}, "capacity": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"connection": {"const": "disconnected"}}},
+      "then": {"properties": {"issues": {"const": [{"code": "disconnected", "severity": "error", "action": "retry"}]}}}
+    },
+    {
+      "if": {"properties": {"connection": {"const": "unselected"}}},
+      "then": {"properties": {"issues": {"const": [{"code": "unselected", "severity": "error", "action": "choose_workspace"}]}}}
+    },
+    {
+      "if": {"properties": {"connection": {"const": "changed"}}},
+      "then": {"properties": {"issues": {"const": [{"code": "workspace_changed", "severity": "error", "action": "reopen_workspace"}]}}}
+    },
+    {
+      "if": {"properties": {"connection": {"const": "connected"}}},
+      "then": {"properties": {"issues": {"items": {"properties": {"code": {"not": {"enum": ["unselected", "disconnected", "workspace_changed"]}}}}}}}
+    },
+    {
+      "if": {"properties": {"catalog": {"const": "unsafe"}}},
+      "then": {"properties": {"read_only": {"const": true}, "issues": {"contains": {"properties": {"code": {"const": "catalog_unsafe"}}}}}}
+    },
+    {
+      "if": {"properties": {"catalog": {"const": "missing"}}},
+      "then": {"properties": {"read_only": {"const": true}, "issues": {"contains": {"properties": {"code": {"const": "catalog_missing"}}}}}}
+    },
+    {
+      "if": {"properties": {"issues": {"contains": {"properties": {"code": {"const": "catalog_unsafe"}}}}}},
+      "then": {"properties": {"catalog": {"const": "unsafe"}}}
+    },
+    {
+      "if": {"properties": {"issues": {"contains": {"properties": {"code": {"const": "catalog_missing"}}}}}},
+      "then": {"properties": {"catalog": {"const": "missing"}}}
+    },
+    {
+      "if": {"properties": {"issues": {"contains": {"properties": {"code": {"const": "capacity_unknown"}}}}}},
+      "then": {"properties": {"capacity": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"issues": {"contains": {"properties": {"code": {"const": "low_space"}}}}}},
+      "then": {"properties": {"capacity": {"type": "object"}}}
+    },
+    {
+      "if": {"properties": {"issues": {"contains": {"properties": {"code": {"const": "partial"}}}}}},
+      "then": {"properties": {"coverage": {"const": "partial"}}}
+    },
+    {
+      "if": {"properties": {"issues": {"contains": {"properties": {"code": {"const": "cancelled"}}}}}},
+      "then": {"properties": {"coverage": {"const": "unavailable"}}}
+    },
+    {
+      "if": {"properties": {"issues": {"contains": {"properties": {"severity": {"const": "error"}}}}}},
+      "then": {"properties": {"read_only": {"const": true}}}
+    },
+    {
+      "if": {"properties": {"coverage": {"const": "complete"}}},
+      "then": {
+        "properties": {
+          "capacity": {"type": "object"}, "catalog": {"const": "available"},
+          "categories": {"additionalProperties": {"type": "object"}},
+          "issues": {"items": {"properties": {"code": {"enum": ["low_space", "interrupted_download", "stale_plan"]}}}}
+        }
+      },
+      "else": {"properties": {"issues": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"scope": {"const": "size"}, "coverage": {"enum": ["complete", "partial"]}}},
+      "then": {"required": ["categories"]},
+      "else": {"not": {"required": ["categories"]}}
+    }
+  ]
+}

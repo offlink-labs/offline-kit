@@ -29,7 +29,7 @@ def build(places_zip: Path, countries_zip: Path, output: Path):
           CREATE TABLE aliases(place_id TEXT NOT NULL, name TEXT NOT NULL, lang TEXT NOT NULL,
             PRIMARY KEY(place_id,name,lang));
           CREATE VIRTUAL TABLE names USING fts5(id UNINDEXED, name, alias, tokenize='unicode61 remove_diacritics 2');''')
-        countries = gpd.read_file('zip://' + str(countries_zip))
+        countries = gpd.read_file('zip://' + str(countries_zip)).fillna('')
         for _, row in countries.iterrows():
             name = str(row.get('NAME_EN') or row['NAME']).strip()
             aliases = [(str(row.get(k) or '').strip(), k[5:].lower() if k.startswith('NAME_') and len(k) == 7 else 'und')
@@ -47,7 +47,7 @@ def build(places_zip: Path, countries_zip: Path, output: Path):
             conn.execute('INSERT INTO names VALUES (?,?,?)', (pid, name, alias))
             conn.executemany('INSERT OR IGNORE INTO aliases VALUES (?,?,?)',
                              ((pid, a, lang) for a, lang in aliases if a and a != name))
-        places = gpd.read_file('zip://' + str(places_zip))
+        places = gpd.read_file('zip://' + str(places_zip)).fillna('')
         for _, row in places.iterrows():
             name = str(row['name']).strip()
             if not name:

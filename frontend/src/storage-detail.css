@@ -1,0 +1,60 @@
+.storage-detail {
+  max-width:48rem;
+  min-width:0;
+  overflow-wrap:anywhere;
+  container-type:inline-size;
+}
+.storage-detail h1 {margin:1rem 0 1.5rem;line-height:1.08;letter-spacing:-.055em}
+.storage-detail .storage-reading {
+  margin:0;
+  padding:clamp(1rem,3vw,2rem);
+  border-radius:var(--ui-panel-radius);
+}
+.storage-reading p,.storage-summary .storage-actions {
+  font-size:.9375rem;
+  line-height:1.55;
+  color:var(--ui-muted);
+}
+.storage-reading .storage-connection {margin:0}
+.storage-reading .storage-capacity {
+  margin:.45rem 0 0;
+  font:500 clamp(1.8rem,3.4vw,2.65rem)/1.15 var(--ui-font-heading);
+  letter-spacing:-.045em;
+  color:var(--ui-text);
+}
+.storage-reading dl {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  margin:1.5rem 0;
+  padding:1.25rem 0;
+  gap:1rem;
+  border-block:1px solid var(--ui-border);
+}
+.storage-reading dd {margin:0;text-align:right;font-weight:550}
+.storage-reading .storage-warning,.storage-summary .storage-warning {
+  padding:.85rem 1rem;
+  border-radius:1rem;
+  background:var(--ui-warning-surface);
+  color:var(--ui-warning);
+  line-height:1.5;
+}
+.storage-detail .storage-actions,.storage-summary .storage-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.75rem;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:1rem;
+}
+@container (max-width:28rem) {
+  .storage-reading dl {grid-template-columns:minmax(0,1fr);gap:.3rem}
+  .storage-reading dt:not(:first-child) {margin-top:.75rem}
+  .storage-reading dd {text-align:left}
+  .storage-detail .storage-actions,.storage-summary .storage-actions {align-items:stretch;flex-direction:column}
+}
+.storage-detail .storage-breakdown {margin-top:1rem}
+.storage-breakdown header {display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.storage-breakdown h2 {margin:0;font-size:1.35rem}
+.storage-breakdown summary {cursor:pointer;font-weight:500}
+.storage-breakdown strong {font-size:1.2rem}
+.storage-breakdown p {font-variant-numeric:tabular-nums}

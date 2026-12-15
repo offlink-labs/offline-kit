@@ -11,6 +11,7 @@ OUTPUT = Path(os.environ.get("DOCS_CONTENT_DIR", SITE / "src/content/docs"))
 VOLUME = os.environ.get("DOCS_EDITION") == "volume"
 REFERENCES = set((ROOT / "docs/manual/reference-files.txt").read_text().splitlines())
 PAGES = {
+    "docs/maps/CUSTOM_AREAS.md": ("custom-maps", "Save a custom map"),
     "docs/onboarding/README.md": ("onboarding", "Onboarding overview"),
     "docs/onboarding/SYSTEM_REQUIREMENTS.md": ("system-requirements", "System requirements"),
     "docs/onboarding/STORAGE_COMPATIBILITY.md": ("storage-compatibility", "Storage compatibility"),
