@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "source_files_checked": 1847,
+  "dependency_records": 269,
+  "font_notices": 3,
+  "project_license": "AGPL-3.0-only",
+  "issues": [],
+  "scope": "Current release tree, high-confidence credential patterns and recorded license metadata; not full Git history or legal review"
+}
