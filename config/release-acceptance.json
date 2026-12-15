@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "environments": {
+    "A": ["M1", 8, 14, "APFS SSD", "clean"],
+    "B": ["M1", 8, 14, "APFS USB flash", "clean"],
+    "C": ["M5", 24, 26, "encrypted APFS SSD", "existing"],
+    "D": ["M5", 24, 26, "APFS USB flash", "existing"]
+  },
+  "setup": {
+    "clean": "On a clean Mac follow the documented prompts from an empty external folder. No undocumented tools or prior kit required.",
+    "existing": "Existing Ollama on 11434 survives setup and shutdown. Kit uses 11435. A separate 11435 collision stops setup safely."
+  },
+  "common": {
+    "login": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+    "models": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+    "index": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+    "search": "Find the unique phrase and open the correct source passage.",
+    "chat": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+    "offline": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+    "interruption": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+    "eject": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+    "reconnect": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat."
+  },
+  "manual": {
+    "clean-first-use": "An independent tester completes first setup on a genuinely clean supported Mac.",
+    "unsupported-media": "On disposable unsupported media confirm rejection before any installation or data writes.",
+    "disconnect-recovery": "Review unexpected disconnect recovery on disposable media under an approved fault test plan."
+  },
+  "mandatory": {
+    "privacy": "Review actual archive inventory and generated assets for private data.",
+    "licenses": "Review distribution rights, corresponding source and bundled notices for this exact artifact."
+  },
+  "ci": ["tests (ubuntu-24.04)", "tests (macos-15-intel)", "ui", "advisories", "Packaged manual release gate", "author-identity", "release-bundle-verification"]
+}

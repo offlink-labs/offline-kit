@@ -1,8 +1,7 @@
 # Third-party notices and license inventory
 
-Original OFFLINE-KIT code is AGPL-3.0-only under [LICENSE](LICENSE). The repository
-and release candidate remain private. Third-party materials retain their own
-licenses; project licensing does not replace their notices or terms.
+Original OFFLINE-KIT code is AGPL-3.0-only under [LICENSE](LICENSE).
+Third-party materials retain their own licenses. Preserve their notices and terms.
 
 ## Static UI and fonts
 

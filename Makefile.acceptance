@@ -1,0 +1,13 @@
+ROOT := $(CURDIR)
+PYTHON ?= python3
+shell_quote = '$(subst ','"'"',$(1))'
+
+# Per-artifact release review. Keep evidence outside the packaged source inputs.
+ACCEPTANCE_ARGS = --archive $(call shell_quote,$(ARCHIVE)) --sha $(call shell_quote,$(BUILD_SHA)) --tag $(call shell_quote,$(TAG)) --record $(call shell_quote,$(RECORD)) $(if $(CHECK_RUNS),--ci $(call shell_quote,$(CHECK_RUNS)))
+.PHONY: release-acceptance release-acceptance-report release-acceptance-verify
+release-acceptance:
+	@$(PYTHON) "$(ROOT)/scripts/run_release_acceptance.py" $(ACCEPTANCE_ARGS)
+release-acceptance-report:
+	@$(PYTHON) "$(ROOT)/scripts/validate_release_acceptance.py" --report $(call shell_quote,$(RECORD))
+release-acceptance-verify:
+	@$(PYTHON) "$(ROOT)/scripts/validate_release_acceptance.py" $(ACCEPTANCE_ARGS)

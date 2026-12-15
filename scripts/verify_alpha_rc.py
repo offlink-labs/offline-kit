@@ -41,12 +41,13 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def verify(archive, out):
+def verify(archive, out, *, required=REQUIRED, extra_assets=None, source_commit=None):
     # Trust the checkout's manifest, never a replacement supplied by the archive.
     manifest = check_release.ROOT / 'config/map-viewer.json'
     assets = json.loads(manifest.read_text())['assets']
     overview = {'maps/packages/global-overview/' + name: metadata
                 for name, metadata in assets.items()}
+    overview.update(extra_assets or {})
     files = {}
     review = []
     total = 0
@@ -80,7 +81,7 @@ def verify(archive, out):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(raw)
                 files[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
-        missing = (REQUIRED | overview.keys() | {'config/map-viewer.json'}) - files.keys()
+        missing = (required | overview.keys() | {'config/map-viewer.json'}) - files.keys()
         if missing:
             raise ValueError('Missing release files: ' + ', '.join(sorted(missing)))
         if files['config/map-viewer.json']['sha256'] != digest(manifest):
@@ -100,7 +101,7 @@ def verify(archive, out):
         shutil.copyfile(root / 'config/release-dependencies.json', out / 'release-dependencies.json')
     sha = digest(archive)
     (out / (archive.name + '.sha256')).write_text(f'{sha}  {archive.name}\n')
-    source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    source = source_commit or subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     report = {'source_commit': source, 'archive': archive.name, 'sha256': sha,
               'files': files, 'local_path_review': review, 'automated_checks': 'passed',
               'human_privacy_and_license_review': 'pending',

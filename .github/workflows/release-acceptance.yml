@@ -1,0 +1,83 @@
+name: Software release acceptance
+on:
+  pull_request:
+  push:
+    branches: [release]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published candidate tag with a reviewed acceptance.json
+        required: true
+        type: string
+      record:
+        description: Evidence filename within the tag directory
+        type: string
+        required: true
+        default: acceptance.json
+
+permissions:
+  contents: read
+
+jobs:
+  policy-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.13'
+      - run: python -m unittest discover -s tests -p test_release_acceptance.py -v
+
+  distribution:
+    if: github.event_name == 'workflow_dispatch'
+    needs: policy-tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RECORD_FILE: ${{ inputs.record }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Require the reviewed branch and publisher
+        run: |
+          test "$GITHUB_REF" = refs/heads/release
+          test "$GITHUB_ACTOR" = arelis-offlink
+          [[ "$RECORD_FILE" =~ ^[a-zA-Z0-9_][a-zA-Z0-9._-]*\.json$ ]]
+          [[ "$TAG" =~ ^v[0-9][a-zA-Z0-9._-]*$ ]]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.13'
+      - name: Retrieve candidate and checks for the exact tag
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_READ_TOKEN }}
+        run: |
+          test "$(gh api --hostname github.com user --jq .login)" = arelis-offlink
+          record="docs/evidence/releases/$TAG/$RECORD_FILE"
+          sha="$(git rev-parse --verify "refs/tags/$TAG^{commit}")"
+          asset="$(jq -er .build.artifact "$record")"
+          [[ "$asset" =~ ^[a-zA-Z0-9_][a-zA-Z0-9._-]*\.tar\.gz$ ]]
+          gh release download "$TAG" -p "$asset" -p "$asset.sha256" -D "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?per_page=100" > "$RUNNER_TEMP/checks.json"
+          jq -e '.total_count == (.check_runs | length)' "$RUNNER_TEMP/checks.json"
+          gh api "repos/$GITHUB_REPOSITORY/rules/branches/release" > "$RUNNER_TEMP/rules.json"
+          jq -e --slurpfile policy config/release-acceptance.json '
+            [.[] | select(.type=="required_status_checks") | .parameters.required_status_checks[]] |
+            length > 0 and all(.[]; .integration_id == 15368) and
+            (map(.context) | unique) == ($policy[0].ci | unique)' "$RUNNER_TEMP/rules.json"
+          echo "BUILD_SHA=$sha" >> "$GITHUB_ENV"
+          echo "ARCHIVE=$RUNNER_TEMP/$asset" >> "$GITHUB_ENV"
+          echo "RECORD=$record" >> "$GITHUB_ENV"
+      - name: Require independent authorization of the exact review
+        env:
+          APPROVED: ${{ vars.APPROVED_RELEASE_REVIEW_ID }}
+        run: |
+          make -f Makefile.acceptance release-acceptance-report >> "$GITHUB_STEP_SUMMARY"
+          make -f Makefile.acceptance release-acceptance-verify CHECK_RUNS="$RUNNER_TEMP/checks.json"
+          test -n "$APPROVED"
+          test "$APPROVED" = "$(jq -er .approval.review_id "$RECORD")"
