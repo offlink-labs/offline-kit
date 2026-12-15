@@ -1656,7 +1656,22 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             raise HTTPException(409, 'Open Discover offline libraries and update the catalog first.')
         try:
             selection = library_selection.parse(data.selection.encode('utf-8'))
-            return library_selection.resolve(selection, doc, plans, data.us_use)
+            preview = library_selection.resolve(selection, doc, plans, data.us_use)
+            from .content_install import object_path
+            store = content_store()
+            state = asset_state()
+            for item in preview['packs']:
+                plan = plans[item['id']]
+                item['installed'] = False
+                try:
+                    sources = legacy_view(plan['catalog'])['sources']
+                    if sources and all(state.get(s['id'], {}).get('download_status') == 'VERIFIED' for s in sources):
+                        item['installed'] = all(
+                            store.hash(object_path(a['sha256'])) == (a['sha256'], a['bytes'])
+                            for a in (entry['asset'] for entry in plan['assets']))
+                except (OSError, StorageError, ValueError):
+                    pass
+            return preview
         except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
             raise HTTPException(400, 'Choose a valid Offline Kit library file.') from exc
         except ValueError as exc:

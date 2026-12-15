@@ -42,17 +42,67 @@ async function write<T>(path:string,body:unknown,canSubmit?:()=>boolean):Promise
 }
 
 type LibraryPreview = {name:string; transfer_bytes:number; packs:{
-  id:string; plan_id:string; name:string; files:number; territory:string[];
+  id:string; plan_id:string; installed:boolean; bytes:number; storage_bytes:number; name:string; files:number; territory:string[];
 }[]};
 
-function ImportLibrary({packs,disabled,onReview}:{
-  packs:Pack[]; disabled:boolean; onReview:(id:string)=>void;
+function ImportLibrary({packs,disabled,onReview,refresh,setBusy,valid,free}:{
+  refresh:()=>void; setBusy:(busy:boolean)=>void; valid:()=>boolean; free?:number; packs:Pack[]; disabled:boolean; onReview:(id:string)=>void;
 }) {
   const [file,setFile]=useState<File>();
   const [us,setUs]=useState(false);
   const [pending,setPending]=useState(false);
   const [preview,setPreview]=useState<LibraryPreview>();
   const [error,setError]=useState('');
+  const confirm=useConfirmation();
+  const stop=useRef(false);
+  const [message,setMessage]=useState('');
+  const [working,setWorking]=useState(false);
+  useEffect(()=>()=>{stop.current=true;},[]);
+  const remaining=preview?.packs.filter(p=>!p.installed)??[];
+  const allowance=remaining.reduce((sum,p)=>sum+p.storage_bytes,0);
+  const bytes=remaining.reduce((sum,p)=>sum+p.bytes,0);
+  async function run(){
+    if(!preview||disabled||working||!remaining.length)return;
+    const notices=remaining.map(item=>{
+      const source=packs.find(p=>p.id===item.id)!;
+      return item.name+' · '+[...new Set(source.assets.map(a=>sourceName(a)+' · '+a.license))].join(', ')+' · '+item.territory.join(', ');
+    });
+    stop.current=false;
+    setWorking(true);setBusy(true);setError('');
+    let completed=0,failed=0;
+    let last='';
+    try{
+      if(!await confirm('Download all selected packs',
+        [size(bytes)+' estimated transfer, '+size(allowance)+' storage allowance. Keep this tab open.',...notices].join('\n')))return;
+      for(const item of remaining){
+        if(stop.current||!valid())break;
+        const fresh=await snapshot(AbortSignal.timeout(15000));
+        const pack=fresh.packs.find(p=>p.id===item.id);
+        if(!pack||pack.plan_id!==item.plan_id)throw Error('Catalog changed. Preview your library again.');
+        if(storageState(pack,fresh.available)!=='ready')throw Error('Check available drive space and retry.');
+        const warning=transferWarning(pack,navigator.onLine);
+        if(warning)throw Error(warning);
+        let job=await write<Job>(hasLauncherSession()?'/api/jobs/signed-download':'/api/jobs/download',
+          {pack:item.id,plan_id:item.plan_id,confirm:true,max_bytes:pack.max_bytes},()=>valid()&&!stop.current);
+        while(!terminal(job)){
+          setMessage(`Pack ${completed+failed+1} of ${remaining.length} · ${item.name} · ${job.done} of ${job.total} files`);
+          await new Promise(resolve=>window.setTimeout(resolve,800));
+          job=await read<Job>('/api/jobs/'+encodeURIComponent(job.id));
+        }
+        if(job.state==='completed'){completed++;last=job.id;}
+        else failed++;
+      }
+    }catch(reason){setError((reason as Error).message);}
+    finally{
+      if(last&&valid()){
+        setMessage('Updating Library…');
+        const index=await refreshDownloadedContent(last,true);
+        if(index.state==='failed')setError('Files saved. Refresh the Library index before searching.');
+      }
+      setMessage(`${completed} downloaded · ${preview.packs.length-remaining.length} already installed · ${failed} failed · ${remaining.length-completed-failed} pending. Preview again to resume.`);
+      setPreview(undefined);setWorking(false);setBusy(false);refresh();
+    }
+  }
   async function inspect() {
     if(!file || pending || disabled)return;
     setPending(true);
@@ -61,6 +111,12 @@ function ImportLibrary({packs,disabled,onReview}:{
     try {
       if(file.size>65536)throw Error('Choose a library file up to 64 KiB.');
       const selection=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      setMessage('Checking the signed catalog…');
+      try{
+        await write('/api/discover/refresh',{});
+        setMessage('');
+      }catch{setMessage('Update unavailable. Checking the saved catalog.');}
+      refresh();
       setPreview(await write<LibraryPreview>('/api/discover/preview',{selection,us_use:us}));
     } catch(reason) {
       setError((reason as Error).message);
@@ -71,7 +127,7 @@ function ImportLibrary({packs,disabled,onReview}:{
   const stale=preview?.packs.some(item=>!packs.some(p=>p.id===item.id && p.plan_id===item.plan_id));
   return <details className="discover-panel">
     <summary>Import library</summary>
-    <p>Choose a .offlinekit.json file from the Builder. Preview checks the local catalog. Review and confirm each download separately.</p>
+    <p>Choose a .offlinekit.json file from the Builder. Preview checks for catalog updates online. Your selection stays on this device. Keep Download open until the queue finishes.</p>
     <label>Library file <input type="file" accept=".json" disabled={pending||disabled} onChange={e=>{
       setFile(e.target.files?.[0]);setUs(false);setPreview(undefined);setError('');
     }}/></label>
@@ -80,13 +136,19 @@ function ImportLibrary({packs,disabled,onReview}:{
     }}/> I’ll use any U.S.-only files in the United States.</label></p>
     <Button disabled={!file||pending||disabled} onClick={()=>void inspect()}>Preview library</Button>
     {error&&<p role="alert">{error}</p>}
+    <p role="status">{message}</p>
+    {working&&<Button onClick={()=>{stop.current=true;setMessage('Stopping after this pack…');}}>Stop after this pack</Button>}
     {stale?<p role="alert">The available packs changed. Refresh the catalog and preview again.</p>:preview&&<>
       <h3>{preview.name} · {size(preview.transfer_bytes)}</h3>
       <ul>{preview.packs.map(item=><li key={item.id}>
         <Button disabled={disabled} onClick={()=>onReview(item.id)}>Review {item.name}</Button>
         {' · '}{item.files} {item.files===1?'file':'files'} · {item.territory.join(', ')}
-        {packs.find(p=>p.id===item.id)?.assets.every(a=>a.status==='VERIFIED')?' · Downloaded':''}
+        {item.installed?' · Downloaded':''}
       </li>)}</ul>
+      <p>{remaining.length} remaining · {size(bytes)} transfer · {size(allowance)} storage allowance · {free==null?'Check storage':size(free,'down')+' free'}</p>
+      {free!=null&&free<allowance&&<p role="alert">Free more storage before downloading all packs.</p>}
+      <Button variant="primary" disabled={disabled||working||!remaining.length||free==null||free<allowance}
+        onClick={()=>void run()}>Download all selected packs</Button>
     </>}
   </details>;
 }
@@ -313,7 +375,8 @@ export function Downloads({initialPack,onBrowse,onStorage,storageOpen,workspace}
     }
   }
   return <div className={`downloads-view ${reviewing?'is-reviewing':''}`}>
-    <div hidden={reviewing}><ImportLibrary packs={visiblePacks} disabled={busy||running||checking||!validSession} onReview={reviewPack}/></div>
+    <div hidden={reviewing}><ImportLibrary free={free} refresh={()=>setAttempt(n=>n+1)} setBusy={setBusy}
+      valid={()=>mounted.current&&current.current.workspace.isCurrent()&&!current.current.workspace.invalidated} packs={visiblePacks} disabled={busy||running||checking||!validSession} onReview={reviewPack}/></div>
     {!reviewing&&<Discover packIds={visiblePacks.filter(p=>p.id.startsWith('verified-')).map(p=>p.id)}
       onReview={reviewPack} disabled={busy||running||checking||!validSession} onRefresh={checkAgain}/>}
     <DownloadChooser packs={visiblePacks} pack={pack} reviewing={reviewing} onSelect={reviewPack}
