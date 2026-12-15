@@ -104,7 +104,7 @@ def packaged_route_allowed(method, path):
     """Fail closed: optional integrations remain unavailable in MAC-01."""
     if method == 'GET' and path in ('/api/discover', '/api/packs'):
         return True
-    if method == 'POST' and path in ('/api/discover/refresh', '/api/jobs/signed-download'):
+    if method == 'POST' and path in ('/api/discover/refresh', '/api/discover/preview', '/api/jobs/signed-download'):
         return True
     if method == 'GET' and path in ('/api/workspace/status', '/api/workspace/verify'):
         return True

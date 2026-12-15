@@ -353,6 +353,11 @@ def _download_once(asset, state, refresh, budget, guard=None, persist=None):
             expected_response_bytes = int(announced) if announced else None
             if expected_response_bytes is None and byte_range:
                 expected_response_bytes = byte_range[0] - start + 1
+            # With no length header, an exact pinned size bounds the read.
+            # The size and SHA-256 checks below still gate publication.
+            if (expected_response_bytes is None and asset.get('expected_sha256')
+                    and asset.get('expected_bytes') == limit):
+                expected_response_bytes = limit - total
             if guard:
                 guard.check()
             with directory.open(temporary.name, mode) as file:
