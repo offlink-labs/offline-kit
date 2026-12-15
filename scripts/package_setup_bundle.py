@@ -24,6 +24,7 @@ INPUTS = (
     'docs/releases/v0.1.0-alpha.4.md', 'docs/releases/v0.1.0-alpha.5.md',
     'docs/releases/v0.1.0-alpha.6-rc.1.md', 'docs/knowledge/knowledge-index.md',
     'docs/privacy.md', 'docs/UI_PRIVACY_AND_RETENTION.md', 'docs/ui/LOCAL_DIAGNOSTICS.md',
+    'resources/maps/DATA_NOTICE.md',
     'scripts', 'src', 'templates', 'config', 'schemas', 'packages/contracts', 'resources/sample-library',
     'frontend', 'packages/ui', 'docs/product/fixtures/alpha/catalog.json',
     'docs/site', 'docs/manual/reference-files.txt', 'docs/M7_PORTABILITY_RECOVERY.md',
@@ -71,6 +72,8 @@ def build(output, *, prepared=False):
     with tempfile.NamedTemporaryFile(dir=output.parent) as temporary:
         with gzip.GzipFile(fileobj=temporary, filename='', mode='wb', mtime=0) as compressed:
             with tarfile.open(fileobj=compressed, mode='w|') as archive:
+                package_ui_bundle._add_bytes(archive, 'offline-kit/maps/packages/global-overview/NOTICE.md',
+                                             (ROOT / 'resources/maps/DATA_NOTICE.md').read_bytes())
                 for name in sorted(names):
                     if name == gazetteer['path']:
                         with gzip.open(ROOT / 'resources/maps/places.sqlite.gz', 'rb') as stream:

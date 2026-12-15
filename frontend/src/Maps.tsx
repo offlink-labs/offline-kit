@@ -463,6 +463,7 @@ export function OverviewMaps({onFiles,initialQuery='',initialRegion}:{onFiles?:(
           </div>
         </div>
         <div className="map-viewport"><div ref={container} className="map-canvas" data-awaiting-package={!status?.ready} aria-hidden={!status?.ready}/>{custom&&!selected&&<div className="area-frame" style={{inset:`${(100-frame[1])/2}% ${(100-frame[0])/2}%`}}/>}</div>
+        <p className="map-attribution map-visible-attribution" aria-label="Map attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a> · Protomaps · Natural Earth{selected?.attribution&&<span> · {selected.attribution}</span>}</p>
         {custom&&!selected&&loaded&&mapRef.current&&<CustomArea frame={frame} resize={setFrame} map={mapRef.current} initialName={selectedPlace?.name||''} post={postMapChange}
           close={()=>{setCustom(false);mapRef.current?.setMaxZoom(status?.max_zoom||5)}}
           view={async id=>{await refreshRegions();setCustom(false);setActiveRegion(id);}}/>}
@@ -523,7 +524,7 @@ export function OverviewMaps({onFiles,initialQuery='',initialRegion}:{onFiles?:(
         <summary>Worldwide place search · {searchStatus?.ready?'Available offline':'Not installed'}</summary>
         <Button variant="quiet" onClick={()=>{setManageLocation('');openManager('search');}}>Manage worldwide search data</Button>
       </details>
-      <details className="map-sources"><summary>Sources and licenses</summary><p className="map-attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · <a href="https://protomaps.com" target="_blank" rel="noreferrer">Protomaps</a> · Natural Earth. OSM data: ODbL. Attribution links require internet.</p><p>{status?.edition}. Map viewing and place searches use local data. Complete addresses and directions are not available.</p></details>
+      <details className="map-sources"><summary>Sources and licenses</summary><p>Map data and asset notices are bundled in resources/maps/DATA_NOTICE.md. Attribution links require internet.</p><p>{status?.edition}. Map viewing and place searches use local data. Complete addresses and directions are not available.</p></details>
     </div>
     {manager&&<aside id="map-data-manager" className="map-data-manager" aria-labelledby="map-manager-title" onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();closeManager();}}}>
       <div className="maps-heading"><h3 id="map-manager-title" ref={managerHeading} tabIndex={-1}>{manager==='imports'?'Import from SSD':manager==='search'?`${manageLocation||'Worldwide'} search data`:manager==='regions'?'Manage map detail':'Map downloads'}</h3><Button variant="quiet" aria-label="Close map data panel" onClick={closeManager}><Icon name="close"/></Button></div>

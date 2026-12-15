@@ -34,6 +34,12 @@ search_packages = json.loads((repo/'config/map-places.json').read_text())['packa
 def handle(route):
     url = urlparse(route.request.url)
     path = url.path
+    if path == '/api/workspace/status':
+        return route.fulfill(json={'schema_version':1,'scope':'status','request_id':'a'*32,
+            'observed_utc':'2026-12-15T00:00:00Z','connection':'connected','catalog':'available',
+            'coverage':'complete','read_only':False,'capacity':{'total_bytes':1000000000,'free_bytes':900000000},'issues':[]})
+    if path == '/api/categories':
+        return route.fulfill(json={'categories':[{'name':'Maps','count':len(items),'visible':True}]})
     if path == '/api/catalog':
         query = parse_qs(url.query)
         matches = [item for item in items if query.get('q', [''])[0].lower() in item['name'].lower()]
@@ -93,8 +99,18 @@ with sync_playwright() as p:
     page.goto('http://map-catalog.test/')
     nav = page.get_by_role('navigation', name='Main navigation')
     nav.get_by_role('button', name='Library', exact=True).click()
-    page.get_by_role('group', name='Library categories').get_by_role('button', name='Maps', exact=True).click()
+    try:
+        page.get_by_role('group', name='Library categories').get_by_role('button', name='Maps', exact=True).click(timeout=5000)
+    except Exception:
+        print('Fixture page:', page.locator('body').inner_text())
+        print('Fixture browser errors:', errors)
+        raise
     expect(page.get_by_role('heading', name='Maps', exact=True)).to_be_visible()
+    attribution = page.get_by_label('Map attribution')
+    expect(attribution).to_be_visible()
+    expect(attribution.get_by_role('link', name='OpenStreetMap contributors')).to_be_visible()
+    expect(attribution.get_by_role('link', name='ODbL 1.0')).to_have_attribute('href', 'https://opendatacommons.org/licenses/odbl/1-0/')
+    assert page.locator('.map-sources').get_attribute('open') is None
     expect(page.locator('.catalog-filters')).to_have_count(0)
     page.locator('.map-city-summary').filter(has_text='Lisbon').click()
     review = page.get_by_role('button', name='Review import', exact=True)
@@ -107,13 +123,14 @@ with sync_playwright() as p:
     assert len(import_scans) == 1
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile overflow'
+    expect(attribution).to_be_visible()
     page.get_by_role('button', name='Close map data panel').click()
     expect(review).to_be_focused()
     review.click()
     page.keyboard.press('Escape')
     expect(review).to_be_focused()
     page.set_viewport_size({'width':1440,'height':1000})
-    page.get_by_role('button', name='View regional files on this SSD').click()
+    page.get_by_role('button', name='Files on SSD', exact=True).click()
     expect(page.locator('.library-card')).to_have_count(5)
     expect(page.get_by_text('5 items shown', exact=True)).to_be_visible()
     card = page.locator('.library-card').filter(has_text='Valencia, Spain')
