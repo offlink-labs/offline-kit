@@ -165,7 +165,7 @@ The proposed Bergamot translation engine is `@browsermt/bergamot-translator`
 `docs/M5_TRANSLATION_ASSET_MANIFEST.md`. The selected Mozilla Translations
 `en-es` and `es-en` model files are also MPL-2.0; Mozilla states this in its
 README and confirmed it for released weights in issue #1434, resolved by merged
-PR #1454. See the [notice review](docs/evidence/translation/M5_TRANSLATION_NOTICE_REVIEW.md).
+PR #1454. See the [notice review](https://github.com/offlink-labs/offline-kit/blob/7390882ace115a69999abc3f4993776312b54c06/docs/evidence/translation/M5_TRANSLATION_NOTICE_REVIEW.md).
 The local npm package copy does not contain a standalone MPL license file.
 Before any distribution, include the official MPL-2.0 text, preserve upstream
 notices and attribution, and provide a reasonable way to obtain corresponding
