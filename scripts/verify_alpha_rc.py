@@ -18,6 +18,7 @@ import check_release
 REQUIRED = {
     'bootstrap.sh', 'Makefile', 'GETTING_STARTED.md', 'TECHNICAL_GUIDE.md',
     'LICENSE', 'THIRD_PARTY_NOTICES.md', 'config/release-dependencies.json',
+    'resources/maps/DATA_NOTICE.md',
     'scripts/serve_ui_offline.sh', 'scripts/onboarding_storage.sh',
     'frontend/dist/index.html', 'manual/index.html',
     'docs/onboarding/TROUBLESHOOTING.md',
@@ -50,6 +51,9 @@ def verify(archive, out, *, required=REQUIRED, source_commit=None):
     assets = json.loads(manifest.read_text())['assets']
     overview = {'maps/packages/global-overview/' + name: metadata
                 for name, metadata in assets.items()}
+    notice = (check_release.ROOT / 'resources/maps/DATA_NOTICE.md').read_bytes()
+    overview['maps/packages/global-overview/NOTICE.md'] = {
+        'bytes': len(notice), 'sha256': hashlib.sha256(notice).hexdigest()}
     gazetteer_path = check_release.ROOT / 'config/map-gazetteer.json'
     gazetteer = json.loads(gazetteer_path.read_text())
     if gazetteer['path'] != 'maps/packages/gazetteer/natural-earth-5.1.2-5.1.1/places.sqlite':
