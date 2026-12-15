@@ -1,0 +1,39 @@
+{
+  "started": "2026-12-15T04:10:49.033429+00:00",
+  "chip": "Apple M5",
+  "ram_gib": 24,
+  "macos": "26.4.1",
+  "ollama": "0.40.21",
+  "options": {
+    "temperature": 0,
+    "seed": 17,
+    "num_ctx": 2048,
+    "num_predict": 64
+  },
+  "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "aya-expanse:8b": "149721aac74905d8b09c1529c55a7e33c77e3f7c071d6f594ddbdd84a0ffa7bc",
+    "gemma3:12b": "c0b76384be40635ad28390e0fd2386390838ead3e95ac5dbfcec1be652057ffa"
+  },
+  "inventory": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+      "sha256": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "bytes": 2497293803
+    },
+    "aya-expanse:8b": {
+      "sha256": "149721aac74905d8b09c1529c55a7e33c77e3f7c071d6f594ddbdd84a0ffa7bc",
+      "bytes": 5057001125
+    },
+    "gemma3:12b": {
+      "sha256": "c0b76384be40635ad28390e0fd2386390838ead3e95ac5dbfcec1be652057ffa",
+      "bytes": 8164041019
+    }
+  },
+  "network": "loopback only; IPv4 and IPv6 controls denied",
+  "hashes": {
+    "cases.json": "43f44e939a34b7402d2d941310ad8abe83250b85f9534768efcac0378a82a746",
+    "benchmark.py": "bc47c22e60c865c6965dd2a56490276bb67d568bd624bf0f236401eb172d5dcb",
+    "loopback.sb": "0e50c559fe8a054a0f02351576f95a568a773f013980bf2a68a730b527448852",
+    "stage.py": "38b0fad993339ab8305bbd0ff99f507bccc15d4bdbe696546fd8ac1db996b9cf"
+  }
+}

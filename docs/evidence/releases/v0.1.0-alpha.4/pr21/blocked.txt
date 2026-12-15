@@ -1,0 +1,79 @@
+1651 files verified; 0 local-path review findings; SHA-256 89670a6ba26cca14993ecb0497a64747bbbabb27d16acc7e6798eb93d5f7e151
+Release blocked
+Evidence: privacy
+Unresolved: privacy
+Evidence: licenses
+Unresolved: licenses
+Evidence: clean-first-use
+Missing or expired exception: clean-first-use
+Evidence: unsupported-media
+Missing or expired exception: unsupported-media
+Evidence: disconnect-recovery
+Missing or expired exception: disconnect-recovery
+Evidence: A/clean
+Missing or expired exception: A/clean
+Evidence: A/login
+Missing or expired exception: A/login
+Evidence: A/models
+Missing or expired exception: A/models
+Evidence: A/index
+Missing or expired exception: A/index
+Evidence: A/search
+Missing or expired exception: A/search
+Evidence: A/chat
+Missing or expired exception: A/chat
+Evidence: A/offline
+Missing or expired exception: A/offline
+Evidence: A/interruption
+Missing or expired exception: A/interruption
+Evidence: A/eject
+Missing or expired exception: A/eject
+Evidence: A/reconnect
+Missing or expired exception: A/reconnect
+Evidence: B/clean
+Missing or expired exception: B/clean
+Evidence: B/login
+Missing or expired exception: B/login
+Evidence: B/models
+Missing or expired exception: B/models
+Evidence: B/index
+Missing or expired exception: B/index
+Evidence: B/search
+Missing or expired exception: B/search
+Evidence: B/chat
+Missing or expired exception: B/chat
+Evidence: B/offline
+Missing or expired exception: B/offline
+Evidence: B/interruption
+Missing or expired exception: B/interruption
+Evidence: B/eject
+Missing or expired exception: B/eject
+Evidence: B/reconnect
+Missing or expired exception: B/reconnect
+Evidence: C/existing
+Missing or expired exception: C/existing
+Evidence: C/login
+Missing or expired exception: C/login
+Evidence: C/models
+Evidence: C/index
+Evidence: C/search
+Evidence: C/chat
+Evidence: C/offline
+Evidence: C/interruption
+Missing or expired exception: C/interruption
+Evidence: C/eject
+Missing or expired exception: C/eject
+Evidence: C/reconnect
+Missing or expired exception: C/reconnect
+Evidence: D/existing
+Evidence: D/login
+Evidence: D/models
+Evidence: D/index
+Evidence: D/search
+Evidence: D/chat
+Evidence: D/offline
+Evidence: D/interruption
+Evidence: D/eject
+Evidence: D/reconnect
+Decision must be accept-with-limitations
+Explicit approval required for this record and all exceptions

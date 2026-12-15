@@ -1,0 +1,20 @@
+{
+  "gemma3:1b": {
+    "seconds": 0.584,
+    "load_ms": 531,
+    "response_received": true,
+    "pressure_level": 2
+  },
+  "qwen2.5-coder:3b": {
+    "seconds": 4.234,
+    "load_ms": 4054,
+    "response_received": true,
+    "pressure_level": 4
+  },
+  "browser": "159.0.8154.59",
+  "launch": true,
+  "ui_search": true,
+  "unique_result": true,
+  "answer": "The calibration lens is stored in a cobalt cabinet.",
+  "citation_verified": true
+}

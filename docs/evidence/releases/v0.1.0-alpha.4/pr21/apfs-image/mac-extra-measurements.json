@@ -1,0 +1,17 @@
+{
+  "translations": [],
+  "extra": [
+    {
+      "question": "Which weekday is the calibration lens checked at Brindlehaven Observatory?",
+      "http": 503,
+      "answer": "No matching catalog content found. Search the library for relevant text, or add and index suitable documents, then ask about that content.",
+      "references": []
+    },
+    {
+      "question": "What is the classified inventory number of the Zyrnovexa hydrofoil?",
+      "http": 503,
+      "answer": "No matching catalog content found. Search the library for relevant text, or add and index suitable documents, then ask about that content.",
+      "references": []
+    }
+  ]
+}
