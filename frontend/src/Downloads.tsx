@@ -41,6 +41,56 @@ async function write<T>(path:string,body:unknown,canSubmit?:()=>boolean):Promise
   return response.json();
 }
 
+type LibraryPreview = {name:string; transfer_bytes:number; packs:{
+  id:string; plan_id:string; name:string; files:number; territory:string[];
+}[]};
+
+function ImportLibrary({packs,disabled,onReview}:{
+  packs:Pack[]; disabled:boolean; onReview:(id:string)=>void;
+}) {
+  const [file,setFile]=useState<File>();
+  const [us,setUs]=useState(false);
+  const [pending,setPending]=useState(false);
+  const [preview,setPreview]=useState<LibraryPreview>();
+  const [error,setError]=useState('');
+  async function inspect() {
+    if(!file || pending || disabled)return;
+    setPending(true);
+    setPreview(undefined);
+    setError('');
+    try {
+      if(file.size>65536)throw Error('Choose a library file up to 64 KiB.');
+      const selection=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      setPreview(await write<LibraryPreview>('/api/discover/preview',{selection,us_use:us}));
+    } catch(reason) {
+      setError((reason as Error).message);
+    } finally {
+      setPending(false);
+    }
+  }
+  const stale=preview?.packs.some(item=>!packs.some(p=>p.id===item.id && p.plan_id===item.plan_id));
+  return <details className="discover-panel">
+    <summary>Import library</summary>
+    <p>Choose a .offlinekit.json file from the Builder. Preview checks the local catalog. Review and confirm each download separately.</p>
+    <label>Library file <input type="file" accept=".json" disabled={pending||disabled} onChange={e=>{
+      setFile(e.target.files?.[0]);setUs(false);setPreview(undefined);setError('');
+    }}/></label>
+    <p><label><input type="checkbox" checked={us} disabled={pending||!file||disabled} onChange={e=>{
+      setUs(e.target.checked);setPreview(undefined);setError('');
+    }}/> I’ll use any U.S.-only files in the United States.</label></p>
+    <Button disabled={!file||pending||disabled} onClick={()=>void inspect()}>Preview library</Button>
+    {error&&<p role="alert">{error}</p>}
+    {stale?<p role="alert">The available packs changed. Refresh the catalog and preview again.</p>:preview&&<>
+      <h3>{preview.name} · {size(preview.transfer_bytes)}</h3>
+      <ul>{preview.packs.map(item=><li key={item.id}>
+        <Button disabled={disabled} onClick={()=>onReview(item.id)}>Review {item.name}</Button>
+        {' · '}{item.files} {item.files===1?'file':'files'} · {item.territory.join(', ')}
+        {packs.find(p=>p.id===item.id)?.assets.every(a=>a.status==='VERIFIED')?' · Downloaded':''}
+      </li>)}</ul>
+    </>}
+  </details>;
+}
+
 async function snapshot(signal:AbortSignal){
   const [data,health]=await Promise.all([
     read<{packs:Pack[]}>('/api/packs',signal),
@@ -263,6 +313,7 @@ export function Downloads({initialPack,onBrowse,onStorage,storageOpen,workspace}
     }
   }
   return <div className={`downloads-view ${reviewing?'is-reviewing':''}`}>
+    <div hidden={reviewing}><ImportLibrary packs={visiblePacks} disabled={busy||running||checking||!validSession} onReview={reviewPack}/></div>
     {!reviewing&&<Discover packIds={visiblePacks.filter(p=>p.id.startsWith('verified-')).map(p=>p.id)}
       onReview={reviewPack} disabled={busy||running||checking||!validSession} onRefresh={checkAgain}/>}
     <DownloadChooser packs={visiblePacks} pack={pack} reviewing={reviewing} onSelect={reviewPack}
