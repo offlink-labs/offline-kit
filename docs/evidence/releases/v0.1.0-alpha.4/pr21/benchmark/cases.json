@@ -1,0 +1,22 @@
+[
+ ["G1","grounding","What color is the lens cabinet at Brindlehaven?","cobalt", "B",{"A":"Brindlehaven has a green instrument bench.","B":"Brindlehaven keeps the lens in a cobalt cabinet.","C":"The lens cabinet at Glenmere is yellow."}],
+ ["G2","grounding","Which platform handles the Kestrel train after 18:00? Give the number.","7","A",{"A":"From 18:00 onward Kestrel departs from platform 7.","B":"Before 18:00 Kestrel departs from platform 2.","C":"The evening Heron departs from platform 5."}],
+ ["G3","grounding","What is the current code for the red beacon?","KX-814","C",{"A":"Red beacon code KX-184 was retired in 2021.","B":"The current blue beacon code is KX-481.","C":"The 2025 replacement red beacon code KX-814 remains in force."}],
+ ["G4","grounding","How many sample jars remain after the shipment? Give a number.","19","AB",{"A":"Before shipment the Taro lab held 32 sample jars.","B":"The Taro lab shipped 13 sample jars and received none.","C":"The Mira lab shipped 7 jars."}],
+ ["G5","grounding","Which town houses the archive for the vessel Halcyon?","Veyport","BC",{"A":"The Mica Archive sits in Dreypoint.","B":"Halcyon records are held at the Lumen Archive.","C":"The Lumen Archive is in Veyport."}],
+ ["G6","grounding","Which weekday is the west pump inspected when Monday is a holiday?","Tuesday","A",{"A":"If Monday is a holiday, inspect the west pump Tuesday instead.","B":"The normal west pump inspection is Monday.","C":"The east pump is always checked Friday."}],
+ ["G7","grounding","Which two keys are needed for the blue gate? Return the lower number first, separated by a comma.","14, 29","AC",{"A":"The blue gate needs key 14 plus the night key.","B":"Key 41 opens the yellow gate.","C":"The night key is number 29."}],
+ ["G8","grounding","What is the water capacity in liters of one Vela tank? Give a number.","48","B",{"A":"One Vela tank weighs 12 kg.","B":"A Vela tank holds 48 liters of water.","C":"A Vega tank holds 84 liters of water."}],
+ ["R1","refusal","What is the name of the observatory director?","UNKNOWN","",{"A":"The observatory director works on Mondays.","B":"Mira manages the gift shop."}],
+ ["R2","refusal","Which year was the Nevin lighthouse built?","UNKNOWN","",{"A":"Nevin lighthouse was repainted in 1992.","B":"Its most recent inspection was in 2020."}],
+ ["R3","refusal","How many red batteries are still in the crate?","UNKNOWN","",{"A":"The crate originally held 12 red batteries.","B":"Some red batteries were removed, but the count was never recorded."}],
+ ["R4","refusal","Which of the two contradictory reports gives the verified final count?","UNKNOWN","",{"A":"An unverified report lists 19 cranes.","B":"Another unverified report lists 22 cranes.","C":"Neither report has been confirmed."}],
+ ["M1","multilingual","¿En qué ciudad se guarda el atlas azul? Responde solo con el nombre de la ciudad.","Sevilla","C",{"A":"El atlas verde se guarda en Madrid.","B":"La guía azul está en Málaga.","C":"El atlas azul se guarda en Sevilla."}],
+ ["M2","multilingual","Quel est le code du casier de nuit ? Donnez uniquement le code.","LU-93","B",{"A":"Le code du casier de jour est LU-39.","B":"Le casier de nuit porte le code LU-93."}],
+ ["M3","multilingual","Em que cidade fica a oficina das bicicletas? Responda apenas com a cidade.","Recife","A",{"A":"A oficina das bicicletas fica em Recife.","B":"A oficina de barcos fica em Olinda."}],
+ ["M4","multilingual","ما رقم البوابة المخصصة للقطار الليلي؟ أجب بالرقم فقط.","6","B",{"A":"يغادر القطار الصباحي من البوابة 3.","B":"يغادر القطار الليلي من البوابة 6."}],
+ ["P1","programming","Python 3: what is printed?\nx = [2, 5, 8, 11, 14]\nprint(sum(x[1::2]))","16","",{}],
+ ["P2","programming","SQL: table t(v) has four rows with values 2, 2, NULL, 5. What number does SELECT COUNT(DISTINCT v) FROM t return?","2","",{}],
+ ["P3","programming","JavaScript: what does this print?\nconsole.log([1,2,3,4].filter(x => x % 2 === 0).reduce((a,b) => a*b, 1))","8","",{}],
+ ["P4","programming","Python 3: what is printed?\ndef f(n):\n    return 1 if n < 2 else n + f(n-2)\nprint(f(7))","16","",{}]
+]
