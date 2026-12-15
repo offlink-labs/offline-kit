@@ -35,7 +35,8 @@ jobs:
                   all(.[];
                     (test("^[ \\t]*co-authored-by[ \\t]*:"; "i") | not) or
                     (env.GITHUB_EVENT_NAME == "push" and $committer == "web-flow" and
-                     ascii_downcase == "co-authored-by: arelis-offlink <359885283+arelis-offlink@users.noreply.github.com>")
+                     (ascii_downcase == "co-authored-by: arelis-offlink <359885283+arelis-offlink@users.noreply.github.com>" or
+                      ascii_downcase == "co-authored-by: offlink release agent <359885283+arelis-offlink@users.noreply.github.com>"))
                   )
                 )
               )' || { echo "::error::Expected only arelis-offlink attribution."; exit 1; }
