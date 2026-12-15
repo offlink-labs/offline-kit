@@ -7,7 +7,8 @@ provenance, source files, or existing CLI retention behavior.
 ## Privacy defaults
 
 The UI is account-free and local-first. It does not use cloud sync, hosted
-authentication, analytics, telemetry, or third-party credentials. Browser
+authentication, analytics, remote telemetry, or third-party credentials. Local
+diagnostics and explicit support-report exports are described below. Browser
 `localStorage`/IndexedDB may retain only non-sensitive presentation preferences,
 such as sidebar state, color/contrast choice, and text-size preference.
 
@@ -139,6 +140,49 @@ EPUB/MOBI progress, bookmarks and per-book appearance settings are saved in
 `runtime/ui/state.sqlite`, independently of Auto-save conversations. They obey
 the global retention period and are included in Delete memory. They never
 modify ebook files or enter browser localStorage. See [reader details](ui/READER.md).
+
+## Local diagnostics and support reports
+
+Settings → Diagnostics & support records backend start/stop and web indexing
+outcomes locally, independently of conversation auto-save. Records contain only
+UTC time, predefined component/event/severity codes and optional bounded elapsed
+milliseconds. There is no arbitrary message or metadata field. Invalid records
+read from disk are never included in a report.
+
+The separate store lives under `runtime/ui/diagnostics/`, outside conversation
+data. It retains up to 2,000 events and 512 KiB per file; the atomic replacement
+and current file together are bounded to 1 MiB, plus an empty lock file. It uses
+no SQLite journals. Expiry follows the global retention setting (90 days by
+default), applied on startup, event writes, report reads and settings changes.
+No background cleanup daemon is added. An idle or stopped app performs cleanup
+the next time one of those operations runs. Busy/unavailable storage can drop
+events; diagnostics are best-effort, not a complete audit trail. Unsafe paths,
+workspace replacement and corrupt data fail closed without exposing raw errors.
+
+Create support report captures a fixed local health snapshot. Reports include
+report/schema time and version, application mode, OS version and architecture,
+rounded storage capacity, catalog/model availability, and optional recent
+diagnostic events. A build identifier is currently explicitly `not_recorded`.
+Packaged features that are not enabled are labeled accordingly, not as failures.
+The report never includes prompts, answers, queries, filenames, paths, personal
+identifiers, custom model names, credentials, source content, raw logs or database
+copies. It may perform the existing bounded loopback model probe in development
+mode, but never starts a service, downloads data or contacts a remote endpoint.
+
+Preview is held only in component memory for up to ten minutes or until discarded
+or the Settings view closes. The full JSON is visible, including all selected
+events. Export saves those exact displayed bytes through the browser download
+controls; it neither recollects data nor attaches hidden files. No upload endpoint,
+automatic sharing, persistent browser report cache or reconnect queue exists.
+Preview requests require local authentication, same-origin CSRF validation and
+no-store responses. Reports are capped at 1 MiB in the UI.
+
+Clear diagnostics requires confirmation and removes diagnostic events only;
+Delete memory continues to preserve them. Exported copies belong to the user and
+are outside application retention/deletion. Existing raw CLI/Ollama logs are not
+imported, exported, rotated or cleared by this feature. Native startup-failure
+reports, a standalone CLI exporter, broader event coverage, RAM/build metadata
+and native save-dialog verification remain follow-up work.
 
 ## Music
 

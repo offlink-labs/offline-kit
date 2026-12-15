@@ -17,6 +17,21 @@ The UI uses SSD-local state under `runtime/ui/` and saves conversations by defau
 
 Read the normative [UI privacy/retention contract](UI_PRIVACY_AND_RETENTION.md).
 
+### Diagnostics and support reports
+
+Settings → **Diagnostics & support** keeps bounded startup and indexing events
+on the SSD. Nothing is sent automatically. **Create support report** shows local
+health and recent events; uncheck **Include recent diagnostic events** to leave
+them out. **Export report** saves the exact displayed JSON through the browser's
+download controls. Share that file only when you choose.
+
+Reports exclude prompts, conversations, file names, paths, credentials and raw
+logs. Previews expire after ten minutes and are discarded when Settings closes.
+**Clear diagnostics** removes local events after confirmation, preserving other
+data. Exported copies remain wherever they were saved. See the
+[diagnostics contract](UI_PRIVACY_AND_RETENTION.md#local-diagnostics-and-support-reports)
+for retention, limits and unavailable-state behavior.
+
 ## Content and threat boundaries
 
 The indexer excludes certain known secret filenames/folders, but cannot detect every credential inside ordinary text. Indexed excerpts persist as derived content on the SSD. Avoid sensitive source ingestion without understanding these implications, use SSD encryption and restrict access to the unlocked Mac. Encryption at rest cannot defend against processes authorized to read an unlocked volume.

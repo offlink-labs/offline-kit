@@ -37,6 +37,19 @@ Launch the UI with `bash scripts/serve_ui_offline.sh` and browse `http://127.0.0
 
 ## Make a good bug report
 
+In Settings → **Diagnostics & support**, select **Create support report**.
+Review the full preview, optionally exclude recent events, then select
+**Export report** to save `offline-kit-support-report.json`. Nothing is uploaded.
+Send the saved file yourself only when you choose. The preview expires after ten
+minutes; creating another report captures fresh state. Missing diagnostics do not
+prevent exporting the available health information. If diagnostics are corrupt,
+**Clear diagnostics** can reset only that store after confirmation.
+
+This first report covers backend startup/shutdown and browser indexing outcomes.
+It does not include raw service logs or a build identifier; include the release
+version separately if known. If the application cannot start, use the existing
+non-destructive CLI checks above. Native startup-failure export is not included.
+
 Use a disposable, synthetic sample. Record OS/hardware/RAM, checked-out commit, exact model tag, command, disconnected/online state, expected behavior, observed result and redacted error. Do **not** upload private prompts, paths, tokens, real PDFs or conversation databases.
 
 For restoration and unmount issues, use [recovery](RECOVERY.md) and [safe removal](getting-started.md#safe-shutdown-and-removal).

@@ -1,0 +1,17 @@
+.diagnostics-card {min-width:0}
+.diagnostics-intro {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.diagnostics-intro p,.diagnostics-preview p {line-height:1.65}
+.diagnostics-boundary {padding:20px;border:1px solid var(--ui-border);border-radius:20px;background:var(--ui-subtle);color:var(--ui-text);font-size:.875rem}
+.diagnostics-boundary p:last-child {margin-bottom:0}
+.diagnostics-actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.diagnostics-preview {border-top:1px solid var(--ui-border);margin-top:24px;padding-top:24px;min-width:0}
+.diagnostics-preview h3 {font-size:1.25rem;margin-top:0}
+.diagnostics-summary {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;font-size:.875rem}
+.diagnostics-summary dd {margin:0;overflow-wrap:anywhere}
+.diagnostics-include {display:flex;align-items:center;gap:12px;min-height:48px;font-size:.875rem}
+.settings-page .diagnostics-include input {width:20px;max-width:20px;min-height:20px;height:20px;flex:0 0 20px;margin:0;padding:0;accent-color:var(--ui-text)}
+.diagnostics-json {max-height:28rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;border:1px solid var(--ui-control-border);border-radius:20px;background:var(--ui-surface);color:var(--ui-text);font-family:var(--ui-font-code);font-size:.8125rem;line-height:1.65}
+.diagnostics-json:focus-visible,.diagnostics-preview h3:focus-visible {outline:3px solid var(--ui-focus);outline-offset:4px}
+@container (max-width:760px) {.diagnostics-intro {grid-template-columns:1fr}.diagnostics-summary {grid-template-columns:1fr;gap:6px}.diagnostics-summary dd {margin-bottom:8px}}
+@container (max-width:400px) {.diagnostics-actions {flex-direction:column}.diagnostics-actions button {width:100%}.diagnostics-json {padding:12px}}
+@media(forced-colors:active) {.diagnostics-boundary,.diagnostics-json {border-color:CanvasText}}

@@ -4,6 +4,7 @@ import {useConfirmation} from '../../packages/ui/src/confirm';
 import {Dropdown} from '../../packages/ui/src/Dropdown';
 import React, {useEffect, useRef, useState} from 'react';
 import {Icon} from './Home';
+import {Diagnostics} from './Diagnostics';
 import './settings.css';
 import {StorageSummary} from './StorageDetail';
 import type {WorkspaceView} from './useWorkspace';
@@ -92,5 +93,6 @@ export function Settings({workspace,onStorage}:{workspace:WorkspaceView;onStorag
       <StorageSummary workspace={workspace} onStorage={onStorage} serviceAvailable={runtime?.service_available}/>
     </div></div>
     {preferences&&<div className="settings-reset"><Button className="settings-wide" disabled={busy||loading} onClick={async ()=>{if(!(await confirmAction("Reset local settings", 'Reset local settings, including display name, auto-save, retention, default model and app paths configured in Library → Apps? Saved conversations and SSD source files remain.', true)))return;void action(async()=>{accept(await request<Preferences>('/api/settings/reset','POST',{}));setRuntime(await request<Runtime>('/api/runtime'));},'Local settings reset. Saved conversations remain.');}}>Reset local settings</Button><p>Confirmation required. Resets preferences only.</p></div>}
+    <Diagnostics workspace={workspace}/>
   </section>;
 }

@@ -253,6 +253,11 @@ class HandoffRequest(BaseModel):
     app: str
 
 
+class LibrarySelection(BaseModel):
+    selection: str = Field(max_length=65536)
+    us_use: bool = Field(False, strict=True)
+
+
 class DownloadRequest(BaseModel):
     pack: str
     plan_id: str | None = None
@@ -632,6 +637,9 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
         except PathError:
             raise HTTPException(503, 'Job workspace changed. Restart the app.') from None
 
+    from .diagnostics import DiagnosticStore, support_report
+    diagnostics = DiagnosticStore(root, retention=lambda: memory.settings()['retention_days'],
+                                  guard=check_jobs)
     jobs = {}
     jobs_lock = threading.Lock()
     active = {'id': None}
@@ -651,6 +659,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     app.state.runtime_context = runtime_context
     if packaged:
         app.state.packaged_paths = packaged_paths
+    app.state.diagnostics = diagnostics
     if launcher_sessions is not None:
         def stop_launcher_jobs():
             stopping.set()
@@ -1203,16 +1212,44 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     def get_settings():
         return memory_call(memory.settings)
 
+    @app.on_event('startup')
+    def start_diagnostics():
+        diagnostics.record('backend_started')
+
+    @app.on_event('shutdown')
+    def stop_diagnostics():
+        diagnostics.record('backend_stopped')
+
+    @app.post('/api/diagnostics/report')
+    def preview_support_report(request: Request):
+        require_write(request)
+        try:
+            current = health()
+        except Exception:
+            current = {}  # A partial report must never include raw exception text.
+        return support_report(current, diagnostics.snapshot(), packaged=packaged)
+
+    @app.delete('/api/diagnostics')
+    def clear_diagnostics(request: Request):
+        require_write(request)
+        if not diagnostics.clear():
+            raise HTTPException(503, 'Diagnostics could not be cleared. Check the SSD and retry.')
+        return {'status': 'cleared'}
+
     @app.put('/api/settings')
     def put_settings(data: SettingsRequest, request: Request):
         require_write(request)
         changes = data.model_dump(exclude_unset=True)
-        return memory_call(memory.update_settings, **changes)
+        result = memory_call(memory.update_settings, **changes)
+        diagnostics.snapshot()  # Apply the current retention policy immediately.
+        return result
 
     @app.post('/api/settings/reset')
     def reset_settings(request: Request):
         require_write(request)
-        return memory_call(memory.reset_settings)
+        result = memory_call(memory.reset_settings)
+        diagnostics.snapshot()
+        return result
 
     def discovery_answer(intent):
         action, category, term = intent
@@ -1642,6 +1679,36 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
     def discover_libraries():
         return signed.discover(content_store(), content_catalog())
 
+    @app.post('/api/discover/preview')
+    def preview_library(data: LibrarySelection, request: Request):
+        require_write(request)
+        from . import library_selection
+        plans, doc = signed.available(content_store(), content_catalog())
+        if not doc:
+            raise HTTPException(409, 'Open Discover offline libraries and update the catalog first.')
+        try:
+            selection = library_selection.parse(data.selection.encode('utf-8'))
+            preview = library_selection.resolve(selection, doc, plans, data.us_use)
+            from .content_install import object_path
+            store = content_store()
+            state = asset_state()
+            for item in preview['packs']:
+                plan = plans[item['id']]
+                item['installed'] = False
+                try:
+                    sources = legacy_view(plan['catalog'])['sources']
+                    if sources and all(state.get(s['id'], {}).get('download_status') == 'VERIFIED' for s in sources):
+                        item['installed'] = all(
+                            store.hash(object_path(a['sha256'])) == (a['sha256'], a['bytes'])
+                            for a in (entry['asset'] for entry in plan['assets']))
+                except (OSError, StorageError, ValueError):
+                    pass
+            return preview
+        except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+            raise HTTPException(400, 'Choose a valid Offline Kit library file.') from exc
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+
     @app.post('/api/discover/refresh')
     def refresh_discover(request: Request):
         require_write(request)
@@ -1852,6 +1919,8 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                 set_index_status(root, args.get('repository_id'), state, error, paths=job_paths)
                 check()
 
+            started_at = time.monotonic()
+            outcome = 'failed'
             try:
                 with ExitStack() as pins:
                     check()
@@ -1890,7 +1959,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                         index_status('indexed' if indexed else 'failed',
                                      None if indexed else 'Indexing did not complete; retry it.')
                 with jobs_lock:
-                    record['state'] = 'cancelled' if cancel.is_set() else ('completed' if success else 'failed')
+                    outcome = 'cancelled' if cancel.is_set() else ('completed' if success else 'failed')
                     if success and not cancel.is_set():
                         record['done'] = total
                         record['progress'] = 100
@@ -1902,12 +1971,17 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                             'Local job failed; inspect source availability and retry.')
             except Exception as exc:
                 with jobs_lock:
-                    record['state'] = 'cancelled' if cancel.is_set() else 'failed'
+                    outcome = 'cancelled' if cancel.is_set() else 'failed'
                     if not cancel.is_set():
                         from .repository_library import CloneFailure
                         record['error'] = str(exc) if isinstance(exc, CloneFailure) else 'Local job failed; check the drive and retry.'
             finally:
+                if kind in {'index', 'repository_index'}:
+                    diagnostics.record('index_' + outcome,
+                                       duration_ms=min(604800000, max(0, round((time.monotonic() - started_at) * 1000))))
                 with jobs_lock:
+                    # Publish completion only after all job-owned writes finish.
+                    record['state'] = outcome
                     active['id'] = None
         thread = threading.Thread(target=run, daemon=True)
         with jobs_lock:
