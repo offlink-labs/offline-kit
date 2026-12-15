@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "issue": 17,
+  "date": "2026-12-15",
+  "source_commit": "9c7029b5814336cd9779b5cadaf735401441e656",
+  "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+  "configuration": "C",
+  "host": {
+    "chip": "Apple M5",
+    "memory_gb": 24,
+    "macos": "26.4.1",
+    "browser": "159.0.8154.59"
+  },
+  "storage": {
+    "medium": "external SSD",
+    "capacity_gb": 500,
+    "filesystem": "APFS",
+    "encrypted": true
+  },
+  "setup": "existing runtime; isolated candidate folder; local APFS copies of existing model/runtime assets; separate venv",
+  "packaged_files_verified": 1665,
+  "checks": {
+    "existing": {
+      "status": "pass",
+      "observation": "pass"
+    },
+    "models": {
+      "status": "pass",
+      "observation": "pass"
+    },
+    "index": {
+      "status": "pass",
+      "observation": "pass"
+    },
+    "search": {
+      "status": "pass",
+      "observation": "pass: unique Brindlehaven source; matching Tuesday passage opened in user-launched session; unique result verified again after physical reconnect"
+    },
+    "chat": {
+      "status": "pass",
+      "observation": "pass: cited answer/hash and no-source refusal"
+    },
+    "interruption": {
+      "status": "pass",
+      "observation": "pass: actual model pull cancellation and successful verified retry"
+    },
+    "login": {
+      "status": "pass",
+      "observation": "pass: user explicitly confirmed full macOS logout/sign-in and automatic Home opening; handoff inventory/startup and live Search/Chat verified"
+    },
+    "offline": {
+      "status": "pass",
+      "observation": "pass: latest candidate restarted with Wi-Fi off/VPN disconnected/no IPv4 or IPv6 reachability; both models/Search/citedChat/refusal passed; Wi-Fi restored in13.9s"
+    },
+    "eject": {
+      "status": "pass",
+      "observation": "pass: latest candidate normal eject script succeeded after closing verified idle cwd-only SolidCraft holders; mount absence confirmed, host Ollama unchanged"
+    },
+    "reconnect": {
+      "status": "pass",
+      "observation": "pass: physical replug/unlock user-confirmed, same encrypted volume UUID,1665packagedfiles and pre-eject catalog/fixture/model-manifest hashes matched; no reindex; offline restart/models/Search/citedChat/refusal passed"
+    }
+  },
+  "approval": null,
+  "distribution_accepted": false,
+  "remaining_scope": "Other environment and independent release gates remain separate. These observations apply only to the identified artifact."
+}
