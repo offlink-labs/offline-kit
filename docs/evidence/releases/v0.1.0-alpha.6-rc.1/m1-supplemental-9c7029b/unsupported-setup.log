@@ -1,0 +1,3 @@
+[OFFLINE-KIT] Filesystem: exfat
+ERROR [SETUP-002]: APFS is required. Back up the external drive before formatting it as APFS (Encrypted recommended). No formatting was performed.
+See docs/onboarding/TROUBLESHOOTING.md.
