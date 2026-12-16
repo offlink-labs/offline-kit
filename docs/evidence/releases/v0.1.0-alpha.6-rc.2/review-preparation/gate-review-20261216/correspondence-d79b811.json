@@ -1,0 +1,12 @@
+{
+  "tag": "v0.1.0-alpha.6-rc.2",
+  "build_sha": "d79b81138335dbe1a95b03dcafa564191bf3b71d",
+  "artifact": "offline-kit-alpha6-rc2.tar.gz",
+  "sha256": "ef334e1256ce2b4f086509224205b02d848f53b3a07f6c715e5abadd7fff4f7e",
+  "files": 1668,
+  "tracked_matches": 559,
+  "mitigation_expires": "2026-12-24",
+  "advisory_expires": "2026-12-24",
+  "inventory_sha256": "cfe47e9340d5b6898247d5b010a5e66def07bc60febbb77716cb984d77a4c6de",
+  "policy_sha256": "9be6b1aac44b8ae5025e30835096a49bb0f109c8dacc1903f57a1dfc7ed0ddfb"
+}
