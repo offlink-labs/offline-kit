@@ -1,0 +1,191 @@
+{
+  "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+  "scope": "Packaged license/notice-named files and worldwide map; not a complete upstream component inventory or legal clearance.",
+  "files": [
+    {
+      "path": "offline-kit/maps/packages/global-overview/NOTICE.md",
+      "bytes": 3885,
+      "sha256": "cdaf402de3ebcbbb9024e1c44a8ab8522452fcae4ab51ccdb6942658b6e19a8e"
+    },
+    {
+      "path": "offline-kit/LICENSE",
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "offline-kit/THIRD_PARTY_NOTICES.md",
+      "bytes": 12615,
+      "sha256": "3b733d80fc0277051c76b6162ad7d21c26490451345331c3faa66ec66e3c0dc6"
+    },
+    {
+      "path": "offline-kit/docs/site/public/THIRD-PARTY-NOTICES.txt",
+      "bytes": 11785,
+      "sha256": "858724a7721951052bad0d7a4b5653eb911ccc29f338a8b7d243d9a56db2bda9"
+    },
+    {
+      "path": "offline-kit/frontend/public/assets/licenses/JetBrainsMono-OFL.txt",
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    {
+      "path": "offline-kit/frontend/public/assets/licenses/Lexend-OFL.txt",
+      "bytes": 4436,
+      "sha256": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd"
+    },
+    {
+      "path": "offline-kit/frontend/public/assets/licenses/Map-runtime-NOTICES.txt",
+      "bytes": 53765,
+      "sha256": "78cbb6b6a68654d462c42c31dba63348a97ce342584de5c53e6ac575a72d5f87"
+    },
+    {
+      "path": "offline-kit/frontend/public/assets/licenses/Map-sprites-LICENSE.txt",
+      "bytes": 1150,
+      "sha256": "c2371016e0d42e5ec157f20d35f443abc28aa9b0996c47160bc11d844f44243f"
+    },
+    {
+      "path": "offline-kit/frontend/public/assets/licenses/OFFLINK-MARKS.txt",
+      "bytes": 317,
+      "sha256": "89404becc7f3bdfb2557e03d1f7b7d4e9dd43213924ee608bdae19182e626cf7"
+    },
+    {
+      "path": "offline-kit/frontend/public/assets/licenses/PMTiles-LICENSE.txt",
+      "bytes": 1787,
+      "sha256": "4526a25d1684720179d61302535e84cacb266420ea22521e7c6ea41cd0aa19a8"
+    },
+    {
+      "path": "offline-kit/frontend/public/assets/licenses/Poppins-OFL.txt",
+      "bytes": 4385,
+      "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+    },
+    {
+      "path": "offline-kit/frontend/public/assets/licenses/Protomaps-basemaps-LICENSE.txt",
+      "bytes": 3367,
+      "sha256": "194632f974bced3d0e30062584158909fc03a98f14f5dcc7248edee44b8d252b"
+    },
+    {
+      "path": "offline-kit/frontend/public/assets/licenses/Unicode-LICENSE.txt",
+      "bytes": 1995,
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    },
+    {
+      "path": "offline-kit/frontend/public/assets/licenses/murmurhash-js-LICENSE.txt",
+      "bytes": 2059,
+      "sha256": "c4470697f58b5db8db4fc7eebc46453863e997481c3b482137d0b3d288abb397"
+    },
+    {
+      "path": "offline-kit/frontend/vendor/foliate-js/FFLATE-LICENSE",
+      "bytes": 1069,
+      "sha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243"
+    },
+    {
+      "path": "offline-kit/frontend/vendor/foliate-js/LICENSE",
+      "bytes": 1070,
+      "sha256": "b621ffc351fe263bc9b09dd0bc1c9332fda9c462a3904c1e4f0b4d3236b9c28c"
+    },
+    {
+      "path": "offline-kit/frontend/vendor/foliate-js/ZIP-LICENSE",
+      "bytes": 1501,
+      "sha256": "1b7ebc8d7889ed25491484ab2b102370742ca6c0b26650a0c62cc2269b579b84"
+    },
+    {
+      "path": "offline-kit/maps/packages/global-overview/scripts/LICENSE.md",
+      "bytes": 1506,
+      "sha256": "a9589d3c40c6d316a13c9498123e8f338f1e692f6fc42a6e4c79fe4eb332f28e"
+    },
+    {
+      "path": "offline-kit/maps/packages/global-overview/world.pmtiles",
+      "bytes": 15057755,
+      "sha256": "3ee47d0c5a3daa80fae7d41994d88b4981e3458295425cc640b81771f053ec67"
+    },
+    {
+      "path": "offline-kit/resources/maps/DATA_NOTICE.md",
+      "bytes": 3885,
+      "sha256": "cdaf402de3ebcbbb9024e1c44a8ab8522452fcae4ab51ccdb6942658b6e19a8e"
+    },
+    {
+      "path": "offline-kit/resources/sample-library/LICENSE.txt",
+      "bytes": 328,
+      "sha256": "56e90d3c428824251a10d13a61c684b3e78ffc235f4514179d13a01a2fadf22e"
+    },
+    {
+      "path": "offline-kit/schemas/product/UNICODE-LICENSE.txt",
+      "bytes": 1995,
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    },
+    {
+      "path": "offline-kit/frontend/dist/assets/licenses/JetBrainsMono-OFL.txt",
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    {
+      "path": "offline-kit/frontend/dist/assets/licenses/Lexend-OFL.txt",
+      "bytes": 4436,
+      "sha256": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd"
+    },
+    {
+      "path": "offline-kit/frontend/dist/assets/licenses/Map-runtime-NOTICES.txt",
+      "bytes": 53765,
+      "sha256": "78cbb6b6a68654d462c42c31dba63348a97ce342584de5c53e6ac575a72d5f87"
+    },
+    {
+      "path": "offline-kit/frontend/dist/assets/licenses/Map-sprites-LICENSE.txt",
+      "bytes": 1150,
+      "sha256": "c2371016e0d42e5ec157f20d35f443abc28aa9b0996c47160bc11d844f44243f"
+    },
+    {
+      "path": "offline-kit/frontend/dist/assets/licenses/OFFLINK-MARKS.txt",
+      "bytes": 317,
+      "sha256": "89404becc7f3bdfb2557e03d1f7b7d4e9dd43213924ee608bdae19182e626cf7"
+    },
+    {
+      "path": "offline-kit/frontend/dist/assets/licenses/PMTiles-LICENSE.txt",
+      "bytes": 1787,
+      "sha256": "4526a25d1684720179d61302535e84cacb266420ea22521e7c6ea41cd0aa19a8"
+    },
+    {
+      "path": "offline-kit/frontend/dist/assets/licenses/Poppins-OFL.txt",
+      "bytes": 4385,
+      "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+    },
+    {
+      "path": "offline-kit/frontend/dist/assets/licenses/Protomaps-basemaps-LICENSE.txt",
+      "bytes": 3367,
+      "sha256": "194632f974bced3d0e30062584158909fc03a98f14f5dcc7248edee44b8d252b"
+    },
+    {
+      "path": "offline-kit/frontend/dist/assets/licenses/Unicode-LICENSE.txt",
+      "bytes": 1995,
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    },
+    {
+      "path": "offline-kit/frontend/dist/assets/licenses/murmurhash-js-LICENSE.txt",
+      "bytes": 2059,
+      "sha256": "c4470697f58b5db8db4fc7eebc46453863e997481c3b482137d0b3d288abb397"
+    },
+    {
+      "path": "offline-kit/frontend/dist/reader-notices.txt",
+      "bytes": 3644,
+      "sha256": "233466679722e5bf9272d5a287d4e05123642b85f3ef50aad4222ab0a68b3dac"
+    },
+    {
+      "path": "offline-kit/manual/THIRD-PARTY-NOTICES.txt",
+      "bytes": 11785,
+      "sha256": "858724a7721951052bad0d7a4b5653eb911ccc29f338a8b7d243d9a56db2bda9"
+    },
+    {
+      "path": "offline-kit/manual/references/LICENSE",
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "offline-kit/manual/references/THIRD_PARTY_NOTICES.md",
+      "bytes": 12615,
+      "sha256": "3b733d80fc0277051c76b6162ad7d21c26490451345331c3faa66ec66e3c0dc6"
+    },
+    {
+      "path": "offline-kit/frontend/dist/THIRD_PARTY_NOTICES.txt",
+      "bytes": 3483,
+      "sha256": "6f011319f0888908d1fcf719463fdd4d898dfc27bfba50c5b51d43da2a75c9ab"
+    }
+  ]
+}

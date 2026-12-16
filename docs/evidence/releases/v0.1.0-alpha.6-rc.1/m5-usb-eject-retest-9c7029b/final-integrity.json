@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-16T02:37:47.096671+00:00",
+  "source": "9c7029b5814336cd9779b5cadaf735401441e656",
+  "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+  "same_volume": true,
+  "verified_packaged_files": 1665,
+  "persistent_files_matched": 19,
+  "persistent_file_hashes": {
+    "knowledge/docs/brindlehaven.txt": "8ba590907429a6547f786c7174d4b079e02e592ae09c1628845d0f6319a71801",
+    "index/catalog.sqlite": "eafcc0764f30d341a7469cdc131b75b22bf01485e4b21b73c98a8e07f35fd0e8",
+    "models/ollama/blobs/sha256-1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320": "1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320",
+    "models/ollama/blobs/sha256-2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef": "2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef",
+    "models/ollama/blobs/sha256-3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b": "3116c52250752e00dd06b16382e952bd33c34fd79fc4fe3a5d2c77cf7de1b14b",
+    "models/ollama/blobs/sha256-45fc3ea7579acf3021044fc8c4c5dd5969ebc3ca2a68219b5075662cc949a4f1": "45fc3ea7579acf3021044fc8c4c5dd5969ebc3ca2a68219b5075662cc949a4f1",
+    "models/ollama/blobs/sha256-4a188102020e9c9530b687fd6400f775c45e90a0d7baafe65bd0a36963fbb7ba": "4a188102020e9c9530b687fd6400f775c45e90a0d7baafe65bd0a36963fbb7ba",
+    "models/ollama/blobs/sha256-66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e": "66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+    "models/ollama/blobs/sha256-76a6b777faea7a8fda1d339bfc81ea919ed429c64ed0d7c1b0617bc14afc76b6": "76a6b777faea7a8fda1d339bfc81ea919ed429c64ed0d7c1b0617bc14afc76b6",
+    "models/ollama/blobs/sha256-97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+    "models/ollama/blobs/sha256-bb967eff3bda079d4ee62c09c5ef0b2e71a6a75934a4c92a13c755fcfd655703": "bb967eff3bda079d4ee62c09c5ef0b2e71a6a75934a4c92a13c755fcfd655703",
+    "models/ollama/blobs/sha256-dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc": "dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+    "models/ollama/blobs/sha256-e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+    "models/ollama/blobs/sha256-f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "models/ollama/inventory.json": "f8a5fc3c36c2c3edb4a7d9aa4338d3a9036fe5ab1601b28c9d82cd22ad8a65e9",
+    "models/ollama/manifests/registry.ollama.ai/library/gemma3/1b": "313f48e331f7326ce703657512ab64022d8813bbaa512e06d0ace43cb026cf16",
+    "models/ollama/manifests/registry.ollama.ai/library/qwen2.5-coder/3b": "ce40a49b0aa2b3b607d26a603e0f2db06a256cecbc9cca7adf893ae11a80275a",
+    "models/ollama/metadata/sha256-2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef.json": "929b5d7f5bcad59c633cd7222f3db4659bd27471c9a72f64512368d62312c078",
+    "models/ollama/metadata/sha256-4a188102020e9c9530b687fd6400f775c45e90a0d7baafe65bd0a36963fbb7ba.json": "603df708887100c200fb4458d56a9382e9a030cd0b26a5b923a4ed92a98c9310"
+  },
+  "index_quick_check": "ok",
+  "sqlite_sidecars_bytes": {
+    "-wal": null,
+    "-shm": null
+  },
+  "host_listener_preserved": true,
+  "trial_ui_stopped": true,
+  "trial_model_stopped": true,
+  "reindex_performed": false,
+  "physical_reconnect": "explicitly confirmed by the user",
+  "same_verified_usb_apfs_volume": true
+}

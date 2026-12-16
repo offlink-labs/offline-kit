@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-16T02:36:16.885733+00:00",
+  "source": "9c7029b5814336cd9779b5cadaf735401441e656",
+  "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+  "packaged_files_verified": 1665,
+  "persistent_files_matched": 19,
+  "host_listener_preserved": true,
+  "reindex_performed": false,
+  "physical_reconnect": "user confirmed",
+  "same_verified_usb_apfs_volume": true
+}
