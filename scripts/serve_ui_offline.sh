@@ -18,10 +18,30 @@ PORT_NUMBER=$((10#$PORT))
 [[ -d "$ROOT_DIR/frontend/dist" && ! -L "$ROOT_DIR/frontend/dist" &&
    -f "$ROOT_DIR/frontend/dist/index.html" ]] ||
   fail 'Compiled UI is missing. Restore the verified staged UI bundle before launching.'
+bash "$ROOT_DIR/bootstrap.sh" storage-check || fail 'Storage compatibility check failed; see docs/onboarding/TROUBLESHOOTING.md.'
+
+# A former mount may now belong to another drive. Never run its Python,
+# even when the old absolute interpreter link still resolves.
+VENV="$ROOT_DIR/projects/offline-lab/.venv"
+if [[ -f "$VENV/pyvenv.cfg" ]]; then
+  [[ ! -L "$VENV/pyvenv.cfg" && "$(cd "$VENV/bin" && pwd -P)" == "$VENV/bin" ]] ||
+    fail 'Unsafe Python environment path.'
+  home_bin="$(sed -n 's/^home = //p' "$VENV/pyvenv.cfg")"
+  [[ "$home_bin" != *$'\n'* ]] || fail 'Ambiguous Python home.'
+  if [[ "$home_bin" =~ ^/.*/python/(cpython-3[.]12[.][0-9]+-[a-zA-Z0-9_.-]+)/bin$ ]]; then
+    runtime="${BASH_REMATCH[1]}"
+    current_bin="$ROOT_DIR/python/$runtime/bin"
+    if [[ "$home_bin" != "$current_bin" ]]; then
+      staged="$current_bin/python3.12"
+      [[ "$(cd "$current_bin" && pwd -P)" == "$current_bin" && -f "$staged" && ! -L "$staged" && -x "$staged" ]] ||
+        fail 'Matching staged Python is missing or unsafe. See docs/OFFLINE_REBUILD.md.'
+      "$staged" -I -S -B "$ROOT_DIR/scripts/relocate_venv.py" "$ROOT_DIR" "$home_bin" "$runtime" ||
+        fail 'Could not relocate Python. See docs/OFFLINE_REBUILD.md.'
+    fi
+  fi
+fi
 [[ -x "$PYTHON" ]] ||
   fail 'SSD Python environment is missing or not executable. Complete offline runtime provisioning first.'
-
-bash "$ROOT_DIR/bootstrap.sh" storage-check || fail 'Storage compatibility check failed; see docs/onboarding/TROUBLESHOOTING.md.'
 
 export PYTHONPATH="$ROOT_DIR/src"
 export PYTHONDONTWRITEBYTECODE=1
