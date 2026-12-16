@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-16T02:31:42.057831+00:00",
+  "authorization": "The user explicitly authorized graceful stop of only the verified SolidCraft helper before a fresh eject baseline.",
+  "signal": "SIGTERM",
+  "force_used": false,
+  "other_processes_signalled": false,
+  "exited": true,
+  "host_listener_unchanged": true,
+  "verified_identity": {
+    "same_user": true,
+    "exact_executable": "SolidCraft helper",
+    "expected_parent": "chat Codex tool process",
+    "start_identity_rechecked": true,
+    "usb_references": "working directory only",
+    "identity_checked_twice_before_signal": true
+  }
+}

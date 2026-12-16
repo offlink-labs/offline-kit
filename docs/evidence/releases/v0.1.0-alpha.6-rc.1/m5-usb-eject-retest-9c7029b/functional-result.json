@@ -1,0 +1,14 @@
+{
+  "started_utc": "2026-12-16T02:36:26.839595+00:00",
+  "source": "9c7029b5814336cd9779b5cadaf735401441e656",
+  "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+  "reindex_performed": false,
+  "host_network_settings_changed": false,
+  "network_scope": "trial services deny outbound non-loopback; browser requests restricted to local application",
+  "checks_passed": true,
+  "finished_utc": "2026-12-16T02:37:18.669466+00:00",
+  "managed_stop_exit": 0,
+  "host_listener_preserved": true,
+  "trial_ui_stopped": true,
+  "trial_model_stopped": true
+}
