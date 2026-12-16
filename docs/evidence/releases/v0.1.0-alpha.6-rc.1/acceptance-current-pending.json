@@ -1,0 +1,374 @@
+{
+  "schema": 1,
+  "build": {
+    "tag": "v0.1.0-alpha.6-rc.1",
+    "build_sha": "ac164b486af3e47fdd3c5245310e92676191d90e",
+    "artifact": "offline-kit-alpha6-rc1-reviewed.tar.gz",
+    "sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+    "files": 1665,
+    "tracked_matches": 557,
+    "mitigation_expires": "2026-12-24",
+    "advisory_expires": "2026-12-24",
+    "inventory_sha256": "0e5901f30031fbd8d57b4106f24ac579be972f9791bec1d87369722f08c7dce3",
+    "policy_sha256": "9be6b1aac44b8ae5025e30835096a49bb0f109c8dacc1903f57a1dfc7ed0ddfb"
+  },
+  "ci": {
+    "tests (ubuntu-24.04)": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49665828748/job/152976491473"
+    ],
+    "tests (macos-15-intel)": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49665828748/job/152976491028"
+    ],
+    "ui": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49665828779/job/152976491054"
+    ],
+    "advisories": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49665828918/job/152976491925"
+    ],
+    "Packaged manual release gate": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49665828710/job/152976490128"
+    ],
+    "author-identity": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49665828900/job/152976491360"
+    ],
+    "release-bundle-verification": [
+      "success",
+      "https://github.com/offlink-labs/offline-kit/actions/runs/49665828900/job/152976490649"
+    ]
+  },
+  "collected": "2026-12-15",
+  "environments": {
+    "A": {
+      "target": [
+        "M1",
+        8,
+        14,
+        "APFS SSD",
+        "clean"
+      ],
+      "os_version": "",
+      "machine": "",
+      "browser": "",
+      "runtime": ""
+    },
+    "B": {
+      "target": [
+        "M1",
+        8,
+        14,
+        "APFS USB flash",
+        "clean"
+      ],
+      "os_version": "",
+      "machine": "",
+      "browser": "",
+      "runtime": ""
+    },
+    "C": {
+      "target": [
+        "M5",
+        24,
+        26,
+        "encrypted APFS SSD",
+        "existing"
+      ],
+      "os_version": "26.4.1",
+      "machine": "Apple M5, 24 GB; encrypted APFS SSD",
+      "browser": "Default browser; automatic Home opening confirmed by user after full logout/sign-in",
+      "runtime": "Existing host Ollama 11434; kit 11435; Gemma3:1b and Qwen2.5-coder:3b"
+    },
+    "D": {
+      "target": [
+        "M5",
+        24,
+        26,
+        "APFS USB flash",
+        "existing"
+      ],
+      "os_version": "26.4.1",
+      "machine": "Apple M5,24GB;123GB SanDisk APFS USB flash",
+      "browser": "159.0.8154.59",
+      "runtime": "Existing host Ollama11434; isolated kit11435; Gemma3:1b and Qwen2.5-coder:3b"
+    }
+  },
+  "checks": {
+    "privacy": {
+      "expected": "Review actual archive inventory and generated assets for private data.",
+      "observed": "Exact-artifact technical privacy review passed: 1665 members inspected; no identified private payload or remote diagnostics transport in the reviewed scope. Human distribution approval and licensing remain separate.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/issues/17#issuecomment-7752557002"
+    },
+    "licenses": {
+      "expected": "Review distribution rights, corresponding source and bundled notices for this exact artifact.",
+      "observed": "Preparation only; required review or physical test remains pending. No exception approved.",
+      "status": "deferred",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/review-preparation/LICENSE_DECISION.md"
+    },
+    "clean-first-use": {
+      "expected": "An independent tester completes first setup on a genuinely clean supported Mac.",
+      "observed": "Preparation only; required review or physical test remains pending. No exception approved.",
+      "status": "deferred",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/review-preparation/FIRST_USE_HANDOFF.md"
+    },
+    "unsupported-media": {
+      "expected": "On disposable unsupported media confirm rejection before any installation or data writes.",
+      "observed": "Preparation only; required review or physical test remains pending. No exception approved.",
+      "status": "deferred",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/review-preparation/MANUAL_CHECKS.md"
+    },
+    "disconnect-recovery": {
+      "expected": "Review unexpected disconnect recovery on disposable media under an approved fault test plan.",
+      "observed": "Preparation only; required review or physical test remains pending. No exception approved.",
+      "status": "deferred",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/review-preparation/MANUAL_CHECKS.md"
+    },
+    "A/clean": {
+      "expected": "On a clean Mac follow the documented prompts from an empty external folder. No undocumented tools or prior kit required.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "A/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "A/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "A/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "A/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "A/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "A/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "A/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "A/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "A/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "B/clean": {
+      "expected": "On a clean Mac follow the documented prompts from an empty external folder. No undocumented tools or prior kit required.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "B/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "B/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "B/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "B/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "B/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "B/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "B/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "B/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "B/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": ""
+    },
+    "C/existing": {
+      "expected": "Existing Ollama on 11434 survives setup and shutdown. Kit uses 11435. A separate 11435 collision stops setup safely.",
+      "observed": "pass Evidence collected from source 9c7029b; identical archive bytes verified against merged source ac164b4.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/c924e20a12f4a01b5471cee874943b091a51ae3f/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-ssd-9c7029b/README.md"
+    },
+    "C/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "pass: user explicitly confirmed full macOS logout/sign-in and automatic Home opening; handoff inventory/startup and live Search/Chat verified Evidence collected from source 9c7029b; identical archive bytes verified against merged source ac164b4.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/c924e20a12f4a01b5471cee874943b091a51ae3f/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-ssd-9c7029b/README.md"
+    },
+    "C/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "pass; reconnect Gemma 1.842 s, Qwen 3.660 s, pressure level 1; earlier shared-host warning pressure/swap retained in report. Evidence collected from source 9c7029b; identical archive bytes verified against merged source ac164b4.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/c924e20a12f4a01b5471cee874943b091a51ae3f/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-ssd-9c7029b/README.md"
+    },
+    "C/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "pass Evidence collected from source 9c7029b; identical archive bytes verified against merged source ac164b4.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/c924e20a12f4a01b5471cee874943b091a51ae3f/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-ssd-9c7029b/README.md"
+    },
+    "C/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "pass: unique Brindlehaven source; matching Tuesday passage opened in user-launched session; unique result verified again after physical reconnect Evidence collected from source 9c7029b; identical archive bytes verified against merged source ac164b4.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/c924e20a12f4a01b5471cee874943b091a51ae3f/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-ssd-9c7029b/README.md"
+    },
+    "C/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "pass: cited answer/hash and no-source refusal Evidence collected from source 9c7029b; identical archive bytes verified against merged source ac164b4.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/c924e20a12f4a01b5471cee874943b091a51ae3f/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-ssd-9c7029b/README.md"
+    },
+    "C/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "pass: latest candidate restarted with Wi-Fi off/VPN disconnected/no IPv4 or IPv6 reachability; both models/Search/citedChat/refusal passed; Wi-Fi restored in13.9s Evidence collected from source 9c7029b; identical archive bytes verified against merged source ac164b4.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/c924e20a12f4a01b5471cee874943b091a51ae3f/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-ssd-9c7029b/README.md"
+    },
+    "C/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "pass: actual model pull cancellation and successful verified retry Evidence collected from source 9c7029b; identical archive bytes verified against merged source ac164b4.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/c924e20a12f4a01b5471cee874943b091a51ae3f/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-ssd-9c7029b/README.md"
+    },
+    "C/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "pass: latest candidate normal eject script succeeded after closing verified idle cwd-only SolidCraft holders; mount absence confirmed, host Ollama unchanged Evidence collected from source 9c7029b; identical archive bytes verified against merged source ac164b4.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/c924e20a12f4a01b5471cee874943b091a51ae3f/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-ssd-9c7029b/README.md"
+    },
+    "C/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "pass: physical replug/unlock user-confirmed, same encrypted volume UUID,1665packagedfiles and pre-eject catalog/fixture/model-manifest hashes matched; no reindex; offline restart/models/Search/citedChat/refusal passed Evidence collected from source 9c7029b; identical archive bytes verified against merged source ac164b4.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/c924e20a12f4a01b5471cee874943b091a51ae3f/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-ssd-9c7029b/README.md"
+    },
+    "D/existing": {
+      "expected": "Existing Ollama on 11434 survives setup and shutdown. Kit uses 11435. A separate 11435 collision stops setup safely.",
+      "observed": "pass: occupied port safely refused; host11434 preserved",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+    },
+    "D/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "pass: user confirmed full logout/sign-in and automatic Home; candidate inventory/startup and live Search passage verified",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+    },
+    "D/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "pass: both models loaded; warning pressure level2 recorded",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+    },
+    "D/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "pass: second scan4unchanged,0errors",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+    },
+    "D/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "pass: unique result and source passage opened",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+    },
+    "D/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "pass: cited answer/hash and missing-fact refusal",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+    },
+    "D/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "pass: Wi-Fi off, VPN disconnected, no IPv4/IPv6 routes/reachability and external probes failed; both models/Search/citedChat/refusal passed; Wi-Fi restored17.4s",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+    },
+    "D/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "pass: actual45,960,996-byte model pull cancelled before publication; retry/hash/384dimension embedding passed;16existingfiles unchanged",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+    },
+    "D/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "Safe removal observed after authorized helper termination and normal macOS eject. Candidate script stopped trial services but was blocked by a respawning unrelated holder. Policy assessment or scripted-path retest remains pending; no exception approved.",
+      "status": "deferred",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+    },
+    "D/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "pass: user physically reconnected same USB; all1665 packagedfiles and index/fixture/model-manifest hashes matched; offline restart/models/Search/citedChat/refusal passed without reindex",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+    }
+  },
+  "decision": "reject",
+  "approval": null
+}
