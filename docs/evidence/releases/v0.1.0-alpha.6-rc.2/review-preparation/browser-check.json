@@ -1,0 +1,85 @@
+{
+  "chromium": "151.0.7922.34",
+  "sha256": "ef334e1256ce2b4f086509224205b02d848f53b3a07f6c715e5abadd7fff4f7e",
+  "source": "archive",
+  "tests": [
+    {
+      "errors": [],
+      "external": [],
+      "layout": {
+        "bodyOverflow": 0,
+        "clip": 0,
+        "height": 83,
+        "overflow": 0,
+        "right": 1359,
+        "x": 81
+      },
+      "links": [
+        "https://www.openstreetmap.org/copyright",
+        "https://opendatacommons.org/licenses/odbl/1-0/",
+        "https://protomaps.com/",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://doi.org/10.5281/zenodo.5571936"
+      ],
+      "missing": [],
+      "ranges": 5,
+      "text": "\u00a9 OpenStreetMap contributors \u00b7 ODbL 1.0 \u00b7 Protomaps \u00b7 Natural Earth Worldwide landcover \u00b7 \u00a9 ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium. CC BY 4.0 How the worldwide landcover was adapted",
+      "viewport": [
+        1440,
+        960
+      ]
+    },
+    {
+      "errors": [],
+      "external": [],
+      "layout": {
+        "bodyOverflow": 0,
+        "clip": 0,
+        "height": 162,
+        "overflow": 0,
+        "right": 373,
+        "x": 17
+      },
+      "links": [
+        "https://www.openstreetmap.org/copyright",
+        "https://opendatacommons.org/licenses/odbl/1-0/",
+        "https://protomaps.com/",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://doi.org/10.5281/zenodo.5571936"
+      ],
+      "missing": [],
+      "ranges": 5,
+      "text": "\u00a9 OpenStreetMap contributors \u00b7 ODbL 1.0 \u00b7 Protomaps \u00b7 Natural Earth Worldwide landcover \u00b7 \u00a9 ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium. CC BY 4.0 How the worldwide landcover was adapted",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "errors": [],
+      "external": [],
+      "layout": {
+        "bodyOverflow": 0,
+        "clip": 0,
+        "height": 178,
+        "overflow": 0,
+        "right": 303,
+        "x": 17
+      },
+      "links": [
+        "https://www.openstreetmap.org/copyright",
+        "https://opendatacommons.org/licenses/odbl/1-0/",
+        "https://protomaps.com/",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://doi.org/10.5281/zenodo.5571936"
+      ],
+      "missing": [],
+      "ranges": 5,
+      "text": "\u00a9 OpenStreetMap contributors \u00b7 ODbL 1.0 \u00b7 Protomaps \u00b7 Natural Earth Worldwide landcover \u00b7 \u00a9 ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium. CC BY 4.0 How the worldwide landcover was adapted",
+      "viewport": [
+        320,
+        740
+      ]
+    }
+  ]
+}

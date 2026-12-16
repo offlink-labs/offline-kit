@@ -22,7 +22,7 @@ INPUTS = (
     'bootstrap.sh', 'Makefile', 'GETTING_STARTED.md', 'TECHNICAL_GUIDE.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md',
     'docs/onboarding', 'docs/RECOVERY.md', 'docs/OFFLINE_REBUILD.md', 'docs/troubleshooting.md',
     'docs/releases/v0.1.0-alpha.4.md', 'docs/releases/v0.1.0-alpha.5.md',
-    'docs/releases/v0.1.0-alpha.6-rc.1.md', 'docs/knowledge/knowledge-index.md',
+    'docs/releases/v0.1.0-alpha.6-rc.1.md', 'docs/releases/v0.1.0-alpha.6-rc.2.md', 'docs/knowledge/knowledge-index.md',
     'docs/privacy.md', 'docs/UI_PRIVACY_AND_RETENTION.md', 'docs/ui/LOCAL_DIAGNOSTICS.md',
     'resources/maps/DATA_NOTICE.md',
     'scripts', 'src', 'templates', 'config', 'schemas', 'packages/contracts', 'resources/sample-library',

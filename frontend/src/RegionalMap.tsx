@@ -1,3 +1,4 @@
+import MapAttribution from './MapAttribution';
 import {Button} from '../../packages/ui/src/primitives';
 import React, {useEffect, useRef, useState} from 'react';
 import * as maplibregl from 'maplibre-gl';
@@ -232,7 +233,7 @@ export default function Maps({regionId,onClose}:{regionId?:string;onClose?:()=>v
     <div ref={container} className="map-canvas" hidden={!status?.ready||failed}/>
     {loaded&&<div className="map-ready-footer"><span className="map-ready-tag" role="status" data-map-ready="true">Ready offline</span></div>}
     {regionId&&<><p role="status">{regionalMessage}</p>{featureName&&<p role="status">{featureName}</p>}</>}
-    <p className="map-attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · <a href="https://protomaps.com" target="_blank" rel="noreferrer">Protomaps</a> · Natural Earth. OSM data: ODbL. Attribution links require internet.</p>
+    <MapAttribution/>
     {regionId&&<p>Regional features from your local GeoPackage. Detail is bounded to the visible area; dense areas may be partial. Place search and directions are not available.</p>}
   </section>;
 }

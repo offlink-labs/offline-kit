@@ -1,0 +1,114 @@
+{
+  "archive_sha256": "ef334e1256ce2b4f086509224205b02d848f53b3a07f6c715e5abadd7fff4f7e",
+  "feature_id_evidence": "Counts from RC1 for identical world.pmtiles SHA-256. Rechecked the RC2 digest, layer coverage and landcover kinds.",
+  "landcover_feature_ids_per_directory_entry": {
+    "barren": {
+      "1": 61,
+      "absent": 366
+    },
+    "farmland": {
+      "3": 15,
+      "absent": 235
+    },
+    "forest": {
+      "6": 23,
+      "absent": 364
+    },
+    "glacier": {
+      "1": 42,
+      "2": 46,
+      "absent": 358
+    },
+    "grassland": {
+      "5": 39,
+      "absent": 517
+    },
+    "scrub": {
+      "4": 17,
+      "absent": 218
+    },
+    "urban_area": {
+      "7": 48,
+      "absent": 168
+    }
+  },
+  "landcover_kind": [
+    "barren",
+    "farmland",
+    "forest",
+    "glacier",
+    "grassland",
+    "scrub",
+    "urban_area"
+  ],
+  "map_sha256": "3ee47d0c5a3daa80fae7d41994d88b4981e3458295425cc640b81771f053ec67",
+  "metadata": {
+    "attribution": "<a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>",
+    "description": "Basemap layers derived from OpenStreetMap and Natural Earth",
+    "name": "Protomaps Basemap",
+    "pgf:devanagari:name": "NotoSansDevanagari-Regular",
+    "pgf:devanagari:version": "1",
+    "planetiler:buildtime": "2026-03-28T14:41:39.524Z",
+    "planetiler:githash": "0e5588c4a6e8c29a270a33afe8df62027d889604",
+    "planetiler:osm:osmosisreplicationseq": "124749",
+    "planetiler:osm:osmosisreplicationtime": "2026-12-06T04:00:00Z",
+    "planetiler:osm:osmosisreplicationurl": "https://planet.osm.org/replication/hour/",
+    "planetiler:version": "0.10.2",
+    "type": "baselayer",
+    "version": "4.15.2"
+  },
+  "notice_sha256": "9454061175f4a384746bba93db46d77e887dd2b50b3426c3e460cbefb7670ffe",
+  "tiles_with_features_by_zoom": {
+    "0": {
+      "boundaries": 1,
+      "earth": 1,
+      "landcover": 1,
+      "water": 1
+    },
+    "1": {
+      "boundaries": 4,
+      "earth": 4,
+      "landcover": 4,
+      "places": 4,
+      "water": 4
+    },
+    "2": {
+      "boundaries": 9,
+      "earth": 16,
+      "landcover": 16,
+      "landuse": 16,
+      "places": 16,
+      "water": 16
+    },
+    "3": {
+      "boundaries": 26,
+      "earth": 61,
+      "landcover": 61,
+      "landuse": 56,
+      "places": 46,
+      "roads": 23,
+      "water": 60
+    },
+    "4": {
+      "boundaries": 75,
+      "earth": 209,
+      "landcover": 204,
+      "landuse": 191,
+      "places": 129,
+      "roads": 61,
+      "water": 226
+    },
+    "5": {
+      "boundaries": 221,
+      "earth": 680,
+      "landcover": 645,
+      "landuse": 578,
+      "places": 408,
+      "pois": 38,
+      "roads": 150,
+      "water": 854
+    }
+  },
+  "verified_assets": 1031,
+  "verified_inventory_rows": 42
+}
