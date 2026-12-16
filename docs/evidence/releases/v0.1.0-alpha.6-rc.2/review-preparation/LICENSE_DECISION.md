@@ -4,7 +4,7 @@ Prepared 2026-12-16 UTC. Decision support only; no legal clearance or publicatio
 
 ## Decision needed
 
-**Pending written clearance.** Read the [proposed decision](PROPOSED_DECISION.md), then complete the [decision form](WRITTEN_DECISION.md). It identifies the proposed access offer, unresolved rights questions and exact artifacts. The evidence covers the worldwide overview only.
+**Pending written clearance.** Start with the [reviewer handoff and cover note](REVIEWER_HANDOFF.md). Read the [proposed decision](PROPOSED_DECISION.md), then complete the [decision form](WRITTEN_DECISION.md). It identifies the proposed access offer, unresolved rights questions and exact artifacts. The evidence covers the worldwide overview only.
 
 | Topic | Evidence for review | Residual uncertainty |
 | --- | --- | --- |
