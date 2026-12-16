@@ -1,0 +1,69 @@
+{
+  "source": "93949f3fee0f73f6799a5042b58bdae884432e20",
+  "scope": "Complete paginated check-run collection for the source-corresponding RC2 merge commit; no CI or hardware result from another candidate is substituted.",
+  "checks": [
+    {
+      "name": "distribution",
+      "head_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",
+      "conclusion": "skipped",
+      "app_id": 15368,
+      "url": "https://github.com/offlink-labs/offline-kit/actions/runs/49704747686/job/153110610005"
+    },
+    {
+      "name": "release-bundle-verification",
+      "head_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/offlink-labs/offline-kit/actions/runs/49704748561/job/153110501388"
+    },
+    {
+      "name": "author-identity",
+      "head_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/offlink-labs/offline-kit/actions/runs/49704748561/job/153110500952"
+    },
+    {
+      "name": "advisories",
+      "head_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/offlink-labs/offline-kit/actions/runs/49704747960/job/153110499446"
+    },
+    {
+      "name": "tests (ubuntu-24.04)",
+      "head_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/offlink-labs/offline-kit/actions/runs/49704747793/job/153110498939"
+    },
+    {
+      "name": "tests (macos-15-intel)",
+      "head_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/offlink-labs/offline-kit/actions/runs/49704747793/job/153110498607"
+    },
+    {
+      "name": "ui",
+      "head_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/offlink-labs/offline-kit/actions/runs/49704747759/job/153110498484"
+    },
+    {
+      "name": "Packaged manual release gate",
+      "head_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/offlink-labs/offline-kit/actions/runs/49704747632/job/153110497680"
+    },
+    {
+      "name": "policy-tests",
+      "head_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",
+      "conclusion": "success",
+      "app_id": 15368,
+      "url": "https://github.com/offlink-labs/offline-kit/actions/runs/49704747686/job/153110497566"
+    }
+  ]
+}

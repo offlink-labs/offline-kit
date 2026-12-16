@@ -1,0 +1,15 @@
+{
+  "scope": "Technical delivery/notice facts only; no final customer contract or legal access-offer approval.",
+  "archive_sha256": "ef334e1256ce2b4f086509224205b02d848f53b3a07f6c715e5abadd7fff4f7e",
+  "map": {
+    "path": "maps/packages/global-overview/world.pmtiles",
+    "regular_tar_member": true,
+    "bytes": 15057755,
+    "sha256": "3ee47d0c5a3daa80fae7d41994d88b4981e3458295425cc640b81771f053ec67",
+    "format": "PMTiles v3",
+    "accessible_without_running_application": true,
+    "application_authentication_required_to_extract_archive_member": false
+  },
+  "candidate_terms_filenames": [],
+  "limits": "No final purchase agreement, external hosting/access route or purported complete ODbL derivative-database source offer was assessed."
+}
