@@ -1,0 +1,5 @@
+{
+  "offline-kit/bootstrap.sh": "f02d8ca8f516e80542e1b930ce56bcdf094931d7a54421e21a32032fc8400db0",
+  "offline-kit/scripts/ssd_mount.sh": "d8f253f57575c855ca081d64e584d4fbbfc9c02fb5f7e17ec772f3b53d3713ed",
+  "offline-kit/scripts/onboarding_storage.sh": "fb224efeb6f4ec82772100f6799706d44bd7c55cdb4f44f947bbf93ee0862108"
+}
