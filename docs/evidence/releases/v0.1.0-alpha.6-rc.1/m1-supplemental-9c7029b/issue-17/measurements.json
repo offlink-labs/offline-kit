@@ -1,0 +1,910 @@
+{
+  "date": "2026-12-15",
+  "release": "Alpha.6 RC.1",
+  "scope": "Supplemental existing-host trials only",
+  "machine": "MacBook Air M1 8 GB, macOS 27.2.1 (26B131), arm64",
+  "runtime": "Ollama 0.40.21, Python 3.12.16",
+  "candidate": {
+    "files": 1665,
+    "archive_record": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+    "archive_rehashed": false,
+    "inventory_sha256": "5a24312ca47e0b9d23993b936b455356ed2749d09e2f94af147ddd787994df0c",
+    "source": "9c7029b5814336cd9779b5cadaf735401441e656"
+  },
+  "formal_A_B": "open",
+  "approval": null,
+  "SSD": {
+    "collision": {
+      "passed": true,
+      "exit_code": 1,
+      "host_unchanged": true,
+      "occupied_listener_preserved": true
+    },
+    "actual-transfer": {
+      "model": "all-minilm:22m",
+      "publisher": "https://ollama.com/library/all-minilm:22m",
+      "manifest_bytes": 45960996,
+      "scope": "Actual official model pull via Ollama CLI; SIGINT partial transfer then one retry; separate store with APFS-cloned existing models",
+      "cancel_exit": -2,
+      "cancel_observed_allocated_bytes": 5734400,
+      "cancelled_before_model_publication": true,
+      "retry_success": true,
+      "model_hashes_verified": true,
+      "existing_files_unchanged": 16,
+      "embedding_dimensions": 384,
+      "elapsed_seconds": 14.32,
+      "passed": true,
+      "host_service_unchanged": true,
+      "trial_server_stopped": true
+    },
+    "normal": {
+      "baseline": [
+        2,
+        492.56
+      ],
+      "launch_seconds": 3.49,
+      "gemma3:1b cold": {
+        "seconds": 3.273,
+        "load_ms": 2743,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 492.56,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b warm": {
+        "seconds": 0.103,
+        "load_ms": 11,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 484.56,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b unloaded": [
+        2,
+        484.56
+      ],
+      "qwen2.5-coder:3b cold": {
+        "seconds": 8.037,
+        "load_ms": 7345,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 1265.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b warm": {
+        "seconds": 0.114,
+        "load_ms": 22,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 1265.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b unloaded": [
+        1,
+        1265.31
+      ],
+      "after": [
+        1,
+        1257.31
+      ],
+      "host_preserved": true,
+      "stopped": true
+    },
+    "normal-ui": {
+      "browser": "158.0.8127.108",
+      "uniquePassage": true,
+      "chat": [
+        {
+          "expected": "cobalt",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": "tuesday",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": null,
+          "http": 503,
+          "verified": true,
+          "citations": 0
+        }
+      ],
+      "map1440": true,
+      "map390": true
+    },
+    "restricted": {
+      "baseline": [
+        1,
+        1257.31
+      ],
+      "external_controls_denied": true,
+      "launch_seconds": 0.86,
+      "gemma3:1b cold": {
+        "seconds": 1.901,
+        "load_ms": 1790,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1257.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b warm": {
+        "seconds": 0.091,
+        "load_ms": 2,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1257.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b unloaded": [
+        1,
+        1257.31
+      ],
+      "qwen2.5-coder:3b cold": {
+        "seconds": 4.402,
+        "load_ms": 4083,
+        "pressure": [
+          1,
+          2
+        ],
+        "swap_max_MiB": 1257.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b warm": {
+        "seconds": 0.083,
+        "load_ms": 4,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 1257.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b unloaded": [
+        1,
+        1257.31
+      ],
+      "after": [
+        1,
+        1249.31
+      ],
+      "host_preserved": true,
+      "stopped": true
+    },
+    "restricted-ui": {
+      "browser": "158.0.8127.108",
+      "uniquePassage": true,
+      "chat": [
+        {
+          "expected": "cobalt",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": "tuesday",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": null,
+          "http": 503,
+          "verified": true,
+          "citations": 0
+        }
+      ],
+      "map1440": true,
+      "map390": true
+    },
+    "offline": {
+      "baseline": [
+        1,
+        1153.31
+      ],
+      "launch_seconds": 2.67,
+      "gemma3:1b cold": {
+        "seconds": 2.179,
+        "load_ms": 2045,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1153.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b warm": {
+        "seconds": 0.094,
+        "load_ms": 2,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1153.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b unloaded": [
+        1,
+        1153.31
+      ],
+      "qwen2.5-coder:3b cold": {
+        "seconds": 4.904,
+        "load_ms": 4589,
+        "pressure": [
+          1,
+          2
+        ],
+        "swap_max_MiB": 1203.62,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b warm": {
+        "seconds": 0.089,
+        "load_ms": 3,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 1203.62,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b unloaded": [
+        1,
+        1203.62
+      ],
+      "after": [
+        1,
+        1203.62
+      ],
+      "host_preserved": true,
+      "stopped": true
+    },
+    "offline-network": {
+      "start": {
+        "no_usable_default": true,
+        "wifi_off": true,
+        "route_lookup_failed": true,
+        "inactive": true,
+        "no_vpn": true,
+        "no_path": true
+      },
+      "AddressFamily.AF_INET": 51,
+      "AddressFamily.AF_INET6": 65,
+      "end": {
+        "no_usable_default": true,
+        "wifi_off": true,
+        "route_lookup_failed": true,
+        "inactive": true,
+        "no_vpn": true,
+        "no_path": true
+      },
+      "restored": true,
+      "seconds": 24.17
+    },
+    "offline-ui": {
+      "browser": "158.0.8127.108",
+      "uniquePassage": true,
+      "chat": [
+        {
+          "expected": "cobalt",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": "tuesday",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": null,
+          "http": 503,
+          "verified": true,
+          "citations": 0
+        }
+      ],
+      "map1440": true,
+      "map390": true
+    },
+    "eject": {
+      "code": 0,
+      "safe": true,
+      "unmounted": true,
+      "host_preserved": true
+    },
+    "reconnect": {
+      "baseline": [
+        1,
+        1207.31
+      ],
+      "launch_seconds": 3.07,
+      "gemma3:1b cold": {
+        "seconds": 2.168,
+        "load_ms": 2044,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1207.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b warm": {
+        "seconds": 0.087,
+        "load_ms": 2,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1207.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b unloaded": [
+        1,
+        1207.31
+      ],
+      "qwen2.5-coder:3b cold": {
+        "seconds": 4.393,
+        "load_ms": 4082,
+        "pressure": [
+          1,
+          2
+        ],
+        "swap_max_MiB": 1401.38,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b warm": {
+        "seconds": 0.093,
+        "load_ms": 10,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 1421.5,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b unloaded": [
+        1,
+        1421.5
+      ],
+      "after": [
+        1,
+        1421.5
+      ],
+      "host_preserved": true,
+      "stopped": true
+    },
+    "reconnect-network": {
+      "start": {
+        "no_usable_default": true,
+        "wifi_off": true,
+        "route_lookup_failed": true,
+        "inactive": true,
+        "no_vpn": true,
+        "no_path": true
+      },
+      "AddressFamily.AF_INET": 51,
+      "AddressFamily.AF_INET6": 65,
+      "end": {
+        "no_usable_default": true,
+        "wifi_off": true,
+        "route_lookup_failed": true,
+        "inactive": true,
+        "no_vpn": true,
+        "no_path": true
+      },
+      "restored": true,
+      "seconds": 23.76
+    },
+    "reconnect-ui": {
+      "browser": "158.0.8127.108",
+      "uniquePassage": true,
+      "chat": [
+        {
+          "expected": "cobalt",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": "tuesday",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": null,
+          "http": 503,
+          "verified": true,
+          "citations": 0
+        }
+      ],
+      "map1440": true,
+      "map390": true
+    },
+    "storage": "[OFFLINE-KIT] Filesystem: apfs\n[OFFLINE-KIT] Storage capability probe: passed",
+    "index1": "Catalog: total 4, new/modified 4, unchanged 0, deleted 0, errors 0",
+    "index2": "Catalog: total 4, new/modified 0, unchanged 4, deleted 0, errors 0",
+    "matched_after_reconnect": true
+  },
+  "USB": {
+    "restricted-first": {
+      "baseline": [
+        1,
+        1249.31
+      ],
+      "external_controls_denied": true,
+      "launch_seconds": 0.86,
+      "gemma3:1b cold": {
+        "seconds": 3.95,
+        "load_ms": 3822,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1249.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b warm": {
+        "seconds": 0.095,
+        "load_ms": 2,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1249.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b unloaded": [
+        1,
+        1249.31
+      ],
+      "qwen2.5-coder:3b cold": {
+        "seconds": 9.433,
+        "load_ms": 9117,
+        "pressure": [
+          1,
+          2
+        ],
+        "swap_max_MiB": 1249.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b warm": {
+        "seconds": 0.088,
+        "load_ms": 6,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 1249.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b unloaded": [
+        1,
+        1249.31
+      ],
+      "after": [
+        1,
+        1241.31
+      ],
+      "host_preserved": true,
+      "stopped": true
+    },
+    "restricted-first-ui": {
+      "browser": "158.0.8127.108",
+      "uniquePassage": true
+    },
+    "collision": {
+      "passed": true,
+      "exit_code": 1,
+      "host_unchanged": true,
+      "occupied_listener_preserved": true
+    },
+    "actual-transfer": {
+      "model": "all-minilm:22m",
+      "publisher": "https://ollama.com/library/all-minilm:22m",
+      "manifest_bytes": 45960996,
+      "scope": "Actual official model pull via Ollama CLI; SIGINT partial transfer then one retry; separate store with APFS-cloned existing models",
+      "cancel_exit": -2,
+      "cancel_observed_allocated_bytes": 4702208,
+      "cancelled_before_model_publication": true,
+      "retry_success": true,
+      "model_hashes_verified": true,
+      "existing_files_unchanged": 16,
+      "embedding_dimensions": 384,
+      "elapsed_seconds": 25.53,
+      "passed": true,
+      "host_service_unchanged": true,
+      "trial_server_stopped": true
+    },
+    "normal": {
+      "baseline": [
+        1,
+        1257.31
+      ],
+      "launch_seconds": 2.67,
+      "gemma3:1b cold": {
+        "seconds": 0.65,
+        "load_ms": 528,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1257.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b warm": {
+        "seconds": 0.094,
+        "load_ms": 2,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1257.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b unloaded": [
+        1,
+        1257.31
+      ],
+      "qwen2.5-coder:3b cold": {
+        "seconds": 9.683,
+        "load_ms": 9368,
+        "pressure": [
+          1,
+          2
+        ],
+        "swap_max_MiB": 1257.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b warm": {
+        "seconds": 0.089,
+        "load_ms": 7,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 1257.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b unloaded": [
+        1,
+        1257.31
+      ],
+      "after": [
+        1,
+        1257.31
+      ],
+      "host_preserved": true,
+      "stopped": true
+    },
+    "normal-ui": {
+      "browser": "158.0.8127.108",
+      "uniquePassage": true,
+      "chat": [
+        {
+          "expected": "cobalt",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": "tuesday",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": null,
+          "http": 503,
+          "verified": true,
+          "citations": 0
+        }
+      ],
+      "map1440": true,
+      "map390": true
+    },
+    "restricted": {
+      "baseline": [
+        1,
+        1215.31
+      ],
+      "external_controls_denied": true,
+      "launch_seconds": 0.86,
+      "gemma3:1b cold": {
+        "seconds": 0.665,
+        "load_ms": 547,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1215.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b warm": {
+        "seconds": 0.093,
+        "load_ms": 2,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1215.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b unloaded": [
+        1,
+        1215.31
+      ],
+      "qwen2.5-coder:3b cold": {
+        "seconds": 9.446,
+        "load_ms": 9125,
+        "pressure": [
+          1,
+          2
+        ],
+        "swap_max_MiB": 1215.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b warm": {
+        "seconds": 0.092,
+        "load_ms": 8,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 1215.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b unloaded": [
+        1,
+        1215.31
+      ],
+      "after": [
+        1,
+        1215.31
+      ],
+      "host_preserved": true,
+      "stopped": true
+    },
+    "restricted-ui": {
+      "browser": "158.0.8127.108",
+      "uniquePassage": true,
+      "chat": [
+        {
+          "expected": "cobalt",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": "tuesday",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": null,
+          "http": 503,
+          "verified": true,
+          "citations": 0
+        }
+      ],
+      "map1440": true,
+      "map390": true
+    },
+    "offline": {
+      "baseline": [
+        1,
+        1161.31
+      ],
+      "launch_seconds": 2.88,
+      "gemma3:1b cold": {
+        "seconds": 3.951,
+        "load_ms": 3822,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1161.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b warm": {
+        "seconds": 0.096,
+        "load_ms": 2,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1161.31,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b unloaded": [
+        1,
+        1161.31
+      ],
+      "qwen2.5-coder:3b cold": {
+        "seconds": 9.425,
+        "load_ms": 9118,
+        "pressure": [
+          1,
+          2
+        ],
+        "swap_max_MiB": 1161.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b warm": {
+        "seconds": 0.09,
+        "load_ms": 11,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 1161.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b unloaded": [
+        1,
+        1161.31
+      ],
+      "after": [
+        1,
+        1153.31
+      ],
+      "host_preserved": true,
+      "stopped": true
+    },
+    "offline-network": {
+      "start": {
+        "no_usable_default": true,
+        "wifi_off": true,
+        "route_lookup_failed": true,
+        "inactive": true,
+        "no_vpn": true,
+        "no_path": true
+      },
+      "AddressFamily.AF_INET": 51,
+      "AddressFamily.AF_INET6": 65,
+      "end": {
+        "no_usable_default": true,
+        "wifi_off": true,
+        "route_lookup_failed": true,
+        "inactive": true,
+        "no_vpn": true,
+        "no_path": true
+      },
+      "restored": true,
+      "seconds": 32.77
+    },
+    "offline-ui": {
+      "browser": "158.0.8127.108",
+      "uniquePassage": true,
+      "chat": [
+        {
+          "expected": "cobalt",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": "tuesday",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": null,
+          "http": 503,
+          "verified": true,
+          "citations": 0
+        }
+      ],
+      "map1440": true,
+      "map390": true
+    },
+    "eject": {
+      "code": 0,
+      "safe": true,
+      "unmounted": true,
+      "host_preserved": true
+    },
+    "reconnect": {
+      "baseline": [
+        1,
+        1187.62
+      ],
+      "launch_seconds": 2.87,
+      "gemma3:1b cold": {
+        "seconds": 3.941,
+        "load_ms": 3821,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1187.62,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b warm": {
+        "seconds": 0.093,
+        "load_ms": 3,
+        "pressure": [
+          1
+        ],
+        "swap_max_MiB": 1187.62,
+        "resident_model_MiB": 839.0
+      },
+      "gemma3:1b unloaded": [
+        1,
+        1187.62
+      ],
+      "qwen2.5-coder:3b cold": {
+        "seconds": 9.441,
+        "load_ms": 9118,
+        "pressure": [
+          1,
+          2
+        ],
+        "swap_max_MiB": 1215.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b warm": {
+        "seconds": 0.088,
+        "load_ms": 7,
+        "pressure": [
+          2
+        ],
+        "swap_max_MiB": 1215.31,
+        "resident_model_MiB": 2063.3
+      },
+      "qwen2.5-coder:3b unloaded": [
+        1,
+        1215.31
+      ],
+      "after": [
+        1,
+        1215.31
+      ],
+      "host_preserved": true,
+      "stopped": true
+    },
+    "reconnect-network": {
+      "start": {
+        "no_usable_default": true,
+        "wifi_off": true,
+        "route_lookup_failed": true,
+        "inactive": true,
+        "no_vpn": true,
+        "no_path": true
+      },
+      "AddressFamily.AF_INET": 51,
+      "AddressFamily.AF_INET6": 65,
+      "end": {
+        "no_usable_default": true,
+        "wifi_off": true,
+        "route_lookup_failed": true,
+        "inactive": true,
+        "no_vpn": true,
+        "no_path": true
+      },
+      "restored": true,
+      "seconds": 32.4
+    },
+    "reconnect-ui": {
+      "browser": "158.0.8127.108",
+      "uniquePassage": true,
+      "chat": [
+        {
+          "expected": "cobalt",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": "tuesday",
+          "http": 200,
+          "verified": true,
+          "citations": 1
+        },
+        {
+          "expected": null,
+          "http": 503,
+          "verified": true,
+          "citations": 0
+        }
+      ],
+      "map1440": true,
+      "map390": true
+    },
+    "storage": "[OFFLINE-KIT] Filesystem: apfs\n[OFFLINE-KIT] Storage capability probe: passed",
+    "index1": "Catalog: total 4, new/modified 4, unchanged 0, deleted 0, errors 0",
+    "index2": "Catalog: total 4, new/modified 0, unchanged 4, deleted 0, errors 0",
+    "matched_after_reconnect": true
+  }
+}
