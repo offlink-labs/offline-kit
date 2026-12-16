@@ -61,7 +61,7 @@ Each row is pending. A recommendation becomes a finding only when adopted by the
 | --- | --- | --- | --- |
 | C1 | Adopt classification and identify the §4.6 object. Accept or reject the public source equivalents. | Qualified licensing reviewer | Before relevant distribution. Written reasons and any additional source requirements. |
 | C2 | Resolve component rights and notice sufficiency, including Noto, six shapes, Tilezen and CountryCoder. | Qualified reviewer with source-maintenance support | Before the affected distribution. Explicit dispositions or additional declarations and verified notice changes. |
-| C3 | Approve actual customer terms and technical controls. | Qualified reviewer and product owner | Before commercial delivery. Terms version, delivery configuration and any required carve-outs. |
+| C3 | Approve actual customer terms and technical controls. | Qualified reviewer and product owner | Before public distribution, including free delivery. Terms version, delivery configuration and any required carve-outs. |
 | C4 | Approve legal offer duration and operational commitment. Verify the live offer. | Qualified reviewer and operations owner | Before relying on the offer. Approved URL, downloaded hashes, notices and availability commitment. |
 | C5 | Adopt final disposition for all three hashes and resolve material conditions. | Qualified reviewer | Authenticated decision reference and completed [written record](WRITTEN_DECISION.md). |
 
