@@ -2,6 +2,10 @@
 
 Prepared 2026-12-16 UTC. Decision support only; no legal clearance or publication authorization. Review scope is the bundled worldwide zoom 0–5 overview, not regional MAP-02 packages or additional models.
 
+## Prospective reviewer outreach
+
+[Shortlist and qualification sources](REVIEWER_SHORTLIST.md) · [Unsent email draft](OUTREACH_EMAIL.md). These are research and drafting materials. Qualified approval remains pending.
+
 ## Decision needed
 
 **Pending written clearance.** Start with the [reviewer handoff and cover note](REVIEWER_HANDOFF.md). Read the [proposed decision](PROPOSED_DECISION.md), then complete the [decision form](WRITTEN_DECISION.md). It identifies the proposed access offer, unresolved rights questions and exact artifacts. The evidence covers the worldwide overview only.
