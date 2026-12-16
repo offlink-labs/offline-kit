@@ -14,6 +14,10 @@ The user receives a readable vector archive inside the kit. The interface displa
 
 Proposed terms for review: “The application’s purchase and account conditions do not restrict your rights to copy, modify or redistribute the map under its applicable licenses. See the accompanying map notice for attribution, license links and source information.” Check this against actual sales terms and technical controls before relying on it.
 
+## Proposed decision for review
+
+The [unsigned proposed decision](PROPOSED_DECISION.md) supplies recommendations, conditions and reviewer approval flags for each topic below. Revise or adopt those recommendations in this written record.
+
 ## Decision requested
 
 Record a finding and supporting reasons in each row. For each condition, name the required evidence, responsible role and point at which it must be satisfied.
