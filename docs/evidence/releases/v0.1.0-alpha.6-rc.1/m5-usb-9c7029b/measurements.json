@@ -1,0 +1,73 @@
+{
+  "online_models": {
+    "gemma3:1b": {
+      "seconds": 2.598,
+      "load_ms": 2549,
+      "response_received": true,
+      "pressure_level": 2
+    },
+    "qwen2.5-coder:3b": {
+      "seconds": 6.192,
+      "load_ms": 6083,
+      "response_received": true,
+      "pressure_level": 2
+    }
+  },
+  "offline_reconnect_models": {
+    "gemma3:1b": {
+      "seconds": 2.607,
+      "load_ms": 2555,
+      "response_received": true,
+      "pressure_level": 1
+    },
+    "qwen2.5-coder:3b": {
+      "seconds": 6.183,
+      "load_ms": 6077,
+      "response_received": true,
+      "pressure_level": 1
+    }
+  },
+  "offline_network": {
+    "wifi_off": true,
+    "vpn_connected": false,
+    "default_routes_absent_verified": true,
+    "external_probes_failed": true,
+    "wifi_restore_seconds": 18.0,
+    "route_interpretation": "Use raw route not-in-table output and network-state/probe evidence. Legacy route exit-code booleans were unreliable and are omitted."
+  },
+  "actual_model_transfer": {
+    "model": "all-minilm:22m",
+    "publisher": "https://ollama.com/library/all-minilm:22m",
+    "manifest_bytes": 45960996,
+    "scope": "Actual official model pull via Ollama CLI; SIGINT partial transfer then one retry; separate store with APFS-cloned existing models",
+    "cancel_exit": -2,
+    "cancel_observed_allocated_bytes": 4833280,
+    "cancelled_before_model_publication": true,
+    "retry_success": true,
+    "model_hashes_verified": true,
+    "existing_files_unchanged": 16,
+    "embedding_dimensions": 384,
+    "elapsed_seconds": 16.11,
+    "passed": true,
+    "host_service_unchanged": true,
+    "trial_server_stopped": true
+  },
+  "reconnect": {
+    "source": "9c7029b5814336cd9779b5cadaf735401441e656",
+    "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+    "physical_reconnect": "user confirmed",
+    "same_volume": true,
+    "packaged_files_verified": 1665,
+    "persistence_hashes_matched": [
+      "knowledge/docs/brindlehaven.txt",
+      "index/catalog.sqlite",
+      "models/ollama/manifests/registry.ollama.ai/library/gemma3/1b",
+      "models/ollama/manifests/registry.ollama.ai/library/qwen2.5-coder/3b"
+    ],
+    "reindex_performed": false,
+    "host_preserved": true,
+    "offline_restart_passed": true,
+    "wifi_restored": true,
+    "test_services_stopped": true
+  }
+}

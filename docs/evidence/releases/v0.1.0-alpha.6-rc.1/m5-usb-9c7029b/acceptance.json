@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "issue": 17,
+  "date": "2026-12-15",
+  "source_commit": "9c7029b5814336cd9779b5cadaf735401441e656",
+  "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+  "merged_source_correspondence": "ac164b486af3e47fdd3c5245310e92676191d90e",
+  "configuration": "D",
+  "host": {
+    "chip": "Apple M5",
+    "memory_gb": 24,
+    "macos": "26.4.1",
+    "browser": "159.0.8154.59"
+  },
+  "storage": {
+    "medium": "USB flash",
+    "capacity_gb": 123,
+    "filesystem": "APFS"
+  },
+  "setup": "APFS clones of existing USB runtime/models; fresh isolated venv",
+  "packaged_files_verified": 1665,
+  "checks": {
+    "existing": {
+      "status": "pass",
+      "observation": "pass: occupied port safely refused; host11434 preserved"
+    },
+    "models": {
+      "status": "pass",
+      "observation": "pass: both models loaded; warning pressure level2 recorded"
+    },
+    "index": {
+      "status": "pass",
+      "observation": "pass: second scan4unchanged,0errors"
+    },
+    "search": {
+      "status": "pass",
+      "observation": "pass: unique result and source passage opened"
+    },
+    "chat": {
+      "status": "pass",
+      "observation": "pass: cited answer/hash and missing-fact refusal"
+    },
+    "interruption": {
+      "status": "pass",
+      "observation": "pass: actual45,960,996-byte model pull cancelled before publication; retry/hash/384dimension embedding passed;16existingfiles unchanged"
+    },
+    "login": {
+      "status": "pass",
+      "observation": "pass: user confirmed full logout/sign-in and automatic Home; candidate inventory/startup and live Search passage verified"
+    },
+    "offline": {
+      "status": "pass",
+      "observation": "pass: Wi-Fi off, VPN disconnected, no IPv4/IPv6 routes/reachability and external probes failed; both models/Search/citedChat/refusal passed; Wi-Fi restored17.4s"
+    },
+    "eject": {
+      "status": "needs-review",
+      "observation": "pass with documented retry: candidate stopped trial services; normal eject initially blocked by respawning SolidCraft cwd-only helper; authorized SIGTERM followed by normal diskutil eject succeeded, no force; mount absent, host unchanged",
+      "observed_safe_removal": true
+    },
+    "reconnect": {
+      "status": "pass",
+      "observation": "pass: user physically reconnected same USB; all1665 packagedfiles and index/fixture/model-manifest hashes matched; offline restart/models/Search/citedChat/refusal passed without reindex"
+    }
+  },
+  "approval": null,
+  "distribution_accepted": false,
+  "qualification": "Nine policy checks passed; safe removal observed with a manual retry, with D/eject policy assessment pending.",
+  "limitation": "Safe removal required manual intervention and normal macOS eject after the candidate script encountered a respawning unrelated holder; this is not an unattended eject-script pass."
+}
