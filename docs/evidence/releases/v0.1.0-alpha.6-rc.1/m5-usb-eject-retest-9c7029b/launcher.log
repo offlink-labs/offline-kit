@@ -1,0 +1,15 @@
+[OFFLINE-KIT] Filesystem: apfs
+[OFFLINE-KIT] Storage capability probe: passed
+
+[OFFLINE-KIT] Starting local Ollama with storage <candidate>/models/ollama
+
+[OFFLINE-KIT] Ollama running at http://127.0.0.1:11435
+To stop services and eject after finishing: cd ~ && bash "<candidate>/scripts/eject_offline.sh"
+OFFLINE-KIT UI: open http://127.0.0.1:8011/ and press Ctrl-C here to stop.
+INFO:     Started server process [<process>]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [<process>]

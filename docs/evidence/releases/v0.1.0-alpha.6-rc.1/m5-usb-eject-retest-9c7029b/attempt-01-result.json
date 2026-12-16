@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-16T02:27:02.124394+00:00",
+  "source": "9c7029b5814336cd9779b5cadaf735401441e656",
+  "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+  "command": [
+    "bash",
+    "<exact-candidate>/scripts/eject_offline.sh",
+    "--keep-ai-helpers"
+  ],
+  "script_exit": 1,
+  "mount_absent": false,
+  "host_listener_preserved": true,
+  "trial_ui_stopped": true,
+  "trial_model_stopped": true,
+  "manual_eject_used": false,
+  "unrelated_processes_signalled_by_harness": false,
+  "physical_reconnect": "pending",
+  "scripted_eject_pass": false
+}

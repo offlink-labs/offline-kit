@@ -1,0 +1,18 @@
+Stopping OFFLINE-KIT UI (PID <redacted>).
+
+[OFFLINE-KIT] Stopping toolkit-managed Ollama process
+Unmount of <device> failed: at least one volume could not be unmounted
+Unmount was dissented by PID <redacted> (/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli)
+Dissenter parent PPID <redacted> (/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex)
+Unmount of <device> failed: at least one volume could not be unmounted
+Unmount was dissented by PID <redacted> (/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli)
+Dissenter parent PPID <redacted> (/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex)
+Unmount of <device> failed: at least one volume could not be unmounted
+Unmount was dissented by PID <redacted> (/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli)
+Dissenter parent PPID <redacted> (/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex)
+SSD remains mounted. Close files and terminals using it. Do not unplug yet.
+Finish active AI work and close the remaining file users, then retry from Terminal:
+cd ~
+bash "<candidate>/scripts/eject_offline.sh"
+Verified directory-only AI helpers are released automatically.
+[redacted directory-holder row: SolidCraft helper, cwd on USB]

@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-16T02:32:01.330040+00:00",
+  "source": "9c7029b5814336cd9779b5cadaf735401441e656",
+  "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+  "command": [
+    "bash",
+    "<exact-candidate>/scripts/eject_offline.sh",
+    "--keep-ai-helpers"
+  ],
+  "script_exit": 0,
+  "mount_absent": true,
+  "host_listener_preserved": true,
+  "trial_ui_stopped": true,
+  "trial_model_stopped": true,
+  "manual_eject_used": false,
+  "unrelated_processes_signalled_by_harness": false,
+  "physical_reconnect": "pending",
+  "scripted_eject_pass": false,
+  "unrelated_services_summary": {
+    "tracked": 130,
+    "same_process_alive": 129,
+    "missing_process_roles": [
+      "Google Chrome Helper (Aperitif Renderer)"
+    ],
+    "host_and_tracked_main_applications_preserved": true,
+    "missing_renderer_cause": "not determined",
+    "existing_chrome_windows_tabs": "user subsequently confirmed normal operation"
+  },
+  "redaction": "Process/device identifiers and unrelated-application inventory omitted. The raw false aggregate is unchanged."
+}
