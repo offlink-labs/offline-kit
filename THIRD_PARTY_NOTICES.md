@@ -191,8 +191,16 @@ The kit archive includes `maps/packages/global-overview/world.pmtiles`, a
 Protomaps OpenStreetMap-derived worldwide overview. It is distributed map data,
 not only a reference to a future download. Preserve the adjacent `NOTICE.md`
 and [tracked map data notice](resources/maps/DATA_NOTICE.md), which identify
-OpenStreetMap attribution, the ODbL 1.0 license, source snapshot and extraction
+OpenStreetMap attribution, the [ODbL 1.0 license](https://opendatacommons.org/licenses/odbl/1-0/), source snapshot and extraction
 recipe. Preserve `fonts/OFL.txt` for the bundled Noto glyphs and the sprite notice.
+
+The worldwide overview includes landcover from Daylight Map Distribution.
+
+© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium.
+
+See the [WorldCover 2020 v100 source](https://doi.org/10.5281/zenodo.5571936),
+[CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/) and
+[processing details](resources/maps/DATA_NOTICE.md#worldwide-landcover).
 
 The packaged city and country index is derived from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain populated places and country data. The builder checks both inputs against the hashes in config/map-gazetteer.json. The build reads `resources/maps/places.sqlite.gz` from the source tree and verifies the decompressed data. The release archive contains `maps/packages/gazetteer/natural-earth-5.1.2-5.1.1/places.sqlite`.
 

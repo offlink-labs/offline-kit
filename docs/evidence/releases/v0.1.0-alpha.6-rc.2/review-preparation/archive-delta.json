@@ -1,0 +1,206 @@
+{
+  "changes": [
+    {
+      "current": "0a80315ef2997b25e10ca4a23235f9a7143872f434f86d0a46ff4c917e90051a",
+      "path": "offline-kit/THIRD_PARTY_NOTICES.md",
+      "previous": "3b733d80fc0277051c76b6162ad7d21c26490451345331c3faa66ec66e3c0dc6"
+    },
+    {
+      "current": "adb8f8128322aea95250fa60f878dddc4bf3218fe789f981dd89461bac806603",
+      "path": "offline-kit/config/map-viewer.json",
+      "previous": "c0fc97e2272c3ac81cc0d658a4381e684fc1a6b54e95cf7c573244cb29990d37"
+    },
+    {
+      "current": "05b404eb6e335725f28824034fa28bb77df11d3dcad2dc55833f91000ac76bf3",
+      "path": "offline-kit/docs/manual/reference-files.txt",
+      "previous": "bc9dcbd530e379370ff2692add0ce4181b69a39f8902dd70a300685209a0c32f"
+    },
+    {
+      "current": "4ac0b0606ef536b21f0bdd17c4ed679ea4e15e4fcdc1c1704132681679788b69",
+      "path": "offline-kit/docs/releases/v0.1.0-alpha.6-rc.2.md",
+      "previous": null
+    },
+    {
+      "current": "32bb5adf02083db525ac4a519703d81e48151d0db84d2ed782eb66d5a499ff49",
+      "path": "offline-kit/frontend/dist/assets/Maps-Bt14vm9o.css",
+      "previous": null
+    },
+    {
+      "current": null,
+      "path": "offline-kit/frontend/dist/assets/Maps-DkhR9MR0.css",
+      "previous": "65da4bbfe1c2e0105bc478f535e2b2624b4413b0df2c5fa8235a261e48ee59a6"
+    },
+    {
+      "current": "44107df6905e3e4c97615e4ba1f3cb19a9ff5a391181c73a0b06967b119accc6",
+      "path": "offline-kit/frontend/dist/assets/Maps-GPuqLgkg.js",
+      "previous": null
+    },
+    {
+      "current": null,
+      "path": "offline-kit/frontend/dist/assets/Maps-I4kzaiXW.js",
+      "previous": "e30fabe490384ce90fc99da0a91703aa4e6787ad646d67c939119e6ac54c57ec"
+    },
+    {
+      "current": null,
+      "path": "offline-kit/frontend/dist/assets/Reader-CkXzMyxv.js",
+      "previous": "146de6c3f745ec9a755b2c648843aba521c81c398de613d1d198647ca6404391"
+    },
+    {
+      "current": "3a52e288b186225e6e2e834a6a2e1f8847344723a52292563c6186da6a2400b2",
+      "path": "offline-kit/frontend/dist/assets/Reader-DoXGw_aN.js",
+      "previous": null
+    },
+    {
+      "current": "e6ba4e1354d8ab388342b181690dfd85d2487d229ccea8aa8851df5da54842f4",
+      "path": "offline-kit/frontend/dist/assets/index-Bl7qms0E.js",
+      "previous": null
+    },
+    {
+      "current": null,
+      "path": "offline-kit/frontend/dist/assets/index-v5j9Bet2.js",
+      "previous": "2211ef4eb8eb46981d9575bdea82c13627218b0a75a85a34f7bf62554b288eb4"
+    },
+    {
+      "current": "4d58c844a5dce2830684c78a0743d2885c71ab2ea97b9e4d71cecf7b0d0e8fb9",
+      "path": "offline-kit/frontend/dist/index.html",
+      "previous": "c93f0adadbeb2e7da25378b679f8660e4cacf782c71b4ac4a1a8993d62474aae"
+    },
+    {
+      "current": "dca7cb1d889c3ac796e72a55010cb332bc7c4a864e5e490fc280c735df4492d5",
+      "path": "offline-kit/frontend/src/MapAttribution.tsx",
+      "previous": null
+    },
+    {
+      "current": "2ced5d708063fa4b1fd0bbfb55e5366332226daaf99452f97f5935db574e71e2",
+      "path": "offline-kit/frontend/src/Maps.tsx",
+      "previous": "b556d398ad5461eeb4bd6d58203ee3d357cda99864a4bcc2df4c87e010195c86"
+    },
+    {
+      "current": "ec84401e245b1d4a561587ad5bd41679ad659ef475478f85aa7ef920795c72b9",
+      "path": "offline-kit/frontend/src/RegionalMap.tsx",
+      "previous": "65ccb6134a75d91661fe74c9acae109f4b64fb658950b1c213a30b04bbd56197"
+    },
+    {
+      "current": "84a961ac981d705719414f765a993e432dd5bdcd51164556bf630f6a10535112",
+      "path": "offline-kit/frontend/src/maps.css",
+      "previous": "e30d2a42e1c841510e88a28037dc61feff10c454fcaed61183e38f46d01f51aa"
+    },
+    {
+      "current": "f1bfdc6156d1dcc3667310a7623813f8cace940feffff548e8ff2bec2d8d0c4f",
+      "path": "offline-kit/manual/_astro/common.C15PF4x_.css",
+      "previous": null
+    },
+    {
+      "current": null,
+      "path": "offline-kit/manual/_astro/common.PvvbOG-q.css",
+      "previous": "fc3dba74a6728b03d3b6065baedd6b75db47965d38b70394cbdd6bb4b2abbe3f"
+    },
+    {
+      "current": "6740d095c54b0f4598ee924a61c089b68b65f3c4828a43abff3809d6de3aa46b",
+      "path": "offline-kit/manual/cli-setup.html",
+      "previous": "dbe1904d3e7a7b304c4638f9ec5774b3f900d781abb2f1243e86025f1dbf1bbd"
+    },
+    {
+      "current": "a6bcc272b2cb420666e965f074bc61d38c3870505a21727bb0e6fa29a2c3020e",
+      "path": "offline-kit/manual/commands.html",
+      "previous": "b5ccca739b8b7dd9dccdb65ee0029a2a6fec300f02daa43844c6e45299da6aa7"
+    },
+    {
+      "current": "38a3050b7b308926ba0ff093568573389d4032510b61447e2f441641c02a87ba",
+      "path": "offline-kit/manual/custom-maps.html",
+      "previous": "060a935b6398c23cd5319ec7b7c3604e9a5f2941806e8fd2538336ffc4e3a79a"
+    },
+    {
+      "current": "ef61c43575b249e7e75aa73825aee48f7a166e6455ed9407d4b65af7300ae8ef",
+      "path": "offline-kit/manual/first-run-checklist.html",
+      "previous": "a460c2fba8e2dc790d94644ff48e576e2bcb4336e90b35cd139400be8144cc31"
+    },
+    {
+      "current": "b4830a2b9f4784598fe07623f7222a98b62a7df032f1f261d06bd2a3bb7bca30",
+      "path": "offline-kit/manual/first-run.html",
+      "previous": "fd8fc5fa27c4ce0d7ff44e4745f7a4ca54cede3979672f76ee8785d94d11d25b"
+    },
+    {
+      "current": "e549e5e91094617242efc368736a9b48c6a1ed4aec019d402ff689f488275038",
+      "path": "offline-kit/manual/index.html",
+      "previous": "59196dc91b00ae90bd31139c06788087c46d698ff990cf0010a97edf651b2584"
+    },
+    {
+      "current": "6f18ec6886697b87d8e6cb2599edb50d5e03848bb6483737011530336e7bf592",
+      "path": "offline-kit/manual/installation.html",
+      "previous": "4c07cda521c8e976d162466a0649fcf69559efb570371746dc48e79567659226"
+    },
+    {
+      "current": "cfe8e3ec33ca88fa6a45af8abfe6ed04cc4498d3c4e18dec1bb8b202ab8b27dc",
+      "path": "offline-kit/manual/offline-rebuild.html",
+      "previous": "ea323a15344cc7ded80668e502cf1df1646e6f959c0dd94e10efe40b0c0e3a85"
+    },
+    {
+      "current": "91ab244528b2c3ea742db9470dd7c70548f1bacc3b2d9d880af8da7eba4f592d",
+      "path": "offline-kit/manual/ollama-setup.html",
+      "previous": "695c6aaf641ad67a36d5805194b6e0e446a6bddb08758f5ad2d338f35700d4ef"
+    },
+    {
+      "current": "9e36dd2729c9f43bc0f27ead1032b2b7c6501c8d2755a5b7637c3934fef41e69",
+      "path": "offline-kit/manual/onboarding-recovery.html",
+      "previous": "174717f4a28f54658123287b116a32812ec0111bb368dac44e8758e1ab04ff8e"
+    },
+    {
+      "current": "ca1adb46a2036b6cb4a570e46b889c0490abd8dd84671c66fe0d221ae6185ca2",
+      "path": "offline-kit/manual/onboarding-troubleshooting.html",
+      "previous": "4a5f28e76988923f8025aabafc4ac6c761974126095608064d2cb77b55e607a2"
+    },
+    {
+      "current": "ef2dd546efd6cda9d42bfd1bb86fae23cf8920a8882523a4a3ee35c1f54d5b9f",
+      "path": "offline-kit/manual/onboarding.html",
+      "previous": "462b9593bd3257225de2fb10dc11ea1ffecccccd069075966dd96a63a09d3eef"
+    },
+    {
+      "current": "93080c298a917a6063eef77edaa69716e5d52417d372506af8d7df9d9b0e913a",
+      "path": "offline-kit/manual/portability.html",
+      "previous": "da45ea450a97fe8dadd85547055e909592a079535fd0610e0b14d4d5f0fd2a4d"
+    },
+    {
+      "current": "0a80315ef2997b25e10ca4a23235f9a7143872f434f86d0a46ff4c917e90051a",
+      "path": "offline-kit/manual/references/THIRD_PARTY_NOTICES.md",
+      "previous": "3b733d80fc0277051c76b6162ad7d21c26490451345331c3faa66ec66e3c0dc6"
+    },
+    {
+      "current": "9454061175f4a384746bba93db46d77e887dd2b50b3426c3e460cbefb7670ffe",
+      "path": "offline-kit/manual/references/resources/maps/DATA_NOTICE.md",
+      "previous": null
+    },
+    {
+      "current": "c70fa4b984130c839346dc0ecf2122200c77a481c3b09a486a7f00ebfdf5dfd9",
+      "path": "offline-kit/manual/restore.html",
+      "previous": "ed9e18500d356edaa84da5ca561a8540480e4a5e673af46d4e002d35f7c52993"
+    },
+    {
+      "current": "63d76e653838fd3d37cdf6cde0c409a63c1a92ba2b54682ddd182fe348e70164",
+      "path": "offline-kit/manual/storage-compatibility.html",
+      "previous": "37f7303bda046265edac36f1a79a62f5d3cf602f3fc014cd69edc6ef1cdb19c7"
+    },
+    {
+      "current": "9501e70f8e8058018e52adcc6bfc78fd8986133cd786f4278219874f996f6043",
+      "path": "offline-kit/manual/system-requirements.html",
+      "previous": "64d1bda918ef60be345bf825310e672657409b2faf8911d6a10df4a1458383bc"
+    },
+    {
+      "current": "9454061175f4a384746bba93db46d77e887dd2b50b3426c3e460cbefb7670ffe",
+      "path": "offline-kit/maps/packages/global-overview/NOTICE.md",
+      "previous": "cdaf402de3ebcbbb9024e1c44a8ab8522452fcae4ab51ccdb6942658b6e19a8e"
+    },
+    {
+      "current": "9454061175f4a384746bba93db46d77e887dd2b50b3426c3e460cbefb7670ffe",
+      "path": "offline-kit/resources/maps/DATA_NOTICE.md",
+      "previous": "cdaf402de3ebcbbb9024e1c44a8ab8522452fcae4ab51ccdb6942658b6e19a8e"
+    },
+    {
+      "current": "49320558e34b03a71c0bc0dc790b124803e4f7ecc4edaa32e1f627e21036199c",
+      "path": "offline-kit/scripts/package_setup_bundle.py",
+      "previous": "0553be5c2b6e7dea248b66541cce6049a67e30c2ee86e3ed11bffbc9ac64beac"
+    }
+  ],
+  "current": "ef334e1256ce2b4f086509224205b02d848f53b3a07f6c715e5abadd7fff4f7e",
+  "previous": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958"
+}

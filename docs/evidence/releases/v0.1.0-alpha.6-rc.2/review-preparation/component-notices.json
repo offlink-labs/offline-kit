@@ -1,0 +1,216 @@
+{
+  "archive_sha256": "ef334e1256ce2b4f086509224205b02d848f53b3a07f6c715e5abadd7fff4f7e",
+  "files": [
+    {
+      "bytes": 34523,
+      "path": "offline-kit/LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "bytes": 13087,
+      "path": "offline-kit/THIRD_PARTY_NOTICES.md",
+      "sha256": "0a80315ef2997b25e10ca4a23235f9a7143872f434f86d0a46ff4c917e90051a"
+    },
+    {
+      "bytes": 11785,
+      "path": "offline-kit/docs/site/public/THIRD-PARTY-NOTICES.txt",
+      "sha256": "858724a7721951052bad0d7a4b5653eb911ccc29f338a8b7d243d9a56db2bda9"
+    },
+    {
+      "bytes": 3483,
+      "path": "offline-kit/frontend/dist/THIRD_PARTY_NOTICES.txt",
+      "sha256": "6f011319f0888908d1fcf719463fdd4d898dfc27bfba50c5b51d43da2a75c9ab"
+    },
+    {
+      "bytes": 4399,
+      "path": "offline-kit/frontend/dist/assets/licenses/JetBrainsMono-OFL.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    {
+      "bytes": 4436,
+      "path": "offline-kit/frontend/dist/assets/licenses/Lexend-OFL.txt",
+      "sha256": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd"
+    },
+    {
+      "bytes": 53765,
+      "path": "offline-kit/frontend/dist/assets/licenses/Map-runtime-NOTICES.txt",
+      "sha256": "78cbb6b6a68654d462c42c31dba63348a97ce342584de5c53e6ac575a72d5f87"
+    },
+    {
+      "bytes": 1150,
+      "path": "offline-kit/frontend/dist/assets/licenses/Map-sprites-LICENSE.txt",
+      "sha256": "c2371016e0d42e5ec157f20d35f443abc28aa9b0996c47160bc11d844f44243f"
+    },
+    {
+      "bytes": 317,
+      "path": "offline-kit/frontend/dist/assets/licenses/OFFLINK-MARKS.txt",
+      "sha256": "89404becc7f3bdfb2557e03d1f7b7d4e9dd43213924ee608bdae19182e626cf7"
+    },
+    {
+      "bytes": 1787,
+      "path": "offline-kit/frontend/dist/assets/licenses/PMTiles-LICENSE.txt",
+      "sha256": "4526a25d1684720179d61302535e84cacb266420ea22521e7c6ea41cd0aa19a8"
+    },
+    {
+      "bytes": 4385,
+      "path": "offline-kit/frontend/dist/assets/licenses/Poppins-OFL.txt",
+      "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+    },
+    {
+      "bytes": 3367,
+      "path": "offline-kit/frontend/dist/assets/licenses/Protomaps-basemaps-LICENSE.txt",
+      "sha256": "194632f974bced3d0e30062584158909fc03a98f14f5dcc7248edee44b8d252b"
+    },
+    {
+      "bytes": 1995,
+      "path": "offline-kit/frontend/dist/assets/licenses/Unicode-LICENSE.txt",
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    },
+    {
+      "bytes": 2059,
+      "path": "offline-kit/frontend/dist/assets/licenses/murmurhash-js-LICENSE.txt",
+      "sha256": "c4470697f58b5db8db4fc7eebc46453863e997481c3b482137d0b3d288abb397"
+    },
+    {
+      "bytes": 3644,
+      "path": "offline-kit/frontend/dist/reader-notices.txt",
+      "sha256": "233466679722e5bf9272d5a287d4e05123642b85f3ef50aad4222ab0a68b3dac"
+    },
+    {
+      "bytes": 4399,
+      "path": "offline-kit/frontend/public/assets/licenses/JetBrainsMono-OFL.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    {
+      "bytes": 4436,
+      "path": "offline-kit/frontend/public/assets/licenses/Lexend-OFL.txt",
+      "sha256": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd"
+    },
+    {
+      "bytes": 53765,
+      "path": "offline-kit/frontend/public/assets/licenses/Map-runtime-NOTICES.txt",
+      "sha256": "78cbb6b6a68654d462c42c31dba63348a97ce342584de5c53e6ac575a72d5f87"
+    },
+    {
+      "bytes": 1150,
+      "path": "offline-kit/frontend/public/assets/licenses/Map-sprites-LICENSE.txt",
+      "sha256": "c2371016e0d42e5ec157f20d35f443abc28aa9b0996c47160bc11d844f44243f"
+    },
+    {
+      "bytes": 317,
+      "path": "offline-kit/frontend/public/assets/licenses/OFFLINK-MARKS.txt",
+      "sha256": "89404becc7f3bdfb2557e03d1f7b7d4e9dd43213924ee608bdae19182e626cf7"
+    },
+    {
+      "bytes": 1787,
+      "path": "offline-kit/frontend/public/assets/licenses/PMTiles-LICENSE.txt",
+      "sha256": "4526a25d1684720179d61302535e84cacb266420ea22521e7c6ea41cd0aa19a8"
+    },
+    {
+      "bytes": 4385,
+      "path": "offline-kit/frontend/public/assets/licenses/Poppins-OFL.txt",
+      "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+    },
+    {
+      "bytes": 3367,
+      "path": "offline-kit/frontend/public/assets/licenses/Protomaps-basemaps-LICENSE.txt",
+      "sha256": "194632f974bced3d0e30062584158909fc03a98f14f5dcc7248edee44b8d252b"
+    },
+    {
+      "bytes": 1995,
+      "path": "offline-kit/frontend/public/assets/licenses/Unicode-LICENSE.txt",
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    },
+    {
+      "bytes": 2059,
+      "path": "offline-kit/frontend/public/assets/licenses/murmurhash-js-LICENSE.txt",
+      "sha256": "c4470697f58b5db8db4fc7eebc46453863e997481c3b482137d0b3d288abb397"
+    },
+    {
+      "bytes": 4399,
+      "path": "offline-kit/frontend/src/assets/fonts/jetbrains-mono/OFL.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    {
+      "bytes": 4436,
+      "path": "offline-kit/frontend/src/assets/fonts/lexend/OFL.txt",
+      "sha256": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd"
+    },
+    {
+      "bytes": 4385,
+      "path": "offline-kit/frontend/src/assets/fonts/poppins/OFL.txt",
+      "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+    },
+    {
+      "bytes": 1069,
+      "path": "offline-kit/frontend/vendor/foliate-js/FFLATE-LICENSE",
+      "sha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243"
+    },
+    {
+      "bytes": 1070,
+      "path": "offline-kit/frontend/vendor/foliate-js/LICENSE",
+      "sha256": "b621ffc351fe263bc9b09dd0bc1c9332fda9c462a3904c1e4f0b4d3236b9c28c"
+    },
+    {
+      "bytes": 1501,
+      "path": "offline-kit/frontend/vendor/foliate-js/ZIP-LICENSE",
+      "sha256": "1b7ebc8d7889ed25491484ab2b102370742ca6c0b26650a0c62cc2269b579b84"
+    },
+    {
+      "bytes": 11785,
+      "path": "offline-kit/manual/THIRD-PARTY-NOTICES.txt",
+      "sha256": "858724a7721951052bad0d7a4b5653eb911ccc29f338a8b7d243d9a56db2bda9"
+    },
+    {
+      "bytes": 34523,
+      "path": "offline-kit/manual/references/LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "bytes": 13087,
+      "path": "offline-kit/manual/references/THIRD_PARTY_NOTICES.md",
+      "sha256": "0a80315ef2997b25e10ca4a23235f9a7143872f434f86d0a46ff4c917e90051a"
+    },
+    {
+      "bytes": 4379,
+      "path": "offline-kit/manual/references/resources/maps/DATA_NOTICE.md",
+      "sha256": "9454061175f4a384746bba93db46d77e887dd2b50b3426c3e460cbefb7670ffe"
+    },
+    {
+      "bytes": 4379,
+      "path": "offline-kit/maps/packages/global-overview/NOTICE.md",
+      "sha256": "9454061175f4a384746bba93db46d77e887dd2b50b3426c3e460cbefb7670ffe"
+    },
+    {
+      "bytes": 4374,
+      "path": "offline-kit/maps/packages/global-overview/fonts/OFL.txt",
+      "sha256": "7713cfc8e3c36d5ec4aa3d6cffe7500a1b3310f8a86d914b8ea09c2a9dee7c2d"
+    },
+    {
+      "bytes": 1506,
+      "path": "offline-kit/maps/packages/global-overview/scripts/LICENSE.md",
+      "sha256": "a9589d3c40c6d316a13c9498123e8f338f1e692f6fc42a6e4c79fe4eb332f28e"
+    },
+    {
+      "bytes": 15057755,
+      "path": "offline-kit/maps/packages/global-overview/world.pmtiles",
+      "sha256": "3ee47d0c5a3daa80fae7d41994d88b4981e3458295425cc640b81771f053ec67"
+    },
+    {
+      "bytes": 4379,
+      "path": "offline-kit/resources/maps/DATA_NOTICE.md",
+      "sha256": "9454061175f4a384746bba93db46d77e887dd2b50b3426c3e460cbefb7670ffe"
+    },
+    {
+      "bytes": 328,
+      "path": "offline-kit/resources/sample-library/LICENSE.txt",
+      "sha256": "56e90d3c428824251a10d13a61c684b3e78ffc235f4514179d13a01a2fadf22e"
+    },
+    {
+      "bytes": 1995,
+      "path": "offline-kit/schemas/product/UNICODE-LICENSE.txt",
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    }
+  ],
+  "scope": "Packaged paths containing notice, license or OFL.txt, plus world.pmtiles. Upstream input evidence is in LICENSE_DECISION.md."
+}

@@ -1,3 +1,4 @@
 LICENSE
 THIRD_PARTY_NOTICES.md
 config/home.Makefile
+resources/maps/DATA_NOTICE.md

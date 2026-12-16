@@ -10,6 +10,8 @@
 .maps-heading h2 { margin: 0; }
 .maps-workspace .map-search-bar > .ui-button { width: 11rem; max-width: 100%; flex: none; box-sizing: border-box; }
 .maps-heading p, .map-attribution { font-size: .85rem; }
+.map-visible-attribution { margin-block: .75rem; line-height: 1.45; overflow-wrap: anywhere; }
+.map-visible-attribution summary { cursor: pointer; }
 .map-viewport { position: relative; }
 .regional-map-status { position: absolute; z-index: 1; top: .5rem; left: .5rem; max-width: calc(100% - 4.75rem); margin: 0; padding: .35rem .65rem; border-radius: .4rem; background: var(--surface, #faf7ef); color: var(--text, #182a2c); box-shadow: 0 1px 4px #0003; pointer-events: none; }
 .map-canvas { width: 100%; height: min(62vh, 650px); min-height: 320px; border-radius: .6rem; }
