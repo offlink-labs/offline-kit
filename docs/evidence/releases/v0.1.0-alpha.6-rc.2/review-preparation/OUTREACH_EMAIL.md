@@ -11,7 +11,7 @@ The proposed delivery includes a queryable zoom 0–5 PMTiles map inside the kit
 The [cover note and evidence guide](https://github.com/offlink-labs/offline-kit/blob/9df41a754c1f8c3dbed53fba9ed7a395d9eaa905/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/REVIEWER_HANDOFF.md), [unsigned proposed decision](https://github.com/offlink-labs/offline-kit/blob/9df41a754c1f8c3dbed53fba9ed7a395d9eaa905/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/PROPOSED_DECISION.md) and [written response form](https://github.com/offlink-labs/offline-kit/blob/9df41a754c1f8c3dbed53fba9ed7a395d9eaa905/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/WRITTEN_DECISION.md) outline five decisions requiring your written approval or revision.
 
 - **C1** — Determine the map classification, the required ODbL §4.6 access object and whether the reconstructed build evidence is sufficient.
-- **C2** — Assess component rights and notices, including composite Noto glyphs, six sprite shapes, Tilezen and CountryCoder.
+- **C2** — Assess component rights and notices, including composite Noto glyphs, six sprite shapes, Tilezen, CountryCoder and the WorldCover CC BY 4.0 / ODbL component interaction.
 - **C3** — Review actual recipient terms and technical controls for free and paid public distribution.
 - **C4** — Define permitted commercial scope and required access availability, including conditions that operations must implement.
 - **C5** — Provide an authenticated final disposition tied to the exact hashes, with reasons and any conditions and closure evidence.
