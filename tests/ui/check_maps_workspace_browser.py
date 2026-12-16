@@ -110,6 +110,13 @@ with sync_playwright() as p:
     expect(attribution).to_be_visible()
     expect(attribution.get_by_role('link', name='OpenStreetMap contributors')).to_be_visible()
     expect(attribution.get_by_role('link', name='ODbL 1.0')).to_have_attribute('href', 'https://opendatacommons.org/licenses/odbl/1-0/')
+    credit = attribution.get_by_text('© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium.')
+    expect(credit).to_be_visible()
+    expect(attribution.get_by_role('link', name='CC BY 4.0')).to_have_attribute('href', 'https://creativecommons.org/licenses/by/4.0/')
+    attribution.locator('summary').click()
+    expect(attribution.get_by_role('link', name='WorldCover 2020 v100')).to_have_attribute('href', 'https://doi.org/10.5281/zenodo.5571936')
+    expect(attribution.get_by_text('Daylight Map Distribution')).to_be_visible()
+    attribution.locator('summary').click()
     assert page.locator('.map-sources').get_attribute('open') is None
     expect(page.locator('.catalog-filters')).to_have_count(0)
     page.locator('.map-city-summary').filter(has_text='Lisbon').click()
@@ -124,6 +131,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile overflow'
     expect(attribution).to_be_visible()
+    expect(credit).to_be_visible()
     page.get_by_role('button', name='Close map data panel').click()
     expect(review).to_be_focused()
     review.click()

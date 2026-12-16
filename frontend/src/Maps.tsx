@@ -1,3 +1,4 @@
+import MapAttribution from './MapAttribution';
 import CustomArea from './CustomArea';
 import {useConfirmation} from '../../packages/ui/src/confirm';
 import {Button, SearchForm, SearchInput} from '../../packages/ui/src/primitives';
@@ -463,7 +464,7 @@ export function OverviewMaps({onFiles,initialQuery='',initialRegion}:{onFiles?:(
           </div>
         </div>
         <div className="map-viewport"><div ref={container} className="map-canvas" data-awaiting-package={!status?.ready} aria-hidden={!status?.ready}/>{custom&&!selected&&<div className="area-frame" style={{inset:`${(100-frame[1])/2}% ${(100-frame[0])/2}%`}}/>}</div>
-        <p className="map-attribution map-visible-attribution" aria-label="Map attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a> · Protomaps · Natural Earth{selected?.attribution&&<span> · {selected.attribution}</span>}</p>
+        <MapAttribution regional={selected?.attribution}/>
         {custom&&!selected&&loaded&&mapRef.current&&<CustomArea frame={frame} resize={setFrame} map={mapRef.current} initialName={selectedPlace?.name||''} post={postMapChange}
           close={()=>{setCustom(false);mapRef.current?.setMaxZoom(status?.max_zoom||5)}}
           view={async id=>{await refreshRegions();setCustom(false);setActiveRegion(id);}}/>}

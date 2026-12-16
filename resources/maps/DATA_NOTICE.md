@@ -14,7 +14,7 @@ https://opendatacommons.org/licenses/odbl/1-0/
 Attribution and contributor information:
 https://www.openstreetmap.org/copyright
 
-The overview is a Protomaps basemap derived from OpenStreetMap and Natural Earth.
+The Protomaps overview includes OpenStreetMap, Natural Earth and Daylight landcover.
 The pinned source is https://build.protomaps.com/20261206.pmtiles, with source
 snapshot `2026-12-06T04:00:00Z`. Offline Kit extracts zoom levels 0–5 using
 `go-pmtiles` version `1.31.2`. The executable is named `pmtiles`; the version is
@@ -40,7 +40,7 @@ To extract that file and its accompanying notice from the kit archive without
 opening the app or using a network connection:
 
 ```sh
-tar -xzf offline-kit-alpha6-rc1-reviewed.tar.gz \
+tar -xzf offline-kit-alpha6-rc2.tar.gz \
   offline-kit/maps/packages/global-overview/world.pmtiles \
   offline-kit/maps/packages/global-overview/NOTICE.md
 shasum -a 256 offline-kit/maps/packages/global-overview/world.pmtiles
@@ -59,6 +59,16 @@ describe the database as licensed solely under the application's software
 license. When sharing rendered maps, retain visible OpenStreetMap attribution.
 The license text controls; this summary is not a blanket clearance for every
 possible redistribution.
+
+## Worldwide landcover
+
+© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium.
+
+[WorldCover 2020 v100](https://doi.org/10.5281/zenodo.5571936) is licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Daylight Map Distribution](https://daylightmap.org/2023/10/11/landcover.html)
+vectorized the data. Protomaps remapped classes, simplified polygons and
+generated vector tiles. Offline Kit extracted zooms 0–5.
 
 ## Natural Earth
 

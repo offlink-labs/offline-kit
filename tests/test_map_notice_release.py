@@ -49,6 +49,21 @@ class MapNoticeReleaseTests(unittest.TestCase):
                  mock.patch.object(verifier.check_release,'LICENSE_SHA256',hashlib.sha256(b'Synthetic license').hexdigest()):
                 return verifier.verify(archive,output,required=set(),source_commit='a'*40)
 
+    def test_worldcover_credit_survives_in_overview_metadata_and_notices(self):
+        root = Path(__file__).resolve().parents[1]
+        credit = ('© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel '
+                  'data (2020) processed by ESA WorldCover consortium.')
+        manifest = json.loads((root / 'config/map-viewer.json').read_text())
+        self.assertIn(credit, manifest['attribution'])
+        self.assertIn('ESA WorldCover 2020 v100 CC BY 4.0', manifest['license'])
+        for name in ('resources/maps/DATA_NOTICE.md', 'THIRD_PARTY_NOTICES.md'):
+            with self.subTest(name=name):
+                notice = (root / name).read_text()
+                self.assertIn(credit, notice)
+                self.assertIn('https://doi.org/10.5281/zenodo.5571936', notice)
+                self.assertIn('https://creativecommons.org/licenses/by/4.0/', notice)
+                self.assertIn('https://opendatacommons.org/licenses/odbl/1-0/', notice)
+
     def test_exact_notice_is_accepted(self):
         self.verify()
 
