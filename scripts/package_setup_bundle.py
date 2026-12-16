@@ -34,7 +34,7 @@ INPUTS = (
     'docs/maps/CUSTOM_AREAS.md', 'docs/ai/local-chat.md', 'docs/ai/models.md', 'docs/knowledge/search.md', 'knowledge/START_HERE.md',
 )
 REQUIRED = {'src/offline_kit/search_navigation.py', 'knowledge/START_HERE.md',
-            'bootstrap.sh', 'scripts/serve_ui_offline.sh', 'scripts/onboarding_storage.sh',
+            'bootstrap.sh', 'scripts/serve_ui_offline.sh', 'scripts/onboarding_storage.sh', 'scripts/relocate_venv.py',
             'docs/onboarding/TROUBLESHOOTING.md', 'docs/onboarding/STORAGE_COMPATIBILITY.md',
             'frontend/dist/index.html'}
 
