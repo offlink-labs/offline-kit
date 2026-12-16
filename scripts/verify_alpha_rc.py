@@ -19,7 +19,7 @@ REQUIRED = {
     'bootstrap.sh', 'Makefile', 'GETTING_STARTED.md', 'TECHNICAL_GUIDE.md',
     'LICENSE', 'THIRD_PARTY_NOTICES.md', 'config/release-dependencies.json',
     'resources/maps/DATA_NOTICE.md',
-    'scripts/serve_ui_offline.sh', 'scripts/onboarding_storage.sh',
+    'scripts/serve_ui_offline.sh', 'scripts/onboarding_storage.sh', 'scripts/relocate_venv.py',
     'frontend/dist/index.html', 'manual/index.html',
     'docs/onboarding/TROUBLESHOOTING.md',
     'docs/onboarding/STORAGE_COMPATIBILITY.md',

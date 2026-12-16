@@ -111,8 +111,12 @@ backup/restore and physical-remount checks remain in [TARGET_M1_ACCEPTANCE.md](T
 
 See [M7 portability/recovery](M7_PORTABILITY_RECOVERY.md) for the tested alternate
 mount/user-home behavior and the destination-account checklist. Paths with spaces
-must be quoted. Recreate environments from the staged locked artifacts after
-moving; copying an existing venv does not establish portability. Default app
+must be quoted. After a mount name change, run `bash scripts/serve_ui_offline.sh`
+before using the environment directly. The launcher checks storage, then repairs
+the interpreter link and Python home for a moved kit with its matching staged
+CPython 3.12 runtime. It does not download dependencies or rewrite installed
+console scripts. For a missing runtime, incompatible Mac, or other environment
+layout, recreate the environment from the staged locked artifacts. Default app
 discovery checks the current user's Applications folder and then system apps;
 explicit Settings overrides may need reselection. Actual account permissions
 and target-M1 provisioning remain separate from the development fixtures.
