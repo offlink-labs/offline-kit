@@ -1,0 +1,6 @@
+{
+  "recorded_utc": "2026-12-16T02:36:05.253120+00:00",
+  "source": "explicit user observation",
+  "observation": "Existing Chrome windows and tabs are working normally after the eject/reconnect.",
+  "renderer_exit_cause": "not determined"
+}

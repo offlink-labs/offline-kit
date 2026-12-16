@@ -1,0 +1,104 @@
+[OFFLINE-KIT] Filesystem: apfs
+[OFFLINE-KIT] Storage capability probe: passed
+
+[OFFLINE-KIT] Starting local Ollama with storage <candidate>/models/ollama
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+<candidate>/bootstrap.sh: line 205: /bin/ps: Operation not permitted
+ERROR: Ollama did not start; inspect <candidate>/logs/ollama.log
+OFFLINE-KIT UI: Local chat unavailable. Continuing with Home, Search, Library, Download, and Settings. See docs/OLLAMA_OFFLINE_SETUP.md for offline setup or startup troubleshooting.
+OFFLINE-KIT UI: open http://127.0.0.1:8011/ and press Ctrl-C here to stop.
+INFO:     Started server process [<process>]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for background tasks to complete. (CTRL+C to force quit)
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [<process>]
+Traceback (most recent call last):
+  File "<candidate>/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<candidate>/src/offline_kit/cli_server.py", line 97, in <module>
+    main()
+  File "<candidate>/src/offline_kit/cli_server.py", line 93, in main
+    run(args.port, app_factory=application, open_browser=open_browser)
+  File "<candidate>/src/offline_kit/cli_server.py", line 71, in run
+    if open_browser else None).run(sockets=sockets)
+                               ^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/projects/offline-lab/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 86, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "<candidate>/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt

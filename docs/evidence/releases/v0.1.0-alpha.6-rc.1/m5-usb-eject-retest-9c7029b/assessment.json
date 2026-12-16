@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-16T02:38:49.185267+00:00",
+  "source": "9c7029b5814336cd9779b5cadaf735401441e656",
+  "archive_sha256": "75ed4a3a49f9ea1187b9d616140c6a91fe875f75bdef8c9dd3b812923033a958",
+  "policy_sha256": "0bd17debde10bee4b65186ba18566f6c4e03cc15d4069ef92801a0451435e999",
+  "D/eject": {
+    "observation_status": "pass",
+    "basis": "Unchanged candidate script returned 0 and removed the mount after a separately authorized pre-baseline helper stop. Host Ollama and tracked main applications survived; the user confirmed existing Chrome windows/tabs work normally.",
+    "raw_all_selected_pids_survived": false,
+    "raw_scripted_eject_pass_preserved": false,
+    "limitation": "One Chrome renderer exited; cause unknown. Service-level assessment does not assert every process survived."
+  },
+  "D/reconnect": {
+    "observation_status": "pass",
+    "basis": "User confirmed physical reconnect; same volume; exact candidate and persistence matched; loopback-only trial services passed both models, Search/opened passage, grounded Chat/citation and refusal without reindex.",
+    "network_scope": "trial services deny outbound non-loopback; browser requests restricted to local application",
+    "host_wide_offline_test_repeated": false
+  },
+  "harness_limitation": "The network-restricted bootstrap could not inspect process ownership and printed a readiness warning. Actual trial listeners became ready and passed all functional checks; normal unsandboxed launcher startup was already observed before eject. No candidate changes or alternate launcher were used.",
+  "publication_status": "Sanitized evidence published for issue 17; canonical acceptance and approval are separate records.",
+  "release_approval": false,
+  "host_listener_preserved": true,
+  "trial_services_stopped": true,
+  "usb_final_state": "attached and mounted",
+  "policy_sha256_method": "SHA-256 of raw policy file bytes; distinct from canonical parsed-policy fingerprint in the release acceptance build record."
+}
