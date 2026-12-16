@@ -48,3 +48,7 @@ Pinned online copies are available in the [merged review folder](https://github.
 C1–C5 remain pending. Actual sales terms, any upstream confirmations requested by the reviewer, and verified live-offer evidence may need to be supplied separately. No recipient name, deadline or legal approval has been assumed.
 
 Please return the completed [written record](WRITTEN_DECISION.md), with your capacity, date and authenticated decision reference. If any reviewed file changes, identify the new hashes and reassess the affected conclusions before adoption.
+
+## Prospective reviewer selection and draft inquiry
+
+The [research shortlist](REVIEWER_SHORTLIST.md) and [unsent outreach email](OUTREACH_EMAIL.md) support an initial scoping inquiry. They do not establish availability, conflict clearance, jurisdiction fit or engagement. The email includes the C1–C5 questions and pinned evidence links. No one has been contacted.
