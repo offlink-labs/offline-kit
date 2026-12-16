@@ -358,15 +358,15 @@
     },
     "D/eject": {
       "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
-      "observed": "Safe removal observed after authorized helper termination and normal macOS eject. Candidate script stopped trial services but was blocked by a respawning unrelated holder. Policy assessment or scripted-path retest remains pending; no exception approved.",
-      "status": "deferred",
-      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+      "observed": "Scoped scripted eject passed: separately authorized verified SolidCraft cwd-only helper was gracefully stopped BEFORE a fresh baseline; unchanged candidate eject_offline.sh --keep-ai-helpers then exited 0 with mount absent and no manual eject/force. Host Ollama and tracked main applications survived. One Chrome renderer exited, cause unknown; user confirmed existing windows/tabs work normally. Raw all-PIDs aggregate scripted_eject_pass remains false; service-level assessment is separate. Earlier manual-retry evidence is preserved.",
+      "status": "pass",
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/d89084420cfa6be41bfa96e20075a837d0519c78/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-eject-retest-9c7029b/README.md"
     },
     "D/reconnect": {
       "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
-      "observed": "pass: user physically reconnected same USB; all1665 packagedfiles and index/fixture/model-manifest hashes matched; offline restart/models/Search/citedChat/refusal passed without reindex",
+      "observed": "User confirmed physical replug after successful scripted eject; same USB; all 1665 packaged files and 19 persistent hashes matched before/after functional checks; SQLite quick_check ok, no WAL/SHM, no reindex. Both models, Search/opened passage, cited Chat and unsupported-question refusal passed with trial non-loopback egress denied; host network unchanged. Sandboxed bootstrap ownership-inspection/readiness warning retained; actual endpoints passed. This retest does not repeat host-wide offline qualification; earlier offline evidence remains unchanged.",
       "status": "pass",
-      "evidence": "https://github.com/offlink-labs/offline-kit/blob/35e7b4459169a74c0f44d07fca7065dafa2b01d4/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-9c7029b/README.md"
+      "evidence": "https://github.com/offlink-labs/offline-kit/blob/d89084420cfa6be41bfa96e20075a837d0519c78/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-eject-retest-9c7029b/README.md"
     }
   },
   "decision": "reject",

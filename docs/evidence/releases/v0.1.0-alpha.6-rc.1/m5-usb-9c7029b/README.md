@@ -13,3 +13,7 @@ Safe eject has a limitation: the candidate script stopped trial services, but a 
 [Measurements](measurements.json) include both models, offline restart, actual model-transfer cancellation/retry, and persistence verification without reindexing. Shared-host memory pressure was warning level 2 online and level 1 at the offline reconnect check. Model response content and private paths/device identifiers are omitted. Raw local evidence is preserved; [source hashes](source-evidence-sha256.json) bind the selected originals without publishing them.
 
 Wi-Fi was restored, trial services were stopped, and the existing host runtime survived. The USB remained mounted after reconnect. These observations do not authorize publication or qualify other hardware. Final acceptance remains incomplete and approval unset.
+
+## Scoped eject/reconnect follow-up — 2026-12-16 UTC
+
+The narrative above is retained as the historical manual-retry run. A [separate exact-candidate scripted eject/reconnect retest](https://github.com/offlink-labs/offline-kit/blob/d89084420cfa6be41bfa96e20075a837d0519c78/docs/evidence/releases/v0.1.0-alpha.6-rc.1/m5-usb-eject-retest-9c7029b/README.md) now records normal scripted removal after an explicitly authorized pre-baseline helper stop, same-volume persistence and local functional checks. Its raw false all-process aggregate, unknown renderer exit, user Chrome confirmation and sandboxed-launcher warning remain disclosed. The new retest does not replace the earlier host-wide offline evidence or authorize distribution.
