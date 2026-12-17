@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PRIVATE_ROOTS = {'models', 'knowledge', 'repositories', 'projects', 'datasets',
                  'maps', 'media', 'installers', 'index', 'cache', 'runtime',
                  'logs', 'python', 'backups', 'bin', 'metadata'}
-REVIEWED_LICENSES = {'MIT', 'BSD-3-Clause', 'Apache-2.0', 'ISC', '0BSD', 'MPL-2.0', 'PSF-2.0', 'BlueOak-1.0.0', 'BSD-2-Clause',
+REVIEWED_LICENSES = {'MIT', 'MIT-0', 'BSD-3-Clause', 'Apache-2.0', 'ISC', '0BSD', 'MPL-2.0', 'PSF-2.0', 'BlueOak-1.0.0', 'BSD-2-Clause',
                      '(MIT OR Apache-2.0)', 'Artistic-2.0', 'CC-BY-3.0', 'CC0-1.0', 'WordNet'}
 LICENSE_SHA256 = '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 SECRET_PATTERNS = {
@@ -121,6 +121,14 @@ def check(root, installed_frontend=False):
     for name in ('requirements-web.txt', 'requirements-index.txt'):
         if any(ci.get(package) != version for package, version in pinned_requirements(root / name).items()):
             issues.append(f'{name} pins disagree with CI lock')
+    updater = pinned_requirements(root / 'requirements-updater.txt')
+    recorded_updater = {normalize(p['name']): p['version'] for p in records if p['scope'] == 'optional-updater-runtime'}
+    if updater != recorded_updater:
+        issues.append('Optional updater inventory differs from hash-locked requirements')
+    for package in (p for p in records if p['scope'] == 'optional-updater-runtime'):
+        notice = root / package.get('notice', '')
+        if not notice.is_file() or hashlib.sha256(notice.read_bytes()).hexdigest() != package.get('notice_sha256'):
+            issues.append('Optional updater license notice changed: ' + package['name'])
     for font in inventory['fonts']:
         notice = root / font['notice']
         if (font['license'] != 'OFL-1.1' or hashlib.sha256(notice.read_bytes()).hexdigest() != font['sha256']):

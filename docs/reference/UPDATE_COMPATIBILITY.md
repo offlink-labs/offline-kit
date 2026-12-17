@@ -1,6 +1,6 @@
 # Update compatibility
 
-Use the [recovery guide](../RECOVERY.md#upgrade-or-reverse-an-alpha4-upgrade) for commands. This reference records the implementation reviewed for #18 and the acceptance work still open in #47–#49. It does not qualify an Alpha.5-to-Beta migration.
+Use the [recovery guide](../RECOVERY.md#upgrade-or-reverse-an-alpha4-upgrade) for commands. This reference records the implementation reviewed for #18 and the acceptance work still open in #47–#49. The signed Beta engine and migration matrix are exercised with disposable fixtures; no production installation or released archive transition is qualified.
 
 ## Versions the code checks
 
@@ -18,7 +18,7 @@ These checks cover a stopped store and the app's serialized connections. They do
 
 The Alpha.5 release notes describe the helper **inside the verified Alpha.5 archive**. The current development copy of `upgrade_alpha4.py` includes later additions and announces **Alpha.6 RC1**. Its filename and `.alpha4-backup` suffix do not identify the destination release. Record the archive digest and inspect the helper supplied with that archive. Current development tests do not retroactively qualify older archive bytes.
 
-Only the recorded Alpha.4 baseline is eligible for this helper. Other releases must use their own qualified transition. Alpha.5 → Beta and Alpha.4 → Alpha.5 → Beta remain unimplemented acceptance targets. Existing workspace and catalog guards do not prove that every entry point rejects every newer private-data schema before writing.
+Only the recorded Alpha.4 baseline is eligible for the legacy helper. The Beta fixture matrix below implements two later transitions; direct Alpha.4-to-Beta, unknown versions and arbitrary downgrades are rejected. These fixtures do not qualify the released Alpha.4 or Alpha.5 archives.
 
 ## What must survive
 
@@ -41,13 +41,15 @@ There is no automatic expiry for the adjacent backup. Keep it until an explicit 
 
 Before reversal, the helper checks the prior shipped-file baseline and compares the old interface and handbook with the retained `.alpha4` copies. Missing, linked or different copies block reversal even with `--retain-upgraded-copy`. This detects differences between redundant copies; identical corruption in both copies and publisher authentication remain outside the check. Reversal swaps the folders back. The current development helper blocks it when retained data changed unless `--retain-upgraded-copy` is selected. Later edits then remain in the adjacent upgraded copy; they are not merged into the older workspace. No arbitrary database downgrade is supported. Metadata backup remains the default. Explicit schema 2 workspace backup also preserves selected content, models, indexes and private state; follow the recovery guide for its exclusions and acknowledgement before restoring.
 
-## Recommended Beta publisher trust policy
+<a id="recommended-beta-publisher-trust-policy"></a>
 
-Proposal for #18/#47, reviewed on 17 December 2026. This is not an enrolled trust root or an implemented Beta updater. No signing keys have been created or activated.
+## Adopted Beta publisher trust policy
+
+Adopted for #18/#47 on 17 December 2026. The maintained TUF client and transactional updater are implemented for disposable fixtures. Tests generate ephemeral signing keys; no production trust root, signing keys or custodian enrollment is active.
 
 Use The Update Framework (TUF) through a maintained client implementation, with one Beta channel and no target delegations initially. TUF defines signed root, targets, snapshot and timestamp metadata, including version and expiry checks that address rollback, freeze and inconsistent metadata. Keep that verification ahead of extraction and workspace writes. [TUF specification](https://theupdateframework.github.io/specification/v1.0.37/).
 
-The following thresholds and lifetimes are proposed product choices:
+The adopted thresholds and maximum metadata lifetimes are:
 
 | Role | Proposed authority and lifetime |
 | --- | --- |
@@ -56,7 +58,7 @@ The following thresholds and lifetimes are proposed product choices:
 | Snapshot | One dedicated automation key; 30-day expiry. It can bind an already authorized set of target metadata, not authorize new package contents. |
 | Timestamp | One separate automation key; seven-day expiry, refreshed daily when the channel is operating. A failed refresh blocks new updates after expiry. |
 
-GitHub publishing remains restricted to `arelis-offlink`. Possession of that account or a CI token alone must not authorize package contents. Distinct key files held by one person do not constitute independent custody. Until the custodians and verification keys are established, the authenticated Beta updater remains disabled.
+GitHub publishing remains restricted to `arelis-offlink`. Possession of that account or a CI token alone must not authorize package contents. Distinct key files held by one person do not constitute independent custody. Until the custodians and verification keys are established and the release is qualified, production updater enrollment remains disabled. Fixture keys do not establish independent custody.
 
 Bootstrap the client with a reviewed root bundled in the installer. Publish its fingerprint through an independently controlled channel, and record verification during enrollment. Never accept a replacement trust root solely because it arrived with an update. Follow TUF's sequential, threshold-verified root rotation; revoke a compromised release key through that process. If the root threshold is lost or compromised, require a separately authenticated replacement installer. These choices use TUF's separated signing roles and key-recovery model. [TUF roles](https://theupdateframework.io/docs/metadata/) and [security model](https://theupdateframework.io/docs/security/).
 
@@ -70,8 +72,68 @@ For build provenance, recommend GitHub artifact attestations bound to the exact 
 
 Before enabling updates, require automated rejection tests for tampered archives/inventories, wrong channel or platform, insufficient signatures, unknown keys, stale metadata, missing snapshot members, expired metadata, backwards clocks, root rotation and interrupted trust-state persistence. Rehearse key loss and revocation with disposable keys. Physical trials and independent acceptance stay open.
 
+## Fixture implementation and transition matrix
+
+The [migration matrix](../../config/update-migrations.json) is executable policy,
+not a qualification claim. Both transitions use flat layout 1 and remain marked
+`release_qualified: false`.
+
+| From | To | Implemented fixture behavior |
+| --- | --- | --- |
+| `v0.1.0-alpha.5` | `v0.1.0-beta.1` | UI schema 0 or 1 becomes 1. Additive migration runs only in the staged copy. Existing rows, including expired, deleted and pending records, retain their values. No retention cleanup runs. |
+| `v0.1.0-beta.1` | `v0.1.0-beta.2` | UI schema 1 and selected workspace files remain byte-for-byte unchanged. |
+
+The inspector checks supported database shapes and versions before mutation:
+catalog user version 0, Library projection 2, Music catalog 3 and private Music 1.
+Unknown shapes, unsupported transitions, live journals, hard-linked private
+state and the wrong staging directory stop the operation. Database inspection is
+bounded to 64 MiB per database. Existing UI rows are compared by counts and
+digests; newly added tables must be empty. A repeated migration does not rewrite
+already migrated data. These limits are narrower than support for arbitrary
+existing installations.
+
+The updater verifies signed local metadata and archive/inventory bytes before
+staging. It copies the stopped fixture, replaces only the closed application
+allowlist, migrates the copy, verifies it, and atomically exchanges the directories.
+The original and later edits remain in retained sibling copies. Trust state and
+transaction records live beside `kit`, outside the exchanged folders. They bind
+public metadata, the release sequence/time floor, descriptor and acceptance
+review ID, inventories and migration verification. Rollback does not lower those
+trust values or merge later edits. Partial stages can be abandoned without
+removing staged bytes; ready or switched transactions can resume after interruption.
+
+Workspace `config/`, including local updater configuration and
+`config/update-migrations.json`, is preserved outside application replacement.
+The reviewed migration policy is loaded from the external updater installation;
+the preserved workspace copy never selects the migration rules. An archive that
+claims those paths is rejected. The fixture engine requires a
+closed regular-file tree: linked files, including symlinked virtual environments,
+are unsupported. There is no production apply CLI or automatic updater activation.
+
+Use the [hash-locked optional dependencies](../../requirements-updater.txt) in an
+isolated test environment. The maintained cryptographic dependency has wheels for
+Linux and Apple Silicon macOS; Intel macOS updater execution is unsupported.
+Baseline Intel CI remains separate. Exact inspected artifacts and publisher
+licenses are recorded in the [wheel review](../third-party/updater-wheel-review.json)
+and [notices](../third-party/updater-NOTICES.txt).
+
+```sh
+python3 scripts/rehearse_beta_update.py --report /tmp/beta-updater.json
+```
+
+The command creates temporary fixtures and disposable keys. It exercises both
+transitions, rollback without trust rollback, and interruption after directory
+exchange followed by resume. Its report cannot approve a release or enroll a
+production key. The [transaction tests](../../tests/updater/test_beta_update.py) and
+[trust tests](../../tests/updater/test_update_trust.py) cover the engine with
+[disposable signing fixtures](../../tests/updater/update_fixtures.py).
+[Migration tests](../../tests/test_update_migrations.py) also reopen selected
+private settings, history, music records, installed packs, receipts and catalog search.
+
 ## Evidence still required
 
 [Disposable interruption tests](../../tests/test_upgrade_failures.py) exercise lock contention, partial clone/copy failures, interruption before switching, retained-data corruption, concurrent edits, changed or missing volume identity, unsafe/corrupt packaged trees, insufficient computed space and repeated-update behavior. Copying, hashes and locking run locally; APFS operations and volume observations are simulated. [Existing upgrade tests](../../tests/test_alpha5_upgrade.py) also cover reversal with later edits.
 
-#47 still needs authenticated package staging, complete schema migration and post-switch reopen checks. #48 needs interruption after every durable transition, repeated relaunch, and physical USB/SSD disconnect trials. #49 needs separate-drive restore with the original disconnected, a 10,000-document/20 GB fixture, verification of every promised data class and search result, and measured space/time. Attach the tested revision, archive digest, reviewer and results before declaring a transition supported.
+#47 now has fixture-verified trust, staging, a closed migration matrix and reopen checks. Production enrollment, exact released-archive compatibility and supported-installation qualification remain open. #48 has synthetic durable-phase interruption and resume tests; physical USB/SSD disconnect trials and real-host relaunch qualification remain open.
+
+The [10,000-document/20 GiB recovery rehearsal](../evidence/release-quality/2026-12-17/workspace-recovery-large.json) passed on one host filesystem, including measured time/space and matching restored inventories. It did not establish separate-drive recovery or physical removal. #49 still needs that physical qualification and exact-release verification of every promised data class. Attach the tested revision, archive digest, reviewer and results before declaring a transition supported.

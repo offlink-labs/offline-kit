@@ -29,7 +29,11 @@
     "rollback-rebuild": "Rebuild only with a compatible implementation and verified sources; retain prior state until validation passes.",
     "rollback-session": "Start a new session after rollback; never reuse live credentials.",
     "setup-working-retention": "Setup publication files are removed on normal completion; the lock file remains. Interrupted publication may leave temporary files for inspection.",
-    "recovery-staging-retention": "Backup and restore use adjacent staging directories until publication. Finally blocks remove normal failed stages; abrupt process or host termination may leave them."
+    "recovery-staging-retention": "Backup and restore use adjacent staging directories until publication. Finally blocks remove normal failed stages; abrupt process or host termination may leave them.",
+    "fixture-updater-retention": "Created only for explicitly initialized temporary Beta fixtures. No automatic expiry is implemented; the fixture owner retains or removes the disposable parent directory. This is not production enrollment.",
+    "fixture-trust-preserve": "Trust state is outside exchanged kit folders. Verified metadata, release sequence and last-seen time must not decrease during application rollback. Retain until the disposable fixture is deliberately removed.",
+    "fixture-journal-delete": "Completed switches or explicit pre-switch abandonment remove the transaction journal. Interrupted journals remain for recovery; deletion is logical, not forensic erasure.",
+    "fixture-copy-preserve": "Keep staged and previous installation copies, including later edits, until explicit fixture cleanup. Abandonment does not recursively delete staged bytes; rollback exchanges copies without lowering trust state."
   },
   "stores": [
     {
@@ -3274,6 +3278,219 @@
       ],
       "roles": [],
       "tables": []
+    },
+    {
+      "owner": "src/offline_kit/beta_update.py",
+      "scope": "host",
+      "classification": "user-owned",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-fixture-marker",
+      "location": "Temporary fixture parent/.beta-fixture.json",
+      "purpose": "Bind an explicitly disposable updater fixture to its instance ID. A marker does not enable a production install.",
+      "fields": [
+        "schema_version",
+        "instance",
+        "mode"
+      ],
+      "sensitivity": "fixture identities, local paths and integrity metadata; no private signing keys",
+      "format": "JSON schema_version 1 owned by the fixture updater.",
+      "lifecycle": {
+        "retention": "fixture-updater-retention",
+        "deletion": "logical-delete",
+        "backup": "backup-external",
+        "upgrade": "fixture-trust-preserve",
+        "rollback": "fixture-trust-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "'mode': 'disposable-keys-only'"
+        }
+      ]
+    },
+    {
+      "owner": "src/offline_kit/beta_update.py",
+      "scope": "host",
+      "classification": "user-owned",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-fixture-trust",
+      "location": "Temporary fixture parent/trust-state/state.json",
+      "purpose": "Persist public TUF metadata, sequence/time floor and active/retained installation identity outside directory exchanges.",
+      "fields": [
+        "schema_version",
+        "instance",
+        "trusted_root",
+        "metadata",
+        "sequence",
+        "reserved_archive_sha256",
+        "last_seen_time",
+        "active",
+        "previous",
+        "abandoned_stages",
+        "active.release_descriptor including acceptance_review_id",
+        "active.migration_verification",
+        "reserved_release_sha256"
+      ],
+      "sensitivity": "fixture identities, local paths and integrity metadata; no private signing keys",
+      "format": "JSON schema_version 1 owned by the fixture updater.",
+      "lifecycle": {
+        "retention": "fixture-updater-retention",
+        "deletion": "logical-delete",
+        "backup": "backup-external",
+        "upgrade": "fixture-trust-preserve",
+        "rollback": "fixture-trust-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "'reserved_archive_sha256': None"
+        },
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "reserved_release_sha256"
+        }
+      ]
+    },
+    {
+      "owner": "src/offline_kit/beta_update.py",
+      "scope": "host",
+      "classification": "user-owned",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-fixture-transaction",
+      "location": "Temporary fixture parent/trust-state/transaction.json",
+      "purpose": "Record durable update/rollback phase, snapshots and retained stage for resume or pre-switch abandonment.",
+      "fields": [
+        "kind",
+        "phase",
+        "stage",
+        "before",
+        "before_identity",
+        "old_active",
+        "plan",
+        "next_active",
+        "stage_identity",
+        "after",
+        "migration_verification",
+        "space_budget_bytes"
+      ],
+      "sensitivity": "fixture identities, local paths and integrity metadata; no private signing keys",
+      "format": "Update/rollback transaction JSON; shape follows the transaction kind and durable phase.",
+      "lifecycle": {
+        "retention": "fixture-updater-retention",
+        "deletion": "fixture-journal-delete",
+        "backup": "backup-external",
+        "upgrade": "fixture-copy-preserve",
+        "rollback": "fixture-copy-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "self.state_dir / 'transaction.json'"
+        }
+      ]
+    },
+    {
+      "owner": "src/offline_kit/beta_update.py",
+      "scope": "host",
+      "classification": "container",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-fixture-copies",
+      "location": "Temporary fixture parent/.kit.beta-stage-<uuid>/",
+      "purpose": "Retain the staged or previous full fixture installation, including later edits. Its sensitivity is the same as the copied workspace.",
+      "fields": [
+        "application bytes",
+        "workspace content",
+        "history and settings",
+        "credential configuration",
+        "indexes",
+        "integrity snapshots"
+      ],
+      "sensitivity": "All copied fixture content; history and credential configuration must remain private.",
+      "format": "Full directory copy; individual workspace formats retain their original owners.",
+      "lifecycle": {
+        "retention": "fixture-updater-retention",
+        "deletion": "logical-delete",
+        "backup": "backup-external",
+        "upgrade": "fixture-copy-preserve",
+        "rollback": "fixture-copy-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "'.kit.beta-stage-' + uuid.uuid4().hex"
+        }
+      ]
+    },
+    {
+      "owner": "src/offline_kit/beta_update.py",
+      "scope": "host",
+      "classification": "temporary",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-fixture-publication",
+      "location": "Temporary fixture parent/..beta-fixture.json.<uuid>.tmp or trust-state/.state.json.<uuid>.tmp and .transaction.json.<uuid>.tmp",
+      "purpose": "Publish marker, trust state and journal atomically with private file permissions; interrupted temporary files may require fixture cleanup.",
+      "fields": [
+        "marker JSON",
+        "trust-state JSON",
+        "transaction JSON"
+      ],
+      "sensitivity": "fixture identities, local paths and integrity metadata; no private signing keys",
+      "format": "Temporary JSON bytes identical in sensitivity to the destination record.",
+      "lifecycle": {
+        "retention": "fixture-updater-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-external",
+        "upgrade": "fixture-trust-preserve",
+        "rollback": "fixture-trust-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "temporary = path.with_name('.' + path.name + '.' + uuid.uuid4().hex + '.tmp')"
+        }
+      ]
+    },
+    {
+      "owner": "src/offline_kit/update_trust.py",
+      "scope": "host",
+      "classification": "temporary",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-verifier-working",
+      "location": "OS temporary directory/offline-update-verifier-<id>/{metadata,targets}/",
+      "purpose": "Hold disposable python-tuf cache and target bytes while checking a locally supplied bundle. The custom fetcher reads local files; it does not use the synthetic HTTPS base as a network endpoint.",
+      "fields": [
+        "signed public metadata",
+        "release descriptor",
+        "package inventory",
+        "application archive"
+      ],
+      "sensitivity": "Public signing metadata and package bytes; no private signing keys or copied user history.",
+      "format": "python-tuf metadata cache and target files; context-managed temporary directory.",
+      "lifecycle": {
+        "retention": "temporary-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/update_trust.py",
+          "contains": "TemporaryDirectory(prefix='offline-update-verifier-'"
+        }
+      ]
     }
   ],
   "operations": [
@@ -3705,6 +3922,49 @@
           "contains": "class WorkspaceSetup:"
         }
       ]
+    },
+    {
+      "id": "beta-update-fixture",
+      "owner": "src/offline_kit/beta_update.py",
+      "boundary": "local-file",
+      "trigger": "Explicit initialize/apply/resume/abandon/rollback call on a marked temporary fixture; no production apply CLI.",
+      "destinations": "Selected temporary fixture parent, external trust-state directory and retained sibling kit copies.",
+      "payload": "Public trust metadata and integrity identities; copied application/workspace bytes including private history and credential configuration.",
+      "stores": [
+        "beta-fixture-marker",
+        "beta-fixture-trust",
+        "beta-fixture-transaction",
+        "beta-fixture-copies",
+        "beta-fixture-publication"
+      ],
+      "purpose": "Rehearse signed application transitions and recovery without enrolling a production installation.",
+      "default": "Disabled outside marked disposable temporary fixtures.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "class BetaUpdater:"
+        }
+      ]
+    },
+    {
+      "id": "beta-verify-offline",
+      "owner": "src/offline_kit/update_trust.py",
+      "boundary": "local-file",
+      "trigger": "Explicit verification of a locally supplied bundle against the fixture public trust root and cached metadata.",
+      "destinations": "Local bundle files and disposable verifier cache; offline.invalid is a synthetic fetcher namespace, not contacted.",
+      "payload": "Public metadata, release descriptor, inventory and application archive bytes; no network transmission.",
+      "stores": [
+        "beta-fixture-trust",
+        "beta-verifier-working"
+      ],
+      "purpose": "Use the maintained TUF client to validate local update evidence before staging.",
+      "default": "No network fetcher is configured.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/update_trust.py",
+          "contains": "class _OfflineFetcher"
+        }
+      ]
     }
   ],
   "browser_accesses": [
@@ -3889,12 +4149,20 @@
         "shipped-resources",
         "static-interface",
         "workspace-boundary",
-        "workspace-config"
+        "workspace-config",
+        "beta-fixture-marker",
+        "beta-fixture-trust",
+        "beta-fixture-transaction",
+        "beta-fixture-copies",
+        "beta-fixture-publication",
+        "beta-verifier-working"
       ],
       "operations": [
-        "upgrade-local"
+        "upgrade-local",
+        "beta-update-fixture",
+        "beta-verify-offline"
       ],
-      "procedure": "Trace supported fixture upgrade and rollback, including edits after upgrade; retain before/after hashes.",
+      "procedure": "Trace supported fixture upgrade and rollback, including edits after upgrade; retain before/after hashes. Beta fixture tests additionally exercise signed Alpha.5-to-Beta.1 and Beta.1-to-Beta.2 transitions; existing trace.json is legacy-helper evidence, not a Beta OS traffic trace.",
       "observation": "pending",
       "fixture_evidence": "docs/reviews/data-journeys/trace.json"
     },

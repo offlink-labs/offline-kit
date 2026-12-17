@@ -36,6 +36,14 @@ to relicense those components as AGPL.
 
 ## Python and frontend inventory
 
+The optional Beta updater uses the hash-locked packages in
+[`requirements-updater.txt`](requirements-updater.txt). Exact inspected wheel hashes
+and embedded license texts are retained in the [wheel review](docs/third-party/updater-wheel-review.json)
+and [updater notices](docs/third-party/updater-NOTICES.txt). These dependencies are
+CI/test inputs and an explicit updater prerequisite; normal setup and startup do
+not install them. Preserve the applicable publisher notices when distributing
+wheels or a runtime containing these packages.
+
 The shared product contract includes Unicode 13 assignment and case-folding data
 in [schemas/product/unicode-13.json](schemas/product/unicode-13.json), generated
 from CPython's local Unicode 13 database. Its generated TypeScript bundle retains

@@ -1,0 +1,255 @@
+{
+  "total_bytes": 5347804,
+  "packages": [
+    {
+      "name": "tuf",
+      "version": "7.0.1",
+      "wheel": "tuf-7.0.1-py3-none-any.whl",
+      "bytes": 56253,
+      "sha256": "d30434bda6e079ab303fb30d1b3006d939a10ca34783b1573d61cd9b802fa45c",
+      "license_expression": "Apache-2.0 OR MIT",
+      "declared_license": null,
+      "license_members": [
+        {
+          "member": "tuf-7.0.1.dist-info/licenses/LICENSE",
+          "sha256": "d3174ad63e721d4c9dccb8ad4320848992d314369bc46319720b5802c9153fe9"
+        },
+        {
+          "member": "tuf-7.0.1.dist-info/licenses/LICENSE-MIT",
+          "sha256": "ad52fe92b0d21a9b3733b484eb6f865e83855f4a6f9b9b8812b9012dc4587d27"
+        }
+      ],
+      "source": "https://files.pythonhosted.org/packages/a2/10/171e306e4a19ff980b9029ce5a523881e34bc6a2a52750fb1853f49f0fb9/tuf-7.0.1-py3-none-any.whl"
+    },
+    {
+      "name": "securesystemslib",
+      "version": "1.6.0",
+      "wheel": "securesystemslib-1.6.0-py3-none-any.whl",
+      "bytes": 874777,
+      "sha256": "1c1aa00f058f4851f038d409c8ca4a727db854a91f07ec3a0fa047bb93e43e0e",
+      "license_expression": "MIT",
+      "declared_license": null,
+      "license_members": [
+        {
+          "member": "securesystemslib-1.6.0.dist-info/licenses/LICENSE",
+          "sha256": "6357addf59ba70a824bc678c35e0936916e1cc38182f503372147191ed227bd3"
+        }
+      ],
+      "source": "https://files.pythonhosted.org/packages/50/1e/56bf4531475c32a8503c040ab7f05c34430a0c6b5744bf6c373246dd3c97/securesystemslib-1.6.0-py3-none-any.whl"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.1",
+      "wheel": "urllib3-2.8.1-py3-none-any.whl",
+      "bytes": 137362,
+      "sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435",
+      "license_expression": "MIT",
+      "declared_license": null,
+      "license_members": [
+        {
+          "member": "urllib3-2.8.1.dist-info/licenses/LICENSE.txt",
+          "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+        }
+      ],
+      "source": "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl"
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "wheel": "cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl",
+      "bytes": 4032048,
+      "sha256": "bd30acaa76c9f3a0037cb2a9250558bf207b98b9fc97dc1322654986f8a789c2",
+      "license_expression": "Apache-2.0 OR BSD-3-Clause",
+      "declared_license": null,
+      "license_members": [
+        {
+          "member": "cryptography-51.0.1.dist-info/licenses/LICENSE",
+          "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
+        },
+        {
+          "member": "cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+          "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+        },
+        {
+          "member": "cryptography-51.0.1.dist-info/licenses/LICENSE.BSD",
+          "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+        }
+      ],
+      "source": "https://files.pythonhosted.org/packages/49/7f/8e4e67c45d820ac683a7c99e0542f2f2a30cc7431f1233bda41669edbd29/cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "wheel": "cffi-2.1.1-cp313-cp313-macosx_11_0_arm64.whl",
+      "bytes": 184764,
+      "sha256": "19ee6127ee34de7d83ce3d371ebc5ed91addbdcc39f9ab15ce4eb35a4e534971",
+      "license_expression": "MIT-0",
+      "declared_license": null,
+      "license_members": [
+        {
+          "member": "cffi-2.1.1.dist-info/licenses/LICENSE",
+          "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
+        }
+      ],
+      "source": "https://files.pythonhosted.org/packages/55/41/4c7042f317b9217502988f0873af87e16ad606dc20f84e546e3e6ce9764c/cffi-2.1.1-cp313-cp313-macosx_11_0_arm64.whl"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "wheel": "pycparser-3.12-py3-none-any.whl",
+      "bytes": 62600,
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "license_expression": "BSD-3-Clause",
+      "declared_license": null,
+      "license_members": [
+        {
+          "member": "pycparser-3.12.dist-info/licenses/LICENSE",
+          "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
+        }
+      ],
+      "source": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl"
+    }
+  ],
+  "reviewed_date": "2026-12-17",
+  "scope": "Exact macOS arm64/CPython 3.13 wheels inspected. Cryptography 51 has no Intel macOS wheel; optional updater execution there is unsupported by this wheel-only lock. No production updater keys or runtime installation.",
+  "ci_resolution": {
+    "linux-ci": {
+      "python": "3.12",
+      "result": "pip dry-run with require-hashes and only-binary passed; foreign target not executed",
+      "wheels": [
+        {
+          "name": "cffi",
+          "version": "2.1.1",
+          "url": "https://files.pythonhosted.org/packages/b1/db/dceb9dd5b231e1da801793f8acc9f3c52a7e1afe40bb1aae37e02b0faad5/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf"
+        },
+        {
+          "name": "cryptography",
+          "version": "51.0.1",
+          "url": "https://files.pythonhosted.org/packages/fa/c2/26ca25185c0c1c42b6fbb1ec514c6fdf139be1d791c9071fd36d88987503/cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+          "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.12",
+          "url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+          "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+        },
+        {
+          "name": "securesystemslib",
+          "version": "1.6.0",
+          "url": "https://files.pythonhosted.org/packages/50/1e/56bf4531475c32a8503c040ab7f05c34430a0c6b5744bf6c373246dd3c97/securesystemslib-1.6.0-py3-none-any.whl",
+          "sha256": "1c1aa00f058f4851f038d409c8ca4a727db854a91f07ec3a0fa047bb93e43e0e"
+        },
+        {
+          "name": "tuf",
+          "version": "7.0.1",
+          "url": "https://files.pythonhosted.org/packages/a2/10/171e306e4a19ff980b9029ce5a523881e34bc6a2a52750fb1853f49f0fb9/tuf-7.0.1-py3-none-any.whl",
+          "sha256": "d30434bda6e079ab303fb30d1b3006d939a10ca34783b1573d61cd9b802fa45c"
+        },
+        {
+          "name": "urllib3",
+          "version": "2.8.1",
+          "url": "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl",
+          "sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"
+        }
+      ]
+    },
+    "arm-macos-ci": {
+      "python": "3.12",
+      "result": "pip dry-run with require-hashes and only-binary passed; foreign target not executed",
+      "wheels": [
+        {
+          "name": "cffi",
+          "version": "2.1.1",
+          "url": "https://files.pythonhosted.org/packages/54/7d/16e5a096677b5e313ca80cd5e5170efa3ea44624a82bb111925522da64b1/cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl",
+          "sha256": "f81b3b8f3d4e343550fa4baa0e479bba9f2d29ce9c2e9b51d1ce1718d7442fcf"
+        },
+        {
+          "name": "cryptography",
+          "version": "51.0.1",
+          "url": "https://files.pythonhosted.org/packages/49/7f/8e4e67c45d820ac683a7c99e0542f2f2a30cc7431f1233bda41669edbd29/cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl",
+          "sha256": "bd30acaa76c9f3a0037cb2a9250558bf207b98b9fc97dc1322654986f8a789c2"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.12",
+          "url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+          "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+        },
+        {
+          "name": "securesystemslib",
+          "version": "1.6.0",
+          "url": "https://files.pythonhosted.org/packages/50/1e/56bf4531475c32a8503c040ab7f05c34430a0c6b5744bf6c373246dd3c97/securesystemslib-1.6.0-py3-none-any.whl",
+          "sha256": "1c1aa00f058f4851f038d409c8ca4a727db854a91f07ec3a0fa047bb93e43e0e"
+        },
+        {
+          "name": "tuf",
+          "version": "7.0.1",
+          "url": "https://files.pythonhosted.org/packages/a2/10/171e306e4a19ff980b9029ce5a523881e34bc6a2a52750fb1853f49f0fb9/tuf-7.0.1-py3-none-any.whl",
+          "sha256": "d30434bda6e079ab303fb30d1b3006d939a10ca34783b1573d61cd9b802fa45c"
+        },
+        {
+          "name": "urllib3",
+          "version": "2.8.1",
+          "url": "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl",
+          "sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"
+        }
+      ]
+    }
+  },
+  "intel_macos": {
+    "status": "unsupported for optional updater; baseline CI unaffected",
+    "reason": "Cryptography 51.0.1 has no Intel macOS wheel. Older 48.0.1 was rejected due to known advisory rather than downgrading the verifier.",
+    "rejected_version": "48.0.1",
+    "advisory_aliases": [
+      "CVE-2026-69248",
+      "PYSEC-2026-3554"
+    ],
+    "fixed_in": "49.0.0",
+    "source": "https://pypi.org/pypi/cryptography/48.0.1/json"
+  },
+  "advisory_snapshot": {
+    "reviewed_date": "2026-12-17",
+    "source": "Exact-version PyPI JSON vulnerabilities arrays",
+    "limitation": "An empty array records the registry advisory snapshot, not proof that no vulnerability exists.",
+    "packages": [
+      {
+        "name": "tuf",
+        "version": "7.0.1",
+        "source": "https://pypi.org/pypi/tuf/7.0.1/json",
+        "advisories": []
+      },
+      {
+        "name": "securesystemslib",
+        "version": "1.6.0",
+        "source": "https://pypi.org/pypi/securesystemslib/1.6.0/json",
+        "advisories": []
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.1",
+        "source": "https://pypi.org/pypi/urllib3/2.8.1/json",
+        "advisories": []
+      },
+      {
+        "name": "cryptography",
+        "version": "51.0.1",
+        "source": "https://pypi.org/pypi/cryptography/51.0.1/json",
+        "advisories": []
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1",
+        "source": "https://pypi.org/pypi/cffi/2.1.1/json",
+        "advisories": []
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12",
+        "source": "https://pypi.org/pypi/pycparser/3.12/json",
+        "advisories": []
+      }
+    ]
+  }
+}
