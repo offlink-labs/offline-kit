@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "authority": "disposable Ed25519 keys",
+  "network": "filesystem-only TUF transport",
+  "transitions": [
+    "alpha.5 \u2192 beta.1",
+    "beta.1 \u2192 beta.2"
+  ],
+  "outcomes": [
+    "updated",
+    "updated",
+    "rolled-back",
+    "updated"
+  ],
+  "rollback_trust_preserved": true,
+  "post_exchange_resume": true,
+  "release_archive_qualified": false,
+  "open": [
+    "production key enrollment",
+    "physical trials",
+    "independent acceptance"
+  ]
+}

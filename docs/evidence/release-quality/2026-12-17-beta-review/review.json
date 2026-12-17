@@ -1,0 +1,100 @@
+{
+  "implementation_revision": "074a4ee677eb4e8c1400a9aeae802ac537eff761",
+  "review_base": "4b4a4e8",
+  "qualification": "Disposable fixtures only; production enrollment, physical trials and independent acceptance remain open",
+  "findings_fixed": [
+    {
+      "priority": "P1",
+      "finding": "Authenticated root revocation and role metadata floors could be discarded after a later refresh or package refusal.",
+      "fix": "Persist authenticated ngclient cache progress independently of release reservation, including partial refreshes and the trusted clock."
+    },
+    {
+      "priority": "P2",
+      "finding": "Tar extended metadata bypassed the declared application-byte bound.",
+      "fix": "Bound all gzip output, including PAX headers and trailing members, before tarfile consumes it."
+    },
+    {
+      "priority": "P2",
+      "finding": "SQLite inspection admitted changed indexes, triggers, constraints and FTS declarations.",
+      "fix": "Compare supported SQL signatures and schema objects as well as columns and references."
+    },
+    {
+      "priority": "P2",
+      "finding": "The sqlite_% wildcard hid unsupported user tables.",
+      "fix": "Use an exact reserved-prefix check."
+    },
+    {
+      "priority": "P2",
+      "finding": "Release acceptance did not require the new updater CI jobs.",
+      "fix": "Require both jobs; preserve the historical record and create a separate unapproved pending record."
+    }
+  ],
+  "tests": {
+    "baseline": 1808,
+    "updater_python313": 44,
+    "updater_python312": 44,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "manual_release_gates": 11,
+    "handbook_source_editions": 2
+  },
+  "handbooks": {
+    "website_pages": 56,
+    "offline_pages": 56,
+    "required_journeys": 8,
+    "local_targets": 487,
+    "external_requests": 0,
+    "browser_failures": 0,
+    "source_attachments": 64,
+    "all_attachment_bytes_match": true
+  },
+  "inventory": {
+    "stores": 83,
+    "operations": 21,
+    "passed": true
+  },
+  "read_only_plans": "passed",
+  "shell_syntax": "passed",
+  "release_traceability": "passed; nominated RC remains rejected",
+  "documentation_count": {
+    "pages": 24,
+    "words": 22242,
+    "method": "Unchanged 23-page historical cohort plus recount of full update compatibility reference. Generated status and evidence excluded as before."
+  },
+  "publication_plan": {
+    "draft": true,
+    "base": "codex/release-quality-hardening",
+    "head": "codex/beta-updater-fixtures",
+    "preserved_pr": 55,
+    "hosted_ci": "Not run when local evidence was recorded."
+  },
+  "remaining": [
+    "Production key enrollment and publisher signing activation",
+    "Exact released-archive and supported-installation qualification",
+    "Physical disconnect and separate-drive trials",
+    "Independent reader and acceptance observations",
+    "Repository rules must include both updater contexts before distribution; this review does not change repository governance settings."
+  ],
+  "commands": [
+    "python3 scripts/run_ci_tests.py --report baseline-tests.json",
+    "python3 -m unittest discover -s tests/updater -q (Python 3.13 and Python 3.12)",
+    "python3 scripts/rehearse_beta_update.py --report updater-rehearsal.json",
+    "python3 scripts/check_data_inventory.py",
+    "python3 scripts/release_traceability.py --check",
+    "python3 scripts/check_release.py --root .",
+    "npm --prefix docs/site run build",
+    "make manual MANUAL_OUTPUT=/private/tmp/beta-review-handbook",
+    "python3 tests/ui/check_packaged_manual.py /private/tmp/beta-review-handbook",
+    "python3 tests/ui/test_manual_release_gate.py -q",
+    "python3 tests/ui/test_handbook_sources.py -q",
+    "bash -n bootstrap.sh scripts/eject_offline.sh scripts/serve_ui_offline.sh scripts/ssd_mount.sh",
+    "make plan",
+    "make content-plan PROFILE=starter"
+  ],
+  "evidence_sha256": {
+    "baseline-tests.json": "10d3c02292beefcbfe3fbe95c7eb813e73690055136397e0be9631901ee4c8ae",
+    "source-scan.json": "4c4e2cc71a54ea2504e6497ef1e487bc0379acf7fa2b56986d1614c6bf160406",
+    "updater-rehearsal.json": "09d2b73ba7758be265dd3a29f92a0682c4c8351465b3edc0df87672f2b25ae35"
+  }
+}
