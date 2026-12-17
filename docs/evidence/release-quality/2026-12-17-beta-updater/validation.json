@@ -1,0 +1,77 @@
+{
+  "implementation_revision": "9b98011981b6fd2dc0092fc89505daf114bf8738",
+  "scope": "Synthetic fixtures, disposable keys and local automated checks only",
+  "release_archive_sha256": null,
+  "hosted_ci": "not run; local branch not pushed",
+  "baseline_tests": {
+    "platform": "darwin",
+    "python": "3.13.7",
+    "tests_run": 1802,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "updater_tests": {
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "command": "python3 -m unittest discover -s tests/updater -q"
+  },
+  "final_targeted_tests": {
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "command": "PYTHONPATH=tests python3 -m unittest tests.test_data_inventory tests.test_release_checks tests.test_update_migrations -q"
+  },
+  "handbooks": {
+    "website_build": "passed; 56 pages",
+    "offline_build": "passed; 56 pages",
+    "required_chapters": 8,
+    "local_targets": 486,
+    "external_requests": 0,
+    "browser_errors": 0,
+    "release_gate_tests": 11,
+    "source_editions": [
+      "website",
+      "volume"
+    ],
+    "reference_attachments": 63,
+    "reference_bytes_match_source": true
+  },
+  "data_inventory": {
+    "stores": 83,
+    "operations": 21,
+    "status": "passed"
+  },
+  "shell_syntax": "passed",
+  "read_only_plans": [
+    "make plan",
+    "make content-plan PROFILE=starter"
+  ],
+  "release_traceability": "passed; prior nominated RC remains rejected",
+  "dependency_checks": {
+    "pip_check": "passed",
+    "hash_locked_resolution": [
+      "Python 3.12 Linux x86_64",
+      "Python 3.12 macOS 15 arm64"
+    ],
+    "Intel_updater": "unsupported; baseline Intel CI retained"
+  },
+  "whitespace": "First-party diff clean. Verbatim upstream license notices retain original trailing spaces.",
+  "open": [
+    "production key enrollment and custody",
+    "production publisher signing activation",
+    "exact released-archive and supported-installation qualification",
+    "physical disconnect and separate-drive recovery trials",
+    "independent reader and acceptance observations"
+  ],
+  "evidence_sha256": {
+    "baseline-tests.json": "99d305693c6513af6b4408ff74f77a0478ace6e0431e5fc5bf606ef1bd70679e",
+    "data-journeys.json": "cf93865bc97d789398a8bda7f422ab99fd8fe97f2f022ba6788ffe17d5fa5323",
+    "documentation-counts.json": "baafcc82345b52fb1c66ee375cc1be8c44581534c47c71c9e40796efa983230c",
+    "source-scan.json": "d04d01c5738aa4a769aae59ea687804622f193117257d006e32221cac956e04f",
+    "updater-rehearsal.json": "09d2b73ba7758be265dd3a29f92a0682c4c8351465b3edc0df87672f2b25ae35"
+  }
+}

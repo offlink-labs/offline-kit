@@ -1,0 +1,15 @@
+# Beta updater fixture evidence
+
+Implementation: `9b98011981b6fd2dc0092fc89505daf114bf8738`. This is local automated evidence, not approval of a release archive. Production enrollment, physical trials and independent acceptance remain open. No production signing keys were created, and no branch was pushed.
+
+The adopted [trust policy and compatibility contract](../../../reference/UPDATE_COMPATIBILITY.md) uses the maintained TUF client with separate signing roles and threshold verification. The [machine-readable matrix](../../../../config/update-migrations.json) covers Alpha.5 → Beta.1 and Beta.1 → Beta.2 in disposable fixtures; both remain unqualified for released archives.
+
+[Validation](validation.json) records 1,802 baseline tests and 39 optional updater tests passing, with no skips. A final 39-test targeted run covers inventory, release guards and migrations after the final metadata edits. The updater tests include tampering, expiration, root rotation and revocation, sequence replay, unsafe paths, insufficient space, interrupted copy, directory replacement, durable-state failures, restart and rollback. Agent code review found and fixed directory-identity rechecks, oversized state publication, unsafe source traversal and incomplete same-sequence release binding. This review is not independent user acceptance.
+
+The [rehearsal](updater-rehearsal.json) applies both transitions, reverses one while preserving trusted metadata and sequence/time floors, then resumes an interrupted directory exchange. Private migration fixtures preserve settings, history, deletion/expiry state, music, installed packs, receipts and catalog search. Source databases remain unchanged; additive UI migration runs only in the staged copy. Arbitrary future schemas and linked installation trees remain unsupported.
+
+Both handbooks build 56 pages. Offline Chrome checks passed eight required journeys, search and 486 local targets with no external requests or browser failures. All 11 release-gate tests pass. Both editions preserve the exact bytes of 63 source attachments. The [documentation count](documentation-counts.json) remains within the established #40 limits; independent two-minute reader observations are still pending.
+
+[Source checks](source-scan.json), [existing six-journey traces](data-journeys.json), the ownership inventory, release traceability, shell syntax and read-only installation/content plans pass. The journey report remains synthetic instrumentation, not OS-level network capture. The updater uses an offline filesystem transport; its fixture verification does not supply physical-host network evidence.
+
+The optional updater lock resolves for Linux and Apple Silicon. Intel baseline CI remains unchanged; the new updater CI job targets Linux and Apple Silicon and has not run on GitHub. The [wheel review](../../../third-party/updater-wheel-review.json) records exact artifacts, license hashes and the current advisory snapshot. Upstream license text is preserved verbatim, including trailing spaces.
