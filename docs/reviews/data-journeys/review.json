@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "reviewer": "neutral development agent; self-review, not independent acceptance",
+  "revision": "d658412ad07a0be1a1b8bbbd7c23f84783f0e64b",
+  "working_tree": "uncommitted local changes; evidence hashes identify tested files",
+  "inventory_sha256": "62ae8eb909b3626d07c9b28bba31e29e481042d7607b37d6b6fced0e5b7afb79",
+  "trace_sha256": "d856e29c0fae9af4e26a3c9815f0699ea5fdff38c867ec180cd9cda7cd60e926",
+  "package_fixture_sha256": "284a4eb6a8cfc341da64d2569846f11e574fc6bf83ae88cd6408265229f1440c",
+  "result": "Six disposable traces and two production-bundle browser checks passed; OS and hardware acceptance remains open",
+  "journeys": [
+    {
+      "name": "setup",
+      "procedure": "config/data-ownership.json#journeys.setup",
+      "result": "passed in disposable fixture",
+      "observed_stores": [
+        "catalog",
+        "host-temporary",
+        "index-boundary",
+        "kit-identity",
+        "knowledge",
+        "raw-logs",
+        "runtime-boundary",
+        "setup-working",
+        "workspace-boundary",
+        "workspace-config"
+      ],
+      "observed_operations": [
+        "setup-local"
+      ],
+      "network": [],
+      "evidence": "trace.json#journeys.setup",
+      "checks": {
+        "created_ready": true,
+        "open_resume_preserve_identity": true
+      }
+    },
+    {
+      "name": "indexing",
+      "procedure": "config/data-ownership.json#journeys.indexing",
+      "result": "passed in disposable fixture",
+      "observed_stores": [
+        "catalog",
+        "index-boundary"
+      ],
+      "observed_operations": [
+        "index-local"
+      ],
+      "network": [],
+      "evidence": "trace.json#journeys.indexing",
+      "checks": {
+        "one_indexed_file_after_repeat": true,
+        "source_unchanged": true
+      }
+    },
+    {
+      "name": "chat",
+      "procedure": "config/data-ownership.json#journeys.chat",
+      "result": "passed in disposable fixture",
+      "observed_stores": [
+        "runtime-boundary",
+        "ui-database"
+      ],
+      "observed_operations": [
+        "local-inference"
+      ],
+      "network": [
+        {
+          "event": "socket.getaddrinfo",
+          "destination": "fixture-loopback",
+          "allowed": true
+        },
+        {
+          "event": "socket.connect",
+          "destination": "fixture-loopback",
+          "allowed": true
+        }
+      ],
+      "evidence": "trace.json#journeys.chat",
+      "checks": {
+        "exchange_persisted": true,
+        "restart_preserves_saved_exchange": true,
+        "auto_save_off_respected": true,
+        "delete_memory_clears_exchange": true,
+        "intended_endpoint_verified": true
+      }
+    },
+    {
+      "name": "export",
+      "procedure": "config/data-ownership.json#journeys.export",
+      "result": "passed in disposable fixture",
+      "observed_stores": [
+        "diagnostics",
+        "exports",
+        "runtime-boundary"
+      ],
+      "observed_operations": [
+        "export-local"
+      ],
+      "network": [],
+      "evidence": "trace.json#journeys.export",
+      "checks": {
+        "private_fields_excluded": true,
+        "saved_bytes_equal_preview": true
+      }
+    },
+    {
+      "name": "restore",
+      "procedure": "config/data-ownership.json#journeys.restore",
+      "result": "passed in disposable fixture",
+      "observed_stores": [
+        "backup-output",
+        "host-boundary",
+        "projects",
+        "recovery-staging",
+        "workspace-config"
+      ],
+      "observed_operations": [
+        "backup-restore"
+      ],
+      "network": [],
+      "evidence": "trace.json#journeys.restore",
+      "checks": {
+        "metadata_round_trip": true,
+        "ui_and_knowledge_excluded": true
+      }
+    },
+    {
+      "name": "update",
+      "procedure": "config/data-ownership.json#journeys.update",
+      "result": "passed in disposable fixture",
+      "observed_stores": [
+        "catalog",
+        "diagnostics",
+        "host-temporary",
+        "index-boundary",
+        "kit-identity",
+        "knowledge",
+        "projects",
+        "raw-logs",
+        "runtime-boundary",
+        "setup-working",
+        "shipped-resources",
+        "static-interface",
+        "ui-database",
+        "upgrade-copy",
+        "workspace-boundary",
+        "workspace-config"
+      ],
+      "observed_operations": [
+        "upgrade-local"
+      ],
+      "network": [],
+      "evidence": "trace.json#journeys.update",
+      "checks": {
+        "ui_state_preserved_on_update": true,
+        "rollback_restores_old_copy": true,
+        "later_edit_blocked_by_default": true,
+        "later_edit_retained_in_adjacent_copy_only": true
+      }
+    }
+  ],
+  "browser_evidence": {
+    "export": "checks.json#browser",
+    "recovery": "checks.json#recovery_browser"
+  },
+  "limitations": [
+    "No OS-level filesystem or packet trace.",
+    "No real model process in the six-journey fixture; model transport uses disposable localhost.",
+    "No physical APFS disconnect or exchange qualification.",
+    "This record is a self-review of local changes.",
+    "macOS fs_usage requires root; tcpdump cannot open the BPF device in this environment. No privileged OS capture was performed.",
+    "No independent reviewer has signed this local record."
+  ],
+  "final_development_review": "FINAL_REVIEW.md"
+}
