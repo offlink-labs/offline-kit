@@ -222,6 +222,18 @@ User-selected datasets.
 - Lifecycle: retention: **until-managed**; deletion: **logical-delete**; backup: **backup-excluded**; upgrade: **upgrade-preserve**; rollback: **rollback-preserve**.
 - Implementation: [src/offline_kit/path_roles.py](../../src/offline_kit/path_roles.py) (`'datasets'`).
 
+### media
+
+Explicit workspace backup preserves manually placed legacy media assets. This does not add the directory to the app library scanner.
+
+- Owner: scripts/recovery.py. Classification: **user-owned**. Sensitivity: private content or metadata.
+- Location: workspace — `media/`.
+- Fields: media files, relative filenames.
+- Format: Files/records interpreted by the cited owner; no common workspace-wide schema is assumed.
+- Default: Created when the corresponding feature is used.
+- Lifecycle: retention: **until-managed**; deletion: **logical-delete**; backup: **backup-excluded**; upgrade: **upgrade-preserve**; rollback: **rollback-preserve**.
+- Implementation: [scripts/recovery.py](../../scripts/recovery.py) (`'datasets', 'maps', 'media'`).
+
 ### maps
 
 Installed map assets, local import sources and receipts.
@@ -1138,15 +1150,15 @@ Save an explicit user-managed copy.
 
 ### backup-restore
 
-Create or restore the current narrow metadata snapshot.
+Create or restore a scoped local snapshot; metadata remains the default.
 
 - Boundary: **local-file**. Owner: scripts/recovery.py.
-- Trigger: User invokes metadata backup or restore to an absent/empty target.
+- Trigger: User invokes metadata backup, explicitly selects workspace scope, or acknowledges private-data restore to an absent/empty target.
 - Default: Only on the stated operation; no background upload is established here.
 - Destination: Explicit backup destination and validated restore root.
-- Payload: Selected config/projects and metadata, manifest, integrity records.
-- Stores: backup-output, workspace-config, projects, library-state, product-identities.
-- Implementation: [scripts/recovery.py](../../scripts/recovery.py) (`INCLUDED =`).
+- Payload: Schema 1 selected config/projects and metadata; opt-in schema 2 closed workspace data scope including private UI state and credential configuration. SHA-256 manifest and scoped integrity records.
+- Stores: backup-output, workspace-config, projects, library-state, product-identities, kit-identity, knowledge, models, datasets, maps, media, repositories, installers, catalog, ui-database, conversation-copies, google-client, game-saves, content-registry, content-index, content-plans, content-objects, content-receipts.
+- Implementation: [scripts/recovery.py](../../scripts/recovery.py) (`INCLUDED =`), [scripts/recovery.py](../../scripts/recovery.py) (`WORKSPACE_INCLUDED =`).
 
 ### upgrade-local
 
@@ -1281,7 +1293,19 @@ Run `python3 scripts/trace_data_journeys.py --output /tmp/data-journeys.json` in
 
 ## Recovery contract
 
-The metadata backup selects `config/`, `projects/`, `index/library-state.json` and two product identity files. It excludes UI state, knowledge, the search catalog and models. Verify the manifest before restoring into an empty target. Whole-folder upgrade copies these files, but rollback does not merge later edits. If data changed after upgrade, rollback blocks until `--retain-upgraded-copy` is chosen; later edits then remain in the adjacent upgraded copy.
+Metadata backup remains the default schema 1 scope: `config/`, `projects/`, `index/library-state.json` and two product identity files. It excludes UI state, knowledge, the search catalog and models.
+
+Explicit `--scope workspace` selects schema 2 and includes private history, settings and credential configuration. The manifest records the exact scope below; the verifier rejects scope changes and unclassified paths.
+
+- Included: `config`, `projects`, `knowledge`, `models`, `datasets`, `maps`, `media`, `repositories`, `installers/staged`, `index`, `metadata`, `kit.json`, `setup-state.json`, `runtime/ui`, `runtime/onboarding/progress.json`, `runtime/google-client.json`, `runtime/games/saves`, `runtime/content/registry.json`, `runtime/content/index.json`, `runtime/content/objects`, `runtime/content/receipts`, `runtime/content/plans`.
+- Excluded subtrees: `runtime/ui/diagnostics`, `maps/staging`.
+- Excluded control files: runtime/ui and index SQLite -wal/-shm/-journal sidecars; runtime/games/saves/<game>/session.lock.
+- Skipped dependency/cache directories: `.cache`, `.venv`, `__pycache__`, `node_modules`, `venv`.
+- Conditions: Explicit --scope workspace; stop apps and close SQLite sidecars. Pending content operations and map staging block creation. Completed content download staging, operations and transfer records are omitted; frozen plans, objects and receipts remain.
+- Restore: Verify the closed scope and every checksum before staging. Require --acknowledge-private-data because older history and credentials may return. Restore only to an absent/empty folder. Generate a new empty .setup.lock when kit.json is present; select the restored kit to bind its new volume and directory identity.
+- Limits: Unencrypted file copy: choose protected separate storage. App code, host/browser state, live credentials, arbitrary root files and empty directories are outside scope. Physical separate-drive and 20 GB acceptance remain open.
+
+Whole-folder upgrade is a separate operation. Rollback does not merge later edits; it blocks until `--retain-upgraded-copy` is chosen, leaving those edits in the adjacent upgraded copy.
 
 ## Boundaries and open work
 

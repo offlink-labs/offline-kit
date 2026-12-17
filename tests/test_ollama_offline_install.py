@@ -212,6 +212,7 @@ server_ours() { [[ -f "$PIDFILE" && "${2:-$OLLAMA_HOST}" == "$OLLAMA_HOST" ]]; }
 owned_listener_ready() { server_active && server_ours; }
 lsof() { return 1; }
 require_ssd() { return 0; }
+storage_preflight() { return 0; }
 check_mount() { return 0; }
 nohup() { printf '%s|%s|%s\\n' "$*" "$OLLAMA_MODELS" "$OLLAMA_HOST" > "$SERVER_LOG"; }
 start

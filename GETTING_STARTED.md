@@ -71,6 +71,8 @@ bash scripts/serve_ui_offline.sh
 
 Leave Terminal open. Your default browser should open on this Mac. If it doesn’t, open the local address printed in Terminal, usually `http://127.0.0.1:8011/`. The standard launcher opens directly. If you configured password login, use the credentials for that configuration.
 
+The launcher and Python CLI check the same workspace, built interface and local runtime before starting the browser service. Missing interface or runtime files stop startup with a repair message. A missing search index or model allows the recovery tools to open; follow the warning to restore Search or Chat. These checks do not download files.
+
 To leave the browser closed at launch, use `OFFLINE_KIT_NO_BROWSER=1 bash scripts/serve_ui_offline.sh`. The Python CLI also accepts `--no-browser`.
 
 Open **Search**, enter **Moonberry Express** and open **Start Here**. Find the platform number on the ticket. If you can’t find it, [check the catalog](docs/troubleshooting.md#catalog-recovery).

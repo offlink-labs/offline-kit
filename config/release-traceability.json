@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "record": "docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-current-pending.json",
+  "candidate": {
+    "tag": "v0.1.0-alpha.6-rc.2",
+    "build_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",
+    "sha256": "ef334e1256ce2b4f086509224205b02d848f53b3a07f6c715e5abadd7fff4f7e"
+  },
+  "reader_procedures": [
+    "docs/testing.md#independent-reader-acceptance"
+  ],
+  "requirements": [
+    {
+      "id": "P1",
+      "issue": 37,
+      "procedures": [
+        "docs/reference/DATA_OWNERSHIP.md"
+      ],
+      "tests": [
+        "tests/test_data_inventory.py"
+      ],
+      "checks": [
+        "privacy"
+      ]
+    },
+    {
+      "id": "P2",
+      "issue": 38,
+      "procedures": [
+        "docs/RELEASE_ACCEPTANCE.md",
+        "docs/testing.md#review-captured-network-observations"
+      ],
+      "tests": [
+        "tests/test_download_transport.py",
+        "tests/test_network_observations.py"
+      ],
+      "checks": [
+        "A/offline",
+        "B/offline"
+      ]
+    },
+    {
+      "id": "P3",
+      "issue": 39,
+      "procedures": [
+        "docs/UI_PRIVACY_AND_RETENTION.md"
+      ],
+      "tests": [
+        "tests/test_diagnostics.py"
+      ],
+      "checks": [
+        "privacy"
+      ]
+    },
+    {
+      "id": "D1",
+      "issue": 40,
+      "procedures": [
+        "docs/testing.md"
+      ],
+      "tests": [
+        "tests/ui/test_handbook_sources.py"
+      ],
+      "checks": [
+        "clean-first-use"
+      ]
+    },
+    {
+      "id": "D2",
+      "issue": 41,
+      "procedures": [
+        "docs/onboarding/INSTALLATION.md"
+      ],
+      "tests": [
+        "tests/ui/test_handbook_sources.py"
+      ],
+      "checks": [
+        "clean-first-use"
+      ]
+    },
+    {
+      "id": "D3",
+      "issue": 42,
+      "procedures": [
+        "docs/RELEASE_ACCEPTANCE.md"
+      ],
+      "tests": [
+        "tests/test_release_traceability.py"
+      ],
+      "checks": [
+        "clean-first-use"
+      ]
+    },
+    {
+      "id": "I1",
+      "issue": 43,
+      "procedures": [
+        "docs/onboarding/INSTALLATION.md"
+      ],
+      "tests": [
+        "tests/test_workspace_setup.py"
+      ],
+      "checks": [
+        "A/clean",
+        "B/clean"
+      ]
+    },
+    {
+      "id": "I2",
+      "issue": 44,
+      "procedures": [
+        "docs/RECOVERY.md"
+      ],
+      "tests": [
+        "tests/test_launcher_recovery.py"
+      ],
+      "checks": [
+        "A/login",
+        "A/eject",
+        "A/reconnect"
+      ]
+    },
+    {
+      "id": "I3",
+      "issue": 45,
+      "procedures": [
+        "docs/RELEASE_ACCEPTANCE.md"
+      ],
+      "tests": [
+        "tests/test_release_acceptance.py"
+      ],
+      "checks": [
+        "clean-first-use",
+        "A/clean",
+        "B/clean"
+      ]
+    },
+    {
+      "id": "A1",
+      "issue": 46,
+      "procedures": [
+        "docs/RECOVERY.md"
+      ],
+      "tests": [
+        "tests/test_workspace_health.py"
+      ],
+      "checks": [
+        "unsupported-media",
+        "disconnect-recovery"
+      ]
+    },
+    {
+      "id": "A2",
+      "issue": 50,
+      "procedures": [
+        "docs/CONTENT.md"
+      ],
+      "tests": [
+        "tests/test_content_catalog.py"
+      ],
+      "checks": [
+        "A/index"
+      ]
+    },
+    {
+      "id": "U1",
+      "issue": 18,
+      "procedures": [
+        "docs/reviews/data-journeys/RECOVERY_CONTRACT.md",
+        "docs/reference/UPDATE_COMPATIBILITY.md"
+      ],
+      "tests": [
+        "tests/test_recovery.py",
+        "tests/test_ui_memory_migrations.py"
+      ],
+      "checks": [
+        "disconnect-recovery"
+      ]
+    },
+    {
+      "id": "U2",
+      "issue": 47,
+      "procedures": [
+        "docs/RELEASE_ROLLBACK.md"
+      ],
+      "tests": [
+        "tests/test_alpha5_upgrade.py"
+      ],
+      "checks": [
+        "A/interruption"
+      ]
+    },
+    {
+      "id": "U3",
+      "issue": 48,
+      "procedures": [
+        "docs/RELEASE_ROLLBACK.md"
+      ],
+      "tests": [
+        "tests/test_alpha5_upgrade.py"
+      ],
+      "checks": [
+        "A/interruption"
+      ]
+    },
+    {
+      "id": "U4",
+      "issue": 49,
+      "procedures": [
+        "docs/RECOVERY.md"
+      ],
+      "tests": [
+        "tests/test_recovery.py"
+      ],
+      "checks": [
+        "disconnect-recovery",
+        "A/reconnect"
+      ]
+    }
+  ]
+}

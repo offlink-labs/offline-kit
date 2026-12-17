@@ -281,7 +281,7 @@ def run_suite(inventory):
                     raise AssertionError('Unexpected native operation')
             def update():
                 before_private = sha(kit / 'runtime/ui/state.sqlite')
-                with patch.object(upgrade, 'SOURCE', candidate), patch.object(upgrade, 'ADDITIONS', ('config/alpha4-upgrade.json',)), patch.object(upgrade, 'native', native), patch.object(upgrade, 'stopped'), patch.object(Path, 'parents', property(parents)), patch.object(Path, 'is_mount', lambda p: p == fake_volume), patch.object(upgrade.subprocess, 'check_output', return_value=plistlib.dumps({'FilesystemType': 'apfs'})):
+                with patch.object(upgrade, 'SOURCE', candidate), patch.object(upgrade, 'ADDITIONS', ('config/alpha4-upgrade.json',)), patch.object(upgrade, 'native', native), patch.object(upgrade, 'stopped'), patch.object(Path, 'parents', property(parents)), patch.object(Path, 'is_mount', lambda p: p == fake_volume), patch.object(upgrade.subprocess, 'check_output', return_value=plistlib.dumps({'FilesystemType': 'apfs', 'VolumeUUID': 'fixture-volume', 'DeviceIdentifier': 'fixture-disk', 'MountPoint': str(fake_volume)})):
                     upgrade.upgrade(kit)
                     assert sha(kit / 'runtime/ui/state.sqlite') == before_private
                     assert (kit / 'scripts/fixture.py').read_text() == 'new fixture'

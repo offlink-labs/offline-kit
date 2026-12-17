@@ -240,6 +240,7 @@ class ChatTests(unittest.TestCase):
         cid=memory.save_exchange('What is alpha?','Original answer',[],'local')['conversation_id']
         with sqlite3.connect(memory.db) as con:
             con.execute('DROP TABLE conversation_context')
+            con.execute('PRAGMA user_version=0')  # Simulate the unversioned pre-context store.
         for _ in range(2):
             reopened=UIMemory(self.root).get_conversation(cid)
             self.assertIsNone(reopened['context'])

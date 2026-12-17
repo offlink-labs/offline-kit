@@ -71,6 +71,9 @@ class DiagnosticStore:
                 with directory.open('store.lock', 'ab') as lock:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                     try:
+                        # A process can stop before the atomic replacement. Never
+                        # replay its staging file, including after a clear.
+                        directory.unlink('events.next')
                         yield directory
                     finally:
                         fcntl.flock(lock, fcntl.LOCK_UN)
@@ -117,14 +120,14 @@ class DiagnosticStore:
     def record(self, code, *, duration_ms=None):
         if not isinstance(code, str) or code not in EVENTS:
             return False
-        component, severity = EVENTS[code]
-        row = dict(timestamp=self.now().isoformat(timespec='seconds'),
-                   component=component, code=code, severity=severity)
-        if duration_ms is not None:
-            row['duration_ms'] = duration_ms
-        if not valid_event(row):
-            return False
         try:
+            component, severity = EVENTS[code]
+            row = dict(timestamp=self.now().isoformat(timespec='seconds'),
+                       component=component, code=code, severity=severity)
+            if duration_ms is not None:
+                row['duration_ms'] = duration_ms
+            if not valid_event(row):
+                return False
             with self._directory() as directory:
                 rows = self._retained(self._read(directory))
                 self._write(directory, [*rows, row])
@@ -151,6 +154,21 @@ class DiagnosticStore:
             return True
         except Exception:
             return False
+
+
+def diagnostic_snapshot(value):
+    """Revalidate and copy at export, even if a caller bypasses the store."""
+    unavailable = {'status': 'unavailable', 'events': []}
+    if (not isinstance(value, dict) or set(value) != {'status', 'events'}
+            or value['status'] != 'available'):
+        return unavailable
+    rows = value['events']
+    if (not isinstance(rows, list) or len(rows) > MAX_EVENTS
+            or not all(map(valid_event, rows))):
+        return unavailable
+    if len(serialize(rows).encode('utf-8')) > MAX_BYTES:
+        return unavailable
+    return {'status': 'available', 'events': [dict(row) for row in rows]}
 
 
 def support_report(health, diagnostics, *, packaged=False):
@@ -180,5 +198,5 @@ def support_report(health, diagnostics, *, packaged=False):
                                          'available' if health.get('model_service_available') is True else 'unavailable'),
                        'selected_model': ('not_enabled' if packaged else
                                           'available' if health.get('model_available') is True else 'unavailable')},
-        'diagnostics': diagnostics,
+        'diagnostics': diagnostic_snapshot(diagnostics),
     }

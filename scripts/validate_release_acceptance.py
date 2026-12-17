@@ -22,7 +22,12 @@ def filled(value):
 
 def blockers(record, build, ci):
     errors = []
-    if record['schema'] != 1 or record['build'] != build or build['policy_sha256'] != fingerprint(POLICY):
+    # Earlier records bind the same archive/source/files without the additive
+    # versioned-inventory byte pin. Preserve their comparison and decision.
+    comparable_build = dict(build)
+    if 'package_inventory_sha256' not in record['build']:
+        comparable_build.pop('package_inventory_sha256', None)
+    if record['schema'] != 1 or record['build'] != comparable_build or build['policy_sha256'] != fingerprint(POLICY):
         errors.append('Artifact, source, schema or policy changed')
     today = datetime.datetime.now(datetime.timezone.utc).date()
     if datetime.date.fromisoformat(build['advisory_expires']) < today:
@@ -51,6 +56,8 @@ def blockers(record, build, ci):
     for name, expected in checks().items():
         row = record['checks'].get(name, {})
         state = row.get('status')
+        if not filled(row.get('reviewer')):
+            errors.append('Reviewer: ' + name)
         if (row.get('expected') != expected or not filled(row.get('observed'))
                 or not link(row.get('evidence'))):
             errors.append('Evidence: ' + name)
@@ -78,12 +85,12 @@ def summary(record):
     print(f"## {build['tag']} · {record['decision']}")
     print(f"\nBuild `{build['build_sha']}` · SHA-256 `{build['sha256']}`")
     print(f"\nReview ID `{review_id(record)}`")
-    print('\n| Check | Result | Observed | Evidence |\n|---|---|---|---|')
+    print('\n| Check | Result | Reviewer | Observed | Evidence |\n|---|---|---|---|---|')
     for name, result in record['ci'].items():
         state, url = result if isinstance(result, list) else (result, '')
-        print(f"| {name} | {state} | | {url} |")
+        print(f"| {name} | {state} | | | {url} |")
     for name, row in record['checks'].items():
-        print(f"| {name} | {row['status']} | {row['observed']} | {row['evidence']} |")
+        print(f"| {name} | {row['status']} | {row.get('reviewer') or 'Pending attribution'} | {row['observed']} | {row['evidence']} |")
 
 
 if __name__ == '__main__':

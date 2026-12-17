@@ -17,6 +17,7 @@ class OllamaDiscoveryTests(unittest.TestCase):
             # Discovery is independent of the separately tested host and SSD guards.
             (root / 'bootstrap.sh').write_text(source.read_text().replace(
                 '  require_ssd\n', '  : # mount guard tested separately\n').replace(
+                '  storage_preflight metadata || return 1\n', '  : # storage guard tested separately\n').replace(
                 'start|start-chat) check_mac; start ;;', 'start|start-chat) start ;;'))
             home = Path(temp) / 'home'
             binary = home / 'Applications/Ollama.app/Contents/Resources/ollama'

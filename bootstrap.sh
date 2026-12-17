@@ -237,6 +237,7 @@ check_ollama_port() {
   fi
 }
 start() {
+  storage_preflight metadata || return 1
   folders
   check_ollama_port
   if owned_listener_ready; then info 'SSD-owned Ollama already running'; return; fi

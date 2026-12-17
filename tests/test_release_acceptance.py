@@ -1,10 +1,13 @@
 import datetime
+import copy
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -24,7 +27,7 @@ class AcceptanceTests(unittest.TestCase):
             env.update(os_version=str(env['target'][2]) + '.1', machine='fixture',
                        browser='browser 1', runtime='runtime 1')
         for row in self.record['checks'].values():
-            row.update(status='pass', observed='verified', evidence=URL)
+            row.update(status='pass', observed='verified', evidence=URL, reviewer='fixture reviewer')
         self.record['decision'] = 'accept'
         self.approve()
 
@@ -39,6 +42,40 @@ class AcceptanceTests(unittest.TestCase):
     def test_complete(self):
         self.assertEqual(len(self.record['checks']), 45)
         self.assertEqual(self.errors(), [])
+
+    def test_each_check_requires_reviewer_even_with_fresh_approval(self):
+        row = self.record['checks']['A/chat']
+        for reviewer in (None, '', '   ', [], {}, 3, True):
+            with self.subTest(reviewer=reviewer):
+                row['reviewer'] = reviewer
+                self.approve()
+                self.assertIn('Reviewer: A/chat', self.errors())
+        del row['reviewer']
+        self.approve()
+        self.assertIn('Reviewer: A/chat', self.errors())
+
+    def test_changed_reviewer_voids_approval(self):
+        self.record['checks']['A/chat']['reviewer'] = 'different reviewer'
+        self.assertIn('Explicit approval required for this record and all exceptions', self.errors())
+
+    def test_collector_leaves_reviewer_pending(self):
+        record = runner.generate(self.build, self.ci)
+        self.assertTrue(all(row['reviewer'] == '' for row in record['checks'].values()))
+        self.assertEqual(record['decision'], 'reject')
+        self.assertIsNone(record['approval'])
+
+    def test_additive_inventory_pin_preserves_legacy_comparison(self):
+        self.build['package_inventory_sha256'] = 'c' * 64
+        self.assertEqual(self.errors(), [])
+        self.record['decision'] = 'reject'
+        self.record['approval'] = None
+        self.assertTrue(self.errors())
+
+    def test_inventory_pin_mismatch_blocks_even_with_fresh_approval(self):
+        self.build['package_inventory_sha256'] = 'c' * 64
+        self.record['build']['package_inventory_sha256'] = 'd' * 64
+        self.approve()
+        self.assertIn('Artifact, source, schema or policy changed', self.errors())
 
     def test_expired_build_review(self):
         self.build['mitigation_expires'] = '2020-01-01'
@@ -122,6 +159,83 @@ class AcceptanceTests(unittest.TestCase):
             Path(str(path) + '.sha256').write_text('bad')
             with self.assertRaisesRegex(ValueError, 'Sidecar'):
                 runner.inspect_archive(path, 'a' * 40, 'v1')
+
+
+class AcceptanceInventoryConsumptionTests(unittest.TestCase):
+    """Exercise the acceptance consumer against an independent verifier result."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.archive = self.root / 'kit.tar.gz'
+        self.archive.write_bytes(b'independently verified archive fixture')
+        self.digest = hashlib.sha256(self.archive.read_bytes()).hexdigest()
+        Path(str(self.archive) + '.sha256').write_text(f'{self.digest}  kit.tar.gz\n')
+        self.sha = 'a' * 40
+        self.files = {name: b'fixture bytes' for name in (
+            'docs/releases/v1.md', 'frontend/dist/THIRD_PARTY_NOTICES.txt',
+            'manual/THIRD-PARTY-NOTICES.txt', 'schemas/product/UNICODE-LICENSE.txt',
+            'config/map-gazetteer.json')}
+        for name in ('picomatch-mitigation-review', 'dependency-advisory-review'):
+            self.files[f'config/{name}.json'] = b'{"expires_at":"2099-01-01"}'
+        self.metadata = {name: {'bytes':len(raw), 'sha256':hashlib.sha256(raw).hexdigest()}
+                         for name, raw in self.files.items()}
+        self.info = {'files':self.metadata, 'sha256':self.digest, 'local_path_review':[]}
+        self.inventory = runner.package_inventory.build(files=self.metadata,
+            archive={'name':self.archive.name, 'bytes':self.archive.stat().st_size, 'sha256':self.digest},
+            source_commit=self.sha, package_version='v1')
+        self.raw = None
+
+    def git(self, *args):
+        if args[:2] == ('cat-file', '-t'):
+            return b'commit'
+        if args[0] == 'ls-tree':
+            return b''.join(f'100644 blob {name}\t{name}\0'.encode() for name in self.files)
+        if args[:2] == ('cat-file', 'blob'):
+            return self.files[args[2]]
+        raise AssertionError(args)
+
+    def inspect(self, mutate=None, missing=False):
+        def verify(path, output, **kwargs):
+            self.assertEqual(kwargs['source_commit'], self.sha)
+            self.assertEqual(kwargs['package_version'], 'v1')
+            value = copy.deepcopy(self.inventory)
+            if mutate:
+                mutate(value)
+            self.raw = runner.package_inventory.dumps(value).encode()
+            if not missing:
+                (output / 'package-inventory.json').write_bytes(self.raw)
+            return copy.deepcopy(self.info)
+        blobs = b''.join(f'{name} blob {len(raw)}\n'.encode() + raw + b'\n'
+                         for name, raw in self.files.items())
+        with patch.object(runner.rc, 'verify', side_effect=verify), patch.object(runner.rc, 'REQUIRED', set()), \
+                patch.object(runner, 'git', side_effect=self.git), \
+                patch.object(runner.subprocess, 'check_output', return_value=blobs):
+            return runner.inspect_archive(self.archive, self.sha, 'v1')
+
+    def test_generated_inventory_is_consumed_and_exact_bytes_pinned(self):
+        build = self.inspect()
+        self.assertEqual(build['package_inventory_sha256'], hashlib.sha256(self.raw).hexdigest())
+        self.assertEqual(build['inventory_sha256'], runner.fingerprint(self.metadata))
+
+    def test_missing_versioned_inventory_rejected(self):
+        with self.assertRaises(FileNotFoundError):
+            self.inspect(missing=True)
+
+    def test_valid_but_conflicting_inventory_rejected(self):
+        changes = {
+            'package': lambda v: v.update(package_id='other-package'),
+            'version': lambda v: v.update(package_version='v2'),
+            'source': lambda v: v.update(source_commit='b' * 40),
+            'archive-name': lambda v: v['archive'].update(name='other.tar.gz'),
+            'archive-size': lambda v: v['archive'].update(bytes=1),
+            'archive-digest': lambda v: v['archive'].update(sha256='b' * 64),
+            'missing-file': lambda v: v['files'].pop(),
+            'file-digest': lambda v: v['files'][0].update(sha256='c' * 64),
+        }
+        for name, mutate in changes.items():
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                self.inspect(mutate)
 
 
 class DistributionWorkflowTests(unittest.TestCase):

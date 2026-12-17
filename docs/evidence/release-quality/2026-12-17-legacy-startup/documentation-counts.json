@@ -1,0 +1,41 @@
+{
+  "corrected_baseline": {
+    "pages": 50,
+    "words": 37963
+  },
+  "published_baseline": {
+    "pages": 49,
+    "words": 37816
+  },
+  "historical_cohort": {
+    "pages": 23,
+    "words": 19921
+  },
+  "additional_live_procedures": [
+    {
+      "path": "docs/reference/UPDATE_COMPATIBILITY.md",
+      "words": 1750,
+      "counted": true,
+      "reason": "Whole mixed contract/procedure page including trust policy counted conservatively"
+    }
+  ],
+  "excluded_new_files": {
+    "docs/RELEASE_STATUS.md": "Generated evidence and navigation only; refresh instructions counted in RELEASE_ACCEPTANCE.md.",
+    "docs/reference/READER_ACCEPTANCE.md": "Pointer only; full procedure counted within docs/testing.md.",
+    "docs/reference/NETWORK_OBSERVATIONS.md": "Pointer and compatibility anchors only; full procedure counted within docs/testing.md."
+  },
+  "current_total": {
+    "pages": 24,
+    "words": 21671
+  },
+  "caps": {
+    "pages": 24,
+    "words": 24580
+  },
+  "exact_duplicate_groups": 0,
+  "reduction_percent": {
+    "pages": 52.0,
+    "words": 42.92
+  },
+  "expanded_exact_duplicate_groups": 0
+}

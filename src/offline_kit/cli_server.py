@@ -4,15 +4,47 @@ import argparse
 import logging
 from contextlib import ExitStack
 import os
+from pathlib import Path
 import socket
 import sys
 import threading
 import webbrowser
 
-import uvicorn
+from .legacy_startup import StartupError, inspect_startup
 
-from .paths import PathError, ReadPaths
-from .web import ROOT, create_app
+
+def _arguments():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--port', type=int, default=8011, metavar='PORT')
+    parser.add_argument('--no-browser', action='store_true',
+                        help='Do not open the default browser after startup')
+    args = parser.parse_args()
+    if not 1 <= args.port <= 65535:
+        parser.error('port must be between 1 and 65535')
+    return parser, args
+
+
+def _readiness(parser, root):
+    try:
+        return inspect_startup(root)
+    except StartupError as exc:
+        parser.error(f'{exc.code}: {exc}')
+
+
+# CLI execution must diagnose missing dependencies before importing the server.
+# Parsing first also keeps --help available without a provisioned runtime.
+_validated_entry = None
+if __name__ == '__main__':
+    _parser, _args = _arguments()
+    _validated_entry = (_args, _readiness(_parser, Path(__file__).resolve().parents[2]))
+
+try:
+    import uvicorn
+    from .web import ROOT, create_app
+except ImportError:
+    if __name__ != '__main__':
+        raise
+    _parser.error('runtime_unavailable: The local Python environment cannot load the UI tools. Restore the locked offline runtime and retry.')
 
 
 def listen(port):
@@ -71,18 +103,14 @@ def run(port, *, app_factory, log_level='info', open_browser=False):
                       if open_browser else None).run(sockets=sockets)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port', type=int, default=8011, metavar='PORT')
-    parser.add_argument('--no-browser', action='store_true',
-                        help='Do not open the default browser after startup')
-    args = parser.parse_args()
-    if not 1 <= args.port <= 65535:
-        parser.error('port must be between 1 and 65535')
-    try:
-        ReadPaths.checkout(ROOT).check()
-    except PathError as exc:
-        parser.error(f'Unavailable workspace ({exc.code})')
+def main(validated=None):
+    if validated is None:
+        parser, args = _arguments()
+        readiness = _readiness(parser, ROOT)
+    else:
+        args, readiness = validated
+    for warning in readiness['warnings']:
+        print(warning['message'], file=sys.stderr)
     login_fd = os.environ.pop('OFFLINE_KIT_LOGIN_OUTPUT_FD', None)
 
     def application(ports):
@@ -94,4 +122,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(_validated_entry)

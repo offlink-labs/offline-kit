@@ -205,6 +205,15 @@ def validate(data, root=ROOT):
     contract = data.get('recovery_contract', {})
     require(contract.get('metadata_backup', {}).get('included') == list(included), 'Recovery contract inclusion drift')
     require(bool(contract.get('metadata_backup', {}).get('excluded_examples')), 'Missing recovery exclusion examples')
+    workspace = contract.get('workspace_backup', {})
+    for field, constant in (('included', 'WORKSPACE_INCLUDED'), ('excluded', 'WORKSPACE_EXCLUDED'),
+                            ('excluded_controls', 'WORKSPACE_CONTROLS'), ('skipped_directories', 'SKIP_DIRS')):
+        actual = next(ast.literal_eval(n.value) for n in recovery.body if isinstance(n, ast.Assign)
+                      and any(isinstance(t, ast.Name) and t.id == constant for t in n.targets))
+        expected = sorted(actual) if field == 'skipped_directories' else list(actual)
+        require(workspace.get(field) == expected, 'Workspace backup scope classification drift: ' + field)
+    require(workspace.get('schema_version') == 2 and workspace.get('scope') == 'workspace'
+            and workspace.get('private_data') is True, 'Missing workspace backup private-data classification')
     # Exercise the closed report projection with synthetic values only; no service or network call.
     sys.path.insert(0, str(root))
     try:
@@ -258,7 +267,18 @@ def render(data):
     lines += ['', '## Journey observations still required', '']
     for name,j in data['journeys'].items():
         lines += [f"- **{name} — pending:** {j['procedure']} Stores: {', '.join(j['stores'])}. Operations: {', '.join(j['operations'])}."]
-    lines += ['', '## Recovery contract', '', 'The metadata backup selects `config/`, `projects/`, `index/library-state.json` and two product identity files. It excludes UI state, knowledge, the search catalog and models. Verify the manifest before restoring into an empty target. Whole-folder upgrade copies these files, but rollback does not merge later edits. If data changed after upgrade, rollback blocks until `--retain-upgraded-copy` is chosen; later edits then remain in the adjacent upgraded copy.', '', '## Boundaries and open work', ''] + ['- ' + s for s in data['limitations']]
+    workspace = data['recovery_contract']['workspace_backup']
+    lines += ['', '## Recovery contract', '',
+              'Metadata backup remains the default schema 1 scope: `config/`, `projects/`, `index/library-state.json` and two product identity files. It excludes UI state, knowledge, the search catalog and models.', '',
+              'Explicit `--scope workspace` selects schema 2 and includes private history, settings and credential configuration. The manifest records the exact scope below; the verifier rejects scope changes and unclassified paths.', '',
+              '- Included: ' + ', '.join('`' + path + '`' for path in workspace['included']) + '.',
+              '- Excluded subtrees: ' + ', '.join('`' + path + '`' for path in workspace['excluded']) + '.',
+              '- Excluded control files: ' + '; '.join(workspace['excluded_controls']) + '.',
+              '- Skipped dependency/cache directories: ' + ', '.join('`' + path + '`' for path in workspace['skipped_directories']) + '.',
+              '- Conditions: ' + workspace['conditions'], '- Restore: ' + workspace['restore'],
+              '- Limits: ' + workspace['limits'], '',
+              'Whole-folder upgrade is a separate operation. Rollback does not merge later edits; it blocks until `--retain-upgraded-copy` is chosen, leaving those edits in the adjacent upgraded copy.', '',
+              '## Boundaries and open work', ''] + ['- ' + s for s in data['limitations']]
     return '\n'.join(lines) + '\n'
 
 

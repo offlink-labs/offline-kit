@@ -41,6 +41,8 @@ jobs:
         run: |
           python scripts/check_data_inventory.py
           python -m unittest discover -s tests -p test_data_inventory.py -v
+      - name: Release traceability and generated status
+        run: python scripts/release_traceability.py --check
       - name: Install FFmpeg test tools
         run: |
           if [ "${{ runner.os }}" = "Linux" ]; then

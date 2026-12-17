@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 
 import verify_alpha_rc as rc
+import package_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = json.loads((ROOT / 'config/release-acceptance.json').read_text())
@@ -51,7 +52,13 @@ def inspect_archive(path, sha, tag):
         'manual/THIRD-PARTY-NOTICES.txt', 'schemas/product/UNICODE-LICENSE.txt'}
     required.add('config/map-gazetteer.json')
     with tempfile.TemporaryDirectory() as tmp:
-        info = rc.verify(path, Path(tmp), required=required, source_commit=sha)
+        info = rc.verify(path, Path(tmp), required=required, source_commit=sha, package_version=tag)
+        inventory_raw = (Path(tmp) / 'package-inventory.json').read_bytes()
+        inventory = package_inventory.loads(inventory_raw)
+        package_inventory.validate_against(inventory, files=info['files'],
+            archive={'name':path.name, 'bytes':path.stat().st_size, 'sha256':info['sha256']},
+            source_commit=sha, package_version=tag)
+        inventory_digest = hashlib.sha256(inventory_raw).hexdigest()
     if info['local_path_review'] or digest != info['sha256']:
         raise ValueError('Archive changed or contains local path findings')
     policy = json.loads(git('cat-file', 'blob', tree['config/picomatch-mitigation-review.json']))
@@ -78,7 +85,8 @@ def inspect_archive(path, sha, tag):
     return dict(tag=tag, build_sha=sha, artifact=path.name, sha256=digest,
                 files=len(info['files']), tracked_matches=len(tracked),
                 mitigation_expires=policy['expires_at'], advisory_expires=advisory['expires_at'],
-                inventory_sha256=fingerprint(info['files']), policy_sha256=fingerprint(POLICY))
+                inventory_sha256=fingerprint(info['files']), package_inventory_sha256=inventory_digest,
+                policy_sha256=fingerprint(POLICY))
 
 
 def ci_results(path, sha):
@@ -96,7 +104,7 @@ def generate(build, ci):
     return dict(schema=1, build=build, ci=ci, collected=datetime.date.today().isoformat(),
                 environments={key: dict(target=target, os_version='', machine='', browser='', runtime='')
                               for key, target in POLICY['environments'].items()},
-                checks={key: dict(expected=value, observed='', status='deferred', evidence='')
+                checks={key: dict(expected=value, observed='', status='deferred', evidence='', reviewer='')
                         for key, value in checks().items()},
                 decision='reject', approval=None)
 

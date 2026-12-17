@@ -19,3 +19,7 @@ python3 scripts/upgrade_alpha4.py /Volumes/EXAMPLE/Kit --rollback --retain-upgra
 The older kit becomes active at the original path. Later edits remain in the adjacent upgraded copy; the command does not merge them. Keep that copy until you have moved or reviewed every needed edit. The tool compares file contents in the two folders, including added and deleted files. It refuses links and unsupported entries during the comparison.
 
 The fixture tests cover the include/exclude matrix, checksum failure, interrupted metadata publication, default rollback block and explicit retained-copy choice. They do not qualify a power loss during APFS exchange or a drive failure. See the [trace and remaining checks](README.md).
+
+## Later workspace-backup scope
+
+The preceding record describes the metadata-only tool at that review. The current development implementation also offers an explicit schema 2 workspace backup, including private UI state, content and models. Its scope, acknowledgement and recovery steps are maintained in [workspace backup and restore](../../RECOVERY.md#back-up-and-restore-workspace-data). This addition does not turn the earlier metadata fixtures into full-workspace or physical-drive acceptance.

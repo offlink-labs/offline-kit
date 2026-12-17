@@ -33,6 +33,10 @@ PAGES = {
 
     "docs/TARGET_M1_ACCEPTANCE.reference.md": ("m1-acceptance-record", "Historical M1 procedures and results"),
     "docs/reviews/PHYSICAL_RELEASE_TESTS.md": ("physical-release-evidence", "Physical release trial evidence"),
+    "docs/reference/READER_ACCEPTANCE.md": ("reader-acceptance", "Independent reader checks"),
+    "docs/reference/NETWORK_OBSERVATIONS.md": ("network-observations", "Review network captures"),
+    "docs/reference/UPDATE_COMPATIBILITY.md": ("update-compatibility", "Update compatibility"),
+    "docs/RELEASE_STATUS.md": ("release-status", "Current release decision"),
     "docs/RELEASE_ACCEPTANCE.md": ("release-acceptance", "Review a release"),
     "docs/RELEASE_ROLLBACK.md": ("release-rollback", "Rehearse a release rollback"),
     "docs/TRAFFIC.md": ("traffic-reporting", "Read repository traffic"),

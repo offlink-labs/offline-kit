@@ -80,6 +80,19 @@ class RecoveryTests(unittest.TestCase):
             recovery.restore(self.backup, self.base / 'rejected', self.guard())
         self.assertFalse((self.base / 'rejected').exists())
 
+    def test_new_source_file_during_backup_blocks_publication(self):
+        original = recovery._copy_file
+        def adding_file(*args, **kwargs):
+            result = original(*args, **kwargs)
+            (self.root / 'projects/late-note.txt').write_text('must not be omitted')
+            return result
+        with patch.object(recovery, '_copy_file', side_effect=adding_file):
+            with self.assertRaisesRegex(recovery.RecoveryError, 'source changed'):
+                recovery.create(self.root, self.backup, self.guard())
+        self.assertFalse(self.backup.exists())
+        self.assertEqual((self.root / 'projects/late-note.txt').read_text(), 'must not be omitted')
+        self.assertEqual(list(self.base.glob('.offline-kit-backup-*')), [])
+
     def test_corrupt_backup_cannot_restore(self):
         recovery.create(self.root, self.backup, self.guard())
         (self.backup / 'config/settings.json').write_text('corrupt')

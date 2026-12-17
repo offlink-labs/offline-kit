@@ -15,6 +15,9 @@ import stat
 from threading import RLock
 
 
+SCHEMA_VERSION = 1
+
+
 class MemoryErrorSafe(RuntimeError):
     """The local UI state cannot be accessed safely."""
 
@@ -74,12 +77,64 @@ class UIMemory:
             raise MemoryErrorSafe('SSD UI state unavailable') from exc
         return True
 
+    def _preflight_database(self):
+        """Inspect closed DELETE-journal stores without triggering SQLite recovery.
+
+        This check is for stopped/serialized stores, not hostile concurrent writers.
+        The version is checked again inside the migration transaction.
+        """
+        try:
+            for suffix in ('-wal', '-shm', '-journal'):
+                sidecar = self.db.with_name(self.db.name + suffix)
+                try:
+                    info = sidecar.lstat()
+                except FileNotFoundError:
+                    continue
+                if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                        or info.st_dev != self.identity[0] or info.st_size):
+                    raise MemoryErrorSafe('UI state needs recovery before it can open. Close the app and keep the database with its companion files. Use a compatible kit or restore a verified backup; do not delete the companion files.')
+            try:
+                fd = os.open(self.db, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            except FileNotFoundError:
+                return
+            try:
+                info = os.fstat(fd)
+                if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                        or info.st_dev != self.identity[0]):
+                    raise MemoryErrorSafe('UI state database is unsafe.')
+                if info.st_size == 0:
+                    return
+                header = os.read(fd, 100)
+                if len(header) != 100 or header[:16] != b'SQLite format 3\0':
+                    raise MemoryErrorSafe('UI state could not be verified. Keep the database and restore a verified backup.')
+                version = int.from_bytes(header[60:64], 'big', signed=True)
+                if version not in (0, SCHEMA_VERSION):
+                    raise MemoryErrorSafe('UI state uses an unsupported version; keep the database and use a compatible kit.')
+            finally:
+                os.close(fd)
+        except OSError:
+            raise MemoryErrorSafe('UI state could not be inspected safely. Close the app, reconnect the drive and retry.') from None
+
     def _connect(self):
         self._check(create=True)
+        self._preflight_database()
         con = sqlite3.connect(self.db, timeout=5)
         con.row_factory = sqlite3.Row
-        con.execute('PRAGMA foreign_keys=ON')
-        con.executescript('''
+        try:
+            version = con.execute('PRAGMA user_version').fetchone()[0]
+            if version not in (0, SCHEMA_VERSION):
+                raise MemoryErrorSafe('UI state uses an unsupported version; keep the database and use a compatible kit.')
+            con.execute('PRAGMA foreign_keys=ON')
+            if version == SCHEMA_VERSION:
+                return con
+            con.execute('BEGIN IMMEDIATE')
+            version = con.execute('PRAGMA user_version').fetchone()[0]
+            if version == SCHEMA_VERSION:
+                con.rollback()
+                return con
+            if version != 0:
+                raise MemoryErrorSafe('UI state version changed; use a compatible kit.')
+            schema = '''
             CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY CHECK(id=1),
                 auto_save INTEGER NOT NULL, retention_days INTEGER NOT NULL,
                 display_name TEXT, updated_at TEXT NOT NULL);
@@ -109,7 +164,18 @@ class UIMemory:
                 action TEXT NOT NULL, created_at TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS pending_deletions (conversation_id TEXT PRIMARY KEY);
             INSERT OR IGNORE INTO settings VALUES (1,1,90,NULL,'1970-01-01T00:00:00+00:00');
-        ''')
+            '''
+            # Static additive migration: existing rows are never rewritten.
+            # Individual statements keep schema and version in one transaction.
+            for statement in schema.split(';'):
+                if statement.strip():
+                    con.execute(statement)
+            con.execute(f'PRAGMA user_version={SCHEMA_VERSION}')
+            con.commit()
+        except BaseException:
+            con.rollback()
+            con.close()
+            raise
         return con
 
     def list_translations(self):

@@ -1,5 +1,7 @@
 # Software release acceptance
 
+[Check the current candidate and recorded decision](RELEASE_STATUS.md). Its roadmap links show where to find tests and evidence; open gates remain open.
+
 Review each kit archive against its own digest and acceptance record. [Alpha.4 review](evidence/releases/v0.1.0-alpha.4/README.md) is the first blocked example. This implements the software gate for [#17](https://github.com/offlink-labs/offline-kit/issues/17). Keep [#16](https://github.com/offlink-labs/offline-kit/issues/16) open until the tested release has an explicit distribution decision.
 
 A published archive can still be blocked. Treat it as a candidate until its exact
@@ -154,7 +156,7 @@ Collection creates a new JSON record exclusively. A fresh record always rejects.
 The version 1 schema follows the [generated record](evidence/releases/v0.1.0-alpha.4/acceptance.json). Keep build, expected, environment targets and CI fields intact. Complete the following fields.
 
 1. In each environment record `os_version`, `machine`, `browser` and `runtime`. Put storage observations in machine or the linked test log. Record the actual sign-in path and any enabled login method.
-2. For each check record `pass`, `fail` or `deferred`, a specific observed result and an HTTPS evidence link. The reviewer must open links and confirm they support this digest. The validator checks link form only.
+2. For each check record `pass`, `fail` or `deferred`, a specific observed result, an HTTPS evidence link and `reviewer` as a role or neutral ID. Reviewer attribution is required for deferred checks too. The reviewer must open links and confirm they support this digest. The validator checks link form only. Changing attribution or evidence requires fresh approval.
 3. Each manual deferral needs `risk`, `mitigation`, `owner` (role) and a future ISO date in `expires`. Link the deferral rationale. Failure, missing CI, expired build reviews, privacy and license review cannot be waived. Hardware exceptions keep the underlying physical tests open.
 4. Keep `decision` at `reject` while blocked. For a proposed acceptance set it to `accept` or, with deferrals, `accept-with-limitations`. Run the report target. The review ID hashes every field except approval, including the artifact digest, source, results, policy and decision.
 5. Obtain explicit approval referencing the review ID and every exception. Set `approval` to an object containing `role`, `date` (YYYY-MM-DD), `url` (HTTPS decision record), `review_id` and `exceptions` (sorted deferred check IDs, otherwise an empty array). Run verify again. Any changed evidence requires fresh approval. Preserve the reviewed JSON under `docs/evidence/releases/<tag>/acceptance.json`. For multiple assets use separate records and dispatch each separately using the workflow record filename input.
@@ -170,3 +172,16 @@ Restrict changes to the repository variable APPROVED_RELEASE_REVIEW_ID to author
 The job resolves the actual tag, downloads the exact asset and sidecar, checks live protection requirements and GitHub Actions results, reruns verification, and compares the independent approval. Missing settings, changed rules or truncated check responses block the job. Local JSON alone cannot authorize hosted distribution. Require a successful distribution run for these bytes before promotion. The job does not publish, revoke assets or change repository rules. Direct GitHub release creation remains possible outside this workflow.
 
 Run `python3 -m unittest discover -s tests -p test_release_acceptance.py -v` to exercise approval, integrity and failure paths.
+
+## Refresh the release status
+
+Update `config/release-traceability.json` when nominating a candidate; retain older evidence. Complete observations and reviewer roles in the existing acceptance record. Do not copy results between archive digests.
+
+```sh
+python3 scripts/release_traceability.py --write
+python3 scripts/release_traceability.py --check
+```
+
+`--check` rejects missing references, stale candidate pins, changed policy, conflicting decisions and a stale generated page. It performs no network or archive operations. HTTPS evidence still needs human review; use the exact-archive acceptance verifier before approval.
+
+[Independent reader acceptance](testing.md#independent-reader-acceptance) remains open for #40 and #42. The generated status page records that limitation; automated navigation checks cannot close it.

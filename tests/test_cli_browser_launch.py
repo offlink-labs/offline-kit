@@ -147,7 +147,7 @@ class BrowserLaunchPolicyTests(unittest.TestCase):
              mock.patch.object(sys.stdin, 'isatty', return_value=stdin), \
              mock.patch.object(sys.stdout, 'isatty', return_value=stdout), \
              mock.patch.dict(os.environ, env or {}, clear=True), \
-             mock.patch.object(cli_server.ReadPaths, 'checkout'), \
+             mock.patch.object(cli_server, 'inspect_startup', return_value={'warnings':[]}), \
              mock.patch.object(cli_server, 'run') as run:
             cli_server.main()
             return run.call_args.kwargs

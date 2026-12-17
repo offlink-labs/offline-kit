@@ -1,0 +1,62 @@
+{
+  "asset_allocated_bytes": 21484273664,
+  "asset_bytes": 21474836480,
+  "asset_nonsparse": true,
+  "backup": {
+    "allocated_bytes": 21529079808,
+    "files": 10006,
+    "logical_bytes": 21479360197
+  },
+  "backup_estimate_bytes": 21477528387,
+  "backup_manifest_sha256": "60948c0956547e025344b9743bf7cdfa6028c5393053acb5f6f118ba5fda2db7",
+  "capacity_available_bytes": 257428971520,
+  "capacity_required_bytes": 64815824896,
+  "checks": {
+    "note": "Synthetic SQLite schemas; this does not qualify application migrations or model inference.",
+    "private_rows": true,
+    "settings": true,
+    "sqlite_search": true
+  },
+  "code_sha256": {
+    "recovery": "6aa80aa98b2af46a5992471b4d968cf623364a8b9654ee868e08cc4674071c48",
+    "rehearsal": "753a596073edd321c150b4959a7379b4f7cf6023688fd3fa189d222dbc8fa2df"
+  },
+  "documents": 10000,
+  "elapsed": {
+    "backup_seconds": 31.172109291888773,
+    "fixture_seconds": 26.644071999937296,
+    "rejection_seconds": 0.011857833247631788,
+    "restore_seconds": 39.00693316711113,
+    "total_seconds": 137.87950866715983,
+    "verify_output_seconds": 10.803399708122015
+  },
+  "fixture_removed": true,
+  "inventory_sha256": {
+    "backup": "4a2b43fcfe0d478191228f8ddaddc0c3123aa7adb832b4c1c4c11f068122d48d",
+    "input": "4a2b43fcfe0d478191228f8ddaddc0c3123aa7adb832b4c1c4c11f068122d48d",
+    "output": "4a2b43fcfe0d478191228f8ddaddc0c3123aa7adb832b4c1c4c11f068122d48d"
+  },
+  "observed_three_copy_allocated_bytes": 64575180800,
+  "observed_three_copy_logical_bytes": 64434416971,
+  "output": {
+    "allocated_bytes": 21518856192,
+    "files": 10005,
+    "logical_bytes": 21477528387
+  },
+  "physical_separate_drive_acceptance": false,
+  "python": "3.13.7",
+  "recorded_at": "2026-12-17T13:05:25.265551+00:00",
+  "rejected_backups": {
+    "missing": true,
+    "tampered": true
+  },
+  "result": "passed",
+  "schema_version": 1,
+  "source": {
+    "allocated_bytes": 21527244800,
+    "files": 10005,
+    "logical_bytes": 21477528387
+  },
+  "source_path_unavailable_during_restore": true,
+  "synthetic_only": true
+}

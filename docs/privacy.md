@@ -20,7 +20,7 @@ The kit’s browser service normally uses `127.0.0.1:8011`, and managed Ollama u
 | Documents and model files | Kept on the drive until you manage them. Clearing app memory leaves source files in place. |
 | Search index | Can contain excerpts from your documents. Filename filtering cannot catch every secret inside ordinary text. |
 | Conversations and activity | Stored under `runtime/ui/`. Conversation auto-save starts enabled, with a 90-day retention setting. |
-| Private backup | Includes selected configuration and projects, which may contain credentials and Git history. See [backup contents](RECOVERY.md#check-what-is-included). |
+| Private backup | Metadata scope includes selected configuration and projects, which may contain credentials and Git history. Explicit [workspace scope](RECOVERY.md#back-up-and-restore-workspace-data) also includes private app history, settings, content and models. Restore requires acknowledgement that older private data can return. |
 | Exported support report | A separate file saved by your browser. Local retention and clearing do not remove exported copies. |
 
 Use Settings to turn off conversation auto-save or change retention. Turning off saving does not erase older conversations. Delete a conversation or use the memory deletion controls for existing history. Clearing memory also removes saved translations and reading state. Resetting settings is a separate action.
@@ -42,3 +42,5 @@ Review sensitive files before indexing them. Treat downloaded documents and repo
 ## Public release review
 
 Each release needs its own archive privacy review. That review does not establish that all Git history, accounts or external copies have been reviewed. See [safe support reporting](troubleshooting.md#make-a-good-bug-report), [recovery](RECOVERY.md) and [setup](../GETTING_STARTED.md).
+
+For process and browser capture requirements, see [review captured network observations](testing.md#review-captured-network-observations). Automated fixture checks do not replace that review.
