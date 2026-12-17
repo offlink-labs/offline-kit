@@ -1,0 +1,45 @@
+{
+  "implementation_revision": "565276a5380e3559c23454b1e5180f3936ce47f7",
+  "release_archive_sha256": null,
+  "review": "Automated checks and agent code review; physical and independent acceptance remain open",
+  "hosted_ci": "not run; local branch not pushed",
+  "unit_tests": 1786,
+  "skips": 0,
+  "handbooks": {
+    "website": "passed",
+    "offline": "passed",
+    "required_chapters": 8,
+    "local_targets": 476,
+    "external_requests": 0,
+    "browser_errors": 0,
+    "negative_gate_tests": 11,
+    "source_checks_both_editions": "passed"
+  },
+  "inventory": {
+    "stores": 77,
+    "operations": 19,
+    "result": "passed"
+  },
+  "traceability": "passed; nominated RC2 remains rejected",
+  "read_only_plans": "installation and starter content passed",
+  "shell_syntax": "passed",
+  "evidence_sha256": {
+    "unit-tests.json": "7a2f829cf0e5350451618cd6a0bca1c2b65af8666dd1a2767cc34e70dfcdb142",
+    "source-scan.json": "8ddfd409fec9c64d99605046b69e41678089f877b9682a788df1ce9599bd3f3a",
+    "data-journeys.json": "39a462b582f4f29acf71ca22ec2017d76bf7a3a063a9ba8728d044e67978ebdc",
+    "documentation-counts.json": "485476dabf4275a317642791dbe59efffe1a9391de422a7a3f427c90844a7c6f",
+    "documentation-duplicates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 scripts/run_ci_tests.py --report /private/tmp/legacy-complete-tests.json",
+    "npm run build (docs/site)",
+    "make manual MANUAL_OUTPUT=/private/tmp/legacy-handbook",
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 tests/ui/check_packaged_manual.py /private/tmp/legacy-handbook",
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 tests/ui/test_handbook_sources.py -v",
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 tests/ui/test_manual_release_gate.py -v",
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 scripts/check_data_inventory.py",
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 scripts/release_traceability.py --check",
+    "make plan",
+    "make content-plan PROFILE=starter"
+  ]
+}
