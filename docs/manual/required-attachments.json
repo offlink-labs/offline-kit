@@ -34,11 +34,20 @@
     "docs/architecture.md"
   ],
   "release-status": [
-    "docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-current-pending.json",
+    "docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-beta-updater-policy-pending.json",
     "tests/test_release_traceability.py"
   ],
   "update-compatibility": [
     "tests/test_upgrade_failures.py",
-    "tests/test_alpha5_upgrade.py"
+    "tests/test_alpha5_upgrade.py",
+    "config/update-migrations.json",
+    "requirements-updater.txt",
+    "docs/third-party/updater-wheel-review.json",
+    "docs/third-party/updater-NOTICES.txt",
+    "docs/evidence/release-quality/2026-12-17/workspace-recovery-large.json",
+    "tests/updater/test_beta_update.py",
+    "tests/updater/test_update_trust.py",
+    "tests/updater/update_fixtures.py",
+    "tests/test_update_migrations.py"
   ]
 }

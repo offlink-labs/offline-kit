@@ -1,0 +1,27 @@
+{
+  "method": "Carry forward the unchanged historical procedural cohort; recount the only changed procedural reference by whitespace-delimited words. Generated inventory, dependency notices and evidence are excluded as before.",
+  "historical_cohort": {
+    "pages": 23,
+    "words": 19921
+  },
+  "additional_reference": {
+    "path": "docs/reference/UPDATE_COMPATIBILITY.md",
+    "words": 2265
+  },
+  "corrected_baseline": {
+    "pages": 50,
+    "words": 37963
+  },
+  "caps": {
+    "pages": 24,
+    "words": 24580
+  },
+  "current": {
+    "pages": 24,
+    "words": 22186
+  },
+  "reduction_percent": {
+    "pages": 52.0,
+    "words": 41.56
+  }
+}

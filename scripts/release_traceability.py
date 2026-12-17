@@ -100,6 +100,7 @@ def render(config, record):
              f"[Acceptance record]({config['record'].removeprefix('docs/')}) · review ID `{review_id(record)}`.", '',
              'This page reports the nominated candidate, not the latest checkout. A new candidate needs its own record and digest. '
              'Passing this index check does not verify archive bytes or authorize distribution; follow [release acceptance](RELEASE_ACCEPTANCE.md).', '',
+             *([record['refresh']['scope'], ''] if record.get('refresh') else []),
              '## Find the task', '',
              '- [Set up the kit](onboarding/INSTALLATION.md)',
              '- [Recover the kit](RECOVERY.md)',
@@ -113,6 +114,10 @@ def render(config, record):
         refs = lambda paths: '<br>'.join(f'[{Path(p.split('#', 1)[0]).name}](../{p})' for p in paths)
         states = ', '.join(f"{name}: {record['checks'][name]['status']}" for name in row['checks'])
         lines.append(f"| {row['id']} / #{row['issue']} | {refs(row['procedures'])} | {refs(row['tests'])} | {cell(states)} |")
+    lines += ['', '## Required CI', '', '| Check | Result |', '|---|---|']
+    for name, result in record['ci'].items():
+        state = result[0] if isinstance(result, list) else result
+        lines.append(f'| {cell(name)} | {cell(state)} |')
     lines += ['', '## Exact-candidate observations', '',
               '| Check | Result | Reviewer | Observed / evidence |', '|---|---|---|---|']
     for name, row in record['checks'].items():

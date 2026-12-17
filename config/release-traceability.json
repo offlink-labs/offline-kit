@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "record": "docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-current-pending.json",
+  "record": "docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-beta-updater-policy-pending.json",
   "candidate": {
     "tag": "v0.1.0-alpha.6-rc.2",
     "build_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",

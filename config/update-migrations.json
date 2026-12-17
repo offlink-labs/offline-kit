@@ -1,0 +1,2020 @@
+{
+  "schema_version": 1,
+  "qualification": "synthetic fixtures only; no released Alpha.5 archive or physical-drive qualification",
+  "layout_versions": [
+    1
+  ],
+  "transitions": [
+    {
+      "from": "v0.1.0-alpha.5",
+      "to": "v0.1.0-beta.1",
+      "ui_versions": [
+        0,
+        1
+      ],
+      "target_ui_version": 1,
+      "migration": "ui-additive-0-to-1",
+      "release_qualified": false
+    },
+    {
+      "from": "v0.1.0-beta.1",
+      "to": "v0.1.0-beta.2",
+      "ui_versions": [
+        1
+      ],
+      "target_ui_version": 1,
+      "migration": "preserve-layout-1",
+      "release_qualified": false
+    }
+  ],
+  "unsupported_routes": {
+    "v0.1.0-alpha.4": "Use the qualified Alpha.4 to Alpha.5 route first. This matrix does not qualify that archive transition."
+  },
+  "database_read_limit_bytes": 67108864,
+  "catalog_user_versions": [
+    0
+  ],
+  "library_projection_versions": [
+    "2"
+  ],
+  "music_catalog_versions": [
+    3
+  ],
+  "music_private_versions": [
+    1
+  ],
+  "ui_required_tables": [
+    "settings",
+    "conversations",
+    "messages"
+  ],
+  "ui_target_core_tables": [
+    "conversation_artifacts",
+    "conversation_context",
+    "conversations",
+    "message_evidence_records",
+    "messages",
+    "pending_deletions",
+    "reading_state",
+    "recent_activity",
+    "runtime_preferences",
+    "saved_translations",
+    "settings",
+    "user_activity"
+  ],
+  "ui_tables": {
+    "settings": {
+      "columns": [
+        [
+          "id",
+          "INTEGER",
+          0,
+          null,
+          1
+        ],
+        [
+          "auto_save",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "retention_days",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "display_name",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "updated_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table settings ( id integer primary key check ( id = 1 ) , auto_save integer not null , retention_days integer not null , display_name text , updated_at text not null )"
+    },
+    "saved_translations": {
+      "columns": [
+        [
+          "id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "pair",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "source",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "translated",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "created_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table saved_translations ( id text primary key , pair text not null , source text not null , translated text not null , created_at text not null )"
+    },
+    "reading_state": {
+      "columns": [
+        [
+          "version",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "value",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "updated_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table reading_state ( version text primary key , value text not null , updated_at text not null )"
+    },
+    "runtime_preferences": {
+      "columns": [
+        [
+          "key",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "value",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table runtime_preferences ( key text primary key , value text not null )"
+    },
+    "conversations": {
+      "columns": [
+        [
+          "id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "title",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "model",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "created_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "updated_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "expires_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "deleted",
+          "INTEGER",
+          1,
+          "0",
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table conversations ( id text primary key , title text not null , model text not null , created_at text not null , updated_at text not null , expires_at text not null , deleted integer not null default 0 )"
+    },
+    "messages": {
+      "columns": [
+        [
+          "id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "conversation_id",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "role",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "text",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "citations",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "model",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "created_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "conversations",
+          "conversation_id",
+          "id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ],
+      "sql": "create table messages ( id text primary key , conversation_id text not null references conversations ( id ) on delete cascade , role text not null , text text not null , citations text not null , model text not null , created_at text not null )"
+    },
+    "message_evidence_records": {
+      "columns": [
+        [
+          "message_id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "value",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "messages",
+          "message_id",
+          "id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ],
+      "sql": "create table message_evidence_records ( message_id text primary key references messages ( id ) on delete cascade , value text not null )"
+    },
+    "conversation_context": {
+      "columns": [
+        [
+          "conversation_id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "value",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "conversations",
+          "conversation_id",
+          "id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ],
+      "sql": "create table conversation_context ( conversation_id text primary key references conversations ( id ) on delete cascade , value text not null )"
+    },
+    "conversation_artifacts": {
+      "columns": [
+        [
+          "id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "conversation_id",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "relative_path",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "kind",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "created_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "conversations",
+          "conversation_id",
+          "id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ],
+      "sql": "create table conversation_artifacts ( id text primary key , conversation_id text not null references conversations ( id ) on delete cascade , relative_path text not null , kind text not null , created_at text not null )"
+    },
+    "recent_activity": {
+      "columns": [
+        [
+          "id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "item_id",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          "action",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "created_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table recent_activity ( id text primary key , item_id integer , action text not null , created_at text not null )"
+    },
+    "user_activity": {
+      "columns": [
+        [
+          "id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "action",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "created_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table user_activity ( id text primary key , action text not null , created_at text not null )"
+    },
+    "pending_deletions": {
+      "columns": [
+        [
+          "conversation_id",
+          "TEXT",
+          0,
+          null,
+          1
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table pending_deletions ( conversation_id text primary key )"
+    },
+    "music_private": {
+      "columns": [
+        [
+          "id",
+          "INTEGER",
+          0,
+          null,
+          1
+        ],
+        [
+          "schema_version",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "revision",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "state",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "history_revision",
+          "INTEGER",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table music_private ( id integer primary key check ( id = 1 ) , schema_version integer not null , revision integer not null , state text , history_revision integer not null )"
+    },
+    "music_playlists": {
+      "columns": [
+        [
+          "id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "name",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "revision",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "items",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "item_count",
+          "INTEGER",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table music_playlists ( id text primary key , name text , revision integer not null , items text , item_count integer not null )"
+    },
+    "music_favorites": {
+      "columns": [
+        [
+          "track_id",
+          "TEXT",
+          0,
+          null,
+          1
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table music_favorites ( track_id text primary key )"
+    },
+    "music_history": {
+      "columns": [
+        [
+          "session_id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "track_id",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "played_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table music_history ( session_id text primary key , track_id text not null , played_at text not null )"
+    }
+  },
+  "catalog_tables": {
+    "library_meta": {
+      "columns": [
+        [
+          "key",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "value",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table library_meta ( key text primary key , value text not null )"
+    },
+    "library_passages_fts": {
+      "columns": [
+        [
+          "document_id",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "receipt_id",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "representation",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "ordinal",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "body",
+          "",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create virtual table library_passages_fts using fts5 ( document_id unindexed , receipt_id unindexed , representation unindexed , ordinal unindexed , body )"
+    },
+    "library_passages_fts_data": {
+      "columns": [
+        [
+          "id",
+          "INTEGER",
+          0,
+          null,
+          1
+        ],
+        [
+          "block",
+          "BLOB",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'library_passages_fts_data' ( id integer primary key , block blob )"
+    },
+    "library_passages_fts_idx": {
+      "columns": [
+        [
+          "segid",
+          "",
+          1,
+          null,
+          1
+        ],
+        [
+          "term",
+          "",
+          1,
+          null,
+          2
+        ],
+        [
+          "pgno",
+          "",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'library_passages_fts_idx' ( segid , term , pgno , primary key ( segid , term ) ) without rowid"
+    },
+    "library_passages_fts_content": {
+      "columns": [
+        [
+          "id",
+          "INTEGER",
+          0,
+          null,
+          1
+        ],
+        [
+          "c0",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "c1",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "c2",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "c3",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "c4",
+          "",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'library_passages_fts_content' ( id integer primary key , c0 , c1 , c2 , c3 , c4 )"
+    },
+    "library_passages_fts_docsize": {
+      "columns": [
+        [
+          "id",
+          "INTEGER",
+          0,
+          null,
+          1
+        ],
+        [
+          "sz",
+          "BLOB",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'library_passages_fts_docsize' ( id integer primary key , sz blob )"
+    },
+    "library_passages_fts_config": {
+      "columns": [
+        [
+          "k",
+          "",
+          1,
+          null,
+          1
+        ],
+        [
+          "v",
+          "",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'library_passages_fts_config' ( k primary key , v ) without rowid"
+    },
+    "library_documents": {
+      "columns": [
+        [
+          "id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "document_key",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "metadata",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table library_documents ( id text primary key , document_key text not null , metadata text not null )"
+    },
+    "library_packs": {
+      "columns": [
+        [
+          "id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "edition",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "receipt_id",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "metadata",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table library_packs ( id text primary key , edition text not null , receipt_id text not null , metadata text not null )"
+    },
+    "library_memberships": {
+      "columns": [
+        [
+          "pack_id",
+          "TEXT",
+          1,
+          null,
+          1
+        ],
+        [
+          "document_id",
+          "TEXT",
+          1,
+          null,
+          2
+        ],
+        [
+          "required",
+          "INTEGER",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table library_memberships ( pack_id text not null , document_id text not null , required integer not null , primary key ( pack_id , document_id ) )"
+    },
+    "library_document_chunks": {
+      "columns": [
+        [
+          "document_id",
+          "TEXT",
+          1,
+          null,
+          1
+        ],
+        [
+          "receipt_id",
+          "TEXT",
+          1,
+          null,
+          2
+        ],
+        [
+          "representation",
+          "INTEGER",
+          1,
+          null,
+          3
+        ],
+        [
+          "ordinal",
+          "INTEGER",
+          1,
+          null,
+          4
+        ],
+        [
+          "start_offset",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "end_offset",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "locator",
+          "TEXT",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table library_document_chunks ( document_id text not null , receipt_id text not null , representation integer not null , ordinal integer not null , start_offset integer not null , end_offset integer not null , locator text , primary key ( document_id , receipt_id , representation , ordinal ) )"
+    },
+    "library_representations": {
+      "columns": [
+        [
+          "document_id",
+          "TEXT",
+          1,
+          null,
+          1
+        ],
+        [
+          "receipt_id",
+          "TEXT",
+          1,
+          null,
+          2
+        ],
+        [
+          "ordinal",
+          "INTEGER",
+          1,
+          null,
+          3
+        ],
+        [
+          "file_id",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          "path",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "member",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "format",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "sha256",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "status",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "body",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "error",
+          "TEXT",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table library_representations ( document_id text not null , receipt_id text not null , ordinal integer not null , file_id integer , path text , member text , format text not null , sha256 text , status text not null , body text not null , error text , primary key ( document_id , receipt_id , ordinal ) )"
+    },
+    "files": {
+      "columns": [
+        [
+          "id",
+          "INTEGER",
+          0,
+          null,
+          1
+        ],
+        [
+          "path",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "name",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "body",
+          "TEXT",
+          1,
+          "''",
+          0
+        ],
+        [
+          "size",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "modified_ns",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "kind",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "content_id",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "source_id",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "source_url",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "source_version",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "license",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "sha256",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "indexed_at",
+          "REAL",
+          0,
+          null,
+          0
+        ],
+        [
+          "extract_adapter",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "source_published_at",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "source_verified_at",
+          "REAL",
+          0,
+          null,
+          0
+        ],
+        [
+          "parse_status",
+          "TEXT",
+          1,
+          "'unsupported'",
+          0
+        ],
+        [
+          "parse_error",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "duplicate_of",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          "last_verified",
+          "REAL",
+          0,
+          null,
+          0
+        ],
+        [
+          "archive_path",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "duration_seconds",
+          "REAL",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "files",
+          "duplicate_of",
+          "id",
+          "NO ACTION",
+          "NO ACTION",
+          "NONE"
+        ]
+      ],
+      "sql": "create table files ( id integer primary key , path text not null unique , name text not null , body text not null default '' , size integer not null , modified_ns integer not null , kind text not null , content_id text , source_id text , source_url text , source_version text , license text , sha256 text , indexed_at real , extract_adapter text , source_published_at text , source_verified_at real , parse_status text not null default 'unsupported' , parse_error text , duplicate_of integer references files ( id ) , last_verified real , archive_path text , duration_seconds real )"
+    },
+    "book_tags": {
+      "columns": [
+        [
+          "path",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "size",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "modified_ns",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "title",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "authors",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table book_tags ( path text primary key , size integer not null , modified_ns integer not null , title text not null , authors text not null )"
+    },
+    "chunks": {
+      "columns": [
+        [
+          "file_id",
+          "INTEGER",
+          1,
+          null,
+          1
+        ],
+        [
+          "ordinal",
+          "INTEGER",
+          1,
+          null,
+          2
+        ],
+        [
+          "start_offset",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "end_offset",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "locator",
+          "TEXT",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "files",
+          "file_id",
+          "id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ],
+      "sql": "create table chunks ( file_id integer not null references files ( id ) on delete cascade , ordinal integer not null , start_offset integer not null , end_offset integer not null , locator text , primary key ( file_id , ordinal ) )"
+    },
+    "files_fts": {
+      "columns": [
+        [
+          "name",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "path",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "body",
+          "",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create virtual table files_fts using fts5 ( name , path , body , content = 'files' , content_rowid = 'id' )"
+    },
+    "files_fts_data": {
+      "columns": [
+        [
+          "id",
+          "INTEGER",
+          0,
+          null,
+          1
+        ],
+        [
+          "block",
+          "BLOB",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'files_fts_data' ( id integer primary key , block blob )"
+    },
+    "files_fts_idx": {
+      "columns": [
+        [
+          "segid",
+          "",
+          1,
+          null,
+          1
+        ],
+        [
+          "term",
+          "",
+          1,
+          null,
+          2
+        ],
+        [
+          "pgno",
+          "",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'files_fts_idx' ( segid , term , pgno , primary key ( segid , term ) ) without rowid"
+    },
+    "files_fts_docsize": {
+      "columns": [
+        [
+          "id",
+          "INTEGER",
+          0,
+          null,
+          1
+        ],
+        [
+          "sz",
+          "BLOB",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'files_fts_docsize' ( id integer primary key , sz blob )"
+    },
+    "files_fts_config": {
+      "columns": [
+        [
+          "k",
+          "",
+          1,
+          null,
+          1
+        ],
+        [
+          "v",
+          "",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'files_fts_config' ( k primary key , v ) without rowid"
+    },
+    "music_schema": {
+      "columns": [
+        [
+          "version",
+          "INTEGER",
+          0,
+          null,
+          1
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table music_schema ( version integer primary key )"
+    },
+    "music_tracks": {
+      "columns": [
+        [
+          "track_id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "library_id",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "relative_path",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "title",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "artist",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "album",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "album_id",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "size_bytes",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "mtime_ns",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "sha256",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "duration_ms",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          "mime",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "playable",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          "reason",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "available",
+          "INTEGER",
+          1,
+          "1",
+          0
+        ],
+        [
+          "artists",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "album_artist",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "track_number",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          "disc_number",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          "codec",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "artwork_id",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "embedded_artwork_id",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "added_at",
+          "REAL",
+          0,
+          null,
+          0
+        ],
+        [
+          "probe_revision",
+          "INTEGER",
+          0,
+          "0",
+          0
+        ],
+        [
+          "source_inode",
+          "INTEGER",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table music_tracks ( track_id text primary key , library_id text not null , relative_path text not null unique , title text not null , artist text not null , album text not null , album_id text not null , size_bytes integer not null , mtime_ns integer not null , sha256 text not null , duration_ms integer , mime text not null , playable integer not null , reason text not null , available integer not null default 1 , artists text , album_artist text , track_number integer , disc_number integer , codec text , artwork_id text , embedded_artwork_id text , added_at real , probe_revision integer default 0 , source_inode integer )"
+    },
+    "music_fts": {
+      "columns": [
+        [
+          "track_id",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "title",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "artist",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "album",
+          "",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create virtual table music_fts using fts5 ( track_id unindexed , title , artist , album )"
+    },
+    "music_fts_data": {
+      "columns": [
+        [
+          "id",
+          "INTEGER",
+          0,
+          null,
+          1
+        ],
+        [
+          "block",
+          "BLOB",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'music_fts_data' ( id integer primary key , block blob )"
+    },
+    "music_fts_idx": {
+      "columns": [
+        [
+          "segid",
+          "",
+          1,
+          null,
+          1
+        ],
+        [
+          "term",
+          "",
+          1,
+          null,
+          2
+        ],
+        [
+          "pgno",
+          "",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'music_fts_idx' ( segid , term , pgno , primary key ( segid , term ) ) without rowid"
+    },
+    "music_fts_content": {
+      "columns": [
+        [
+          "id",
+          "INTEGER",
+          0,
+          null,
+          1
+        ],
+        [
+          "c0",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "c1",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "c2",
+          "",
+          0,
+          null,
+          0
+        ],
+        [
+          "c3",
+          "",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'music_fts_content' ( id integer primary key , c0 , c1 , c2 , c3 )"
+    },
+    "music_fts_docsize": {
+      "columns": [
+        [
+          "id",
+          "INTEGER",
+          0,
+          null,
+          1
+        ],
+        [
+          "sz",
+          "BLOB",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'music_fts_docsize' ( id integer primary key , sz blob )"
+    },
+    "music_fts_config": {
+      "columns": [
+        [
+          "k",
+          "",
+          1,
+          null,
+          1
+        ],
+        [
+          "v",
+          "",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table 'music_fts_config' ( k primary key , v ) without rowid"
+    },
+    "music_artwork": {
+      "columns": [
+        [
+          "id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "mime",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "content",
+          "BLOB",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table music_artwork ( id text primary key , mime text not null , content blob not null )"
+    },
+    "music_artist_tracks": {
+      "columns": [
+        [
+          "artist_id",
+          "TEXT",
+          1,
+          null,
+          1
+        ],
+        [
+          "artist",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "track_id",
+          "TEXT",
+          1,
+          null,
+          2
+        ]
+      ],
+      "foreign_keys": [],
+      "sql": "create table music_artist_tracks ( artist_id text not null , artist text not null , track_id text not null , primary key ( artist_id , track_id ) )"
+    }
+  },
+  "limits": [
+    "Only staged UI schema 0 to 1 is migrated. No retention cleanup, index rebuild or pack rewrite.",
+    "Unknown versions, columns, tables, triggers and pending database work fail before staging writes.",
+    "Original app version is supplied by the updater after its trusted installation/inventory checks."
+  ],
+  "ui_schema_objects": {
+    "sqlite_autoindex_reading_state_1": {
+      "type": "index",
+      "table": "reading_state",
+      "sql": null
+    },
+    "sqlite_autoindex_runtime_preferences_1": {
+      "type": "index",
+      "table": "runtime_preferences",
+      "sql": null
+    },
+    "sqlite_autoindex_conversations_1": {
+      "type": "index",
+      "table": "conversations",
+      "sql": null
+    },
+    "sqlite_autoindex_messages_1": {
+      "type": "index",
+      "table": "messages",
+      "sql": null
+    },
+    "sqlite_autoindex_conversation_context_1": {
+      "type": "index",
+      "table": "conversation_context",
+      "sql": null
+    },
+    "sqlite_autoindex_conversation_artifacts_1": {
+      "type": "index",
+      "table": "conversation_artifacts",
+      "sql": null
+    },
+    "sqlite_autoindex_recent_activity_1": {
+      "type": "index",
+      "table": "recent_activity",
+      "sql": null
+    },
+    "sqlite_autoindex_user_activity_1": {
+      "type": "index",
+      "table": "user_activity",
+      "sql": null
+    },
+    "sqlite_autoindex_pending_deletions_1": {
+      "type": "index",
+      "table": "pending_deletions",
+      "sql": null
+    },
+    "sqlite_autoindex_music_playlists_1": {
+      "type": "index",
+      "table": "music_playlists",
+      "sql": null
+    },
+    "sqlite_autoindex_music_favorites_1": {
+      "type": "index",
+      "table": "music_favorites",
+      "sql": null
+    },
+    "sqlite_autoindex_music_history_1": {
+      "type": "index",
+      "table": "music_history",
+      "sql": null
+    },
+    "music_history_time": {
+      "type": "index",
+      "table": "music_history",
+      "sql": "create index music_history_time on music_history ( played_at )"
+    },
+    "sqlite_autoindex_saved_translations_1": {
+      "type": "index",
+      "table": "saved_translations",
+      "sql": null
+    },
+    "sqlite_autoindex_message_evidence_records_1": {
+      "type": "index",
+      "table": "message_evidence_records",
+      "sql": null
+    }
+  },
+  "catalog_schema_objects": {
+    "sqlite_autoindex_library_meta_1": {
+      "type": "index",
+      "table": "library_meta",
+      "sql": null
+    },
+    "sqlite_autoindex_library_documents_1": {
+      "type": "index",
+      "table": "library_documents",
+      "sql": null
+    },
+    "sqlite_autoindex_library_packs_1": {
+      "type": "index",
+      "table": "library_packs",
+      "sql": null
+    },
+    "sqlite_autoindex_library_memberships_1": {
+      "type": "index",
+      "table": "library_memberships",
+      "sql": null
+    },
+    "sqlite_autoindex_library_document_chunks_1": {
+      "type": "index",
+      "table": "library_document_chunks",
+      "sql": null
+    },
+    "sqlite_autoindex_library_representations_1": {
+      "type": "index",
+      "table": "library_representations",
+      "sql": null
+    },
+    "sqlite_autoindex_files_1": {
+      "type": "index",
+      "table": "files",
+      "sql": null
+    },
+    "sqlite_autoindex_book_tags_1": {
+      "type": "index",
+      "table": "book_tags",
+      "sql": null
+    },
+    "sqlite_autoindex_chunks_1": {
+      "type": "index",
+      "table": "chunks",
+      "sql": null
+    },
+    "file_add": {
+      "type": "trigger",
+      "table": "files",
+      "sql": "create trigger file_add after insert on files begin insert into files_fts ( rowid , name , path , body ) values ( new . id , new . name , new . path , new . body ) ; end"
+    },
+    "file_del": {
+      "type": "trigger",
+      "table": "files",
+      "sql": "create trigger file_del after delete on files begin insert into files_fts ( files_fts , rowid , name , path , body ) values ( 'delete' , old . id , old . name , old . path , old . body ) ; end"
+    },
+    "file_update": {
+      "type": "trigger",
+      "table": "files",
+      "sql": "create trigger file_update after update on files begin insert into files_fts ( files_fts , rowid , name , path , body ) values ( 'delete' , old . id , old . name , old . path , old . body ) ; insert into files_fts ( rowid , name , path , body ) values ( new . id , new . name , new . path , new . body ) ; end"
+    },
+    "sqlite_autoindex_music_tracks_1": {
+      "type": "index",
+      "table": "music_tracks",
+      "sql": null
+    },
+    "sqlite_autoindex_music_tracks_2": {
+      "type": "index",
+      "table": "music_tracks",
+      "sql": null
+    },
+    "sqlite_autoindex_music_artwork_1": {
+      "type": "index",
+      "table": "music_artwork",
+      "sql": null
+    },
+    "sqlite_autoindex_music_artist_tracks_1": {
+      "type": "index",
+      "table": "music_artist_tracks",
+      "sql": null
+    },
+    "music_album_order": {
+      "type": "index",
+      "table": "music_tracks",
+      "sql": "create index music_album_order on music_tracks ( album_id , disc_number , track_number )"
+    },
+    "music_track_title": {
+      "type": "index",
+      "table": "music_tracks",
+      "sql": "create index music_track_title on music_tracks ( title collate nocase , track_id )"
+    }
+  }
+}

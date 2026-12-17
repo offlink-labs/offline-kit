@@ -2,7 +2,7 @@ name: Release safeguards
 
 on:
   pull_request:
-    branches: [release]
+    branches: [release, codex/release-quality-hardening, codex/documentation-consolidation-40]
   push:
     branches: [release]
 
@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
+      BASE_REF: ${{ github.base_ref }}
       BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       AUTHOR: ${{ github.event.pull_request.user.login || github.actor }}
@@ -22,6 +23,9 @@ jobs:
       - name: Verify the submitter and every incoming commit
         run: |
           test "$AUTHOR" = arelis-offlink
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$BASE_REF" != release ]]; then
+            BASE_SHA="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/release" --jq .object.sha)"
+          fi
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_SHA?per_page=100" |
             jq -e '
               .[0].total_commits as $expected |

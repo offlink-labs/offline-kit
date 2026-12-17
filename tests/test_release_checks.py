@@ -19,7 +19,7 @@ class ReleaseCheckTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         for name in ('LICENSE', 'config/release-dependencies.json', 'frontend/package.json', 'frontend/package-lock.json',
-                     'requirements-ci.txt', 'requirements-web.txt', 'requirements-index.txt'):
+                     'requirements-ci.txt', 'requirements-web.txt', 'requirements-index.txt', 'requirements-updater.txt'):
             dst = self.root / name
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, dst)
@@ -30,6 +30,18 @@ class ReleaseCheckTests(unittest.TestCase):
     def check(self):
         with patch.object(checks, 'source_files', return_value=[]):
             return checks.check(self.root)
+
+    def test_optional_updater_inventory_drift_is_rejected(self):
+        path = self.root / 'config/release-dependencies.json'
+        inventory = json.loads(path.read_text())
+        inventory['packages'] = [p for p in inventory['packages']
+                                 if not (p['scope'] == 'optional-updater-runtime' and p['name'] == 'tuf')]
+        path.write_text(json.dumps(inventory))
+        self.assertIn('Optional updater inventory differs from hash-locked requirements', self.check()['issues'])
+
+    def test_optional_updater_license_text_cannot_be_removed(self):
+        (self.root / 'docs/third-party/updater-NOTICES.txt').unlink()
+        self.assertTrue(any('Optional updater license notice changed:' in issue for issue in self.check()['issues']))
 
     def test_private_paths_and_tokens_are_rejected_without_printing_values(self):
         token = 'ghp_' + 'x' * 36

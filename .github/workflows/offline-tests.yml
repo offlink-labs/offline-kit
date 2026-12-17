@@ -78,3 +78,37 @@ jobs:
         run: |
           make plan
           make content-plan PROFILE=starter
+
+  beta-updater:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Verify supported Apple Silicon runner
+        if: runner.os == 'macOS'
+        run: |
+          test "${{ runner.arch }}" = "ARM64"
+          test "$(uname -m)" = "arm64"
+          python -c 'import platform; assert platform.machine() == "arm64"'
+      - name: Install hash-locked test and optional updater dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.txt -r requirements-updater.txt
+          python -m pip check
+      - name: Offline publisher trust and transaction failure tests
+        run: python -m unittest discover -s tests/updater -v
+      - name: Supported migration matrix tests
+        run: python -m unittest discover -s tests -p test_update_migrations.py -v
+      - name: Disposable Beta updater rehearsal
+        run: python scripts/rehearse_beta_update.py --report "$RUNNER_TEMP/beta-updater.json"
