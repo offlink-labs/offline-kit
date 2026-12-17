@@ -163,3 +163,168 @@ For browser acceptance, deny non-loopback requests, search for Kiwix, change
 filters, preview the current ZIP and apply a newer test export. Reload and check
 persistence, then find Kiwix through main Search. Keep the test export separate
 from the production directory. Preserve the [directory API contract](knowledge/knowledge-index.reference.md).
+
+## Independent reader acceptance
+
+Independent reader acceptance for #40 and #42 remains open. Ask two readers who
+have not worked on this consolidation to use the website handbook and the
+relocated offline handbook. Use the same source revision for both editions and
+record the archive digest for packaged runs. Automated checks do not replace
+these observations.
+
+Give each reader the handbook entry point. Do not give hints, navigation paths or
+this answer key. Start a separate timer for each task:
+
+1. Find the supported setup instructions. Identify the supported platform and
+   when setup needs internet.
+2. Find the backup and recovery instructions. Identify how to preserve the
+   original drive and choose a separate restore target.
+3. Find the current release approval decision. State the candidate version and
+   whether distribution is approved.
+
+Pass requires every task to take less than 120 seconds without help, in both
+editions, for both readers: twelve observations. Each reader must identify the
+correct candidate from the release-status page. A failed task stays open until
+navigation is corrected and a fresh independent reader repeats it. Record whether
+prior exposure to the other edition affected the result; alternate edition order
+between the two readers.
+
+Before the sessions, the coordinator checks the answer key against the nominated
+record: Installation, Back up and restore, and Current release decision. Do not
+assume a historical candidate has the same decision as a newly built archive.
+
+Record one row per reader, edition and task. Use reviewer roles or neutral IDs,
+never personal identifiers.
+
+| Reader | Edition | Task | Source revision | Archive SHA-256, if packaged | Seconds | Help given | Candidate identified | Result | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+
+Keep the observation record with the candidate evidence. Include the procedure
+revision and a durable evidence link. Leave #40/#42 open until the required
+observations have been reviewed. Source navigation tests and browser checks may
+pass while this gate remains open.
+
+## Review captured network observations
+
+Issue #38 remains open until real process and browser captures have been reviewed.
+`check_network_observations.py` checks supplied observations for contradictions.
+It does not collect traffic, prove a capture complete, establish disconnection or
+approve a release. Synthetic tests exercise the checker only.
+
+### Collect the evidence
+
+Use disposable fixtures and the exact candidate. Record its source revision and,
+for a packaged run, archive SHA-256. Keep raw captures private: HAR files can
+contain queries, document text, cookies, tokens and request bodies. Publish only
+reviewed evidence with private data removed; keep the originals under controlled
+access for review.
+
+Run provisioned startup, search, reading, chat, maps, diagnostics and restart once
+connected and once disconnected. Do not install a capture tool, grant privileges,
+change host networking or interrupt valuable storage without the relevant
+operator authorization. Record how the operator verified network state and
+restore it afterward. A manifest's `connectivity` field records intended state;
+it is not proof.
+
+Use a process-aware collector that records attempted connections and datagram
+sends, including failed attempts. A packet-only capture cannot see every blocked
+attempt or attribute it reliably to a process. Retain the original collector
+output and its command/version, permissions, capture interval, dropped-event
+counts and conversion procedure. A normalized JSONL export is an input to this
+checker, not a replacement for original evidence.
+
+Include the backend, browser, model process and every child process. Record stable
+process identities that distinguish PID reuse, their parent identities and
+executable provenance. Capture the browser's HAR alongside process observations.
+An unrelated browser session must not stand in for the kit session. Run a separate
+host control with the kit stopped and otherwise comparable conditions. Never
+subtract an application attempt merely because the host control contacted the
+same address.
+
+For explicit online operations, select the existing operation ID from
+`config/data-ownership.json`. Review actual destinations, redirects and payloads
+against its contract and the explicit action that triggered the operation.
+The checker repeats the inventory contract in its report; it does not approve
+arbitrary destinations because an operation ID was supplied.
+
+### Prepare one journey bundle
+
+Keep each journey's manifest and four capture files together. File descriptors
+contain a relative `path` and the SHA-256 of its exact bytes. The checker rejects
+missing files, symlink escapes, changed hashes and empty required observations.
+A legitimate empty host control needs separate review; this conservative checker
+will not turn it into a validated control.
+
+The manifest uses these fields:
+
+```json
+{
+  "schema": 1,
+  "journey": "search",
+  "source_revision": "FULL_40_CHARACTER_LOWERCASE_COMMIT",
+  "archive_sha256": null,
+  "connectivity": "disconnected",
+  "collector": "Collector name, version, command and normalization procedure",
+  "application_window": [100, 110],
+  "control_window": [10, 20],
+  "root_processes": ["backend-start-identity", "browser-start-identity", "model-start-identity"],
+  "captures": {
+    "processes": {"path": "processes.json", "sha256": "EXACT_FILE_HASH"},
+    "application": {"path": "application.jsonl", "sha256": "EXACT_FILE_HASH"},
+    "host_control": {"path": "control.jsonl", "sha256": "EXACT_FILE_HASH"},
+    "browser": {"path": "browser.har", "sha256": "EXACT_FILE_HASH"}
+  }
+}
+```
+
+Replace the illustrative values with captured values. Windows and event times
+are Unix seconds; the host-control window must be separate. Omit `operation`
+for ordinary offline use, even during the connected run. For an explicit online
+operation, add its inventory ID, such as `"operation": "pack-download"`.
+Disconnected runs still reject external attempts with that field present.
+
+`processes.json` is an array of objects with `id`, positive integer `pid`,
+`parent` (another identity or `null`) and `executable`. Preserve the complete
+ancestry needed to attribute descendants. Roots identify independent backend,
+browser and model trees; a reviewer must verify that none are missing.
+
+Each line in the application and host-control JSONL files has this shape:
+
+```json
+{"timestamp": 105, "process_id": "backend-start-identity", "address": "127.0.0.1", "port": 8000, "action": "connect", "transport": "tcp"}
+```
+
+`action` is `connect` or `sendto`; `transport` is `tcp` or `udp`. Record destination
+IP addresses, including IPv6. Keep failed attempts. Application process identities
+must resolve in the tree. Host-control observations are counted separately and
+never used to excuse application traffic. HAR entries need `startedDateTime` and
+`request.url`; preserve the original HAR for payload review.
+
+### Run the checker
+
+From the source checkout, use an unused output path:
+
+```sh
+python3 scripts/check_network_observations.py /private/tmp/capture/manifest.json \
+  --output /private/tmp/capture/review-needed.json
+```
+
+Exit code **1** means missing/invalid evidence or an observed contradiction.
+Exit code **2** means the supplied observations are internally consistent but
+capture review remains required. The command never returns a release-acceptance
+success. It does not overwrite an earlier report.
+
+The report binds the supplied captures by their byte hashes. It also records
+canonical JSON content hashes for the manifest and existing inventory, so the
+scope and operation contract can be compared during review. It omits URL paths,
+queries, headers and bodies; destination hosts/IPs can still be sensitive.
+
+For each of the fourteen ordinary journey runs, an independent reviewer must
+check original collector output, process coverage, event loss, browser linkage,
+host control and network state. Require zero unexplained external attempts and
+zero external requests during offline tasks. Review online downloads separately
+against inventory destinations and payloads. Record procedure revision, candidate,
+result, reviewer role and durable evidence in the existing acceptance evidence.
+Repeat the applicable checks in #17. A report marked `capture-review-required`
+cannot close #38 or supply a passing physical or privacy acceptance result.

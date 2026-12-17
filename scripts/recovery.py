@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explicit, verified backup of personal projects and small catalog metadata."""
+"""Explicit, verified metadata or selected workspace-data backup."""
 import argparse
 from contextlib import contextmanager
 import ctypes
@@ -24,6 +24,105 @@ BACKUP_ROLES = ('config', 'projects', 'library_state', 'product_identities', 'pr
 INCLUDED = ('config', 'projects', 'index/library-state.json',
             'metadata/product/identities.json', 'metadata/product/identities.previous.json')
 SKIP_DIRS = {'.venv', 'venv', 'node_modules', '__pycache__', '.cache'}
+
+# Schema 2 records this closed scope. It does not include executable app code,
+# host state, browser state or arbitrary files placed at the workspace root.
+WORKSPACE_INCLUDED = (
+    'config', 'projects', 'knowledge', 'models', 'datasets', 'maps', 'media',
+    'repositories', 'installers/staged', 'index', 'metadata', 'kit.json',
+    'setup-state.json', 'runtime/ui', 'runtime/onboarding/progress.json',
+    'runtime/google-client.json', 'runtime/games/saves',
+    'runtime/content/registry.json', 'runtime/content/index.json',
+    'runtime/content/objects', 'runtime/content/receipts', 'runtime/content/plans',
+)
+WORKSPACE_FILES = frozenset(('kit.json', 'setup-state.json',
+    'runtime/onboarding/progress.json', 'runtime/google-client.json',
+    'runtime/content/registry.json', 'runtime/content/index.json'))
+WORKSPACE_EXCLUDED = ('runtime/ui/diagnostics', 'maps/staging')
+WORKSPACE_CONTROLS = ('runtime/ui and index SQLite -wal/-shm/-journal sidecars',
+                      'runtime/games/saves/<game>/session.lock')
+PRIVATE_RESTORE_WARNING = (
+    'Workspace restore can bring back older private history, settings and credentials, '
+    'including data deleted since this backup. Restore only to an empty folder; '
+    'keep the current copy. Review the backup and pass --acknowledge-private-data to continue.'
+)
+
+
+def _scope(scope):
+    if scope not in ('metadata', 'workspace'):
+        raise RecoveryError('Choose metadata or workspace backup scope')
+
+
+def _workspace_allowed(relative):
+    value = relative.as_posix()
+    if any(value == prefix or value.startswith(prefix + '/') for prefix in WORKSPACE_EXCLUDED):
+        return False
+    if any(part in SKIP_DIRS for part in relative.parts):
+        return False
+    if not any(value == prefix if prefix in WORKSPACE_FILES else value.startswith(prefix + '/')
+               for prefix in WORKSPACE_INCLUDED):
+        return False
+    # Only application-owned control files are omitted. User source names such
+    # as project.lock and research.tmp remain data.
+    if value.startswith('runtime/games/saves/') and relative.name == 'session.lock':
+        return False
+    if value.startswith(('runtime/ui/', 'index/')) and relative.name.endswith(('-wal', '-shm', '-journal')):
+        return False
+    return True
+
+
+def _workspace_ready(root):
+    """Refuse unreplayed state rather than publish an incomplete recovery copy."""
+    # Validate every ancestor before pathname-based selection, including roots
+    # that will be omitted; copying still pins descriptors independently.
+    device = root.stat().st_dev
+    for prefix in (*WORKSPACE_INCLUDED, 'runtime/content/staging',
+                   'runtime/content/operations', 'runtime/content/transfers'):
+        current = root
+        for part in Path(prefix).parts:
+            current = current / part
+            if current.is_symlink():
+                raise RecoveryError('Linked workspace backup path')
+            if not current.exists():
+                break
+            if current.stat().st_dev != device:
+                raise RecoveryError('Backup selection crosses a filesystem')
+    root_fd = _open_directory(root)
+    try:
+        for prefix in ('maps/staging',):
+            directory = root / prefix
+            if directory.is_symlink():
+                raise RecoveryError('Unsafe pending workspace operation')
+            if directory.exists() and any(directory.iterdir()):
+                raise RecoveryError('Finish or recover pending workspace operations before backup')
+        operations = root / 'runtime/content/operations'
+        if operations.is_symlink():
+            raise RecoveryError('Unsafe pending content operation')
+        completed = set()
+        if operations.exists():
+            for path in operations.iterdir():
+                with _open_file(root_fd, path.relative_to(root)) as fd:
+                    if os.fstat(fd).st_size > 4 * 1024 * 1024:
+                        raise RecoveryError('Content operation record is too large')
+                    with os.fdopen(os.dup(fd), 'r') as stream:
+                        record = json.load(stream)
+                if not isinstance(record, dict) or record.get('state') != 'completed':
+                    raise RecoveryError('Finish or recover pending content operations before backup')
+                completed.add(path.name)
+        staging = root / 'runtime/content/staging'
+        if staging.exists():
+            for child in staging.iterdir():
+                # Completed installs retain disposable download copies. Their
+                # verified objects, receipts and frozen plans are backed up.
+                if child.is_symlink() or child.name + '.json' not in completed:
+                    raise RecoveryError('Finish or recover pending content staging before backup')
+        transfers = root / 'runtime/content/transfers'
+        if transfers.is_symlink():
+            raise RecoveryError('Unsafe pending content transfer')
+        if transfers.exists() and any(path.name not in completed for path in transfers.iterdir()):
+            raise RecoveryError('Finish or recover pending content transfers before backup')
+    finally:
+        os.close(root_fd)
 
 
 class RecoveryError(RuntimeError):
@@ -220,17 +319,23 @@ def _discard_stage(parent, parent_fd, name, stage_fd, paths=None):
     shutil.rmtree(name, dir_fd=parent_fd, ignore_errors=True)
 
 
-def selected_files(root, *, paths=None):
+def selected_files(root, *, paths=None, scope="metadata"):
     paths = paths or read_paths(Path(os.path.abspath(root)))
     root = paths.resolve('workspace')
+    _scope(scope)
     device = root.stat().st_dev
-    for role in BACKUP_ROLES:
-        source = paths.resolve(role)
+    if scope == 'workspace':
+        _workspace_ready(root)
+    sources = ([root / prefix for prefix in WORKSPACE_INCLUDED] if scope == 'workspace'
+               else [paths.resolve(role) for role in BACKUP_ROLES])
+    for source in sources:
         if not source.exists() and not source.is_symlink():
             continue
         if source.is_symlink():
             raise RecoveryError(f'Refusing symlink in backup: {source}')
         if source.is_file():
+            if scope == 'workspace' and source.relative_to(root).as_posix() not in WORKSPACE_FILES:
+                raise RecoveryError('Workspace backup directory was replaced by a file')
             yield source.relative_to(root)
             continue
         if not source.is_dir():
@@ -244,6 +349,9 @@ def selected_files(root, *, paths=None):
                     dirs.remove(dirname)
                     continue
                 child = base / dirname
+                if scope == 'workspace' and child.relative_to(root).as_posix() in WORKSPACE_EXCLUDED:
+                    dirs.remove(dirname)
+                    continue
                 if child.is_symlink():
                     raise RecoveryError(f'Refusing symlink in backup: {child}')
                 if child.stat().st_dev != device:
@@ -256,19 +364,32 @@ def selected_files(root, *, paths=None):
                     raise RecoveryError('Backup selection crosses a filesystem')
                 if not child.is_file():
                     raise RecoveryError('Unsupported nonregular file in backup')
-                yield child.relative_to(root)
+                relative = child.relative_to(root)
+                if scope == 'workspace':
+                    if (relative.as_posix().startswith(('runtime/ui/', 'index/')) and
+                            child.name.endswith(('-wal', '-shm', '-journal')) and child.stat().st_size):
+                        raise RecoveryError('Close the app and checkpoint SQLite before workspace backup')
+                    if not _workspace_allowed(relative):
+                        continue
+                yield relative
 
 
-def plan(root):
+def plan(root, *, scope='metadata'):
     paths = read_paths(Path(os.path.abspath(root)))
     root = paths.resolve('workspace')
-    files = sorted(selected_files(root, paths=paths))
+    files = sorted(selected_files(root, paths=paths, scope=scope))
     size = sum((root / path).stat().st_size for path in files)
     paths.check()
-    return {'files': [path.as_posix() for path in files], 'bytes': size}
+    result = {'files': [path.as_posix() for path in files], 'bytes': size}
+    if scope == 'workspace':
+        result.update(scope=scope, includes=list(WORKSPACE_INCLUDED),
+                      excludes=list(WORKSPACE_EXCLUDED), excluded_controls=list(WORKSPACE_CONTROLS), private_data=True,
+                      warning=PRIVATE_RESTORE_WARNING)
+    return result
 
 
-def create(root, output, guard=None):
+def create(root, output, guard=None, *, scope="metadata"):
+    _scope(scope)
     root, output = Path(os.path.abspath(root)), Path(output)
     guard = guard or MountGuard(root)
     paths = writer_paths(root, guard)
@@ -293,7 +414,7 @@ def create(root, output, guard=None):
         stage_name, stage_fd = _stage(parent_fd, '.offline-kit-backup-')
         entries = []
         selected = {path: _fingerprint((root / path).lstat())
-                    for path in selected_files(root, paths=paths)}
+                    for path in selected_files(root, paths=paths, scope=scope)}
         for relative in sorted(selected):
             paths.check()
             _check_directory(root, root_fd)
@@ -304,13 +425,19 @@ def create(root, output, guard=None):
         paths.check()
         _check_directory(output.parent, parent_fd)
         _check_directory(output.parent / stage_name, stage_fd)
-        data = json.dumps({'schema_version': 1, 'entries': entries}, indent=2) + '\n'
+        manifest = {'schema_version': 1, 'entries': entries}
+        if scope == 'workspace':
+            manifest.update(schema_version=2, scope=scope,
+                            included=list(WORKSPACE_INCLUDED), excluded=list(WORKSPACE_EXCLUDED),
+                            skipped_directories=sorted(SKIP_DIRS), excluded_controls=list(WORKSPACE_CONTROLS), private_data=True)
+        data = json.dumps(manifest, indent=2) + '\n'
         with _new_file(stage_fd, 'manifest.json') as fd:
             with os.fdopen(os.dup(fd), 'w') as stream:
                 stream.write(data)
                 stream.flush()
                 os.fsync(stream.fileno())
-        if any(_fingerprint((root / path).lstat()) != fingerprint for path, fingerprint in selected.items()):
+        if (set(selected_files(root, paths=paths, scope=scope)) != set(selected) or
+                any(_fingerprint((root / path).lstat()) != fingerprint for path, fingerprint in selected.items())):
             raise RecoveryError('Backup source changed before publication')
         paths.check()
         _check_directory(root, root_fd)
@@ -329,20 +456,29 @@ def create(root, output, guard=None):
         os.close(parent_fd)
 
 
-def _manifest_entries(source_fd):
+def _manifest_entries(source_fd, *, with_manifest=False):
     with _open_file(source_fd, 'manifest.json') as fd:
         if os.fstat(fd).st_size > 16 * 1024 * 1024:
             raise RecoveryError('Backup manifest is too large')
         with os.fdopen(os.dup(fd), 'r') as stream:
             data = json.load(stream)
-    if not isinstance(data, dict) or data.get('schema_version') != 1 or not isinstance(data.get('entries'), list):
+    if (not isinstance(data, dict) or type(data.get('schema_version')) is not int
+            or data['schema_version'] not in (1, 2) or not isinstance(data.get('entries'), list)):
         raise RecoveryError('Unsupported backup manifest')
+    workspace = data['schema_version'] == 2
+    if workspace and (data.get('scope') != 'workspace' or data.get('included') != list(WORKSPACE_INCLUDED)
+            or data.get('excluded') != list(WORKSPACE_EXCLUDED)
+            or data.get('skipped_directories') != sorted(SKIP_DIRS)
+            or data.get('excluded_controls') != list(WORKSPACE_CONTROLS) or data.get('private_data') is not True):
+        raise RecoveryError('Unsupported workspace backup scope')
     seen = set()
     for entry in data['entries']:
         if not isinstance(entry, dict):
             raise RecoveryError('Backup entry must be an object')
         relative = _safe_relative(entry.get('path'))
-        if relative.as_posix() in seen or not (relative.parts[0] in ('config', 'projects') or relative.as_posix() in INCLUDED[2:]):
+        allowed = (_workspace_allowed(relative) if workspace else
+                   relative.parts[0] in ('config', 'projects') or relative.as_posix() in INCLUDED[2:])
+        if relative.as_posix() in seen or not allowed:
             raise RecoveryError('Unexpected or duplicate backup path')
         seen.add(relative.as_posix())
         digest = entry.get('sha256')
@@ -358,7 +494,7 @@ def _manifest_entries(source_fd):
             if (_fingerprint(before) != _fingerprint(os.fstat(fd)) or
                     before.st_size != entry['size'] or actual != digest):
                 raise RecoveryError(f'Backup checksum mismatch: {relative}')
-    return data['entries']
+    return data if with_manifest else data['entries']
 
 
 def verify(source):
@@ -371,7 +507,7 @@ def verify(source):
         os.close(fd)
 
 
-def restore(source, target, guard=None):
+def restore(source, target, guard=None, *, acknowledge_private_data=False):
     target = Path(os.path.abspath(target))
     if target.is_symlink() or (target.exists() and (not target.is_dir() or any(target.iterdir()))):
         raise RecoveryError('Restore target must be absent or empty')
@@ -389,7 +525,10 @@ def restore(source, target, guard=None):
     stage_name = None
     try:
         source_fd = _open_directory(source)
-        entries = _manifest_entries(source_fd)
+        manifest = _manifest_entries(source_fd, with_manifest=True)
+        if manifest['schema_version'] == 2 and acknowledge_private_data is not True:
+            raise RecoveryError(PRIVATE_RESTORE_WARNING)
+        entries = manifest['entries']
         paths.check()
         _check_directory(target.parent, parent_fd)
         stage_name, stage_fd = _stage(parent_fd, '.offline-kit-restore-')
@@ -400,6 +539,11 @@ def restore(source, target, guard=None):
             _check_directory(target.parent, parent_fd)
             relative = _safe_relative(entry['path'])
             _copy_file(source_fd, relative, stage_fd, expected=entry, paths=paths)
+        if manifest['schema_version'] == 2 and any(entry['path'] == 'kit.json' for entry in entries):
+            # Existing-kit selection expects this coordination file. Recreate an
+            # empty lock; never restore a previous process's control state.
+            with _new_file(stage_fd, '.setup.lock') as fd:
+                os.fsync(fd)
         paths.check()
         _check_directory(source, source_fd)
         _check_directory(target.parent, parent_fd)
@@ -430,19 +574,25 @@ def main():
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--backup', type=Path)
     parser.add_argument('--target', type=Path)
+    parser.add_argument('--scope', choices=('metadata', 'workspace'), default='metadata',
+                        help='Workspace explicitly includes private history and credentials; stop the app first')
+    parser.add_argument('--acknowledge-private-data', action='store_true',
+                        help='Allow schema 2 restore to bring back older private data')
     args = parser.parse_args()
     try:
         if args.command == 'plan':
-            print(json.dumps(plan(args.root), indent=2))
+            print(json.dumps(plan(args.root, scope=args.scope), indent=2))
         elif args.command == 'create':
             if not args.backup: raise RecoveryError('--backup is required')
-            print('Backed up', create(args.root, args.backup), 'file(s) to', args.backup)
+            if args.scope == 'workspace':
+                print('Workspace backup includes private history and credentials. Stop the app first; protect the destination.')
+            print('Backed up', create(args.root, args.backup, scope=args.scope), 'file(s) to', args.backup)
         elif args.command == 'verify':
             if not args.backup: raise RecoveryError('--backup is required')
             print('Verified', len(verify(args.backup)), 'file(s)')
         else:
             if not args.backup or not args.target: raise RecoveryError('--backup and --target are required')
-            print('Restored', restore(args.backup, args.target), 'file(s) to', args.target)
+            print('Restored', restore(args.backup, args.target, acknowledge_private_data=args.acknowledge_private_data), 'file(s) to', args.target)
         return 0
     except (OSError, ValueError, KeyError, TypeError, RecoveryError, StorageError, json.JSONDecodeError) as exc:
         print('ERROR:', exc, file=sys.stderr)

@@ -4,6 +4,7 @@ Run python3 scripts/package_setup_bundle.py OUTPUT.tar.gz with the same
 reviewed build tools and dependency cache used by make ui-build.
 """
 import argparse
+import ast
 import gzip
 import hashlib
 import json
@@ -39,6 +40,22 @@ REQUIRED = {'src/offline_kit/search_navigation.py', 'knowledge/START_HERE.md',
             'frontend/dist/index.html'}
 
 
+def handbook_inputs(root):
+    """Use the handbook's maintained destinations and attachments as build inputs."""
+    tree = ast.parse((root / 'docs/site/prepare.py').read_text())
+    pages = next(ast.literal_eval(node.value) for node in tree.body
+                 if isinstance(node, ast.Assign) and any(
+                     isinstance(target, ast.Name) and target.id == 'PAGES' for target in node.targets))
+    names = set(pages) | set((root / 'docs/manual/reference-files.txt').read_text().splitlines())
+    names.add('docs/manual/required-attachments.json')
+    for name in names:
+        path = root / name
+        if (not name or Path(name).is_absolute() or '..' in Path(name).parts
+                or path.resolve() != path or not path.is_file()):
+            raise ValueError('Missing or unsafe handbook input: ' + name)
+    return names
+
+
 def overview_assets(root):
     """Require the pinned offline overview, even though map binaries are Git-ignored."""
     config = json.loads((root / 'config/map-viewer.json').read_text())
@@ -55,9 +72,10 @@ def build(output, *, prepared=False):
     if output.exists():
         raise FileExistsError(output)
     subprocess.run(['git', 'diff', '--quiet', 'HEAD'], cwd=ROOT, check=True)
-    paths = subprocess.check_output(['git', 'ls-files', '-z', '--', *INPUTS], cwd=ROOT)
+    handbook = handbook_inputs(ROOT)
+    paths = subprocess.check_output(['git', 'ls-files', '-z', '--', *INPUTS, *sorted(handbook)], cwd=ROOT)
     names = {os.fsdecode(name) for name in paths.split(b'\0') if name}
-    missing = REQUIRED - {'frontend/dist/index.html'} - names
+    missing = (REQUIRED - {'frontend/dist/index.html'} | handbook) - names
     if missing:
         raise ValueError('Missing tracked release inputs: ' + ', '.join(sorted(missing)))
     map_assets = overview_assets(ROOT)

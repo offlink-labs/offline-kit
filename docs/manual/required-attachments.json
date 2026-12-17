@@ -1,9 +1,44 @@
 {
-  "commands": ["docs/M5_BERGAMOT_MIGRATION_SPEC.md", "docs/maps/MAP_05.md", "THIRD_PARTY_NOTICES.md", "config/home.Makefile"],
-  "offline-rebuild": ["docs/M7_OFFLINE_REHEARSAL.md", "docs/TARGET_M1_ACCEPTANCE.md", "docs/product/evidence/br02/picomatch-mitigation/README.md", "docs/M7_RELEASE_HARDENING.md"],
-  "release-acceptance": ["config/release-acceptance.json", "docs/evidence/releases/v0.1.0-alpha.6-rc.1/local-trial/TEST-PLAN.md", "docs/evidence/releases/v0.1.0-alpha.4/acceptance.json", ".github/workflows/release-acceptance.yml", "docs/evidence/releases/v0.1.0-alpha.4/README.md", "docs/ui/M6_ACCEPTANCE.md"],
-  "specialist-tests": ["docs/M8_QUESTION_REVIEW.md"],
-  "release-rollback": ["docs/evidence/m7-release-hardening/rollback.json"],
-  "privacy": ["docs/UI_PRIVACY_AND_RETENTION.md"],
-  "contributing": ["AGENTS.md", "docs/SPEC.md", "docs/architecture.md"]
+  "commands": [
+    "docs/M5_BERGAMOT_MIGRATION_SPEC.md",
+    "docs/maps/MAP_05.md",
+    "THIRD_PARTY_NOTICES.md",
+    "config/home.Makefile"
+  ],
+  "offline-rebuild": [
+    "docs/M7_OFFLINE_REHEARSAL.md",
+    "docs/TARGET_M1_ACCEPTANCE.md",
+    "docs/product/evidence/br02/picomatch-mitigation/README.md",
+    "docs/M7_RELEASE_HARDENING.md"
+  ],
+  "release-acceptance": [
+    "config/release-acceptance.json",
+    "docs/evidence/releases/v0.1.0-alpha.6-rc.1/local-trial/TEST-PLAN.md",
+    "docs/evidence/releases/v0.1.0-alpha.4/acceptance.json",
+    ".github/workflows/release-acceptance.yml",
+    "docs/evidence/releases/v0.1.0-alpha.4/README.md",
+    "docs/ui/M6_ACCEPTANCE.md"
+  ],
+  "specialist-tests": [
+    "docs/M8_QUESTION_REVIEW.md"
+  ],
+  "release-rollback": [
+    "docs/evidence/m7-release-hardening/rollback.json"
+  ],
+  "privacy": [
+    "docs/UI_PRIVACY_AND_RETENTION.md"
+  ],
+  "contributing": [
+    "AGENTS.md",
+    "docs/SPEC.md",
+    "docs/architecture.md"
+  ],
+  "release-status": [
+    "docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-current-pending.json",
+    "tests/test_release_traceability.py"
+  ],
+  "update-compatibility": [
+    "tests/test_upgrade_failures.py",
+    "tests/test_alpha5_upgrade.py"
+  ]
 }

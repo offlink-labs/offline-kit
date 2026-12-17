@@ -1,6 +1,7 @@
 """Upgrade a stopped Alpha.4 folder by atomically exchanging an APFS clone."""
 import argparse
 import ctypes
+import fcntl
 import hashlib
 import json
 import os
@@ -19,7 +20,8 @@ ADDITIONS = (
     'scripts/run_release_acceptance.py', 'scripts/validate_release_acceptance.py', 'scripts/traffic.mjs',
     'src/offline_kit/diagnostics.py', 'frontend/src/Diagnostics.tsx', 'frontend/src/diagnostics.css',
     'docs/privacy.md', 'docs/UI_PRIVACY_AND_RETENTION.md', 'docs/ui/LOCAL_DIAGNOSTICS.md',
-    'resources/maps/DATA_NOTICE.md',
+    'resources/maps/DATA_NOTICE.md', 'scripts/package_inventory.py',
+    'schemas/package-inventory-v1.schema.json',
 )
 
 
@@ -101,6 +103,50 @@ def user_files(root, *, previous=False):
 
 
 def upgrade(target, rollback=False, retain_upgraded_copy=False):
+    # Pin and lock the parent: the installation inode changes during exchange.
+    # No lock file is created, and an interrupted process releases the lock.
+    parent = target.absolute().parent
+    require(parent.resolve() == parent, 'Choose a real installation parent.')
+    fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise ValueError('Another update is using this installation parent.') from exc
+        identity = os.fstat(fd)
+        _upgrade(target, rollback, retain_upgraded_copy,
+                 parent_identity=(identity.st_dev, identity.st_ino))
+    finally:
+        os.close(fd)
+
+
+def tree_files(root):
+    require(root.is_dir() and not root.is_symlink(), 'Missing real packaged directory.')
+    def walk_error(error):
+        raise error
+    for current, dirs, files in os.walk(root, followlinks=False, onerror=walk_error):
+        for name in dirs + files:
+            path = Path(current) / name
+            require(not path.is_symlink(), 'Packaged trees must not contain links.')
+        for name in files:
+            path = Path(current) / name
+            require(path.is_file(), 'Packaged trees must contain regular files.')
+            yield path
+
+
+def tree_hashes(root):
+    return {path.relative_to(root).as_posix(): digest(path) for path in tree_files(root)}
+
+
+def space_budget(root, names):
+    # Conservatively budget a full copy; do not promise APFS clone savings.
+    files = list(tree_files(root)) + [checked(SOURCE, name) for name in names]
+    for name in ('frontend/dist', 'manual'):
+        files.extend(tree_files(checked(SOURCE, name)))
+    return sum(((path.stat().st_size + 4095) // 4096) * 4096 for path in files) + 256 * 1024**2
+
+
+def _upgrade(target, rollback=False, retain_upgraded_copy=False, *, parent_identity=None):
     root = target.absolute()
     require(root.is_dir() and root == root.resolve() and not root.is_mount()
             and root != SOURCE and root not in SOURCE.parents and SOURCE not in root.parents,
@@ -109,6 +155,20 @@ def upgrade(target, rollback=False, retain_upgraded_copy=False):
     info = plistlib.loads(subprocess.check_output(['/usr/sbin/diskutil','info','-plist',str(volume)]))
     require(info.get('FilesystemType') == 'apfs' and volume.parent == Path('/Volumes'),
             'Use a mounted APFS data volume.')
+    require(all(isinstance(info.get(key), str) and info[key] for key in
+                ('VolumeUUID', 'DeviceIdentifier')) and info.get('MountPoint') == str(volume),
+            'Cannot verify the mounted volume identity.')
+    root_identity = (root.stat().st_dev, root.stat().st_ino)
+    def unchanged_volume():
+        parent = root.parent.stat()
+        require(parent_identity == (parent.st_dev, parent.st_ino),
+                'Installation parent changed; keep both folders.')
+        current = plistlib.loads(subprocess.check_output(
+            ['/usr/sbin/diskutil', 'info', '-plist', str(volume)]))
+        require(all(current.get(key) == info.get(key) for key in
+                    ('VolumeUUID', 'DeviceIdentifier', 'FilesystemType', 'MountPoint'))
+                and (root.stat().st_dev, root.stat().st_ino) == root_identity,
+                'Installation or volume changed; keep both folders and reconnect the original drive.')
     backup = root.with_name(root.name + '.alpha4-backup')
     stopped(root)
     if rollback:
@@ -127,10 +187,25 @@ def upgrade(target, rollback=False, retain_upgraded_copy=False):
         stopped(backup)
         require(user_files(root) == current_data and user_files(backup, previous=True) == old_data,
                 'Workspace data changed during rollback check')
+        unchanged_volume()
         native('renamex_np', root, backup, 2)  # RENAME_SWAP keeps both copies.
         require(user_files(backup) == current_data,
                 'Adjacent upgraded copy differs after rollback; inspect both folders.')
         print('Alpha.4 restored. The backup folder now holds the upgraded workspace.')
+        return
+    if (root / MARK).is_file() and backup.is_dir():
+        marker = json.loads(checked(root, MARK).read_text())
+        require(not backup.is_symlink() and marker == [root.stat().st_ino, backup.stat().st_ino],
+                'Backup does not match. Keep both folders safe.')
+        baseline = json.loads((SOURCE/'config/alpha4-upgrade.json').read_text())
+        require(all(checked(root, name).is_file() and digest(checked(root, name)) == digest(checked(SOURCE, name))
+                    for name in (*baseline, *ADDITIONS)),
+                'Completed update differs from this release. Keep both folders safe.')
+        require(all(tree_hashes(checked(root, name)) == tree_hashes(checked(SOURCE, name))
+                    for name in ('frontend/dist', 'manual')),
+                'Completed packaged interface or manual differs. Keep both folders safe.')
+        unchanged_volume()
+        print('This update is already complete. Keep the adjacent .alpha4-backup folder.')
         return
     require(not os.path.lexists(backup) and not os.path.lexists(root / MARK),
             'Existing backup or upgrade marker. Keep both folders safe.')
@@ -140,8 +215,13 @@ def upgrade(target, rollback=False, retain_upgraded_copy=False):
         require(old.is_file() and digest(old) == sha, 'Missing or modified Alpha.4 file: ' + name)
     for name in ADDITIONS:
         require(not os.path.lexists(checked(root, name)), 'File already exists: ' + name)
-    require(shutil.disk_usage(root).free > 256*1024**2, 'Free at least 256 MiB before upgrading.')
+    budget = space_budget(root, (*baseline, *ADDITIONS))
+    require(shutil.disk_usage(root).free >= budget,
+            f'Free at least {budget} bytes for a full recovery copy, replacements and reserve.')
+    print(f'Conservative additional space budget: {budget} bytes.')
+    original_data = user_files(root, previous=True)
     native('clonefile', root, backup, 1)  # CLONE_NOFOLLOW
+    require(user_files(backup, previous=True) == original_data, 'Recovery copy verification failed.')
     for name in (*baseline, *ADDITIONS):
         src = checked(SOURCE, name)
         dest = checked(backup, name)
@@ -156,9 +236,14 @@ def upgrade(target, rollback=False, retain_upgraded_copy=False):
         previous = checked(backup, name + '.alpha4')
         require(not os.path.lexists(previous), 'Existing saved interface.')
         dest.rename(previous)
+        expected_tree = tree_hashes(src)
         shutil.copytree(src, dest)
+        require(tree_hashes(dest) == expected_tree, 'Packaged tree verification failed.')
     checked(backup, MARK).write_text(json.dumps([backup.stat().st_ino, root.stat().st_ino]))
     stopped(root)
+    require(user_files(root, previous=True) == original_data, 'Workspace changed during staging.')
+    require(user_files(backup) == original_data, 'Staged workspace data differs from the original.')
+    unchanged_volume()
     native('renamex_np', root, backup, 2)
     print('Alpha.6 RC1 ready at the original path. Keep the adjacent .alpha4-backup folder.')
 

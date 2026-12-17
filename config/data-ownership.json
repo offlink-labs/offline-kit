@@ -838,6 +838,36 @@
       "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
     },
     {
+      "id": "media",
+      "owner": "scripts/recovery.py",
+      "scope": "workspace",
+      "location": "media/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Explicit workspace backup preserves manually placed legacy media assets. This does not add the directory to the app library scanner.",
+      "fields": [
+        "media files",
+        "relative filenames"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "scripts/recovery.py",
+          "contains": "'datasets', 'maps', 'media'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
       "id": "maps",
       "owner": "src/offline_kit/path_roles.py",
       "scope": "workspace",
@@ -3550,22 +3580,44 @@
       "id": "backup-restore",
       "owner": "scripts/recovery.py",
       "boundary": "local-file",
-      "trigger": "User invokes metadata backup or restore to an absent/empty target.",
+      "trigger": "User invokes metadata backup, explicitly selects workspace scope, or acknowledges private-data restore to an absent/empty target.",
       "destinations": "Explicit backup destination and validated restore root.",
-      "payload": "Selected config/projects and metadata, manifest, integrity records.",
+      "payload": "Schema 1 selected config/projects and metadata; opt-in schema 2 closed workspace data scope including private UI state and credential configuration. SHA-256 manifest and scoped integrity records.",
       "stores": [
         "backup-output",
         "workspace-config",
         "projects",
         "library-state",
-        "product-identities"
+        "product-identities",
+        "kit-identity",
+        "knowledge",
+        "models",
+        "datasets",
+        "maps",
+        "media",
+        "repositories",
+        "installers",
+        "catalog",
+        "ui-database",
+        "conversation-copies",
+        "google-client",
+        "game-saves",
+        "content-registry",
+        "content-index",
+        "content-plans",
+        "content-objects",
+        "content-receipts"
       ],
-      "purpose": "Create or restore the current narrow metadata snapshot.",
+      "purpose": "Create or restore a scoped local snapshot; metadata remains the default.",
       "default": "Only on the stated operation; no background upload is established here.",
       "evidence": [
         {
           "path": "scripts/recovery.py",
           "contains": "INCLUDED ="
+        },
+        {
+          "path": "scripts/recovery.py",
+          "contains": "WORKSPACE_INCLUDED ="
         }
       ]
     },
@@ -4101,6 +4153,53 @@
       "mode": "whole-folder APFS clone and exchange",
       "rollback": "later data edits block rollback by default; --retain-upgraded-copy keeps them in the adjacent copy",
       "note": "metadata backup and folder rollback have different scopes; neither merges edits"
+    },
+    "workspace_backup": {
+      "schema_version": 2,
+      "scope": "workspace",
+      "included": [
+        "config",
+        "projects",
+        "knowledge",
+        "models",
+        "datasets",
+        "maps",
+        "media",
+        "repositories",
+        "installers/staged",
+        "index",
+        "metadata",
+        "kit.json",
+        "setup-state.json",
+        "runtime/ui",
+        "runtime/onboarding/progress.json",
+        "runtime/google-client.json",
+        "runtime/games/saves",
+        "runtime/content/registry.json",
+        "runtime/content/index.json",
+        "runtime/content/objects",
+        "runtime/content/receipts",
+        "runtime/content/plans"
+      ],
+      "excluded": [
+        "runtime/ui/diagnostics",
+        "maps/staging"
+      ],
+      "excluded_controls": [
+        "runtime/ui and index SQLite -wal/-shm/-journal sidecars",
+        "runtime/games/saves/<game>/session.lock"
+      ],
+      "skipped_directories": [
+        ".cache",
+        ".venv",
+        "__pycache__",
+        "node_modules",
+        "venv"
+      ],
+      "private_data": true,
+      "conditions": "Explicit --scope workspace; stop apps and close SQLite sidecars. Pending content operations and map staging block creation. Completed content download staging, operations and transfer records are omitted; frozen plans, objects and receipts remain.",
+      "restore": "Verify the closed scope and every checksum before staging. Require --acknowledge-private-data because older history and credentials may return. Restore only to an absent/empty folder. Generate a new empty .setup.lock when kit.json is present; select the restored kit to bind its new volume and directory identity.",
+      "limits": "Unencrypted file copy: choose protected separate storage. App code, host/browser state, live credentials, arbitrary root files and empty directories are outside scope. Physical separate-drive and 20 GB acceptance remain open."
     }
   }
 }

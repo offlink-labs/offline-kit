@@ -51,7 +51,7 @@ def inspect_archive(path, sha, tag):
         'manual/THIRD-PARTY-NOTICES.txt', 'schemas/product/UNICODE-LICENSE.txt'}
     required.add('config/map-gazetteer.json')
     with tempfile.TemporaryDirectory() as tmp:
-        info = rc.verify(path, Path(tmp), required=required, source_commit=sha)
+        info = rc.verify(path, Path(tmp), required=required, source_commit=sha, package_version=tag)
     if info['local_path_review'] or digest != info['sha256']:
         raise ValueError('Archive changed or contains local path findings')
     policy = json.loads(git('cat-file', 'blob', tree['config/picomatch-mitigation-review.json']))

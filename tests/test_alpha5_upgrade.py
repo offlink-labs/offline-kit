@@ -72,7 +72,7 @@ class UpgradeTests(unittest.TestCase):
                  mock.patch.object(Path, 'parents', property(lambda path:
                      (Path('/Volumes/fixture'),) if path == target else original_parents.__get__(path))), \
                  mock.patch.object(upgrade_alpha4.subprocess, 'check_output',
-                                   return_value=plistlib.dumps({'FilesystemType':'apfs'})):
+                                   return_value=plistlib.dumps({'FilesystemType':'apfs', 'VolumeUUID':'fixture-volume', 'DeviceIdentifier':'fixture-disk', 'MountPoint':'/Volumes/fixture'})):
                 upgrade_alpha4.upgrade(target)
                 for name in ('src/offline_kit/diagnostics.py', 'frontend/src/Diagnostics.tsx',
                              'frontend/src/Settings.tsx', 'docs/ui/LOCAL_DIAGNOSTICS.md'):

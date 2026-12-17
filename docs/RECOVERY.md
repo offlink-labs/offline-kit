@@ -6,7 +6,8 @@ Keep the original drive until you have opened and checked the files on its repla
 | --- | --- |
 | Protect projects and configuration | Create and verify a metadata backup below. |
 | Upgrade a standard Alpha.4 installation | Use a separate verified Alpha.5 extraction and the version-specific steps below. |
-| Recover from a lost drive | Restore the metadata backup, then restore separately preserved content and models. |
+| Protect content, models, index and private app state | Explicitly select the workspace backup below. |
+| Recover from a lost drive | Restore a workspace backup, or restore metadata and separately preserved content and models. |
 | Repair a changed mount path | Follow [runtime relocation](OFFLINE_REBUILD.md#alternate-paths-and-accounts). |
 
 ## Check what is included
@@ -45,6 +46,34 @@ The command validates the manifest and files, verifies copied bytes and refuses 
 
 The restored folder lacks application code and runtime dependencies. Put trusted toolkit code in place without overwriting the restored configuration or projects. Restore separately preserved content and models, then [check the runtime](OFFLINE_REBUILD.md). From the intended checkout, run `make index` and `make index-verify`. Open a known file and check its passage offline. Keep the original snapshot until you have verified the result.
 
+## Back up and restore workspace data
+
+The development command offers `workspace` scope. Default `make backup-*` commands keep metadata scope. Use a trusted checkout supporting schema 2; older archives may not support it.
+
+Stop the kit and apps using its files; finish interrupted operations. Choose a new folder on a separate protected filesystem. Replace these paths and review the plan:
+
+```sh
+python3 scripts/recovery.py plan --root "/Volumes/SSD/Kit" --scope workspace
+python3 scripts/recovery.py create --root "/Volumes/SSD/Kit" --scope workspace --backup "/Volumes/BACKUP/kit-workspace"
+python3 scripts/recovery.py verify --backup "/Volumes/BACKUP/kit-workspace"
+```
+
+Workspace scope includes content, models, projects, indexes, configuration and metadata, plus private history, settings, playlists, favorites, conversation-owned files, game saves and OAuth client configuration. Frozen plans, objects and receipts accompany installed packs. The [closed inventory](reference/DATA_OWNERSHIP.md#recovery-contract) lists every included path.
+
+App code, dependencies, host/browser state, live credentials, operational logs, empty directories and arbitrary root files are excluded. Dependency/cache directories and app control files are omitted; ordinary `project.lock` and `research.tmp` files remain included. Completed download staging and transfer/operation records are omitted. Pending operations or nonempty SQLite sidecars block backup. Close apps normally and recover interrupted work; never delete sidecars to bypass checks.
+
+Allow space for selected bytes, staging and filesystem overhead. Creation checks for changes before publishing. It does not encrypt the backup or measure peak allocation.
+
+Restore into an absent or empty destination. Older private history, settings and credentials can return, including deleted data. Explicit acknowledgement is required:
+
+```sh
+python3 scripts/recovery.py restore --backup "/Volumes/BACKUP/kit-workspace" --target "/Volumes/SSD/Restored Kit" --acknowledge-private-data
+```
+
+Restore verifies files before staging and during copying. With `kit.json`, it generates an empty `.setup.lock`. Select the restored folder in a compatible app to bind its new volume and folder identity. Legacy installations need trusted code and dependencies supplied separately.
+
+Check a known document/search, models, private state and pack status; keep the backup until these pass. Small offline fixtures verify restoration with the source renamed away and fresh workspace selection. Physical separate-drive, scale and release-specific acceptance remain separate checks.
+
 ## Upgrade or reverse an Alpha.4 upgrade
 
 Use an unmodified Alpha.4 distribution in a subfolder of a mounted APFS volume. Make an independent backup first. Stop its services, close its files and leave its folder. From a separate verified Alpha.5 extraction, use Python 3.13 and replace the example path.
@@ -66,3 +95,7 @@ The current development helper blocks reversal when files changed after the upgr
 The original workspace returns to its path. The backup folder now holds the upgraded copy, including work made after upgrading. Keep both copies. Changes are not merged automatically. If preparation failed, preserve any partial copy for inspection. For a different starting version, use its qualified migration instructions. Alpha.5-to-Beta migration remains under development.
 
 For installation failures, use [troubleshooting](troubleshooting.md). Review [privacy and retained copies](privacy.md#local-state-and-retention) before sharing a backup or restoring old history.
+
+For supported versions, preserved data and current update limits, see the [update compatibility reference](reference/UPDATE_COMPATIBILITY.md).
+
+A backup can contain settings or project files you later deleted from the kit. Restoring an older backup restores those copies too. Review its contents before restoring and keep only the backups you still need.
