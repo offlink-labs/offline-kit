@@ -1,0 +1,64 @@
+{
+  "source_revision": "164a8edd68e17235948e13957b9a7db4cdf103b6",
+  "release_archive_sha256": null,
+  "scope": "Development checkout and disposable fixtures; not release acceptance",
+  "reviewer": "Automated checks and agent code review; independent acceptance pending",
+  "unit_tests": {
+    "platform": "darwin",
+    "python": "3.13.7",
+    "tests_run": 1743,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "handbooks": {
+    "website_pages": 56,
+    "offline_pages": 56,
+    "required_chapters": 8,
+    "local_targets": 475,
+    "external_requests": 0,
+    "browser_errors": 0,
+    "negative_gate_tests": 11,
+    "source_checks_both_editions": "passed"
+  },
+  "browser_flows": {
+    "diagnostics": "passed",
+    "recovery": "passed",
+    "external_requests": 0,
+    "synthetic_model": true
+  },
+  "read_only_plans": {
+    "make_plan": "passed",
+    "starter_content_plan": "passed",
+    "shell_syntax": "passed"
+  },
+  "documentation_links": {
+    "local_links": 458,
+    "broken": 0,
+    "missing_legacy_anchors": 0,
+    "historical_files_reviewed": 782,
+    "prior_change": "LICENSE_DECISION.md changed before this branch by #53; not changed by this work"
+  },
+  "evidence_sha256": {
+    "unit-tests.json": "81117ee704d36fa291ba373279499458a30de1502a380982cbc51972ab7d5cd2",
+    "workspace-recovery-large.json": "ca64c5f4adb77648f714b239b5a905fc48904bc8d95f161cb5c5e8d707a73e3f",
+    "data-journeys.json": "b258e50c4c114fc3cdbae3e108df50e61544ac3a59abcfea4cd3f972e9b070e2",
+    "source-scan.json": "289d38a3367eab8659d8ff9866a45ed69cc8ed3cacb2e6c98b716139ca02fe05",
+    "documentation-counts.json": "d5eb855bca03f5a3921c5bce67f5cb5ebc15215897efdf3207bc227f1ac67e2a"
+  },
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 scripts/run_ci_tests.py --report /private/tmp/release-quality-final-tests.json",
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 scripts/rehearse_workspace_recovery.py --work-dir /private/tmp --large",
+    "npm run build (docs/site)",
+    "make manual MANUAL_OUTPUT=/private/tmp/release-quality-handbook-final",
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 tests/ui/check_packaged_manual.py /private/tmp/release-quality-handbook-final",
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 tests/ui/test_manual_release_gate.py -v",
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 tests/ui/test_handbook_sources.py -v",
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 scripts/check_data_inventory.py",
+    "PYTHONDONTWRITEBYTECODE=1 /private/tmp/kit-contact-tests/bin/python3 scripts/release_traceability.py --check",
+    "make plan",
+    "make content-plan PROFILE=starter"
+  ]
+}
