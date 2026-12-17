@@ -19,6 +19,7 @@ from path_bootstrap import PathError, read_paths, writer_paths
 from scripts.storage import StorageError, WorkspaceGuard, directory_identity, path_identity
 
 ROOT = Path(__file__).resolve().parent.parent
+MAX_MANIFEST_BYTES = 16 * 1024 * 1024
 BACKUP_ROLES = ('config', 'projects', 'library_state', 'product_identities', 'previous_identities')
 # Schema 1 uses these stable names, independent of any future physical layout.
 INCLUDED = ('config', 'projects', 'index/library-state.json',
@@ -388,6 +389,28 @@ def plan(root, *, scope='metadata'):
     return result
 
 
+def _manifest(entries, scope):
+    value = {'schema_version': 1, 'entries': entries}
+    if scope == 'workspace':
+        value.update(schema_version=2, scope=scope,
+                     included=list(WORKSPACE_INCLUDED), excluded=list(WORKSPACE_EXCLUDED),
+                     skipped_directories=sorted(SKIP_DIRS), excluded_controls=list(WORKSPACE_CONTROLS), private_data=True)
+    return value
+
+
+def _manifest_bytes(entries, scope):
+    # Bound the serialized bytes, including escaped Unicode paths and the final
+    # newline. The same encoding is used in preflight and in the published file.
+    data = bytearray()
+    for chunk in json.JSONEncoder(indent=2, ensure_ascii=True).iterencode(_manifest(entries, scope)):
+        encoded = chunk.encode('utf-8')
+        if len(data) + len(encoded) + 1 > MAX_MANIFEST_BYTES:
+            raise RecoveryError('Backup manifest is too large')
+        data.extend(encoded)
+    data.extend(b'\n')
+    return bytes(data)
+
+
 def create(root, output, guard=None, *, scope="metadata"):
     _scope(scope)
     root, output = Path(os.path.abspath(root)), Path(output)
@@ -411,10 +434,15 @@ def create(root, output, guard=None, *, scope="metadata"):
         paths.check()
         _check_directory(root, root_fd)
         _check_directory(output.parent, parent_fd)
-        stage_name, stage_fd = _stage(parent_fd, '.offline-kit-backup-')
-        entries = []
         selected = {path: _fingerprint((root / path).lstat())
                     for path in selected_files(root, paths=paths, scope=scope)}
+        # SHA-256 hex strings have fixed width. Selected size/mode fingerprints
+        # therefore predict the exact manifest size without copying file contents.
+        _manifest_bytes([{'path': str(path), 'size': fingerprint[2], 'sha256': '0' * 64,
+                          'mode': stat.S_IMODE(fingerprint[5]) & 0o777}
+                         for path, fingerprint in sorted(selected.items())], scope)
+        stage_name, stage_fd = _stage(parent_fd, '.offline-kit-backup-')
+        entries = []
         for relative in sorted(selected):
             paths.check()
             _check_directory(root, root_fd)
@@ -425,14 +453,9 @@ def create(root, output, guard=None, *, scope="metadata"):
         paths.check()
         _check_directory(output.parent, parent_fd)
         _check_directory(output.parent / stage_name, stage_fd)
-        manifest = {'schema_version': 1, 'entries': entries}
-        if scope == 'workspace':
-            manifest.update(schema_version=2, scope=scope,
-                            included=list(WORKSPACE_INCLUDED), excluded=list(WORKSPACE_EXCLUDED),
-                            skipped_directories=sorted(SKIP_DIRS), excluded_controls=list(WORKSPACE_CONTROLS), private_data=True)
-        data = json.dumps(manifest, indent=2) + '\n'
+        data = _manifest_bytes(entries, scope)
         with _new_file(stage_fd, 'manifest.json') as fd:
-            with os.fdopen(os.dup(fd), 'w') as stream:
+            with os.fdopen(os.dup(fd), 'wb') as stream:
                 stream.write(data)
                 stream.flush()
                 os.fsync(stream.fileno())
@@ -458,10 +481,13 @@ def create(root, output, guard=None, *, scope="metadata"):
 
 def _manifest_entries(source_fd, *, with_manifest=False):
     with _open_file(source_fd, 'manifest.json') as fd:
-        if os.fstat(fd).st_size > 16 * 1024 * 1024:
+        if os.fstat(fd).st_size > MAX_MANIFEST_BYTES:
             raise RecoveryError('Backup manifest is too large')
-        with os.fdopen(os.dup(fd), 'r') as stream:
-            data = json.load(stream)
+        with os.fdopen(os.dup(fd), 'rb') as stream:
+            raw = stream.read(MAX_MANIFEST_BYTES + 1)
+        if len(raw) > MAX_MANIFEST_BYTES:
+            raise RecoveryError('Backup manifest is too large')
+        data = json.loads(raw)
     if (not isinstance(data, dict) or type(data.get('schema_version')) is not int
             or data['schema_version'] not in (1, 2) or not isinstance(data.get('entries'), list)):
         raise RecoveryError('Unsupported backup manifest')

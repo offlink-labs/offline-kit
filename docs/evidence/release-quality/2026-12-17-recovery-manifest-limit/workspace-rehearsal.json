@@ -1,0 +1,62 @@
+{
+  "asset_allocated_bytes": 1048576,
+  "asset_bytes": 1048576,
+  "asset_nonsparse": true,
+  "backup": {
+    "allocated_bytes": 1548288,
+    "files": 106,
+    "logical_bytes": 1136883
+  },
+  "backup_estimate_bytes": 1116779,
+  "backup_manifest_sha256": "478758198108ddd14ca71caab1d96f13428248521f7eef68cdde28c8950c35d7",
+  "capacity_available_bytes": 250455642112,
+  "capacity_required_bytes": 272809984,
+  "checks": {
+    "note": "Synthetic SQLite schemas; this does not qualify application migrations or model inference.",
+    "private_rows": true,
+    "settings": true,
+    "sqlite_search": true
+  },
+  "code_sha256": {
+    "recovery": "2ccf08943209b7cb0f16c018e8da4cf61f29002ad87d8f72ffc22ec9a3ce06c1",
+    "rehearsal": "753a596073edd321c150b4959a7379b4f7cf6023688fd3fa189d222dbc8fa2df"
+  },
+  "documents": 100,
+  "elapsed": {
+    "backup_seconds": 0.07879654178395867,
+    "fixture_seconds": 0.009102583397179842,
+    "rejection_seconds": 0.0018615000881254673,
+    "restore_seconds": 0.06077949982136488,
+    "total_seconds": 0.18294633319601417,
+    "verify_output_seconds": 0.006275209132581949
+  },
+  "fixture_removed": true,
+  "inventory_sha256": {
+    "backup": "6732c2a1a0130f54052c1d0f6a93b34324e2811b50f1d535f784bd64ef92c131",
+    "input": "6732c2a1a0130f54052c1d0f6a93b34324e2811b50f1d535f784bd64ef92c131",
+    "output": "6732c2a1a0130f54052c1d0f6a93b34324e2811b50f1d535f784bd64ef92c131"
+  },
+  "observed_three_copy_allocated_bytes": 4603904,
+  "observed_three_copy_logical_bytes": 3370441,
+  "output": {
+    "allocated_bytes": 1527808,
+    "files": 105,
+    "logical_bytes": 1116779
+  },
+  "physical_separate_drive_acceptance": false,
+  "python": "3.13.7",
+  "recorded_at": "2026-12-17T18:34:08.754765+00:00",
+  "rejected_backups": {
+    "missing": true,
+    "tampered": true
+  },
+  "result": "passed",
+  "schema_version": 1,
+  "source": {
+    "allocated_bytes": 1527808,
+    "files": 105,
+    "logical_bytes": 1116779
+  },
+  "source_path_unavailable_during_restore": true,
+  "synthetic_only": true
+}
