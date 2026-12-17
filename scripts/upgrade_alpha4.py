@@ -53,7 +53,49 @@ def checked(root, name):
     return path
 
 
-def upgrade(target, rollback=False):
+def user_files(root):
+    """Fingerprint data outside the shipped-file manifest.
+
+    Refuse links and nonregular entries: a rollback decision cannot be based on
+    an incomplete traversal. The sibling clone must be inspected the same way.
+    """
+    shipped = set(json.loads((SOURCE/'config/alpha4-upgrade.json').read_text())) | set(ADDITIONS)
+    shipped.update({MARK, 'frontend', 'manual'})
+    result = {}
+    for child in root.iterdir():
+        if child.name in ('frontend', 'manual') or child.name == MARK:
+            continue
+        if child.is_symlink():
+            raise ValueError('Cannot compare linked workspace data before rollback')
+        if child.is_file():
+            relative = child.name
+            if relative not in shipped:
+                result[relative] = digest(child)
+        elif child.is_dir():
+            for current, dirs, files in os.walk(child, followlinks=False, onerror=lambda error: (_ for _ in ()).throw(error)):
+                for name in dirs + files:
+                    path = Path(current) / name
+                    if path.is_symlink():
+                        raise ValueError('Cannot compare linked workspace data before rollback')
+                for name in files:
+                    path = Path(current) / name
+                    relative = path.relative_to(root).as_posix()
+                    if relative not in shipped:
+                        if not path.is_file():
+                            raise ValueError('Cannot compare non-file workspace data before rollback')
+                        result[relative] = digest(path)
+        else:
+            raise ValueError('Cannot compare non-file workspace data before rollback')
+    return result
+
+
+def later_edits(root, backup):
+    old = user_files(backup)
+    current = user_files(root)
+    return sorted(name for name in old.keys() | current.keys() if old.get(name) != current.get(name))
+
+
+def upgrade(target, rollback=False, retain_upgraded_copy=False):
     root = target.absolute()
     require(root.is_dir() and root == root.resolve() and not root.is_mount()
             and root != SOURCE and root not in SOURCE.parents and SOURCE not in root.parents,
@@ -69,7 +111,19 @@ def upgrade(target, rollback=False):
         stopped(backup)
         marker = json.loads(checked(root, MARK).read_text())
         require(marker == [root.stat().st_ino, backup.stat().st_ino], 'Backup does not match.')
+        current_data = user_files(root)
+        old_data = user_files(backup)
+        changed = sorted(name for name in old_data.keys() | current_data.keys()
+                         if old_data.get(name) != current_data.get(name))
+        if changed and not retain_upgraded_copy:
+            raise ValueError(f'{len(changed)} data path(s) changed since upgrade. Rollback is blocked. ' +
+                             'Inspect the adjacent copy, then rerun with --retain-upgraded-copy to keep later edits there.')
+        stopped(root)
+        stopped(backup)
+        require(later_edits(root, backup) == changed, 'Workspace data changed during rollback check')
         native('renamex_np', root, backup, 2)  # RENAME_SWAP keeps both copies.
+        require(user_files(backup) == current_data,
+                'Adjacent upgraded copy differs after rollback; inspect both folders.')
         print('Alpha.4 restored. The backup folder now holds the upgraded workspace.')
         return
     require(not os.path.lexists(backup) and not os.path.lexists(root / MARK),
@@ -107,8 +161,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target', type=Path)
     parser.add_argument('--rollback', action='store_true')
+    parser.add_argument('--retain-upgraded-copy', action='store_true',
+                        help='Allow rollback with later edits; they remain in the adjacent upgraded copy')
     args = parser.parse_args()
     try:
-        upgrade(args.target, args.rollback)
+        upgrade(args.target, args.rollback, args.retain_upgraded_copy)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         sys.exit(str(exc))

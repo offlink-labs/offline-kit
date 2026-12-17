@@ -78,7 +78,16 @@ class UpgradeTests(unittest.TestCase):
                              'frontend/src/Settings.tsx', 'docs/ui/LOCAL_DIAGNOSTICS.md'):
                     self.assertEqual((target/name).read_bytes(), (source/name).read_bytes())
                 self.assertEqual((target/'private-note.txt').read_text(), 'synthetic retained data')
-                upgrade_alpha4.upgrade(target, rollback=True)
+                (target/'projects').mkdir()
+                (target/'projects/later.txt').write_text('later synthetic edit')
+                (target/'private-note.txt').unlink()
+                with self.assertRaisesRegex(ValueError, 'Rollback is blocked'):
+                    upgrade_alpha4.upgrade(target, rollback=True)
+                self.assertEqual((target/'projects/later.txt').read_text(), 'later synthetic edit')
+                self.assertTrue((target/'src/offline_kit/diagnostics.py').exists())
+                upgrade_alpha4.upgrade(target, rollback=True, retain_upgraded_copy=True)
+                self.assertEqual((target.with_name('kit.alpha4-backup')/'projects/later.txt').read_text(), 'later synthetic edit')
+                self.assertFalse((target.with_name('kit.alpha4-backup')/'private-note.txt').exists())
                 self.assertFalse((target/'src/offline_kit/diagnostics.py').exists())
                 self.assertEqual((target/'frontend/dist/index.html').read_text(), 'original')
                 self.assertEqual((target/'private-note.txt').read_text(), 'synthetic retained data')

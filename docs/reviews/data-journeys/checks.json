@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "environment": "macOS; provisioned Python 3.13 test environment",
+  "unit_tests": 75,
+  "journeys": 6,
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_data*.py' -v",
+      "tests": 24,
+      "status": "passed",
+      "log_sha256": "2867a1ce3681b452f8bad56656b36fb5e71eb51cb953109b845fa92aab53b80f"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_workspace_setup.py' -v",
+      "tests": 13,
+      "status": "passed",
+      "log_sha256": "b0cdadc1e685378cf6fd728e7d32b28af8b6d0e5e222e581511974107ee14fe5"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_alpha5_upgrade.py' -v",
+      "tests": 3,
+      "status": "passed",
+      "log_sha256": "a03626f276e411793c2b7f5efe04b84f061c3dd5c2e283158b13d7beb1d0bfba"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_ui_memory.py' -v",
+      "tests": 9,
+      "status": "passed",
+      "log_sha256": "68c08d6cff5ee7106a2748286530a0420fca167e8bef24463821ff14cd92bc5c"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_recovery.py' -v",
+      "tests": 18,
+      "status": "passed",
+      "log_sha256": "37ed25d42ea32b7904f226d2760f5395cdde2216dbcc6902d7cc3b9467f793fe"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_diagnostics.py' -v",
+      "tests": 7,
+      "status": "passed",
+      "log_sha256": "ed926092521891f70a0ea041cdcd73dcb7a30942c5ab9906fb3239025e95ad01"
+    }
+  ],
+  "pending_40_files_verified_unchanged": 78,
+  "remote_ci": "not run",
+  "full_repository_suite": {
+    "status": "passed",
+    "tests": 1624,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "report": "planning/beta-m0/journey-traces/issue37-ci.json"
+  },
+  "browser": {
+    "status": "passed",
+    "test": "tests/ui/check_diagnostics_browser.py",
+    "production_bundle": true,
+    "localhost_fixture": true,
+    "external_requests": 0,
+    "details": [
+      "Preview and exact JSON export",
+      "Exclude/restore events",
+      "Discard and expiry",
+      "Clear cancellation and confirmation",
+      "Unavailable and retry",
+      "Light/dark/contrast and 200% text reflow",
+      "No external requests or diagnostic browser storage",
+      "Workspace replacement blocks stale export and pending clear confirmation"
+    ]
+  },
+  "followup_checks": [
+    {
+      "name": "data inventory and journey negative controls",
+      "tests": 24,
+      "status": "passed",
+      "log_sha256": "223bf740c3d9caf536e152a42fd1a83b67d7687ebaf3a02615a61f144e010139"
+    },
+    {
+      "name": "upgrade and rollback",
+      "tests": 3,
+      "status": "passed",
+      "log_sha256": "9a7cb6dcc12e531dbceecc2cff81d2b9a84b838b253bdf8526f7b2436b3cc39e"
+    },
+    {
+      "name": "metadata recovery",
+      "tests": 19,
+      "status": "passed",
+      "log_sha256": "0603b36670b964825d805c6382416b0bc6814c952ee047f3cb813b44c8d11363"
+    }
+  ],
+  "recovery_browser": {
+    "status": "passed",
+    "test": "tests/ui/check_recovery_browser.py",
+    "production_bundle": true,
+    "localhost_fixture": true,
+    "external_requests": 0,
+    "javascript_errors": 0,
+    "checks": [
+      "Missing model with reachable service: Settings warning, Chat disabled, restore answers",
+      "Missing catalog: Home/Settings diagnostics, Library error, restore shows original item",
+      "Missing temporary root: stale application unavailable; restore recovers"
+    ],
+    "log_sha256": "34cc5811346e07f036fe69b7b69e36c23d872dfd48e7dd7ddc40caac1df48add"
+  },
+  "packaged_fixture": {
+    "format": "deterministic ZIP of frontend/dist",
+    "files": 27,
+    "sha256": "284a4eb6a8cfc341da64d2569846f11e574fc6bf83ae88cd6408265229f1440c",
+    "archive": "planning/beta-m0/journey-traces/production-bundle-fixture.zip",
+    "scope": "browser fixture bundle, not a release archive"
+  },
+  "release_gate": {
+    "source_scan": "passed: 2044 files, 269 dependency records, zero issues",
+    "shell_syntax": "passed",
+    "make_plan": "passed with DiskManagement access",
+    "content_plan": "passed; read-only"
+  }
+}

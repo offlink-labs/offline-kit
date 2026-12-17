@@ -37,6 +37,10 @@ jobs:
           test "${{ runner.arch }}" = "X64"
           test "$(uname -m)" = "x86_64"
           python -c 'import platform; assert platform.machine() == "x86_64", platform.machine()'
+      - name: Data ownership inventory and generated reference
+        run: |
+          python scripts/check_data_inventory.py
+          python -m unittest discover -s tests -p test_data_inventory.py -v
       - name: Install FFmpeg test tools
         run: |
           if [ "${{ runner.os }}" = "Linux" ]; then
@@ -77,6 +81,8 @@ jobs:
           python -m pip check
       - name: Unit and temporary SSD tests (required web and PDF coverage)
         run: python scripts/run_ci_tests.py
+      - name: Disposable data journey traces
+        run: python scripts/trace_data_journeys.py --output "$RUNNER_TEMP/data-journeys.json"
       - name: Offline release checks
         run: python scripts/check_release.py --root .
       - name: Upgrade and rollback rehearsal
