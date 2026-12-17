@@ -56,24 +56,7 @@ jobs:
             sudo apt-get "${apt_options[@]}" update
             sudo apt-get "${apt_options[@]}" install --yes ffmpeg
           else
-            # Intel Homebrew can compile the entire build chain from source.
-            # Isolate the two test utilities from the kit and the system PATH.
-            tools="$RUNNER_TEMP/media-tools"
-            mkdir "$tools"
-            install_media_tool() {
-              local name="$1" digest="$2" archive="$tools/$1.zip"
-              curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 \
-                --max-time 120 --max-filesize 35000000 \
-                "https://evermeet.cx/ffmpeg/$name-9.1.zip" -o "$archive"
-              echo "$digest  $archive" | shasum -a 256 -c -
-              unzip -p "$archive" "$name" > "$tools/$name"
-              chmod 755 "$tools/$name"
-              lipo "$tools/$name" -verify_arch x86_64
-              "$tools/$name" -version
-            }
-            install_media_tool ffmpeg 9962f7b3c01af9ac89673c91df9ef998343a280ac0857c295e2d2a301820598a
-            install_media_tool ffprobe fe81b028c213d6387a5c6b315692b3ceddcd31eb6dae55bbcae257a862573918
-            echo "$tools" >> "$GITHUB_PATH"
+            python .github/scripts/install_media_tools.py
           fi
       - name: Install hash-locked CI dependencies
         run: |
