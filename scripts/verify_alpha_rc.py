@@ -51,17 +51,19 @@ def _fingerprint(info):
     return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
 
-def verify(archive, out, *, required=REQUIRED, source_commit=None, package_version=None):
+def verify(archive, out, *, required=REQUIRED, source_commit=None, package_version=None, expected_inventory=None):
+    if expected_inventory is not None and package_version is None:
+        raise ValueError('An expected inventory requires an explicit package version')
     # Verify and hash the same regular file; never follow a replaced archive path.
     with os.fdopen(os.open(archive, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as stream:
         initial = os.fstat(stream.fileno())
         if not stat.S_ISREG(initial.st_mode):
             raise ValueError('Archive must be a regular file')
         return _verify(archive, out, stream, initial, required=required,
-                       source_commit=source_commit, package_version=package_version)
+                       source_commit=source_commit, package_version=package_version, expected_inventory=expected_inventory)
 
 
-def _verify(archive, out, stream, initial, *, required, source_commit, package_version):
+def _verify(archive, out, stream, initial, *, required, source_commit, package_version, expected_inventory):
     # Trust the checkout's manifest, never a replacement supplied by the archive.
     manifest = check_release.ROOT / 'config/map-viewer.json'
     assets = json.loads(manifest.read_text())['assets']
@@ -145,6 +147,16 @@ def _verify(archive, out, stream, initial, *, required, source_commit, package_v
               'physical_validation': 'pending', 'reproducibility': 'not measured'}
     inventory = package_inventory.build(files=files, source_commit=source,
         package_version=package_version, archive={'name':archive.name, 'bytes':initial.st_size, 'sha256':sha})
+    if expected_inventory is not None:
+        with os.fdopen(os.open(expected_inventory, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as supplied:
+            info = os.fstat(supplied.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_size > 16 * 1024**2:
+                raise ValueError('Package inventory must be a bounded regular file')
+            raw = supplied.read(16 * 1024**2 + 1)
+        if len(raw) > 16 * 1024**2:
+            raise ValueError('Package inventory exceeds the size limit')
+        package_inventory.validate_against(package_inventory.loads(raw), files=files,
+            archive=inventory['archive'], source_commit=source, package_version=package_version)
     (out / 'release-dependencies.json').write_bytes(dependencies)
     (out / (archive.name + '.sha256')).write_text(f'{sha}  {archive.name}\n')
     (out / 'package-inventory.json').write_text(package_inventory.dumps(inventory))
@@ -158,5 +170,6 @@ if __name__ == '__main__':
     parser.add_argument('archive', type=Path)
     parser.add_argument('out', type=Path)
     parser.add_argument('--package-version', help='Release identity; defaults to revision-<source commit>')
+    parser.add_argument('--inventory', type=Path, help='Compare supplied inventory with independently verified bytes; requires --package-version')
     args = parser.parse_args()
-    verify(args.archive, args.out, package_version=args.package_version)
+    verify(args.archive, args.out, package_version=args.package_version, expected_inventory=args.inventory)

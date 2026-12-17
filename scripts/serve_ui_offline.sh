@@ -15,9 +15,6 @@ PORT="${OFFLINE_KIT_UI_PORT:-8011}"
 PORT_NUMBER=$((10#$PORT))
 (( PORT_NUMBER >= 1 && PORT_NUMBER <= 65535 )) || fail 'Port must be between 1 and 65535.'
 [[ -f "$ROOT_DIR/src/offline_kit/web.py" ]] || fail 'UI server source is missing from this checkout.'
-[[ -d "$ROOT_DIR/frontend/dist" && ! -L "$ROOT_DIR/frontend/dist" &&
-   -f "$ROOT_DIR/frontend/dist/index.html" ]] ||
-  fail 'Compiled UI is missing. Restore the verified staged UI bundle before launching.'
 bash "$ROOT_DIR/bootstrap.sh" storage-check || fail 'Storage compatibility check failed; see docs/onboarding/TROUBLESHOOTING.md.'
 
 # A former mount may now belong to another drive. Never run its Python,
@@ -47,8 +44,8 @@ export PYTHONPATH="$ROOT_DIR/src"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONNOUSERSITE=1
 cd "$ROOT_DIR"
-"$PYTHON" -c 'import fastapi, uvicorn' ||
-  fail 'SSD Python environment cannot import FastAPI and Uvicorn on this Mac.'
+"$PYTHON" -m offline_kit.legacy_startup --root "$ROOT_DIR" ||
+  fail 'Startup checks failed. Follow the message above before retrying.'
 
 # Missing Ollama can be installed from the reviewed staged ZIP after confirmation.
 # Bootstrap retains server ownership/model-store checks; browsing stays optional.

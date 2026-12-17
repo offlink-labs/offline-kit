@@ -39,7 +39,36 @@ Preparation calculates a conservative additional-space budget: the full logical 
 
 There is no automatic expiry for the adjacent backup. Keep it until an explicit cleanup decision. It shares the installation's drive and provides no protection against drive loss. A repeated upgrade recognizes a matching completed update by its marker, paired folder identities, shipped-file hashes and packaged-tree hashes. It does not copy or swap again. Unmatched or partial state stops for inspection; automatic resumption is not implemented.
 
-Reversal swaps the folders back. The current development helper blocks it when retained data changed unless `--retain-upgraded-copy` is selected. Later edits then remain in the adjacent upgraded copy; they are not merged into the older workspace. No arbitrary database downgrade is supported. Metadata backup remains the default. Explicit schema 2 workspace backup also preserves selected content, models, indexes and private state; follow the recovery guide for its exclusions and acknowledgement before restoring.
+Before reversal, the helper checks the prior shipped-file baseline and compares the old interface and handbook with the retained `.alpha4` copies. Missing, linked or different copies block reversal even with `--retain-upgraded-copy`. This detects differences between redundant copies; identical corruption in both copies and publisher authentication remain outside the check. Reversal swaps the folders back. The current development helper blocks it when retained data changed unless `--retain-upgraded-copy` is selected. Later edits then remain in the adjacent upgraded copy; they are not merged into the older workspace. No arbitrary database downgrade is supported. Metadata backup remains the default. Explicit schema 2 workspace backup also preserves selected content, models, indexes and private state; follow the recovery guide for its exclusions and acknowledgement before restoring.
+
+## Recommended Beta publisher trust policy
+
+Proposal for #18/#47, reviewed on 17 December 2026. This is not an enrolled trust root or an implemented Beta updater. No signing keys have been created or activated.
+
+Use The Update Framework (TUF) through a maintained client implementation, with one Beta channel and no target delegations initially. TUF defines signed root, targets, snapshot and timestamp metadata, including version and expiry checks that address rollback, freeze and inconsistent metadata. Keep that verification ahead of extraction and workspace writes. [TUF specification](https://theupdateframework.github.io/specification/v1.0.37/).
+
+The following thresholds and lifetimes are proposed product choices:
+
+| Role | Proposed authority and lifetime |
+| --- | --- |
+| Root | Two of three offline Ed25519 keys, held under separate custody. Expire after 365 days; rehearse rotation at least 30 days before expiry. Private root signing keys never enter CI or the application. |
+| Targets | Two of three separately held offline release keys. Expire after 90 days. Both signers review the exact package and inventory digests and existing acceptance review ID. Separate key sets from root. |
+| Snapshot | One dedicated automation key; 30-day expiry. It can bind an already authorized set of target metadata, not authorize new package contents. |
+| Timestamp | One separate automation key; seven-day expiry, refreshed daily when the channel is operating. A failed refresh blocks new updates after expiry. |
+
+GitHub publishing remains restricted to `arelis-offlink`. Possession of that account or a CI token alone must not authorize package contents. Distinct key files held by one person do not constitute independent custody. Until the custodians and verification keys are established, the authenticated Beta updater remains disabled.
+
+Bootstrap the client with a reviewed root bundled in the installer. Publish its fingerprint through an independently controlled channel, and record verification during enrollment. Never accept a replacement trust root solely because it arrived with an update. Follow TUF's sequential, threshold-verified root rotation; revoke a compromised release key through that process. If the root threshold is lost or compromised, require a separately authenticated replacement installer. These choices use TUF's separated signing roles and key-recovery model. [TUF roles](https://theupdateframework.io/docs/metadata/) and [security model](https://theupdateframework.io/docs/security/).
+
+Signed target metadata must bind package identity, channel, version, archive SHA-256 and length, inventory SHA-256, source revision, a monotonic release sequence, supported platform, minimum updater version, supported app/data transitions and the exact acceptance review ID. Use versioned target names and consistent snapshots. Verify the package inventory against independently scanned archive bytes; a matching checksum or inventory alone does not authenticate a publisher. Only a qualifying exact-artifact acceptance record may reach release signing.
+
+Preserve trusted metadata versions, the accepted release sequence and a last-seen time outside application rollback copies. Ordinary updates must advance the release sequence. Reject stale versions, invalid signatures, unsupported roots, expiry and a clock earlier than the last trusted time. Never reset trust state to make an old package install. A local clock cannot prove fresh time against a hostile host administrator; document that limit. Explicit rollback may select a retained, previously verified installation, but must not lower the updater's trusted metadata versions or automatically downgrade private-data schemas.
+
+Offline import carries the archive, inventory, complete required metadata and root updates. Apply the same checks without network access. Expired metadata blocks a new installation and asks for a fresh signed update set; the installed kit continues working offline. A disconnected client cannot know about revocations it has not received. Do not add an “ignore signature or expiry” switch. A first installation still needs a trustworthy clock and authenticated bootstrap root.
+
+For build provenance, recommend GitHub artifact attestations bound to the exact repository ID, workflow and source revision. Preserve the verification bundle and trusted-root material for offline review; verify the repository ID as well as its name. GitHub documents that offline name matching alone cannot establish current repository ownership. Check private-repository availability before choosing this service. Automated provenance verification supplies evidence to the existing exact-artifact decision; it adds no separate human approval step and does not replace publisher authorization. [GitHub offline attestation verification](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/verify-attestations-offline).
+
+Before enabling updates, require automated rejection tests for tampered archives/inventories, wrong channel or platform, insufficient signatures, unknown keys, stale metadata, missing snapshot members, expired metadata, backwards clocks, root rotation and interrupted trust-state persistence. Rehearse key loss and revocation with disposable keys. Physical trials and independent acceptance stay open.
 
 ## Evidence still required
 

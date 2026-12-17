@@ -113,3 +113,14 @@ def loads(raw):
             result[key] = value
         return result
     return validate(json.loads(raw, object_pairs_hook=pairs))
+
+
+def validate_against(value, *, files, archive, source_commit, package_version):
+    """Bind supplied metadata to independent verification; grants no publisher trust."""
+    supplied = validate(value)
+    expected = build(files=files, archive=archive, source_commit=source_commit,
+                     package_version=package_version)
+    actual = dict(supplied, files=sorted(supplied['files'], key=lambda row: row['path']))
+    if actual != expected:
+        raise ValueError('Package inventory differs from the independently verified archive or release identity')
+    return expected

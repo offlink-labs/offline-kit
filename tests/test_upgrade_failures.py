@@ -303,6 +303,194 @@ class UpgradeFailureTests(unittest.TestCase):
                 updater.upgrade(self.target)
         self.assert_preserved()
 
+    def assert_staged_retry_blocks_twice(self):
+        staged = self.files(self.backup)
+        for _ in range(2):
+            with self.assertRaisesRegex(ValueError, 'Existing backup'):
+                updater.upgrade(self.target)
+            self.assert_preserved()
+            self.assertEqual(self.files(self.backup), staged)
+
+    def test_interrupt_after_staged_tree_rename_preserves_original_and_blocks_retry(self):
+        rename = Path.rename
+        def rename_then_interrupt(path, destination):
+            result = rename(path, destination)
+            if path == self.backup / 'frontend/dist':
+                raise KeyboardInterrupt('synthetic interruption after saved interface rename')
+            return result
+        with mock.patch.object(Path, 'rename', rename_then_interrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                updater.upgrade(self.target)
+        self.assert_preserved()
+        self.assertEqual((self.backup / 'frontend/dist.alpha4/index.html').read_bytes(), b'old app')
+        self.assertFalse((self.backup / 'frontend/dist').exists())
+        self.assert_staged_retry_blocks_twice()
+
+    def test_partial_staged_marker_write_preserves_data_and_blocks_retry(self):
+        write_text = Path.write_text
+        def partial_marker(path, value, *args, **kwargs):
+            if path == self.backup / updater.MARK:
+                write_text(path, '{"synthetic-incomplete":')
+                raise OSError(errno.ENOSPC, 'synthetic marker persistence failure')
+            return write_text(path, value, *args, **kwargs)
+        with mock.patch.object(Path, 'write_text', partial_marker):
+            with self.assertRaises(OSError) as raised:
+                updater.upgrade(self.target)
+        self.assertEqual(raised.exception.errno, errno.ENOSPC)
+        self.assert_preserved()
+        for name in ('private-note.txt', 'runtime/ui/state.sqlite'):
+            self.assertEqual((self.backup / name).read_bytes(), self.original[name])
+        self.assert_staged_retry_blocks_twice()
+
+    def test_installation_disappears_after_staging_never_writes_replacement(self):
+        detached = self.parent / 'detached-original'
+        def disappear(_):
+            if self.backup.exists():
+                self.target.rename(detached)
+                self.target.mkdir()
+        self.stopped.side_effect = disappear
+        with self.assertRaisesRegex(ValueError, 'Workspace changed during staging'):
+            updater.upgrade(self.target)
+        self.assertEqual(list(self.target.iterdir()), [])
+        self.assertEqual(self.files(detached), self.original)
+        self.assertNotIn('renamex_np', self.native_calls)
+        self.stopped.side_effect = None
+        self.target.rmdir()
+        detached.rename(self.target)
+        self.assert_staged_retry_blocks_twice()
+
+    def test_volume_observation_disappears_before_switch_preserves_both_copies(self):
+        self.disk_info.side_effect = [plistlib.dumps(self.info), OSError(errno.ENODEV, 'synthetic missing media')]
+        with self.assertRaises(OSError) as raised:
+            updater.upgrade(self.target)
+        self.assertEqual(raised.exception.errno, errno.ENODEV)
+        self.assert_preserved()
+        self.disk_info.side_effect = None
+        self.assert_staged_retry_blocks_twice()
+
+    def test_interrupt_after_rollback_keeps_later_edits_and_repeated_calls_do_not_swap(self):
+        self.complete_fixture_upgrade()
+        (self.target / 'private-note.txt').write_bytes(b'later private edit')
+        upgraded = self.files(self.target)
+        exchange = self.native.side_effect
+        def exchange_then_interrupt(*args):
+            exchange(*args)
+            raise KeyboardInterrupt('synthetic rollback completion interruption')
+        self.native.side_effect = exchange_then_interrupt
+        with self.assertRaises(KeyboardInterrupt):
+            updater.upgrade(self.target, rollback=True, retain_upgraded_copy=True)
+        self.assertEqual(self.files(self.target), self.original)
+        self.assertEqual(self.files(self.backup), upgraded)
+        self.native.reset_mock()
+        for _ in range(2):
+            with self.assertRaises(FileNotFoundError):
+                updater.upgrade(self.target, rollback=True, retain_upgraded_copy=True)
+            self.native.assert_not_called()
+            self.assertEqual(self.files(self.target), self.original)
+            self.assertEqual(self.files(self.backup), upgraded)
+
+    def test_retaining_later_edits_does_not_authorize_corrupt_application_rollback(self):
+        self.complete_fixture_upgrade()
+        (self.target / 'private-note.txt').write_bytes(b'later private edit')
+        shipped = self.backup / 'config/app.txt'
+        for content in (b'corrupt previous application', None):
+            with self.subTest(missing=content is None):
+                if content is None:
+                    shipped.unlink()
+                else:
+                    shipped.write_bytes(content)
+                upgraded, backup = self.files(self.target), self.files(self.backup)
+                self.native.reset_mock()
+                with self.assertRaisesRegex(ValueError, 'Missing or modified Alpha.4 file'):
+                    updater.upgrade(self.target, rollback=True, retain_upgraded_copy=True)
+                self.native.assert_not_called()
+                self.assertEqual(self.files(self.target), upgraded)
+                self.assertEqual(self.files(self.backup), backup)
+
+    def test_corrupted_rollback_interface_or_retained_copy_never_exchanges(self):
+        self.complete_fixture_upgrade()
+        for name in ('frontend/dist', 'manual'):
+            for root, suffix in ((self.backup, ''), (self.target, '.alpha4')):
+                for retain in (False, True):
+                    with self.subTest(tree=name, retained_copy=bool(suffix), retain=retain):
+                        path = root / (name + suffix) / 'index.html'
+                        original = path.read_bytes()
+                        path.write_bytes(b'corrupted previous packaged tree')
+                        target, backup = self.files(self.target), self.files(self.backup)
+                        self.native.reset_mock()
+                        with self.assertRaisesRegex(ValueError, 'copies differ'):
+                            updater.upgrade(self.target, rollback=True, retain_upgraded_copy=retain)
+                        self.native.assert_not_called()
+                        self.assertEqual(self.files(self.target), target)
+                        self.assertEqual(self.files(self.backup), backup)
+                        path.write_bytes(original)
+
+    def test_rollback_without_retained_interface_fails_with_recovery_action(self):
+        self.complete_fixture_upgrade()
+        original = self.target / 'frontend/dist.alpha4'
+        detached = self.parent / 'saved-original-interface'
+        original.rename(detached)
+        target, backup = self.files(self.target), self.files(self.backup)
+        self.native.reset_mock()
+        for retain in (False, True):
+            with self.assertRaisesRegex(ValueError, 'Keep both folders and use a verified prior release'):
+                updater.upgrade(self.target, rollback=True, retain_upgraded_copy=retain)
+            self.native.assert_not_called()
+            self.assertEqual(self.files(self.target), target)
+            self.assertEqual(self.files(self.backup), backup)
+
+    def test_linked_rollback_tree_cannot_read_or_activate_outside_files(self):
+        self.complete_fixture_upgrade()
+        original = self.target / 'manual.alpha4/index.html'
+        original.unlink()
+        outside = self.parent / 'outside.html'
+        outside.write_bytes(b'outside synthetic bytes')
+        original.symlink_to(outside)
+        target, backup = self.files(self.target), self.files(self.backup)
+        self.native.reset_mock()
+        for retain in (False, True):
+            with self.assertRaisesRegex(ValueError, 'must not contain links'):
+                updater.upgrade(self.target, rollback=True, retain_upgraded_copy=retain)
+            self.native.assert_not_called()
+            self.assertEqual(self.files(self.target), target)
+            self.assertEqual(self.files(self.backup), backup)
+            self.assertEqual(outside.read_bytes(), b'outside synthetic bytes')
+
+    def test_rollback_rechecks_retained_interface_after_stopped_observation(self):
+        self.complete_fixture_upgrade()
+        calls = 0
+        def corrupt_during_recheck(_):
+            nonlocal calls
+            calls += 1
+            if calls == 3:
+                (self.target / 'manual.alpha4/index.html').write_bytes(b'concurrent damage')
+        self.stopped.side_effect = corrupt_during_recheck
+        backup = self.files(self.backup)
+        self.native.reset_mock()
+        with self.assertRaisesRegex(ValueError, 'copies differ'):
+            updater.upgrade(self.target, rollback=True, retain_upgraded_copy=True)
+        self.native.assert_not_called()
+        self.assertEqual(self.files(self.backup), backup)
+        self.assertEqual((self.target / 'config/app.txt').read_bytes(), b'new app')
+
+    def test_missing_and_corrupt_rollback_backup_reject_before_exchange(self):
+        self.complete_fixture_upgrade()
+        upgraded = self.files(self.target)
+        saved = self.parent / 'disconnected-backup'
+        self.backup.rename(saved)
+        self.native.reset_mock()
+        with self.assertRaisesRegex(ValueError, 'Missing backup'):
+            updater.upgrade(self.target, rollback=True)
+        self.native.assert_not_called()
+        self.assertEqual(self.files(self.target), upgraded)
+        saved.rename(self.backup)
+        (self.backup / 'config/app.txt').write_bytes(b'corrupted previous application')
+        for _ in range(2):
+            with self.assertRaisesRegex(ValueError, 'Missing or modified Alpha.4 file'):
+                updater.upgrade(self.target, rollback=True)
+            self.native.assert_not_called()
+            self.assertEqual(self.files(self.target), upgraded)
+
 
 if __name__ == '__main__':
     unittest.main()

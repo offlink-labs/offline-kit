@@ -2845,6 +2845,10 @@ def __getattr__(name):
     # when a packaged caller imports only create_app.
     if name != 'app':
         raise AttributeError(name)
+    from .legacy_startup import inspect_startup
+    readiness = inspect_startup(ROOT)
+    for warning in readiness['warnings'][:2]:
+        print(warning['message'][:512], file=sys.stderr)
     login_fd = os.environ.pop('OFFLINE_KIT_LOGIN_OUTPUT_FD', None)
     instance = create_app(login_output_fd=int(login_fd) if login_fd is not None else None)
     globals()['app'] = instance

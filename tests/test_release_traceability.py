@@ -43,6 +43,14 @@ class ReleaseTraceabilityTests(unittest.TestCase):
         self.assertIn(self.record['build']['sha256'], page)
         self.assertIn('licenses | deferred', page)
 
+    def test_empty_collector_reviewer_stays_pending_in_rejected_record(self):
+        for row in self.record['checks'].values():
+            row['reviewer'] = ''
+        self.save()
+        record = trace.load(self.config, self.root)
+        self.assertIn('Pending attribution', trace.render(self.config, record))
+        self.assertEqual(record['decision'], 'reject')
+
     def test_every_roadmap_requirement_has_existing_routes(self):
         trace.load(json.loads(trace.CONFIG.read_text()))
 
@@ -113,6 +121,12 @@ class ReleaseTraceabilityTests(unittest.TestCase):
                 self.save()
                 with self.assertRaisesRegex(ValueError, 'Invalid evidence URL'):
                     trace.load(self.config, self.root)
+
+    def test_malformed_optional_inventory_pin_rejected(self):
+        self.record['build']['package_inventory_sha256'] = 'not-a-digest'
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'Invalid versioned inventory digest'):
+            trace.load(self.config, self.root)
 
     def test_changed_policy_rejected(self):
         self.record['build']['policy_sha256'] = '0' * 64

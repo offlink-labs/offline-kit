@@ -4,6 +4,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import tarfile
@@ -33,6 +34,27 @@ class PackageInventoryTests(unittest.TestCase):
         built = inventory.build(files={'file':metadata(b'')},
             archive=value['archive'], source_commit='b' * 40)
         self.assertEqual(built['package_version'], 'revision-' + 'b' * 40)
+
+    def test_supplied_inventory_must_match_verified_bytes_and_identity(self):
+        expected = self.document()
+        kwargs = dict(files={'docs/readme.md':metadata(b'fixture')}, archive=expected['archive'],
+                      source_commit='a'*40, package_version=expected['package_version'])
+        self.assertEqual(inventory.validate_against(expected, **kwargs), expected)
+        for field, value in [('package_id', 'another-kit'), ('package_version', '0.1.0-other'),
+                             ('source_commit', 'b'*40)]:
+            changed = copy.deepcopy(expected); changed[field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'differs'):
+                inventory.validate_against(changed, **kwargs)
+        for where in ('archive', 'file'):
+            for field, value in [('sha256','b'*64), ('bytes',123)]:
+                changed = copy.deepcopy(expected)
+                row = changed['archive'] if where == 'archive' else changed['files'][0]
+                row[field] = value
+                with self.subTest(where=where, field=field), self.assertRaisesRegex(ValueError, 'differs'):
+                    inventory.validate_against(changed, **kwargs)
+        changed = copy.deepcopy(expected); changed['files'][0]['path'] = 'unexpected.txt'
+        with self.assertRaisesRegex(ValueError, 'differs'):
+            inventory.validate_against(changed, **kwargs)
 
     def test_schema_metadata_and_unknown_fields_fail_closed(self):
         for field, invalid in [('schema_version', 2), ('schema_version', True),
@@ -122,6 +144,49 @@ class VerifiedPackageTests(unittest.TestCase):
         self.assertEqual([path for path in old if old[path] != new[path]],
                          ['resources/sample-library/fixture.txt'])
         self.assertNotEqual(baseline['archive']['sha256'], patch['archive']['sha256'])
+
+    def test_supplied_manifest_checked_before_any_report_is_published(self):
+        version = '0.1.0-fixture.1'
+        generated = self.verify(version)
+        manifest = self.root / 'expected.json'
+        archive = self.root / (version + '.tar.gz')
+        for valid in (True, False):
+            value = copy.deepcopy(generated)
+            if not valid:
+                value['files'][0]['sha256'] = 'b'*64
+            manifest.write_text(inventory.dumps(value))
+            output = self.root / ('valid' if valid else 'invalid'); output.mkdir()
+            with mock.patch.object(verifier.check_release, 'ROOT', self.root), \
+                 mock.patch.object(verifier.check_release, 'LICENSE_SHA256', metadata(b'Fixture license')['sha256']), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                if valid:
+                    verifier.verify(archive, output, required=set(), source_commit='a'*40,
+                                    package_version=version, expected_inventory=manifest)
+                    self.assertTrue((output / 'package-inventory.json').exists())
+                else:
+                    with self.assertRaisesRegex(ValueError, 'differs'):
+                        verifier.verify(archive, output, required=set(), source_commit='a'*40,
+                                        package_version=version, expected_inventory=manifest)
+                    self.assertEqual(list(output.iterdir()), [])
+        with self.assertRaisesRegex(ValueError, 'explicit package version'):
+            verifier.verify(archive, self.root/'unused', expected_inventory=manifest)
+
+    def test_supplied_manifest_rejects_nonregular_paths_without_publication(self):
+        version = '0.1.0-fixture.1'
+        self.verify(version)
+        archive = self.root / (version + '.tar.gz')
+        directory = self.root / 'directory'; directory.mkdir()
+        fifo = self.root / 'fifo'; os.mkfifo(fifo)
+        link = self.root / 'alias'; link.symlink_to(self.root/version/'package-inventory.json')
+        for manifest in (directory, fifo, link):
+            output = self.root / ('output-' + manifest.name); output.mkdir()
+            with self.subTest(path=manifest.name), \
+                 mock.patch.object(verifier.check_release, 'ROOT', self.root), \
+                 mock.patch.object(verifier.check_release, 'LICENSE_SHA256', metadata(b'Fixture license')['sha256']), \
+                 self.assertRaises((ValueError, OSError)):
+                verifier.verify(archive, output, required=set(), source_commit='a'*40,
+                                package_version=version, expected_inventory=manifest)
+            self.assertEqual(list(output.iterdir()), [])
 
     def test_archive_replacement_or_mutation_cannot_publish_a_mismatched_inventory(self):
         run = verifier.subprocess.run

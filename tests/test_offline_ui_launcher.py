@@ -23,7 +23,10 @@ class OfflineUILauncherTests(unittest.TestCase):
         python = self.root / 'projects/offline-lab/.venv/bin/python'
         python.parent.mkdir(parents=True)
         python.write_text('#!/bin/sh\n'
-                          'if [ "$1" = "-c" ]; then exit 0; fi\n'
+                          'if [ "$1" = "-m" ] && [ "$2" = "offline_kit.legacy_startup" ]; then\n'
+                          '  [ -f "$PWD/frontend/dist/index.html" ] || { echo "Compiled UI is missing" >&2; exit 1; }\n'
+                          '  exit "${FAKE_PREFLIGHT_EXIT:-0}"\n'
+                          'fi\n'
                           'printf "%s\\n" "$PWD" "$PYTHONPATH" "$@" > "$FAKE_LAUNCH_LOG"\n')
         python.chmod(0o755)
         self.log = Path(self.temp.name) / 'launch.log'
@@ -134,6 +137,13 @@ class OfflineUILauncherTests(unittest.TestCase):
         result = self.run_launcher(FAKE_STORAGE_EXIT='1')
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('Storage compatibility check failed', result.stderr)
+        self.assertFalse(self.start_log.exists())
+        self.assertFalse(self.log.exists())
+
+    def test_shared_preflight_failure_stops_before_ollama_or_ui(self):
+        result = self.run_launcher(FAKE_PREFLIGHT_EXIT='1')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Startup checks failed', result.stderr)
         self.assertFalse(self.start_log.exists())
         self.assertFalse(self.log.exists())
 

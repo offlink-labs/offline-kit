@@ -1,5 +1,6 @@
 """Opt-in private workspace recovery, using only small offline fixtures."""
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
+import errno
 import importlib.util
 import io
 import json
@@ -238,6 +239,173 @@ class WorkspaceRecoveryTests(unittest.TestCase):
             with self.assertRaisesRegex(recovery.RecoveryError, 'source changed'):
                 self.create()
         self.assertFalse(self.backup.exists())
+
+    @staticmethod
+    def file_bytes(root):
+        return {p.relative_to(root).as_posix(): p.read_bytes()
+                for p in root.rglob('*') if p.is_file()}
+
+    def assert_restored_entries(self):
+        for entry in recovery.verify(self.backup):
+            self.assertEqual((self.restored / entry['path']).read_bytes(),
+                             (self.backup / entry['path']).read_bytes(), entry['path'])
+        self.assertEqual((self.restored / '.setup.lock').read_bytes(), b'')
+
+    def test_backup_durable_transition_failures_clean_only_staging_and_retry(self):
+        source = self.file_bytes(self.root)
+        original_new_file = recovery._new_file
+        @contextmanager
+        def fail_manifest(directory, relative):
+            with original_new_file(directory, relative) as fd:
+                yield fd
+                if str(relative) == 'manifest.json':
+                    raise OSError(errno.ENOSPC, 'synthetic manifest persistence failure')
+        failures = (
+            ('file-sync', lambda: patch.object(recovery.os, 'fsync', side_effect=OSError(errno.ENOSPC, 'synthetic sync failure'))),
+            ('manifest', lambda: patch.object(recovery, '_new_file', side_effect=fail_manifest)),
+            ('publication', lambda: patch.object(recovery, '_publish', side_effect=OSError(errno.ENOSPC, 'synthetic publication failure'))),
+        )
+        for name, failure in failures:
+            with self.subTest(transition=name):
+                self.backup = self.base / ('backup-' + name)
+                for _ in range(2):
+                    with failure(), self.assertRaises(OSError) as raised:
+                        self.create()
+                    self.assertEqual(raised.exception.errno, errno.ENOSPC)
+                    self.assertFalse(self.backup.exists())
+                    self.assertEqual(list(self.base.glob('.offline-kit-backup-*')), [])
+                    self.assertEqual(self.file_bytes(self.root), source)
+                self.create()
+                self.assertTrue(recovery.verify(self.backup))
+                self.assertEqual(self.file_bytes(self.root), source)
+
+    def test_restore_durable_transition_failures_preserve_backup_and_retry(self):
+        self.create()
+        backup = self.file_bytes(self.backup)
+        source = self.file_bytes(self.root)
+        original_new_file = recovery._new_file
+        @contextmanager
+        def fail_generated_lock(directory, relative):
+            with original_new_file(directory, relative) as fd:
+                yield fd
+                if str(relative) == '.setup.lock':
+                    raise OSError(errno.ENOSPC, 'synthetic generated lock persistence failure')
+        failures = (
+            ('file-sync', lambda: patch.object(recovery.os, 'fsync', side_effect=OSError(errno.ENOSPC, 'synthetic sync failure'))),
+            ('generated-lock', lambda: patch.object(recovery, '_new_file', side_effect=fail_generated_lock)),
+            ('publication', lambda: patch.object(recovery, '_publish', side_effect=OSError(errno.ENOSPC, 'synthetic publication failure'))),
+        )
+        for name, failure in failures:
+            with self.subTest(transition=name):
+                self.restored = self.base / ('restored-' + name)
+                for _ in range(2):
+                    with failure(), self.assertRaises(OSError) as raised:
+                        self.restore(acknowledge_private_data=True)
+                    self.assertEqual(raised.exception.errno, errno.ENOSPC)
+                    self.assertFalse(self.restored.exists())
+                    self.assertEqual(list(self.base.glob('.offline-kit-restore-*')), [])
+                    self.assertEqual(self.file_bytes(self.backup), backup)
+                    self.assertEqual(self.file_bytes(self.root), source)
+                self.restore(acknowledge_private_data=True)
+                self.assert_restored_entries()
+
+    def test_error_after_backup_publication_keeps_verified_copy_and_blocks_overwrite(self):
+        publish = recovery._publish
+        def publish_then_interrupt(*args):
+            publish(*args)
+            raise KeyboardInterrupt('synthetic post-publication interruption')
+        with patch.object(recovery, '_publish', side_effect=publish_then_interrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.create()
+        self.assertTrue(recovery.verify(self.backup))
+        backup = self.file_bytes(self.backup)
+        for _ in range(2):
+            with self.assertRaisesRegex(recovery.RecoveryError, 'destination already exists'):
+                self.create()
+            self.assertEqual(self.file_bytes(self.backup), backup)
+        self.assertEqual(list(self.base.glob('.offline-kit-backup-*')), [])
+
+    def test_error_after_restore_publication_keeps_coherent_copy_and_blocks_overwrite(self):
+        self.create()
+        publish = recovery._publish
+        def publish_then_interrupt(*args):
+            publish(*args)
+            raise KeyboardInterrupt('synthetic post-publication interruption')
+        with patch.object(recovery, '_publish', side_effect=publish_then_interrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.restore(acknowledge_private_data=True)
+        self.assert_restored_entries()
+        restored = self.file_bytes(self.restored)
+        for _ in range(2):
+            with self.assertRaisesRegex(recovery.RecoveryError, 'absent or empty'):
+                self.restore(acknowledge_private_data=True)
+            self.assertEqual(self.file_bytes(self.restored), restored)
+        self.assertEqual(list(self.base.glob('.offline-kit-restore-*')), [])
+
+    def test_source_disappears_during_backup_without_writes_to_replacement(self):
+        source = self.file_bytes(self.root)
+        disconnected = self.base / 'disconnected-during-backup'
+        copy_file = recovery._copy_file
+        def disappear(*args, **kwargs):
+            result = copy_file(*args, **kwargs)
+            self.root.rename(disconnected)
+            self.root.mkdir()
+            return result
+        with patch.object(recovery, '_copy_file', side_effect=disappear):
+            with self.assertRaises((recovery.RecoveryError, ValueError)):
+                self.create()
+        self.assertEqual(list(self.root.iterdir()), [])
+        self.assertEqual(self.file_bytes(disconnected), source)
+        self.assertFalse(self.backup.exists())
+        self.root.rmdir()
+        disconnected.rename(self.root)
+        self.create()
+        self.assertTrue(recovery.verify(self.backup))
+
+    def test_backup_disappears_during_restore_then_reconnect_retries(self):
+        self.create()
+        backup = self.file_bytes(self.backup)
+        disconnected = self.base / 'disconnected-backup'
+        copy_file = recovery._copy_file
+        def disappear(*args, **kwargs):
+            result = copy_file(*args, **kwargs)
+            self.backup.rename(disconnected)
+            return result
+        with patch.object(recovery, '_copy_file', side_effect=disappear):
+            with self.assertRaises(FileNotFoundError):
+                self.restore(acknowledge_private_data=True)
+        self.assertFalse(self.restored.exists())
+        self.assertEqual(self.file_bytes(disconnected), backup)
+        self.assertEqual(list(self.base.glob('.offline-kit-restore-*')), [])
+        disconnected.rename(self.backup)
+        self.restore(acknowledge_private_data=True)
+        self.assert_restored_entries()
+
+    def test_restore_destination_disappears_preserves_detached_staging_and_replacement(self):
+        self.create()
+        destination = self.base / 'destination-volume'
+        destination.mkdir()
+        self.restored = destination / 'kit'
+        detached = self.base / 'detached-destination'
+        copy_file = recovery._copy_file
+        def disappear(*args, **kwargs):
+            result = copy_file(*args, **kwargs)
+            destination.rename(detached)
+            destination.mkdir()
+            return result
+        with patch.object(recovery, '_copy_file', side_effect=disappear):
+            with self.assertRaises((recovery.RecoveryError, ValueError)):
+                self.restore(acknowledge_private_data=True)
+        self.assertEqual(list(destination.iterdir()), [])
+        stages = list(detached.glob('.offline-kit-restore-*'))
+        self.assertEqual(len(stages), 1)
+        partial = self.file_bytes(stages[0])
+        self.assertTrue(partial)
+        destination.rmdir()
+        detached.rename(destination)
+        self.restore(acknowledge_private_data=True)
+        self.assert_restored_entries()
+        self.assertEqual(self.file_bytes(destination / stages[0].name), partial)
 
 
 if __name__ == '__main__':

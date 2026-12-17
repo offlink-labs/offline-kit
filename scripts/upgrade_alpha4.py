@@ -21,7 +21,7 @@ ADDITIONS = (
     'src/offline_kit/diagnostics.py', 'frontend/src/Diagnostics.tsx', 'frontend/src/diagnostics.css',
     'docs/privacy.md', 'docs/UI_PRIVACY_AND_RETENTION.md', 'docs/ui/LOCAL_DIAGNOSTICS.md',
     'resources/maps/DATA_NOTICE.md', 'scripts/package_inventory.py',
-    'schemas/package-inventory-v1.schema.json',
+    'schemas/package-inventory-v1.schema.json', 'src/offline_kit/legacy_startup.py',
 )
 
 
@@ -102,6 +102,23 @@ def user_files(root, *, previous=False):
     return result
 
 
+def verify_baseline(root, baseline):
+    """The retained-copy option permits later user edits, never damaged app code."""
+    for name, sha in baseline.items():
+        old = checked(root, name)
+        require(old.is_file() and digest(old) == sha, 'Missing or modified Alpha.4 file: ' + name)
+
+
+def verify_rollback_trees(root, backup):
+    """Compare redundant retained copies; this is not publisher authentication."""
+    for name in ('frontend/dist', 'manual'):
+        original, retained = checked(backup, name), checked(root, name + '.alpha4')
+        require(original.is_dir() and retained.is_dir(),
+                'Previous interface or manual is missing. Keep both folders and use a verified prior release.')
+        require(tree_hashes(original) == tree_hashes(retained),
+                'Previous interface or manual copies differ. Keep both folders and use a verified prior release.')
+
+
 def upgrade(target, rollback=False, retain_upgraded_copy=False):
     # Pin and lock the parent: the installation inode changes during exchange.
     # No lock file is created, and an interrupted process releases the lock.
@@ -176,6 +193,9 @@ def _upgrade(target, rollback=False, retain_upgraded_copy=False, *, parent_ident
         stopped(backup)
         marker = json.loads(checked(root, MARK).read_text())
         require(marker == [root.stat().st_ino, backup.stat().st_ino], 'Backup does not match.')
+        baseline = json.loads((SOURCE/'config/alpha4-upgrade.json').read_text())
+        verify_baseline(backup, baseline)
+        verify_rollback_trees(root, backup)
         current_data = user_files(root)
         old_data = user_files(backup, previous=True)
         changed = sorted(name for name in old_data.keys() | current_data.keys()
@@ -187,6 +207,7 @@ def _upgrade(target, rollback=False, retain_upgraded_copy=False, *, parent_ident
         stopped(backup)
         require(user_files(root) == current_data and user_files(backup, previous=True) == old_data,
                 'Workspace data changed during rollback check')
+        verify_rollback_trees(root, backup)
         unchanged_volume()
         native('renamex_np', root, backup, 2)  # RENAME_SWAP keeps both copies.
         require(user_files(backup) == current_data,
@@ -210,9 +231,7 @@ def _upgrade(target, rollback=False, retain_upgraded_copy=False, *, parent_ident
     require(not os.path.lexists(backup) and not os.path.lexists(root / MARK),
             'Existing backup or upgrade marker. Keep both folders safe.')
     baseline = json.loads((SOURCE/'config/alpha4-upgrade.json').read_text())
-    for name, sha in baseline.items():
-        old = checked(root, name)
-        require(old.is_file() and digest(old) == sha, 'Missing or modified Alpha.4 file: ' + name)
+    verify_baseline(root, baseline)
     for name in ADDITIONS:
         require(not os.path.lexists(checked(root, name)), 'File already exists: ' + name)
     budget = space_budget(root, (*baseline, *ADDITIONS))

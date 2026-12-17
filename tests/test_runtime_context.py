@@ -76,7 +76,12 @@ class ContextTests(ContextFixture):
 import os, sys
 sys.path[:0] = [sys.argv[1] + '/src', sys.argv[1]]
 os.environ['OFFLINE_KIT_LOGIN_OUTPUT_FD'] = '7'
-from offline_kit import web
+from offline_kit import web, legacy_startup
+checks=[]
+def readiness(root):
+    checks.append(root)
+    return {'warnings':[]}
+legacy_startup.inspect_startup=readiness
 assert 'app' not in web.__dict__
 assert os.environ['OFFLINE_KIT_LOGIN_OUTPUT_FD'] == '7'
 calls=[]
@@ -87,6 +92,7 @@ def factory(**kwargs):
 web.create_app=factory
 assert web.app is sentinel and web.app is sentinel
 assert calls == [{'login_output_fd':7}]
+assert checks == [web.ROOT]
 '''
         run = subprocess.run([sys.executable, '-B', '-c', code, str(repo)], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, 'Legacy lazy factory probe failed')

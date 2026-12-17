@@ -44,6 +44,9 @@ def load(config, root=ROOT):
             raise ValueError('Stale candidate ' + key)
     if not re.fullmatch('[0-9a-f]{40}', build['build_sha']) or not re.fullmatch('[0-9a-f]{64}', build['sha256']):
         raise ValueError('Invalid source revision or archive digest')
+    if 'package_inventory_sha256' in build and (not isinstance(build['package_inventory_sha256'], str)
+            or not re.fullmatch('[0-9a-f]{64}', build['package_inventory_sha256'])):
+        raise ValueError('Invalid versioned inventory digest')
     if record.get('schema') != 1 or build.get('policy_sha256') != fingerprint(POLICY):
         raise ValueError('Stale acceptance schema or policy')
     if set(record['checks']) != set(checks()):
@@ -54,7 +57,7 @@ def load(config, root=ROOT):
             raise ValueError('Invalid acceptance check: ' + name)
         if row.get('evidence') and not link(row['evidence']):
             raise ValueError('Invalid evidence URL: ' + name)
-        if 'reviewer' in row and not filled(row['reviewer']):
+        if 'reviewer' in row and row['reviewer'] != '' and not filled(row['reviewer']):
             raise ValueError('Invalid reviewer attribution: ' + name)
         if row['status'] == 'pass' and (not filled(row.get('observed')) or not link(row.get('evidence'))):
             raise ValueError('Missing passing evidence: ' + name)
@@ -65,9 +68,8 @@ def load(config, root=ROOT):
         raise ValueError('Conflicting rejection and approval')
     if decision != 'reject':
         problems = blockers(record, build, record['ci'])
-        missing = [key for key, row in record['checks'].items() if not filled(row.get('reviewer'))]
-        if problems or missing:
-            raise ValueError('Unsubstantiated approval: ' + '; '.join(problems + ['Missing reviewer: ' + key for key in missing]))
+        if problems:
+            raise ValueError('Unsubstantiated approval: ' + '; '.join(problems))
     rows = config['requirements']
     if {row['id'] for row in rows} != ROADMAP_IDS or len(rows) != len(ROADMAP_IDS):
         raise ValueError('Missing or duplicate roadmap IDs')
