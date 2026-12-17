@@ -30,6 +30,8 @@ make backup-create BACKUP_DIR="/path/to/separate-encrypted-drive/offline-kit-sna
 make backup-verify BACKUP_DIR="/path/to/separate-encrypted-drive/offline-kit-snapshot"
 ```
 
+Creation and verification share a 16 MiB limit for the manifest. A large file list can reach this limit even when the files are small. An oversized manifest stops creation before staging or copying; source files remain unchanged.
+
 Creation checks files and hashes before publishing the snapshot. It refuses unsafe paths and detected changes during copying. A failed verification requires investigation before you rely on the backup. This is a file copy, so pause changes to live databases as well.
 
 Snapshot directories are private and copied files use private permissions. The manifest records ordinary file modes for restoration. Ownership, directory modes, ACLs, extended attributes and special permission bits are not preserved. Keep another copy in a separate physical location if loss of the Mac and drive together matters.
