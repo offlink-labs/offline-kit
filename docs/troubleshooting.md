@@ -1,55 +1,70 @@
 # Troubleshooting
 
-For installation and first-run failures, start with [common onboarding issues](onboarding/TROUBLESHOOTING.md).
+Start in the folder containing `bootstrap.sh`. Keep the original drive and files intact while you check the problem.
 
-First verify the SSD is mounted and you are using the **actual checkout directory**. The canonical `/Volumes/OFFLINE-KIT/offline-kit` is only an example; the project can live at the volume root.
+## Check the drive
 
-| Symptom | Check | Recommended action |
-| --- | --- | --- |
-| `No such file or directory` | SSD mount / checkout path | Find `bootstrap.sh`; don't reformat the disk |
-| Browser reports that the session ended | Local UI session has ended | Restart the launcher and open its printed home URL on the same Mac |
-| Chat reports no matching catalog content | No eligible retrieved passage | Search for matching text, index permitted sources if needed, then ask a supported question; `make chat` is the separate ordinary CLI chat path |
-| UI bundle missing | `frontend/dist/index.html` absent | Stage verified frontend bundle or build on a provisioned development Mac |
-| Python runtime missing | `projects/offline-lab/.venv/bin/python` absent | Read [offline rebuild](OFFLINE_REBUILD.md); clone alone is insufficient |
-| Chat unavailable, search works | Managed Ollama or model missing | See [Ollama setup](OLLAMA_OFFLINE_SETUP.md) and [models](ai/models.md) |
-| Ollama port already occupied | Unrelated process on `127.0.0.1:11435` | Inspect the listener; do not kill arbitrary processes. Host Ollama on 11434 can stay running |
-| Search returns nothing | No content, stale catalog or format excluded | `make index-stats`, then `make index`; inspect [coverage](knowledge/search.md) |
-| File listed but no text | Metadata-only binary, PDF lacking extractable text, extraction cap | Review [search limits](knowledge/search.md) |
-| Semantic search unavailable | Disabled by default / embedding model missing | Review [opt-in model steps](ai/models.md) |
-| Swapping / heavy memory use | Small M1 tests already showed warning pressure | Reduce concurrent activity; measure, don't silently change defaults |
-| Source citation seems wrong | Retrieval/edition/freshness problem | Check [RAG limitations](ai/rag.md) and expected source passage |
+If Terminal says **No such file or directory** or reports `SETUP-010`, reconnect and unlock the original drive. Check its name in Finder. macOS can change the mount path. Open the kit folder at its new location and [check the runtime](OFFLINE_REBUILD.md#alternate-paths-and-accounts).
+
+| What you see | What to check |
+| --- | --- |
+| Unsupported format or SETUP-002 | Use [writable external APFS storage](../GETTING_STARTED.md#1-prepare-the-ssd). Keep a verified backup before changing formats. |
+| SETUP-011 | Check that the kit is on an external volume and you can write to it. |
+| SETUP-012 or unavailable sign-in storage | Check ownership and permissions in Finder → Get Info. Rerun the storage check. Avoid changing permissions across the drive. |
+| Too little space | Run `df -h .` and compare free space with the plan. Use a larger drive if needed. |
 
 ## Non-destructive diagnostics
 
-From an already provisioned development checkout:
-
-~~~bash
-bash bootstrap.sh developer-tools
+```sh
 bash bootstrap.sh plan
+bash bootstrap.sh developer-tools
+bash bootstrap.sh storage-check
 bash bootstrap.sh doctor
-make index-stats
-make semantic-status
-~~~
+```
 
-On a Mac without Command Line Tools, `make` may trigger an installer prompt. Follow [Command Line Tools guidance](COMMAND_LINE_TOOLS.md) rather than expecting any `make` command to install them silently.
+The storage probe uses temporary files. If Git or Make is missing, [check Apple’s tools](OFFLINE_REBUILD.md#before-git-or-make-on-a-new-mac) before using Make.
 
-Launch the UI with `bash scripts/serve_ui_offline.sh` and browse `http://127.0.0.1:8011/`. The default launcher opens the app directly on the same Mac. If the port is busy, identify the owning service; do not forcefully kill unknown processes.
+## Resume setup
+
+If a download stopped, reconnect to the internet and run `bash bootstrap.sh setup-online` again in the same folder. It checks for installed tools and completed models. Leave existing files in place. A uv warning about copying instead of linking can be harmless if setup completes.
+
+If `frontend/dist/index.html` is missing, verify and extract the [release archive](../GETTING_STARTED.md#2-put-the-project-on-the-ssd) into a separate empty folder. A source checkout alone lacks the compiled interface. For a missing Python environment, use the [runtime guide](OFFLINE_REBUILD.md).
+
+## Reopen a session
+
+If the session ended, restart the [launcher](../GETTING_STARTED.md#5-open-the-app) and open its new address on the same Mac. Close the old tab. If the port is busy, identify the listener before taking action. Leave unrelated services running.
+
+## Catalog recovery
+
+After reconnecting, restart Offline Kit. On Home, choose **Retry library**. For a missing or outdated catalog, this runs the local indexer and refreshes Home.
+
+If that fails, confirm the drive and run `make index-stats` after setup. If the database is unreadable, a path is unsafe or the index directory or catalog is a symbolic link, stop. Keep the database and source files for review.
+
+For a missing catalog on a verified drive, rebuild and verify the index.
+
+```sh
+make index
+make index-verify
+```
+
+Search for a phrase you know. A filename alone can mean the file has no extractable text or exceeds an extraction limit. Check [search coverage](knowledge/search.md). For optional semantic search, check `make semantic-status` and the [embedding model requirements](ai/models.md).
+
+## Check Chat
+
+If Search works but Chat is unavailable, [check Ollama and its models](OFFLINE_REBUILD.md#start-ollama). Inspect a busy model port with `lsof -nP -iTCP:11435 -sTCP:LISTEN`. The Mac’s own Ollama service can stay on 11434. If memory pressure rises, close other demanding applications.
+
+If Chat reports no matching content, search for the words in the source. Confirm the passage and edition before asking again. Compare the citation with the original. Ordinary `make chat` on a provisioned development setup skips catalog retrieval.
+
+## Eject a busy drive
+
+Close files and apps using the drive. A Terminal window can keep a folder open. Open a new window in your home folder, close the old one and [retry safe removal](../GETTING_STARTED.md#safe-shutdown-and-removal). If the model service is still stopping, wait and try again. Never force eject a busy drive.
+
+## Diagnostics
+
+[Check the drive and runtime](#non-destructive-diagnostics) before exporting a report.
 
 ## Make a good bug report
 
-In Settings → **Diagnostics & support**, select **Create support report**.
-Review the full preview, optionally exclude recent events, then select
-**Export report** to save `offline-kit-support-report.json`. Nothing is uploaded.
-Send the saved file yourself only when you choose. The preview expires after ten
-minutes; creating another report captures fresh state. Missing diagnostics do not
-prevent exporting the available health information. If diagnostics are corrupt,
-**Clear diagnostics** can reset only that store after confirmation.
+If your build includes **Settings → Diagnostics & support**, choose **Create support report**. Read the preview. You can exclude recent events. Choose **Export report** to save `offline-kit-support-report.json` locally. You decide whether to send it. Create a new preview after ten minutes or a workspace change. **Clear diagnostics** resets the diagnostics store after confirmation. Exported copies remain separate.
 
-This first report covers backend startup/shutdown and browser indexing outcomes.
-It does not include raw service logs or a build identifier; include the release
-version separately if known. If the application cannot start, use the existing
-non-destructive CLI checks above. Native startup-failure export is not included.
-
-Use a disposable, synthetic sample. Record OS/hardware/RAM, checked-out commit, exact model tag, command, disconnected/online state, expected behavior, observed result and redacted error. Do **not** upload private prompts, paths, tokens, real PDFs or conversation databases.
-
-For restoration and unmount issues, use [recovery](RECOVERY.md) and [safe removal](getting-started.md#safe-shutdown-and-removal).
+If the app won’t start, use the checks above. Include your release, Mac model, memory, macOS version, connection state and the steps that failed. Use a synthetic example. Remove private paths, volume IDs, credentials, prompts and document text. Keep raw logs and conversation databases private.
