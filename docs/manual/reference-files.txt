@@ -62,3 +62,4 @@ tests/ui/test_handbook_sources.py
 tests/updater/test_beta_update.py
 tests/updater/test_update_trust.py
 tests/updater/update_fixtures.py
+docs/releases/v0.1.0-alpha.6-rc.3.md
