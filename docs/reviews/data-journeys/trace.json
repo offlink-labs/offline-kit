@@ -3,14 +3,14 @@
   "scope": "disposable API-level fixtures",
   "inventory_sha256": "62ae8eb909b3626d07c9b28bba31e29e481042d7607b37d6b6fced0e5b7afb79",
   "implementation_sha256": {
-    "scripts/trace_data_journeys.py": "54414ead34d4e004794eff68594f056ae3c023f18d07660d97a5cf98cb5cb7e4",
+    "scripts/trace_data_journeys.py": "963c12d206cc0937de2de5b1498a9a08e7590ddf530c5c00b2d64641148f5800",
     "src/offline_kit/workspace_setup.py": "1ce6ff7820e22b8d2fa0a353d5b75ff616526862eb288be9b62cee355536a41c",
     "src/offline_kit/ui_memory.py": "3768a519fc761597b970341554ca811742f77a91a60ea44a1716d1a78d2a9cf1",
     "src/offline_kit/diagnostics.py": "35f3285ae6d4c888ae67ae99392671c9e1d5a096974e9ec61a2c7dcef02b10d3",
     "scripts/index.py": "4b59b16b4d6731108f8c597935a6954a34981008d94f21792e4aa6463736d582",
     "scripts/ai.py": "0dc5a5417057d29f30c58e0be89de6c6b4367cfc8aa73cae81e1a4d35d48c4df",
     "scripts/recovery.py": "32de7812aff77994895c8254edb570b9755856a068e447b17ab55dc358e1ad0e",
-    "scripts/upgrade_alpha4.py": "ace0e2b39922b79099813a211dd5661c7a5fa87a3d8cd4b6086652bd7fd327f2"
+    "scripts/upgrade_alpha4.py": "c3a2c3d11d4d4b8b2d01b56fead5a149389e7b79d4f492e0d1451a97d46fe01a"
   },
   "substitutions": [
     "Setup volume inspection supplied by fixture; no installer runs.",
@@ -170,13 +170,13 @@
         {
           "path": "ssd/Kit/kit.json",
           "before_sha256": null,
-          "after_sha256": "7364a5609c71a5514af26fd235d67491c52e6cac9812cde752414e2c1ea6bd2c",
+          "after_sha256": "e3741fbd6b4ddb1e68fa685222a7c2a13406acb6c3cd76bcf28a8a4ab8dd71ec",
           "store": "kit-identity"
         },
         {
           "path": "ssd/Kit/setup-state.json",
           "before_sha256": null,
-          "after_sha256": "8813fb066a55a85c0a8b7b5e86a0958aca3d07a4c2a6409431bc2e19261ed642",
+          "after_sha256": "1f82d2b38806a82b60e15bcf1008f2996ebfb3d2b20846af96e1385edde27575",
           "store": "kit-identity"
         }
       ],
@@ -217,7 +217,7 @@
         {
           "path": "ssd/Kit/index/catalog.sqlite",
           "before_sha256": "03151c6dc9f4da96ee1b3c83e44cd58a6ca1aa0348344cb3fdb1ffdb8235af06",
-          "after_sha256": "fcf787be6751881100add2abd177abc51e1e5e88e196bb1aa7236ea04d320054",
+          "after_sha256": "8e7643a200698727ea26f0eb167ecd632a0ef159d71b31a9d155c951e73ff702",
           "store": "catalog"
         }
       ],
@@ -253,7 +253,7 @@
         {
           "path": "ssd/Kit/runtime/ui/state.sqlite",
           "before_sha256": null,
-          "after_sha256": "6cc2e92d0f8c0a4053cf674e1584a84efe9e1d85f16206de922224517ab7850a",
+          "after_sha256": "b66d690667a0e6bb41e97bf3553f353e078330ecd5759362a70a4b68283f0b7d",
           "store": "ui-database"
         }
       ],
@@ -337,13 +337,13 @@
         {
           "path": "exports/offline-kit-support-report.json",
           "before_sha256": null,
-          "after_sha256": "31f8ea8a83f3d97c42c37230741607c55ad3e78de657b61d89f4c7f1df38339c",
+          "after_sha256": "29a9c54417e5c4edc0487a86783f719e7451632dfad7a0f58b4b1fe732b3095d",
           "store": "exports"
         },
         {
           "path": "ssd/Kit/runtime/ui/diagnostics/events.json",
           "before_sha256": null,
-          "after_sha256": "f2945d757a0d636f35fa56c961e22fa652e13cff95029af7d18b0ac55b5d9ec4",
+          "after_sha256": "e659876ac32affe06ae8a99e6da4c47d68b636c4b22d4d4ffe637db91f57a2c7",
           "store": "diagnostics"
         },
         {
@@ -970,7 +970,7 @@
         {
           "path": "ssd/Kit.alpha4-backup/.alpha5-rollback.json",
           "before_sha256": null,
-          "after_sha256": "a8da0aac3da175887c05ff9153e8b62ea32f084df8daa014db811b6f507ede1a",
+          "after_sha256": "817a4ecd446d59584a3c785ce9269785c15c764b2c180b441eaa50ae2fd9095b",
           "store": "upgrade-copy"
         },
         {
@@ -1006,13 +1006,13 @@
         {
           "path": "ssd/Kit.alpha4-backup/index/catalog.sqlite",
           "before_sha256": null,
-          "after_sha256": "fcf787be6751881100add2abd177abc51e1e5e88e196bb1aa7236ea04d320054",
+          "after_sha256": "8e7643a200698727ea26f0eb167ecd632a0ef159d71b31a9d155c951e73ff702",
           "store": "catalog"
         },
         {
           "path": "ssd/Kit.alpha4-backup/kit.json",
           "before_sha256": null,
-          "after_sha256": "7364a5609c71a5514af26fd235d67491c52e6cac9812cde752414e2c1ea6bd2c",
+          "after_sha256": "e3741fbd6b4ddb1e68fa685222a7c2a13406acb6c3cd76bcf28a8a4ab8dd71ec",
           "store": "kit-identity"
         },
         {
@@ -1042,7 +1042,7 @@
         {
           "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics/events.json",
           "before_sha256": null,
-          "after_sha256": "f2945d757a0d636f35fa56c961e22fa652e13cff95029af7d18b0ac55b5d9ec4",
+          "after_sha256": "e659876ac32affe06ae8a99e6da4c47d68b636c4b22d4d4ffe637db91f57a2c7",
           "store": "diagnostics"
         },
         {
@@ -1054,7 +1054,7 @@
         {
           "path": "ssd/Kit.alpha4-backup/runtime/ui/state.sqlite",
           "before_sha256": null,
-          "after_sha256": "6cc2e92d0f8c0a4053cf674e1584a84efe9e1d85f16206de922224517ab7850a",
+          "after_sha256": "b66d690667a0e6bb41e97bf3553f353e078330ecd5759362a70a4b68283f0b7d",
           "store": "ui-database"
         },
         {
@@ -1066,7 +1066,7 @@
         {
           "path": "ssd/Kit.alpha4-backup/setup-state.json",
           "before_sha256": null,
-          "after_sha256": "8813fb066a55a85c0a8b7b5e86a0958aca3d07a4c2a6409431bc2e19261ed642",
+          "after_sha256": "1f82d2b38806a82b60e15bcf1008f2996ebfb3d2b20846af96e1385edde27575",
           "store": "kit-identity"
         }
       ],

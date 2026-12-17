@@ -132,6 +132,8 @@ class Trace:
         before = snapshot(self.base)
         with self.capture(), redirect_stdout(io.StringIO()):
             checks = action()
+        if any(not event['allowed'] for event in self.network):
+            raise RuntimeError('Journey attempted unexpected network activity, even if the application caught it')
         after = snapshot(self.base)
         changes = [{'path': p, 'before_sha256': before.get(p), 'after_sha256': after.get(p)}
                    for p in sorted(before.keys() | after.keys()) if before.get(p) != after.get(p)]

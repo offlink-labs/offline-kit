@@ -5,7 +5,7 @@
   "revision": "d658412ad07a0be1a1b8bbbd7c23f84783f0e64b",
   "working_tree": "uncommitted local changes; evidence hashes identify tested files",
   "inventory_sha256": "62ae8eb909b3626d07c9b28bba31e29e481042d7607b37d6b6fced0e5b7afb79",
-  "trace_sha256": "77e587e3a471e8a832f44ee5145fa0940182fc92823564359b83442ad87b7860",
+  "trace_sha256": "d856e29c0fae9af4e26a3c9815f0699ea5fdff38c867ec180cd9cda7cd60e926",
   "package_fixture_sha256": "284a4eb6a8cfc341da64d2569846f11e574fc6bf83ae88cd6408265229f1440c",
   "result": "Six disposable traces and two production-bundle browser checks passed; OS and hardware acceptance remains open",
   "journeys": [
@@ -171,5 +171,6 @@
     "This record is a self-review of local changes.",
     "macOS fs_usage requires root; tcpdump cannot open the BPF device in this environment. No privileged OS capture was performed.",
     "No independent reviewer has signed this local record."
-  ]
+  ],
+  "final_development_review": "FINAL_REVIEW.md"
 }

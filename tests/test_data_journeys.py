@@ -56,6 +56,17 @@ class JourneyTraceTests(unittest.TestCase):
                 sock.connect(('192.0.2.1', 443))
         self.assertFalse(self.trace.network[0]['allowed'])
 
+    def test_swallowed_network_violation_still_fails_journey(self):
+        def action():
+            with socket.socket() as sock:
+                try:
+                    sock.connect(('192.0.2.1', 443))
+                except RuntimeError:
+                    pass
+            return {}
+        with self.assertRaisesRegex(RuntimeError, 'even if the application caught it'):
+            self.trace.run('chat', action, self.inventory)
+
     def test_child_process_is_blocked(self):
         import subprocess
         with self.assertRaisesRegex(RuntimeError, 'Child processes'), self.trace.capture():

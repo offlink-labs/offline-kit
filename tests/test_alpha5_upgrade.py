@@ -78,6 +78,18 @@ class UpgradeTests(unittest.TestCase):
                              'frontend/src/Settings.tsx', 'docs/ui/LOCAL_DIAGNOSTICS.md'):
                     self.assertEqual((target/name).read_bytes(), (source/name).read_bytes())
                 self.assertEqual((target/'private-note.txt').read_text(), 'synthetic retained data')
+                backup = target.with_name('kit.alpha4-backup')
+                self.assertEqual(upgrade_alpha4.user_files(target),
+                                 upgrade_alpha4.user_files(backup, previous=True))
+                shipped = target/'config/alpha4-upgrade.json'
+                original = shipped.read_bytes()
+                shipped.write_text('edited configuration')
+                with self.assertRaisesRegex(ValueError, 'Rollback is blocked'):
+                    upgrade_alpha4.upgrade(target, rollback=True)
+                shipped.unlink()
+                with self.assertRaisesRegex(ValueError, 'Rollback is blocked'):
+                    upgrade_alpha4.upgrade(target, rollback=True)
+                shipped.write_bytes(original)
                 (target/'projects').mkdir()
                 (target/'projects/later.txt').write_text('later synthetic edit')
                 (target/'private-note.txt').unlink()
@@ -85,6 +97,17 @@ class UpgradeTests(unittest.TestCase):
                     upgrade_alpha4.upgrade(target, rollback=True)
                 self.assertEqual((target/'projects/later.txt').read_text(), 'later synthetic edit')
                 self.assertTrue((target/'src/offline_kit/diagnostics.py').exists())
+                calls = []
+                def concurrent_edit(_):
+                    calls.append(True)
+                    if len(calls) == 3:
+                        (target/'projects/later.txt').write_text('changed again')
+                with mock.patch.object(upgrade_alpha4, 'stopped', side_effect=concurrent_edit), \
+                     mock.patch.object(upgrade_alpha4, 'native') as exchange:
+                    with self.assertRaisesRegex(ValueError, 'changed during rollback check'):
+                        upgrade_alpha4.upgrade(target, rollback=True, retain_upgraded_copy=True)
+                    exchange.assert_not_called()
+                (target/'projects/later.txt').write_text('later synthetic edit')
                 upgrade_alpha4.upgrade(target, rollback=True, retain_upgraded_copy=True)
                 self.assertEqual((target.with_name('kit.alpha4-backup')/'projects/later.txt').read_text(), 'later synthetic edit')
                 self.assertFalse((target.with_name('kit.alpha4-backup')/'private-note.txt').exists())

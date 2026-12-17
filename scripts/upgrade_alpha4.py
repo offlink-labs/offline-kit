@@ -53,26 +53,33 @@ def checked(root, name):
     return path
 
 
-def user_files(root):
+def user_files(root, *, previous=False):
     """Fingerprint data outside the shipped-file manifest.
 
     Refuse links and nonregular entries: a rollback decision cannot be based on
     an incomplete traversal. The sibling clone must be inspected the same way.
     """
-    shipped = set(json.loads((SOURCE/'config/alpha4-upgrade.json').read_text())) | set(ADDITIONS)
-    shipped.update({MARK, 'frontend', 'manual'})
+    baseline = json.loads((SOURCE/'config/alpha4-upgrade.json').read_text())
+    expected = baseline if previous else {name: digest(checked(SOURCE, name))
+                                         for name in (*baseline, *ADDITIONS)}
+    def retained(relative, path):
+        value = digest(path)
+        return value if value != expected.get(relative) else None
+    def walk_error(error):
+        raise error
     result = {}
     for child in root.iterdir():
-        if child.name in ('frontend', 'manual') or child.name == MARK:
+        if child.name in ('frontend', 'manual', 'manual.alpha4') or child.name == MARK:
             continue
         if child.is_symlink():
             raise ValueError('Cannot compare linked workspace data before rollback')
         if child.is_file():
             relative = child.name
-            if relative not in shipped:
-                result[relative] = digest(child)
+            value = retained(relative, child)
+            if value is not None:
+                result[relative] = value
         elif child.is_dir():
-            for current, dirs, files in os.walk(child, followlinks=False, onerror=lambda error: (_ for _ in ()).throw(error)):
+            for current, dirs, files in os.walk(child, followlinks=False, onerror=walk_error):
                 for name in dirs + files:
                     path = Path(current) / name
                     if path.is_symlink():
@@ -80,19 +87,17 @@ def user_files(root):
                 for name in files:
                     path = Path(current) / name
                     relative = path.relative_to(root).as_posix()
-                    if relative not in shipped:
-                        if not path.is_file():
-                            raise ValueError('Cannot compare non-file workspace data before rollback')
-                        result[relative] = digest(path)
+                    if not path.is_file():
+                        raise ValueError('Cannot compare non-file workspace data before rollback')
+                    value = retained(relative, path)
+                    if value is not None:
+                        result[relative] = value
         else:
             raise ValueError('Cannot compare non-file workspace data before rollback')
+    for name in expected:
+        if not (root / name).exists():
+            result[name] = '<missing>'
     return result
-
-
-def later_edits(root, backup):
-    old = user_files(backup)
-    current = user_files(root)
-    return sorted(name for name in old.keys() | current.keys() if old.get(name) != current.get(name))
 
 
 def upgrade(target, rollback=False, retain_upgraded_copy=False):
@@ -112,7 +117,7 @@ def upgrade(target, rollback=False, retain_upgraded_copy=False):
         marker = json.loads(checked(root, MARK).read_text())
         require(marker == [root.stat().st_ino, backup.stat().st_ino], 'Backup does not match.')
         current_data = user_files(root)
-        old_data = user_files(backup)
+        old_data = user_files(backup, previous=True)
         changed = sorted(name for name in old_data.keys() | current_data.keys()
                          if old_data.get(name) != current_data.get(name))
         if changed and not retain_upgraded_copy:
@@ -120,7 +125,8 @@ def upgrade(target, rollback=False, retain_upgraded_copy=False):
                              'Inspect the adjacent copy, then rerun with --retain-upgraded-copy to keep later edits there.')
         stopped(root)
         stopped(backup)
-        require(later_edits(root, backup) == changed, 'Workspace data changed during rollback check')
+        require(user_files(root) == current_data and user_files(backup, previous=True) == old_data,
+                'Workspace data changed during rollback check')
         native('renamex_np', root, backup, 2)  # RENAME_SWAP keeps both copies.
         require(user_files(backup) == current_data,
                 'Adjacent upgraded copy differs after rollback; inspect both folders.')
