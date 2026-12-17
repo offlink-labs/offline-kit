@@ -79,6 +79,47 @@ class ManualReleaseGateTests(unittest.TestCase):
         page.write_text(content.replace('href="restore.html"', 'href="commands.html"'))
         self.assert_blocked("Missing chapter navigation: restore")
 
+    def test_missing_legacy_setup_bookmark_blocks_release(self):
+        (self.manual / "cli-setup.html").unlink()
+        self.assert_blocked("Missing handbook bookmark: cli-setup")
+
+    def test_plain_text_specialist_reference_blocks_release(self):
+        page = self.manual / "commands.html"
+        content = page.read_text()
+        self.assertIn('href="content-contracts.html"', content)
+        page.write_text(content.replace('href="content-contracts.html"',
+                                        'data-reference="content-contracts.html"'))
+        self.assert_blocked("Missing specialist destination: commands -> content-contracts.html")
+
+    def test_plain_text_reader_reference_blocks_release(self):
+        page = self.manual / "search-coverage.html"
+        content = page.read_text()
+        self.assertIn('href="reader-contract.html"', content)
+        page.write_text(content.replace('href="reader-contract.html"',
+                                        'data-reference="reader-contract.html"'))
+        self.assert_blocked("Missing specialist destination: search-coverage -> reader-contract.html")
+
+    def test_plain_text_measurement_reference_blocks_release(self):
+        page = self.manual / "specialist-tests.html"
+        content = page.read_text()
+        self.assertIn('href="measurement-record.html"', content)
+        page.write_text(content.replace('href="measurement-record.html"',
+                                        'data-reference="measurement-record.html"'))
+        self.assert_blocked("Missing specialist destination: specialist-tests -> measurement-record.html")
+
+    def test_plain_text_release_policy_blocks_release(self):
+        page = self.manual / "release-acceptance.html"
+        content = page.read_text()
+        href = 'href="references/config/release-acceptance.json"'
+        self.assertIn(href, content)
+        page.write_text(content.replace(href, 'data-reference="policy"'))
+        self.assert_blocked("Missing task input: release-acceptance -> references/config/release-acceptance.json")
+
+    def test_changed_trial_plan_blocks_release(self):
+        plan = self.manual / "references/docs/evidence/releases/v0.1.0-alpha.6-rc.1/local-trial/TEST-PLAN.md"
+        plan.write_text("Replaced trial plan")
+        self.assert_blocked("Changed attachment: docs/evidence/releases/v0.1.0-alpha.6-rc.1/local-trial/TEST-PLAN.md")
+
     def test_empty_search_index_blocks_release(self):
         index = self.manual / "searchindex.js"
         self.assertGreater(index.stat().st_size, 0)

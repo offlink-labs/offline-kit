@@ -1,9 +1,13 @@
-# Pinned release rollback and validation
+# Rehearse and review a release rollback
 
-The bundled rollback target contains application source from the reviewed M6
-baseline recorded in `tests/fixtures/rollback-baseline.json`. It is a compatibility baseline, not a
-recommendation to deploy older security behavior. Do not infer that another
-commit, dependency set, model version or host-tool downgrade is compatible.
+Rehearse code and data compatibility before activating older source. The bundled
+fixture uses the reviewed M6 source in `tests/fixtures/rollback-baseline.json`.
+A pass covers that source and the synthetic workload only. Review security and
+dependency compatibility before selecting a real replacement.
+
+For a routine Alpha.4 upgrade reversal, use the [Alpha.5 upgrade guide](releases/v0.1.0-alpha.5.md).
+For project/configuration recovery, use [backup and restore](RECOVERY.md).
+Record release decisions through [release acceptance](RELEASE_ACCEPTANCE.md).
 
 ## What is rolled back
 
@@ -30,7 +34,7 @@ and PDF test dependencies. The bundled source fixture works without the original
 Git history; the command performs no fetch or installation. Choose a new report path:
 
 ```sh
-python scripts/validate_release_rollback.py \
+python3 scripts/validate_release_rollback.py \
   --baseline fixture \
   --report /path/to/new-rollback-result.json
 ```
@@ -105,6 +109,9 @@ switch a running service, downgrade dependencies or prove physical recovery.
    prior code/state until the recovery is accepted; do not publish private data
    or change repository visibility.
 
-Activation on the real SSD/M1 is a separate, explicit operation. This M7 work
-validated the disposable compatibility procedure and did not alter production
-code paths, stop services, change host applications, tag a release or reset Git.
+Activation on a real drive requires a separate, explicit decision. The linked M7
+evidence records a disposable compatibility rehearsal; it does not establish
+production activation or physical recovery.
+
+Check the harness boundaries locally with
+`python3 -m unittest discover -s tests -p test_release_rollback.py -v`.

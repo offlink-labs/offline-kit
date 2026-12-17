@@ -3,4 +3,5 @@ node_modules/
 dist/
 src/content/docs/
 public/reference/
+public/references/
 .volume-*/

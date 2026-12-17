@@ -1,6 +1,6 @@
-# Using Music in the offline Library
+# Play music from your drive
 
-Open **Library → Music**, or select **Listen** on Home. Music reads the collection under `knowledge/music/` on the SSD. Movies have their own Library category and folder, `knowledge/movies/`.
+Open **Library → Music**, or select **Listen** on Home. Before leaving, disconnect internet access and play a track you expect to use. Music reads the collection under `knowledge/music/` on the SSD. Movies have their own Library category and folder, `knowledge/movies/`.
 
 ## Add music
 
@@ -26,7 +26,7 @@ The supported scan formats include PCM WAV, MP3, AAC in M4A or ADTS, FLAC, Ogg V
 
 In **Playlists**, enter a name and select **Create playlist**. From a song’s **•••** menu, choose **Add to playlist**, then an existing playlist or a new name. You can add the same song several times, move entries with the arrow buttons, rename a playlist and confirm its deletion. Removing a playlist entry or deleting a playlist keeps the song on the SSD.
 
-Choose **Add to favorites** in the song menu, or the heart on the current player. Favorites and playlists live in the SSD’s UI database. Listening history and playback checkpoints follow **Settings → Auto-save**. History counts actual listening after half a song or 30 seconds, whichever comes first; a seek does not count as listening time. Use **Clear listening history** in Overview to erase listening events. **Delete memory** also clears the saved queue and position. Playlists and favorites survive both actions. [Privacy and retention](../UI_PRIVACY_AND_RETENTION.md)
+Choose **Add to favorites** in the song menu, or the heart on the current player. Favorites and playlists live in the SSD’s UI database. Listening history and playback checkpoints follow **Settings → Auto-save**. History counts actual listening after half a song or 30 seconds, whichever comes first; a seek does not count as listening time. Use **Clear listening history** in Overview to erase listening events. **Delete memory** also clears the saved queue and position. Playlists and favorites survive both actions. [Privacy and retention](../privacy.md)
 
 ## Reconnect and resume
 

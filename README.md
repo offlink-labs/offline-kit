@@ -1,35 +1,10 @@
-# OFFLINE-KIT
+# Offline Kit
 
-**What you need online taken offline.**
-
-OFFLINE-KIT is a portable, offline-first workspace for work, play, and private AI. We connect to several open-source services to allow you to take 80% of your online needs offline.
-
-OFFLINE-KIT runs on Apple Silicon Macs and keeps its working files, local models, and selected library content on an external SSD or USB. Open its local browser app to search your library, complete work, and chat with a local LLM. You can:
-- Read: read documents, books, and e-publications
-- Listen: listen to music in Offline Kit's music browser
-- Watch: watch movies and videos with VLC
-- Explore: download and view maps wherever you are
-- Code: program agentically with VSCode and OpenCode
-- Play: play old-school video games, such as Nintendo
-- Work: create documents, spreadsheets, and presentations in Microsoft, Office Libre, and OnlyOffice
-
-> **Alpha:** Features and supported content are still evolving. The first-use path currently targets Apple Silicon Macs running macOS 14 or later. Read the setup guide and test your own content before relying on it offline.
+Keep a searchable library on an external drive. On an Apple Silicon Mac, you can open saved documents, listen to music, view downloaded maps and ask a local model about indexed passages.
 
 ## Start here
 
-[Alpha.4 download and release notes](docs/releases/v0.1.0-alpha.4.md) cover the browser release, Knowledge Index, storage checks and custom maps.
-
-Follow the [Getting Started guide](GETTING_STARTED.md) to prepare an SSD, install the local runtime, open the app, and try it without internet.
-
-The short version:
-
-1. Put the project folder at `/Volumes/OFFLINE-KIT/offline-kit`.
-2. In Terminal, run `cd /Volumes/OFFLINE-KIT/offline-kit`.
-3. Review the setup plan with `bash bootstrap.sh plan`.
-4. Run `bash bootstrap.sh setup-online` while connected to the internet.
-5. Start the app with `bash scripts/serve_ui_offline.sh` and open `http://127.0.0.1:8011/`. Sign in as `kit` with the password printed in that terminal; it changes on restart.
-
-Setup installs missing host tools only after its prompts, stores models and runtime data on the SSD, and downloads two local models. Optional reference packs are reviewed and installed separately. The app runs on your Mac at a loopback address; it does not publish your library to a hosted service.
+[Get started](GETTING_STARTED.md) covers new installations and prepared drives. For downloads, see [Alpha.5](docs/releases/v0.1.0-alpha.5.md). The [Alpha.4 notes](docs/releases/v0.1.0-alpha.4.md) cover the earlier release.
 
 ## What you can do
 
@@ -43,7 +18,7 @@ The exact formats, setup behavior, and limits are documented in the [technical g
 ## Important limits
 
 - Initial setup needs an internet connection; offline use works only after you have provisioned the tools, models, and content you need.
-- We recommend installing certain open-source software. This software allows you to work more effectively offline.
+- Some file formats require a separate reader on your Mac.
 - The current setup path supports Apple Silicon and macOS 14 or later.
 - Not every file format is searchable. Unsupported media may appear as filename or metadata only.
 - Search and cited answers depend on the installed content and retrieval quality.
@@ -52,14 +27,7 @@ The exact formats, setup behavior, and limits are documented in the [technical g
 
 ## Stop and eject safely
 
-Press **Ctrl-C** in the app's Terminal window, then run:
-
-```sh
-cd ~
-bash /Volumes/OFFLINE-KIT/offline-kit/scripts/eject_offline.sh
-```
-
-Wait for **Safe to unplug** before removing the SSD.
+[Stop the app and safely remove the drive](GETTING_STARTED.md#safe-shutdown-and-removal).
 
 ## Documentation
 
@@ -82,21 +50,8 @@ Original OFFLINE-KIT code is licensed under [AGPL-3.0-only](LICENSE). Third-part
 - [Search coverage](docs/knowledge/search.md), [privacy](docs/privacy.md), and [troubleshooting](docs/troubleshooting.md)
 - [Contributing](CONTRIBUTING.md) and [public-alpha documentation gates](docs/PUBLIC_ALPHA_DOCS.md)
 
-UI Chat answers questions supported by eligible indexed sources. Start with Search,
-then ask about a matching passage. For ordinary model chat without catalog retrieval,
-use `make chat` on a provisioned developer setup.
-
 ### Embedded ebook reading (v1)
 
-Library and Search can open EPUB/MOBI books in OFFLINK with contents, search,
-bookmarks, resume and reading appearance controls. PDFs open in Preview;
-Calibre remains the ebook fallback. All reader assets are local and original
-ebooks stay unchanged. See [reader behavior and validation](docs/ui/READER.md).
+Offline Kit reads EPUB and MOBI files locally. PDFs open in Preview. Calibre can write bookmarks into an ebook, changing its checksum. Check your Calibre preferences before opening a file you need to preserve.
 
-Docs and Read offer external **Open in Calibre** handoffs for EPUB/MOBI and
-**Open in Preview** for PDF. Missing Calibre shows **Set up Calibre**, an explicit
-online download link, installation guidance, and **Check again**. Install Calibre
-in Applications; custom Settings → Apps paths must point to
-`calibre.app/Contents/ebook-viewer.app`. Files open directly from the SSD without
-importing them into Calibre’s library. Reader annotations may modify files; to
-preserve EPUB checksums, disable saving bookmarks inside the ebook in Calibre.
+See [reader formats, annotations and handoffs](docs/ui/READER.md) and [app settings](docs/ui/APP_INTEGRATIONS.md).

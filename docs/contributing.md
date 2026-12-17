@@ -1,36 +1,89 @@
-# Contributing to Offline Kit
+# Develop and document Offline Kit
 
-We value contributions to first-run usability, tested local model support, search and RAG quality, performance on modest Macs, accessibility, documentation and reproducible offline operation.
-
-The source repository is **private pending explicit public-release review**. This guide applies to approved collaborators now and future public contributors after release; it is not a request to publish private Git history.
+Read [AGENTS.md](../AGENTS.md), the [specification](SPEC.md) and the [architecture](architecture.md). Choose a small change with an observable result and link its issue. Work on a feature branch with synthetic data. Keep credentials, personal paths, private documents and downloaded artifacts out of commits.
 
 ## Workflow
 
-1. Read [AGENTS.md](../AGENTS.md), the [spec](SPEC.md), and the [implementation plan](IMPLEMENTATION_PLAN.md).
-2. Check existing issues/PRs and propose a small, testable change with user impact and acceptance criteria.
-3. Work on a feature branch, **not directly on `main`**. Prefer synthetic fixtures; never include personal paths, passwords, private data, model weights or downloaded copyrighted works.
-4. State the supported device/OS/RAM and offline/network implications of any new dependency or behavior.
-5. Ask for review; don't merge or force-push without approval.
+State which device, OS and dependencies the change affects. Describe network access and disk writes. Use neutral agent authorship for this workspace and verify the approved GitHub account before repository activity. Follow the project’s review and publishing requirements.
 
 ## Run checks on disposable development data
 
-These are the repository's baseline verification commands for applicable changes:
+Run applicable baseline and subsystem checks from the checkout.
 
-~~~bash
+```sh
 python3 -m unittest discover -s tests -v
 bash -n bootstrap.sh
 make plan
 make content-plan PROFILE=starter
-~~~
+```
 
-Never execute unknown repos or downloaded installers just to run tests. Do not run destructive tests on the primary SSD. Record which commands you actually ran and their output; do not claim unrun tests passed. Add appropriate subsystem tests, missing-model and disconnected behavior, mount loss and resource-limit cases.
+Record actual outcomes, skips and failures. Use [specialist procedures](testing.md) for hardware measurements, model evaluation, media and maps. Keep fault tests away from the working drive.
+
+## Build the website and offline handbook
+
+Use the Node version in `frontend/.node-version` and the qualified npm CLI from the reviewed toolchain. Set NPM_CLI to its absolute `bin/npm-cli.js` path. From docs/site, run:
+
+```sh
+node "$NPM_CLI" ci --offline --ignore-scripts --no-audit --no-fund
+node "$NPM_CLI" run build
+node "$NPM_CLI" run preview -- --host 127.0.0.1
+```
+
+An offline install requires the populated dependency cache. If dependencies are missing, prepare them in an explicitly online build. The output belongs under /docs/ on the web server. Set Astro’s production site origin when deploying to generate a sitemap.
+
+Edit the sources listed in `docs/site/prepare.py`. Preserve legacy routes and fragments when consolidating pages. Check that required links remain clickable after generation.
+
+From the checkout root, choose a fresh output directory.
+
+```sh
+make manual MANUAL_OUTPUT=/private/tmp/offline-kit-manual-review
+python3 tests/ui/check_packaged_manual.py /private/tmp/offline-kit-manual-review
+python3 tests/ui/test_manual_release_gate.py -v
+```
+
+The browser checks require Chrome and Python Playwright. Open the generated index.html directly to test offline navigation and search. The packager checks the extracted handbook before publication. Keep the reference-file allowlist aligned with packaged links. Links labelled
+“source file” open or download the exact supporting file in both editions; open
+Markdown attachments in a text editor. Their relative links refer to repository
+paths. References labelled “repository-only” require a source checkout and show
+its relative path. Required task inputs belong in the attachment allowlist or
+page map, so readers can obtain them without a network connection.
 
 ## Good PR contents
 
-Describe requirements/story IDs, files changed, design decisions, exact commands/results, offline and failure-mode evidence, network/disk side effects, source provenance/licenses, privacy/security concerns and known limitations. M8 answer-quality improvements must be validated on independently reviewed holdouts and real device workloads; citations alone don't prove correctness.
+Explain the user-visible change, affected issue, tests and observed results. Include failure behavior, offline evidence and remaining limitations. Distinguish fixture checks from physical-device acceptance. Cite third-party source and license records where relevant.
 
-Toolkit code uses [AGPL-3.0-only](../LICENSE); third-party libraries, fonts, models and content have separate terms in [notices](../THIRD_PARTY_NOTICES.md). Don't introduce unlicensed datasets or artifacts.
+Apply the OFFLINK writing tone to user guidance. Give the action, expected result and useful recovery step. Keep instructions in one maintained source for both editions.
 
-For contributor trust and founder privacy, keep private identity information out of commits, fixtures, screenshots and docs. Historical private references require a separate publication scrub, not merely a README rewrite.
+Original code uses [AGPL-3.0-only](../LICENSE). Components retain their [own terms](../THIRD_PARTY_NOTICES.md). Review [privacy](privacy.md) before sharing evidence.
 
-See [architecture](architecture.md), [privacy](privacy.md), and [docs status](PUBLIC_ALPHA_DOCS.md).
+## Add a Mac application
+
+Define its capability, fixed app key, supported file types and expected user/system
+Applications locations. Add allowlisted bundle detection and a typed handoff with
+fixtures for installed, missing, invalid-path and launch-failure cases. The UI
+supplies a catalog ID and fixed app key; the server resolves and revalidates the
+file, mount and application. Keep same-origin/CSRF checks and fixed Launch Services
+arguments. Never construct a shell command from file metadata.
+
+Add the name, description, publisher/download URLs, license and dated source-review
+evidence to `config/app-metadata.json`. For a bundled macOS app, record that status
+rather than inventing a download. Associate staged installers by `app_id` in the
+provisioning manifest; filenames do not establish compatibility. Record exact
+version, architecture, minimum macOS, source, license, local hash and available
+publisher verification. Keep staged artifacts in `installers/staged/`, out of Git.
+Staging must not execute an installer or silently install runtime assets.
+
+Run the local completeness and fixture checks:
+
+```sh
+python3 scripts/validate_app_metadata.py
+python3 -m unittest discover -s tests -p test_app_metadata.py -v
+```
+
+Completeness validation does not verify a downloaded binary. Install only through
+an explicitly chosen macOS flow with normal security prompts, then refresh app
+readiness. Test open, relevant save/write behavior, missing/failed launch guidance
+and disconnected use on the target Mac. Record app/OS versions and distinguish
+mocked launches from actual acceptance. Preserve the selected source on failures.
+The [handoff contract and evidence](ui/APP_INTEGRATIONS.reference.md) retains the
+implementation boundaries and earlier results.

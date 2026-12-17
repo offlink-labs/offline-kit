@@ -1,6 +1,10 @@
 # Software release acceptance
 
-Use a separate record for every kit archive. [Alpha.4 review](evidence/releases/v0.1.0-alpha.4/README.md) is the first blocked example. This implements the software gate for [#17](https://github.com/offlink-labs/offline-kit/issues/17). Keep [#16](https://github.com/offlink-labs/offline-kit/issues/16) open until the tested release has an explicit distribution decision.
+Review each kit archive against its own digest and acceptance record. [Alpha.4 review](evidence/releases/v0.1.0-alpha.4/README.md) is the first blocked example. This implements the software gate for [#17](https://github.com/offlink-labs/offline-kit/issues/17). Keep [#16](https://github.com/offlink-labs/offline-kit/issues/16) open until the tested release has an explicit distribution decision.
+
+A published archive can still be blocked. Treat it as a candidate until its exact
+bytes have an approved record and a successful hosted distribution check. The
+check itself does not publish or promote the archive.
 
 ## Qualification scope
 
@@ -14,6 +18,121 @@ The software target is Apple Silicon on macOS 14 or later, using writable extern
 | D | M5 24 GB | 26.x | APFS USB flash | Existing Ollama |
 
 Use a clean supported host for A and B. A new folder alone cannot establish a clean install. Use separate disposable media and synthetic data. Never erase a working kit or unplug active storage to simulate a fault. For each row follow [first run](onboarding/FIRST_RUN_CHECKLIST.md) and the exact expected results in the generated record. Record OS point version, machine configuration, browser, runtime, storage, encryption, free space and date. Include measured model timings and observed memory pressure. Keep credentials, serials, private files, chat history and personal identifiers out of evidence.
+
+## Run the physical checks
+
+Use the final candidate for every row. A new extraction does not prove a clean
+host; a disk image does not prove physical removal and reconnect.
+
+1. Follow the setup prompts. For existing-runtime rows, confirm host Ollama on
+   11434 survives, the kit uses 11435, and an occupied kit port stops setup safely.
+2. Launch after macOS sign-in. Check that the default browser opens and exercise
+   the configured login method.
+3. Load `gemma3:1b` and `qwen2.5-coder:3b` separately. Record first-response time,
+   memory pressure and swap. A killed process or unusable sustained swapping
+   fails the target-hardware run; do not invent a timing threshold afterward.
+4. Index a supported synthetic file twice. Check for duplicate results.
+5. Search for its unique phrase and open the matching source passage.
+6. Check a grounded answer against its citation and an unsupported question for
+   fabricated citations. Include the weekday/recurrence prompts in the
+   [RC1 trial plan](evidence/releases/v0.1.0-alpha.6-rc.1/local-trial/TEST-PLAN.md).
+7. Disable Wi-Fi, Ethernet, VPN and tethering. Restart and repeat models, Search
+   and Chat. Check browser requests stay local; restore network settings afterward.
+8. Cancel a model transfer and retry. Check existing data survives. Record local
+   upload and online installer cancellation separately.
+9. Use the kit's eject script and wait for “Safe to unplug.” Confirm unrelated
+   services survive. Never unplug an active working kit.
+10. Reconnect the physical media, unlock it if encrypted and relaunch offline.
+    Verify the prior models, index, source, Chat and citations without reindexing.
+
+Three additional gates cover independent first use on a genuinely clean Mac,
+unsupported disposable media rejected before writes, and unexpected-disconnect
+recovery under a separately approved disposable-media fault plan. A/B can cover
+independent first use when the tester and clean-host conditions are recorded.
+
+Check features added after the historical trials: create a support report while
+disconnected, compare exported JSON with its preview, exclude events, cancel and
+confirm clearing, and verify source/Chat preservation, expiry and replaced-drive
+behavior. Test Safari and Chrome download controls when both are claimed. Check
+map attribution at default and narrow widths without opening Sources and licenses;
+local map viewing must make no external requests. Retest Builder import/queue and
+[reversible upgrade](releases/v0.1.0-alpha.5.md) on disposable data. Translation
+claims need verified assets, both directions and save/reopen checks.
+
+Use [specialist checks](testing.md) for M1 measurement, repeated trial days and
+source evaluation. The [historical M1 record](TARGET_M1_ACCEPTANCE.reference.md)
+and [physical trial evidence](reviews/PHYSICAL_RELEASE_TESTS.md) retain their
+original hashes, observations and open gaps. Another Mac's results or a synthetic
+evaluation score cannot qualify the intended M1 or a new release digest.
+
+## Prepare a target-hardware run
+
+Confirm the actual chip and memory, then record macOS, Python, Node, npm, Ollama
+and browser versions without device identifiers. Use the target's actual mount
+path and OS version. Follow [runtime inventory and rebuild](OFFLINE_REBUILD.md)
+with compatible staged tools; missing or unauthenticated artifacts fail the clean
+rebuild gate even when the host already has working tools. Run the developer-tools
+readiness check before Git or Make. The old CLT 26.6 record applies only to
+macOS 26.2–26.x; it cannot provision the historical macOS 27.2 M1.
+
+Use the reviewed SSD-local model and configured loopback service. Record the actual
+ports, preserve unrelated processes, and disconnect Wi-Fi, Ethernet, VPN and
+cellular tethering. Record how you checked disconnection. Do not probe an external
+URL or silently reconnect for dependency resolution.
+
+## Check browser access and failure states
+
+Use disposable fixtures or reviewed local content on the intended hardware.
+Record browser/macOS versions, viewport and pass/fail observations.
+
+1. Set real browser zoom to 200%. At desktop and narrow widths, search, inspect
+   provenance/preview, visit every view and check Settings. Controls must remain
+   reachable, text unclipped and the page free of horizontal scrolling.
+2. With VoiceOver, navigate headings and landmarks. Operate Search, selection,
+   filters, Chat, memory settings, jobs and native confirmations by keyboard.
+   Check status/error announcements and focus after each action.
+3. Enable Reduce Motion and Increase Contrast. Check controls, keyboard focus and
+   statuses. After fixture Chat, inspect Local Storage, Session Storage, IndexedDB,
+   Cache Storage and network requests: prompts/answers must not enter browser
+   storage and application requests must stay on loopback.
+4. Exercise missing model, catalog, app and workspace states and canceled/failed
+   jobs on disposable data. Confirm unchanged sources and successful restoration.
+
+A browser/accessibility pass does not establish clean rebuild or physical recovery.
+Attach observations to the exact candidate record; the [M6 record](ui/M6_ACCEPTANCE.md)
+retains earlier checks without qualifying the new bytes.
+
+## Run disconnected commands and review memory
+
+From the prepared checkout, record exit codes and elapsed times:
+
+```sh
+make index-verify
+make search Q=offline
+make semantic-status
+make offline-test
+make ui-serve UI_PORT=8011
+```
+
+Open the printed loopback address, search, preview an item and inspect its source,
+version and license. Check for remote asset/API requests, then stop the UI server.
+Ask a cited `make ask Q='...'` question supported by the reviewed source and verify
+its citation. Record refusal of an unsupported question. `make ai-evaluate` needs
+its documented synthetic fixture or reviewed equivalent; results from an arbitrary
+catalog do not measure model quality or hardware readiness.
+
+Record UI/browser/Ollama peak process memory, system memory pressure and swap
+before/after search and inference. Sustained critical pressure, a killed model or
+browser, or swapping that makes the workflow unusable fails the hardware gate.
+RSS alone understates unified memory; keep system observations and actual timings.
+Do not set a timing cutoff after seeing the result.
+
+Unexpected workspace loss must fail closed and recover without data loss after
+restoration. Exercise it only under the separately approved disposable-media fault
+plan; never disconnect valuable active storage or a backup. Fake-mount tests do
+not establish physical reconnect behavior. For routine shutdown use the
+[Bash eject procedure](../GETTING_STARTED.md#safe-shutdown-and-removal), wait for
+“Safe to unplug,” and retain the original drive until recovery checks pass.
 
 ## Collect and review
 
