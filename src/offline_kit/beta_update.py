@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import base64
 import ctypes
 import fcntl
+import gzip
 import hashlib
 import io
 import json
@@ -207,6 +208,19 @@ def verify_application(root, inventory):
         os.close(root_fd)
 
 
+class _BoundedTarStream:
+    """Bound all expanded bytes before tarfile parses extended headers."""
+    def __init__(self, stream, limit):
+        self.stream, self.remaining = stream, limit
+
+    def read(self, size=-1):
+        size = self.remaining + 1 if size < 0 else min(size, self.remaining + 1)
+        value = self.stream.read(size)
+        self.remaining -= len(value)
+        require(self.remaining >= 0, 'Expanded archive including metadata exceeds its limit')
+        return value
+
+
 def inventory_digest(inventory):
     return hashlib.sha256(package_inventory.dumps(inventory).encode()).hexdigest()
 
@@ -332,9 +346,19 @@ class BetaUpdater:
             require(not self.transaction(), 'An interrupted transaction exists; resume or abandon it first')
             require(state['last_seen_time'] is None or now.timestamp() >= state['last_seen_time'],
                     'Clock moved backwards; update refused')
+            def retain_metadata(metadata):
+                # Authentication progress is independent of package eligibility:
+                # rejected targets must not restore revoked signing authority.
+                state['trusted_root'] = base64.b64encode(metadata['root.json']).decode()
+                state['metadata'].update({key:base64.b64encode(value).decode() for key,value in metadata.items()})
+                state['last_seen_time'] = now.timestamp()
+                self.persist(state)
+
             release = verify_bundle(Path(bundle), trusted_root=base64.b64decode(state['trusted_root']),
                 trusted_metadata={key: base64.b64decode(value) for key, value in state['metadata'].items()},
-                now=now, expected_platform='macos-arm64')
+                now=now, expected_platform='macos-arm64',
+                on_trusted_root=lambda raw: retain_metadata({'root.json': raw}),
+                on_trusted_metadata=retain_metadata)
             descriptor, inventory = release.descriptor, release.inventory
             archive_sha = hashlib.sha256(release.archive).hexdigest()
             release_sha = hashlib.sha256(json.dumps(
@@ -365,9 +389,9 @@ class BetaUpdater:
             state.update(sequence=descriptor['sequence'], reserved_archive_sha256=archive_sha, reserved_release_sha256=release_sha,
                          last_seen_time=now.timestamp(), trusted_root=base64.b64encode(release.newmetadata['root.json']).decode(),
                          metadata={key:base64.b64encode(value).decode() for key,value in release.newmetadata.items()})
-            self.fault('before_trust')
+            self.fault('before_reservation')
             self.persist(state)
-            self.fault('after_trust')
+            self.fault('after_reservation')
             stage = self.parent / ('.kit.beta-stage-' + uuid.uuid4().hex)
             transaction = {'kind':'update', 'phase':'reserved', 'stage':stage.name, 'before':before,
                 'before_identity':identity(self.root), 'old_active':state['active'], 'plan':plan,
@@ -398,29 +422,38 @@ class BetaUpdater:
         old, new = application_files(old_inventory), application_files(new_inventory)
         seen = {}
         require(sum(row['bytes'] for row in new.values()) <= 512 * 1024**2, 'Expanded application exceeds fixture limit')
-        with tarfile.open(fileobj=io.BytesIO(archive), mode='r:gz') as bundle:
-            paths = package_inventory.InventoryPaths()
-            for member in bundle:
-                require(member.isfile() and member.name.startswith('offline-kit/'), 'Unsafe application archive member')
-                name = paths.add(member.name[len('offline-kit/'):])
-                require(name in new, 'Unlisted application archive member')
-                require(member.size == new[name]['bytes'], 'Archive entry size differs')
-                raw = bundle.extractfile(member).read(member.size + 1)
-                require(len(raw) == member.size and hashlib.sha256(raw).hexdigest() == new[name]['sha256'],
-                        'Archive entry checksum differs')
-                path = stage / name
-                require(path.resolve() == path, 'Linked staged application path')
-                require(name in old or not os.path.lexists(path), 'New application file conflicts with retained user data')
-                if path.exists():
-                    regular(path)
-                    path.unlink()
-                path.parent.mkdir(parents=True, exist_ok=True)
-                with path.open('xb') as output:
-                    output.write(raw)
-                    output.flush()
-                    os.fsync(output.fileno())
-                os.chmod(path, 0o755 if member.mode & 0o111 else 0o644)
-                seen[name] = {'bytes':len(raw), 'sha256':hashlib.sha256(raw).hexdigest()}
+        # Allow ordinary GNU/PAX names and padding, but cap metadata independently
+        # of compressed size. Streaming prevents tarfile seeking beyond the bound.
+        expanded_limit = min(sum(row['bytes'] for row in new.values()) + len(new) * 4096 + 1024**2,
+                             544 * 1024**2)
+        with gzip.GzipFile(fileobj=io.BytesIO(archive), mode='rb') as expanded:
+            bounded = _BoundedTarStream(expanded, expanded_limit)
+            with tarfile.open(fileobj=bounded, mode='r|') as bundle:
+                paths = package_inventory.InventoryPaths()
+                for member in bundle:
+                    require(member.isfile() and member.name.startswith('offline-kit/'), 'Unsafe application archive member')
+                    name = paths.add(member.name[len('offline-kit/'):])
+                    require(name in new, 'Unlisted application archive member')
+                    require(member.size == new[name]['bytes'], 'Archive entry size differs')
+                    raw = bundle.extractfile(member).read(member.size + 1)
+                    require(len(raw) == member.size and hashlib.sha256(raw).hexdigest() == new[name]['sha256'],
+                            'Archive entry checksum differs')
+                    path = stage / name
+                    require(path.resolve() == path, 'Linked staged application path')
+                    require(name in old or not os.path.lexists(path), 'New application file conflicts with retained user data')
+                    if path.exists():
+                        regular(path)
+                        path.unlink()
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    with path.open('xb') as output:
+                        output.write(raw)
+                        output.flush()
+                        os.fsync(output.fileno())
+                    os.chmod(path, 0o755 if member.mode & 0o111 else 0o644)
+                    seen[name] = {'bytes':len(raw), 'sha256':hashlib.sha256(raw).hexdigest()}
+            # tarfile stops at its end markers: include trailing gzip members/data.
+            while bounded.read(65536):
+                pass
         package_inventory.validate_against(new_inventory, files=seen,
             archive=new_inventory['archive'], source_commit=new_inventory['source_commit'],
             package_version=new_inventory['package_version'])

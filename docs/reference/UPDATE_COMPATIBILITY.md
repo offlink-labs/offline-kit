@@ -85,15 +85,20 @@ not a qualification claim. Both transitions use flat layout 1 and remain marked
 
 The inspector checks supported database shapes and versions before mutation:
 catalog user version 0, Library projection 2, Music catalog 3 and private Music 1.
-Unknown shapes, unsupported transitions, live journals, hard-linked private
-state and the wrong staging directory stop the operation. Database inspection is
+Unknown tables, altered table constraints, indexes or trigger definitions,
+unsupported transitions, live journals, hard-linked private state and the wrong
+staging directory stop the operation. Database inspection is
 bounded to 64 MiB per database. Existing UI rows are compared by counts and
 digests; newly added tables must be empty. A repeated migration does not rewrite
 already migrated data. These limits are narrower than support for arbitrary
 existing installations.
 
 The updater verifies signed local metadata and archive/inventory bytes before
-staging. It copies the stopped fixture, replaces only the closed application
+staging. Authenticated root rotations, metadata and the clock floor remain saved
+when a package is refused; a refusal must not restore a revoked signing key. The
+accepted release sequence advances only after package compatibility checks.
+Expanded tar bytes, including PAX headers and trailing data, have a separate
+bound before extraction. It copies the stopped fixture, replaces only the closed application
 allowlist, migrates the copy, verifies it, and atomically exchanges the directories.
 The original and later edits remain in retained sibling copies. Trust state and
 transaction records live beside `kit`, outside the exchanged folders. They bind

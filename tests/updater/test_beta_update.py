@@ -5,15 +5,19 @@ not released-archive, physical-disconnect or independent-reader acceptance.
 """
 from contextlib import closing
 from datetime import timedelta
+import base64
+import copy
 import errno
 import fcntl
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import shutil
 import sqlite3
 import sys
+import tarfile
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -121,7 +125,7 @@ class BetaUpdateTests(unittest.TestCase):
         self.assert_private_state(case)
 
     def test_all_durable_fault_points_preserve_a_coherent_copy_and_retry(self):
-        points=('before_trust','after_trust','after_reserved','before_copy','after_copied',
+        points=('before_reservation','after_reservation','after_reserved','before_copy','after_copied',
                 'before_migration','after_migrated','after_ready','before_exchange','after_exchange',
                 'after_switched','before_complete','after_complete')
         resumable={'after_ready','before_exchange','after_exchange','after_switched','before_complete','after_complete'}
@@ -134,8 +138,9 @@ class BetaUpdateTests(unittest.TestCase):
                 with self.assertRaises(InjectedFailure):
                     interrupted.apply(case.fixture.directory,now=NOW)
                 case.updater=engine.BetaUpdater(case.parent)
-                if point=='before_trust':
-                    self.assertEqual(case.updater.state(),case.initial_state)
+                if point=='before_reservation':
+                    self.assertEqual(case.updater.state()['sequence'],0)
+                    self.assertTrue(case.updater.state()['metadata'])
                 else:
                     self.assertEqual(case.updater.state()['sequence'],1)
                 if point in resumable:
@@ -154,17 +159,140 @@ class BetaUpdateTests(unittest.TestCase):
                 self.assert_private_state(case)
                 self.assertEqual(self.apply(case)['status'],'already-current')
 
-    def test_tampered_target_and_wrong_baseline_reject_before_trust_or_copy(self):
+    def assert_only_trust_changed(self,case,before,prior_state=None):
+        after=engine.snapshot(case.parent)
+        before=copy.deepcopy(before)
+        after['files'].pop('trust-state/state.json')
+        before['files'].pop('trust-state/state.json')
+        self.assertEqual(after,before)
+        current=case.updater.state()
+        prior=copy.deepcopy(prior_state if prior_state is not None else case.initial_state)
+        for field in ('trusted_root','metadata','last_seen_time'):
+            current.pop(field);prior.pop(field)
+        self.assertEqual(current,prior)
+
+    def test_tampered_target_and_wrong_baseline_reject_before_reservation_or_copy(self):
         case=self.case
         before=engine.snapshot(case.parent)
         target=case.fixture.target_path(case.fixture.descriptor['archive'])
         raw=target.read_bytes();target.write_bytes(raw+b'tampered')
         with self.assertRaises(TrustError):self.apply()
-        self.assertEqual(engine.snapshot(case.parent),before)
+        self.assert_only_trust_changed(case,before)
         target.write_bytes(raw)
-        case.fixture.publish(files={'README.md':b'beta application'},from_inventory_sha256='d'*64)
+        case.fixture.publish(files={'README.md':b'beta application'},from_inventory_sha256='d'*64,metadata_version=2)
         with self.assertRaisesRegex(engine.UpdateError,'exact installed baseline'):self.apply()
-        self.assertEqual(engine.snapshot(case.parent),before)
+        self.assert_only_trust_changed(case,before)
+
+    def test_authenticated_rotation_survives_all_later_release_rejections(self):
+        from tuf.api.metadata import Metadata
+        from update_fixtures import sign
+        for rejection in ('baseline','future_descriptor','invalid_target','expired_timestamp'):
+            with self.subTest(rejection=rejection):
+                case=self.make_fixture()
+                retained=case.parent.parent/'retained-old-authority'
+                shutil.copytree(case.fixture.directory,retained)
+                rotated=case.fixture.rotate()
+                case.fixture.publish(metadata_version=2,sequence=2,files={'README.md':b'beta application'},
+                    from_inventory_sha256=('d'*64 if rejection=='baseline' else engine.inventory_digest(case.inventory)),
+                    descriptor_changes={'min_updater_version':2} if rejection=='future_descriptor' else None)
+                if rejection=='invalid_target':
+                    case.fixture.target_path(case.fixture.descriptor['archive']).write_bytes(b'invalid signed target bytes')
+                elif rejection=='expired_timestamp':
+                    timestamp=case.fixture.metadata['timestamp']
+                    timestamp.signed.expires=NOW-timedelta(seconds=1)
+                    timestamp.signed.unrecognized_fields['issued_at']=(NOW-timedelta(days=1)).isoformat().replace('+00:00','Z')
+                    (case.fixture.directory/'metadata/timestamp.json').write_bytes(sign(timestamp,case.fixture.keys['timestamp']))
+                before=engine.snapshot(case.parent)
+                with self.assertRaises((engine.UpdateError,TrustError)):
+                    self.apply(case)
+                self.assert_only_trust_changed(case,before)
+                state=case.updater.state()
+                self.assertEqual(base64.b64decode(state['trusted_root']),rotated)
+                self.assertEqual(Metadata.from_bytes(base64.b64decode(state['metadata']['root.json'])).signed.version,2)
+                if rejection!='expired_timestamp':
+                    self.assertEqual(set(state['metadata']),{'root.json','timestamp.json','snapshot.json','targets.json'})
+                else:self.assertEqual(set(state['metadata']),{'root.json'})
+                with self.assertRaises(TrustError):
+                    case.updater.apply(retained,now=NOW)
+                self.assertEqual(case.updater.state(),state)
+                self.assertEqual(engine.snapshot(case.root),case.original)
+                self.assertIsNone(case.updater.transaction())
+
+    def test_partial_refresh_retains_timestamp_and_snapshot_floors(self):
+        from tuf.api.metadata import Metadata, MetaFile
+        from update_fixtures import sign
+        for missing in ('snapshot','targets'):
+            with self.subTest(missing=missing):
+                case=self.make_fixture()
+                retained=case.parent.parent/'old-metadata'
+                shutil.copytree(case.fixture.directory,retained)
+                case.fixture.publish(metadata_version=2,sequence=2,files={'README.md':b'beta application'},
+                    from_inventory_sha256=engine.inventory_digest(case.inventory))
+                (case.fixture.directory/f'metadata/2.{missing}.json').unlink()
+                before=engine.snapshot(case.parent)
+                with self.assertRaises(TrustError):self.apply(case)
+                self.assert_only_trust_changed(case,before)
+                state=case.updater.state()
+                expected={'root.json','timestamp.json'}
+                if missing=='targets':expected.add('snapshot.json')
+                self.assertEqual(set(state['metadata']),expected)
+                for name in expected-{'root.json'}:
+                    self.assertEqual(Metadata.from_bytes(base64.b64decode(state['metadata'][name])).signed.version,2)
+                with self.assertRaises(TrustError):case.updater.apply(retained,now=NOW)
+                self.assertEqual(case.updater.state(),state)
+                if missing=='targets':
+                    # A fresh timestamp must not authorize an older snapshot.
+                    timestamp=case.fixture.metadata['timestamp']
+                    timestamp.signed.version=3
+                    old_snapshot=(retained/'metadata/1.snapshot.json').read_bytes()
+                    timestamp.signed.snapshot_meta=MetaFile.from_data(1,old_snapshot,['sha256'])
+                    (case.fixture.directory/'metadata/1.snapshot.json').write_bytes(old_snapshot)
+                    (case.fixture.directory/'metadata/timestamp.json').write_bytes(sign(timestamp,case.fixture.keys['timestamp']))
+                    with self.assertRaises(TrustError):self.apply(case)
+                    current=case.updater.state()
+                    self.assertEqual(current['metadata']['snapshot.json'],state['metadata']['snapshot.json'])
+                    self.assertEqual(Metadata.from_bytes(base64.b64decode(current['metadata']['timestamp.json'])).signed.version,2)
+                    self.assertEqual(current['sequence'],0)
+                case.fixture.publish(metadata_version=4,sequence=4,files={'README.md':b'beta application'},
+                    from_inventory_sha256=engine.inventory_digest(case.inventory))
+                self.assertEqual(self.apply(case)['version'],BETA)
+
+    def test_unchanged_authenticated_metadata_retains_clock_before_bad_target(self):
+        case=self.case
+        self.apply();case.updater.rollback()
+        before=engine.snapshot(case.root)
+        prior=case.updater.state()
+        path=case.fixture.target_path(case.fixture.descriptor['archive'])
+        original=path.read_bytes();path.write_bytes(original+b'corruption')
+        later=NOW+timedelta(hours=1)
+        with self.assertRaises(TrustError):case.updater.apply(case.fixture.directory,now=later)
+        state=case.updater.state()
+        self.assertEqual(state['metadata'],prior['metadata'])
+        self.assertEqual(state['sequence'],prior['sequence'])
+        self.assertEqual(state['last_seen_time'],later.timestamp())
+        self.assertEqual(engine.snapshot(case.root),before)
+        path.write_bytes(original)
+        with self.assertRaisesRegex(engine.UpdateError,'Clock moved backwards'):
+            self.apply()
+        self.assertEqual(case.updater.state(),state)
+
+    def test_failed_refresh_retains_role_version_floors_across_root_rotation(self):
+        from tuf.api.metadata import Metadata
+        case=self.case
+        case.fixture.publish(metadata_version=5,sequence=5,from_inventory_sha256='d'*64)
+        with self.assertRaisesRegex(engine.UpdateError,'exact installed baseline'):self.apply()
+        floors=case.updater.state()['metadata']
+        rotated=case.fixture.rotate()  # New keys, but metadata version 2 is too old.
+        with self.assertRaises(TrustError):self.apply()
+        state=case.updater.state()
+        self.assertEqual(base64.b64decode(state['trusted_root']),rotated)
+        for name in ('timestamp.json','snapshot.json','targets.json'):
+            self.assertEqual(state['metadata'][name],floors[name])
+            self.assertEqual(Metadata.from_bytes(base64.b64decode(state['metadata'][name])).signed.version,5)
+        self.assertEqual(state['sequence'],0)
+        case.fixture.publish(metadata_version=6,sequence=6,files={'README.md':b'beta application'},
+            from_inventory_sha256=engine.inventory_digest(case.inventory))
+        self.assertEqual(self.apply()['version'],BETA)
 
     def test_parent_state_and_application_locks_block_before_modification(self):
         case=self.case
@@ -182,7 +310,7 @@ class BetaUpdateTests(unittest.TestCase):
         case=self.case;before=engine.snapshot(case.parent)
         with mock.patch.object(engine.shutil,'disk_usage',return_value=shutil._ntuple_diskusage(1,1,0)):
             with self.assertRaisesRegex(engine.UpdateError,'Insufficient space'):self.apply()
-        self.assertEqual(engine.snapshot(case.parent),before)
+        self.assert_only_trust_changed(case,before)
 
     def test_enospc_partial_copy_is_retained_abandoned_and_retryable(self):
         case=self.case
@@ -273,7 +401,7 @@ class BetaUpdateTests(unittest.TestCase):
         case.fixture.publish(files={'knowledge/note.txt':b'publisher cannot replace user source'},
             from_inventory_sha256=engine.inventory_digest(case.inventory))
         with self.assertRaisesRegex(engine.UpdateError,'workspace-owned'):self.apply()
-        self.assertEqual(engine.snapshot(case.parent),before)
+        self.assert_only_trust_changed(case,before)
 
     def test_conflicting_release_sequence_is_rejected_after_application_rollback(self):
         case=self.case;self.apply();case.updater.rollback()
@@ -281,7 +409,10 @@ class BetaUpdateTests(unittest.TestCase):
         case.fixture.publish(files={'README.md':b'different authorized candidate'},metadata_version=2,sequence=1,
             from_inventory_sha256=engine.inventory_digest(case.inventory))
         with self.assertRaisesRegex(engine.UpdateError,'sequence rollback or conflicting'):self.apply()
-        self.assertEqual(case.updater.state(),protected)
+        current=case.updater.state()
+        for field in ('trusted_root','metadata','last_seen_time'):
+            current.pop(field);protected.pop(field)
+        self.assertEqual(current,protected)
         self.assertEqual(engine.snapshot(case.root),case.original)
 
     def test_same_sequence_changed_descriptor_rejects_but_exact_release_can_retry(self):
@@ -289,6 +420,7 @@ class BetaUpdateTests(unittest.TestCase):
         case=self.case
         self.apply();case.updater.rollback()
         before=engine.snapshot(case.parent)
+        prior_state=case.updater.state()
         original_descriptor=case.fixture.target_bytes['release.json']
         original_archive=case.fixture.target_bytes[case.fixture.descriptor['archive']]
         changed=json.loads(original_descriptor)
@@ -302,7 +434,7 @@ class BetaUpdateTests(unittest.TestCase):
         self.assertEqual(case.fixture.target_bytes[case.fixture.descriptor['archive']],original_archive)
         with self.assertRaisesRegex(engine.UpdateError,'sequence rollback or conflicting'):
             self.apply()
-        self.assertEqual(engine.snapshot(case.parent),before)
+        self.assert_only_trust_changed(case,before,prior_state)
         case.fixture.target_bytes['release.json']=original_descriptor
         targets.targets['release.json']=TargetFile.from_data('release.json',original_descriptor)
         targets.version=3
@@ -323,13 +455,13 @@ class BetaUpdateTests(unittest.TestCase):
             self.assertEqual(case.updater.resume()['version'],BETA)
         self.assert_private_state(case)
 
-    def test_future_private_schema_rejects_before_trust_state_changes(self):
+    def test_future_private_schema_rejects_before_release_reservation(self):
         case=self.case
         with closing(sqlite3.connect(case.root/'runtime/ui/state.sqlite')) as con,con:
             con.execute('PRAGMA user_version=99')
         before=engine.snapshot(case.parent)
         with self.assertRaisesRegex(ValueError,'unsupported version'):self.apply()
-        self.assertEqual(engine.snapshot(case.parent),before)
+        self.assert_only_trust_changed(case,before)
 
     def test_new_application_file_does_not_overwrite_unlisted_user_file(self):
         case=self.case
@@ -341,6 +473,40 @@ class BetaUpdateTests(unittest.TestCase):
         self.assertEqual(engine.snapshot(case.root),original)
         self.assertEqual(user.read_bytes(),b'synthetic user script')
         self.assertEqual(case.updater.state()['active']['version'],ALPHA)
+
+    def test_expanded_archive_metadata_is_bounded_and_normal_long_names_work(self):
+        from tuf.api.metadata import TargetFile
+        for archive_format,pax_size,rejected in ((tarfile.PAX_FORMAT,2*1024**2,True),
+                                                  (tarfile.PAX_FORMAT,128,False),
+                                                  (tarfile.GNU_FORMAT,0,False)):
+            with self.subTest(format=archive_format,pax_size=pax_size):
+                case=self.make_fixture()
+                files={'README.md':b'beta application','scripts/'+('long-name-'*12)+'.txt':b'long name fixture'}
+                case.fixture.publish(files=files,from_inventory_sha256=engine.inventory_digest(case.inventory))
+                output=io.BytesIO()
+                with tarfile.open(fileobj=output,mode='w:gz',format=archive_format) as bundle:
+                    for name,data in files.items():
+                        member=tarfile.TarInfo('offline-kit/'+name);member.size=len(data)
+                        if pax_size:member.pax_headers={'comment':'x'*pax_size}
+                        bundle.addfile(member,io.BytesIO(data))
+                raw=output.getvalue()
+                archive_path=case.fixture.descriptor['archive']
+                inventory_path=case.fixture.descriptor['inventory']
+                inventory=package_inventory.loads(case.fixture.target_bytes[inventory_path])
+                inventory['archive'].update(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+                case.fixture.target_bytes[archive_path]=raw
+                case.fixture.target_bytes[inventory_path]=package_inventory.dumps(inventory).encode()
+                for path,data in case.fixture.target_bytes.items():
+                    case.fixture.metadata['targets'].signed.targets[path]=TargetFile.from_data(path,data)
+                case.fixture.republish()
+                if rejected:
+                    with self.assertRaisesRegex(engine.UpdateError,'including metadata exceeds'):
+                        self.apply(case)
+                    self.assertEqual(engine.snapshot(case.root),case.original)
+                    self.assertEqual(case.updater.state()['active']['version'],ALPHA)
+                else:
+                    self.assertEqual(self.apply(case)['version'],BETA)
+                    for path,data in files.items():self.assertEqual((case.root/path).read_bytes(),data)
 
     def test_signed_archive_inventory_file_mismatch_cannot_reach_exchange(self):
         from tuf.api.metadata import TargetFile

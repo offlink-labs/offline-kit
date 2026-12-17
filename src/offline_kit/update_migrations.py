@@ -4,6 +4,7 @@ from functools import wraps
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import sqlite3
 import uuid
@@ -108,6 +109,20 @@ def _quote(name):
     return '"' + name.replace('"', '""') + '"'
 
 
+def _sql_signature(sql):
+    """Ignore formatting outside quoted tokens, retaining constraints and literals."""
+    if sql is None:
+        return None
+    tokens = re.findall(r"'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"|`(?:``|[^`])*`|\[[^\]]*\]|[A-Za-z_][A-Za-z_0-9]*|[^\s]", sql)
+    return ' '.join(token if token[0] in "'\"`[" else token.lower() for token in tokens)
+
+
+def _schema_objects(connection):
+    return {name: {'type': kind, 'table': table, 'sql': _sql_signature(sql)}
+            for kind, name, table, sql in connection.execute(
+                "SELECT type,name,tbl_name,sql FROM sqlite_master WHERE type IN ('index','trigger')")}
+
+
 def _logical_table(connection, name):
     columns = [row[1] for row in connection.execute('PRAGMA table_info(' + _quote(name) + ')')]
     order = ','.join(_quote(column) for column in columns)
@@ -132,19 +147,21 @@ def _database(fd, relative, matrix, transition):
             version = connection.execute('PRAGMA user_version').fetchone()[0]
             allowed = transition['ui_versions'] if ui else matrix['catalog_user_versions']
             _require(version in allowed, 'unsupported_schema', 'A workspace database uses an unsupported version.')
-            tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
+            tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table' AND substr(name,1,7) != 'sqlite_'")}
             definitions = matrix['ui_tables' if ui else 'catalog_tables']
             required = set(matrix['ui_required_tables']) if ui else {'files', 'files_fts', 'chunks'}
             _require(required <= tables and tables <= definitions.keys(), 'unsupported_schema',
                      'Workspace database tables do not match a supported schema.')
             _require(not connection.execute("SELECT 1 FROM sqlite_master WHERE type='view'").fetchone(),
                      'unsupported_schema', 'Workspace database views are not supported by this migration.')
-            triggers = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
-            _require(not triggers if ui else triggers <= {'file_add', 'file_del', 'file_update'},
-                     'unsupported_schema', 'Workspace database triggers are not supported by this migration.')
+            expected_objects = {name: value for name, value in matrix['ui_schema_objects' if ui else 'catalog_schema_objects'].items()
+                                if value['table'] in tables}
+            _require(_schema_objects(connection) == expected_objects, 'unsupported_schema',
+                     'Workspace database indexes or triggers do not match a supported schema.')
             for name in sorted(tables):
                 actual = {'columns': [list(row[1:]) for row in connection.execute('PRAGMA table_info(' + _quote(name) + ')')],
-                          'foreign_keys': [list(row) for row in connection.execute('PRAGMA foreign_key_list(' + _quote(name) + ')')]}
+                          'foreign_keys': [list(row) for row in connection.execute('PRAGMA foreign_key_list(' + _quote(name) + ')')],
+                          'sql': _sql_signature(connection.execute('SELECT sql FROM sqlite_master WHERE type=\'table\' AND name=?', (name,)).fetchone()[0])}
                 _require(actual == definitions[name], 'unsupported_schema',
                          'Workspace database columns or references do not match a supported schema.')
             if ui:

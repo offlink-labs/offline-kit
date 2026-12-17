@@ -323,6 +323,74 @@ class UpdateMigrationTests(unittest.TestCase):
         self.assertFalse((stage / migration.UI).exists())
         self.assertFalse((source / migration.UI).exists())
 
+    def test_unknown_indexes_trigger_bodies_constraints_and_fts_are_rejected_readonly(self):
+        cases = (
+            (migration.UI, "CREATE UNIQUE INDEX unexpected_model ON conversations(model) WHERE id NOT IN ('expired','tombstone')"),
+            (migration.UI, 'DROP INDEX music_history_time'),
+            (migration.UI, 'DROP INDEX music_history_time; CREATE INDEX music_history_time ON music_history(track_id)'),
+            (migration.CATALOG, 'DROP TRIGGER file_add; CREATE TRIGGER file_add AFTER INSERT ON files BEGIN SELECT 1; END'),
+            (migration.CATALOG, 'DROP TRIGGER file_add'),
+            (migration.UI, "PRAGMA writable_schema=ON; UPDATE sqlite_master SET sql=replace(sql,'CHECK(id=1)','CHECK(id>=1)') WHERE name='settings'; PRAGMA writable_schema=OFF"),
+            (migration.CATALOG, "PRAGMA writable_schema=ON; UPDATE sqlite_master SET sql=replace(sql,\"content='files'\",\"content='chunks'\") WHERE name='files_fts'; PRAGMA writable_schema=OFF"),
+        )
+        for relative, statement in cases:
+            with self.subTest(statement=statement):
+                path = self.root / relative
+                backup = path.read_bytes()
+                try:
+                    with closing(sqlite3.connect(path)) as connection:
+                        connection.executescript(statement)
+                    before = self.files(self.root)
+                    with self.assertRaises(migration.MigrationError) as raised:
+                        self.plan()
+                    self.assertEqual(raised.exception.code, 'unsupported_schema')
+                    self.assertEqual(before, self.files(self.root))
+                    self.assertFalse(self.stage.exists())
+                finally:
+                    path.write_bytes(backup)
+
+    def test_sqlite_like_user_table_is_not_hidden_from_schema_checks(self):
+        with closing(sqlite3.connect(self.root / migration.UI)) as connection:
+            connection.executescript('CREATE TABLE sqliteXfuture(schema_version INTEGER); INSERT INTO sqliteXfuture VALUES(99)')
+        before = self.files(self.root)
+        with self.assertRaises(migration.MigrationError) as raised:
+            self.plan()
+        self.assertEqual(raised.exception.code, 'unsupported_schema')
+        self.assertEqual(before, self.files(self.root))
+
+    def test_schema_signatures_preserve_quoted_literals(self):
+        self.assertEqual(migration._sql_signature('CREATE  TABLE x (v TEXT)'),
+                         migration._sql_signature('create\nTABLE x(v text)'))
+        self.assertNotEqual(migration._sql_signature("CHECK(v='a  b')"),
+                            migration._sql_signature("CHECK(v='a b')"))
+        self.assertNotEqual(migration._sql_signature("CHECK(v='A')"),
+                            migration._sql_signature("CHECK(v='a')"))
+
+    def test_current_music_upgrades_match_supported_schema(self):
+        path = self.root / migration.CATALOG
+        backup = path.read_bytes()
+        for version in (1, 2):
+            with self.subTest(version=version):
+                path.write_bytes(backup)
+                with closing(sqlite3.connect(path)) as connection, connection:
+                    connection.execute('DELETE FROM music_schema')
+                    connection.execute('INSERT INTO music_schema VALUES(?)', (version,))
+                    if version == 1:
+                        connection.execute('DROP INDEX music_album_order')
+                        connection.execute('DROP INDEX music_track_title')
+                        connection.execute('DROP TABLE music_artwork')
+                        connection.execute('DROP TABLE music_artist_tracks')
+                        for column in ('artists', 'album_artist', 'track_number', 'disc_number',
+                                       'codec', 'artwork_id', 'embedded_artwork_id', 'added_at',
+                                       'probe_revision', 'source_inode'):
+                            connection.execute('ALTER TABLE music_tracks DROP COLUMN ' + column)
+                    else:
+                        connection.execute('ALTER TABLE music_tracks DROP COLUMN source_inode')
+                with closing(sqlite3.connect(path)) as connection:
+                    MusicLibrary.migrate(connection)
+                plan = self.plan()
+                self.assertIn('music_tracks', plan['data']['databases'][migration.CATALOG]['tables'])
+
 
 if __name__ == '__main__':
     unittest.main()

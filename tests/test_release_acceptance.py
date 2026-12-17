@@ -142,6 +142,31 @@ class AcceptanceTests(unittest.TestCase):
         self.approve()
         self.assertTrue(self.errors())
 
+    def test_updater_jobs_are_required_and_cannot_be_waived(self):
+        for name in ('beta-updater (ubuntu-24.04)', 'beta-updater (macos-15)'):
+            self.assertIn(name, runner.POLICY['ci'])
+            for state in ('missing', 'failure', 'cancelled', 'skipped'):
+                with self.subTest(name=name, state=state):
+                    self.setUp()
+                    self.ci[name] = [state, URL]
+                    self.record['ci'] = self.ci.copy()
+                    self.approve()
+                    self.assertIn('CI: ' + name, self.errors())
+            with self.subTest(name=name, state='absent'):
+                self.setUp()
+                del self.ci[name]
+                self.record['ci'] = self.ci.copy()
+                self.approve()
+                self.assertIn('Refresh check runs for this commit', self.errors())
+
+    def test_pre_updater_policy_cannot_reuse_approval(self):
+        old_policy = copy.deepcopy(runner.POLICY)
+        old_policy['ci'] = [name for name in old_policy['ci']
+                            if not name.startswith('beta-updater (')]
+        self.record['build']['policy_sha256'] = runner.fingerprint(old_policy)
+        self.approve()
+        self.assertIn('Artifact, source, schema or policy changed', self.errors())
+
     def test_wrong_commit_or_app_and_newer_failure(self):
         run = dict(name='ui', app={'id': 15368}, id=1, html_url=URL,
                    head_sha='abc', conclusion='success')

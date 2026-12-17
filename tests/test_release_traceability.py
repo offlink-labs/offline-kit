@@ -42,6 +42,9 @@ class ReleaseTraceabilityTests(unittest.TestCase):
         self.assertIn('Open. No independent reader observations', page)
         self.assertIn(self.record['build']['sha256'], page)
         self.assertIn('licenses | deferred', page)
+        self.assertIn('beta-updater (ubuntu-24.04) | missing', page)
+        self.assertIn('beta-updater (macos-15) | missing', page)
+        self.assertIn('No new archive inspection', page)
 
     def test_empty_collector_reviewer_stays_pending_in_rejected_record(self):
         for row in self.record['checks'].values():
@@ -101,7 +104,7 @@ class ReleaseTraceabilityTests(unittest.TestCase):
             trace.load(self.config, self.root)
 
     def test_passing_evidence_required(self):
-        self.record['checks']['privacy']['evidence'] = ''
+        self.record['checks']['privacy'].update(status='pass', observed='fixture', evidence='')
         self.save()
         with self.assertRaisesRegex(ValueError, 'Missing passing evidence'):
             trace.load(self.config, self.root)

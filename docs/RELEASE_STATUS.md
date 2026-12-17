@@ -6,9 +6,11 @@ Candidate **v0.1.0-alpha.6-rc.2**. Recorded decision: **reject**.
 
 Source revision: `93949f3fee0f73f6799a5042b58bdae884432e20`. Archive SHA-256: `ef334e1256ce2b4f086509224205b02d848f53b3a07f6c715e5abadd7fff4f7e`.
 
-[Acceptance record](evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-current-pending.json) · review ID `b427b494d58711fe0e380f6836fd3b42b69ad2a18775d1de9a5e27790dfc7790`.
+[Acceptance record](evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-beta-updater-policy-pending.json) · review ID `ca7daa2e9185b0042415ef3c7a98c8def99ff63dd501900c6e4fc099f70f14ef`.
 
 This page reports the nominated candidate, not the latest checkout. A new candidate needs its own record and digest. Passing this index check does not verify archive bytes or authorize distribution; follow [release acceptance](RELEASE_ACCEPTANCE.md).
+
+Candidate identity copied from the earlier record. No new archive inspection, CI collection, hardware run or independent review was performed. Every check is pending; exact-archive verification and fresh evidence remain required.
 
 ## Find the task
 
@@ -22,9 +24,9 @@ These are related acceptance checks and test/procedure references from the curre
 
 | ID / issue | Procedure | Test | Related candidate results |
 |---|---|---|---|
-| P1 / #37 | [DATA_OWNERSHIP.md](../docs/reference/DATA_OWNERSHIP.md) | [test_data_inventory.py](../tests/test_data_inventory.py) | privacy: pass |
+| P1 / #37 | [DATA_OWNERSHIP.md](../docs/reference/DATA_OWNERSHIP.md) | [test_data_inventory.py](../tests/test_data_inventory.py) | privacy: deferred |
 | P2 / #38 | [RELEASE_ACCEPTANCE.md](../docs/RELEASE_ACCEPTANCE.md)<br>[testing.md](../docs/testing.md#review-captured-network-observations) | [test_download_transport.py](../tests/test_download_transport.py)<br>[test_network_observations.py](../tests/test_network_observations.py) | A/offline: deferred, B/offline: deferred |
-| P3 / #39 | [UI_PRIVACY_AND_RETENTION.md](../docs/UI_PRIVACY_AND_RETENTION.md) | [test_diagnostics.py](../tests/test_diagnostics.py) | privacy: pass |
+| P3 / #39 | [UI_PRIVACY_AND_RETENTION.md](../docs/UI_PRIVACY_AND_RETENTION.md) | [test_diagnostics.py](../tests/test_diagnostics.py) | privacy: deferred |
 | D1 / #40 | [testing.md](../docs/testing.md) | [test_handbook_sources.py](../tests/ui/test_handbook_sources.py) | clean-first-use: deferred |
 | D2 / #41 | [INSTALLATION.md](../docs/onboarding/INSTALLATION.md) | [test_handbook_sources.py](../tests/ui/test_handbook_sources.py) | clean-first-use: deferred |
 | D3 / #42 | [RELEASE_ACCEPTANCE.md](../docs/RELEASE_ACCEPTANCE.md) | [test_release_traceability.py](../tests/test_release_traceability.py) | clean-first-use: deferred |
@@ -38,55 +40,69 @@ These are related acceptance checks and test/procedure references from the curre
 | U3 / #48 | [RELEASE_ROLLBACK.md](../docs/RELEASE_ROLLBACK.md) | [test_alpha5_upgrade.py](../tests/test_alpha5_upgrade.py) | A/interruption: deferred |
 | U4 / #49 | [RECOVERY.md](../docs/RECOVERY.md) | [test_recovery.py](../tests/test_recovery.py) | disconnect-recovery: deferred, A/reconnect: deferred |
 
+## Required CI
+
+| Check | Result |
+|---|---|
+| tests (ubuntu-24.04) | missing |
+| tests (macos-15-intel) | missing |
+| ui | missing |
+| advisories | missing |
+| Packaged manual release gate | missing |
+| author-identity | missing |
+| release-bundle-verification | missing |
+| beta-updater (ubuntu-24.04) | missing |
+| beta-updater (macos-15) | missing |
+
 ## Exact-candidate observations
 
 | Check | Result | Reviewer | Observed / evidence |
 |---|---|---|---|
-| privacy | pass | Pending attribution | Exact RC2 artifact reviewed: 1668 regular members, no special files or identified private payload; relevant backend unchanged and static attribution delta reviewed. Three SQLite payloads are pinned gazetteer plus two unchanged synthetic fixtures. Technical scope only; no legal or distribution approval. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/PRIVACY_REVIEW.md) |
-| licenses | deferred | Pending attribution | HOLD: exact-hash qualified decision remains absent. WorldCover/ODbL treatment, access-offer route, remaining historical dataset/font/artwork provenance and actual recipient terms require disposition. Publisher terms/source facts and direct map extractability are recorded; no statutory full-planet or automatic-waiver conclusion and no legal exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/DECISION_RESPONSE.md) |
-| clean-first-use | deferred | Pending attribution | Pending exact-RC2 manual gate; preparation only, no independent tester or disposable-media execution in this review and no approved exception. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| unsupported-media | deferred | Pending attribution | Pending exact-RC2 manual gate; preparation only, no independent tester or disposable-media execution in this review and no approved exception. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| disconnect-recovery | deferred | Pending attribution | Pending exact-RC2 manual gate; preparation only, no independent tester or disposable-media execution in this review and no approved exception. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| A/clean | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| A/login | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| A/models | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| A/index | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| A/search | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| A/chat | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| A/offline | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| A/interruption | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| A/eject | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| A/reconnect | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| B/clean | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| B/login | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| B/models | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| B/index | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| B/search | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| B/chat | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| B/offline | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| B/interruption | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| B/eject | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| B/reconnect | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| C/existing | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| C/login | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| C/models | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| C/index | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| C/search | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| C/chat | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| C/offline | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| C/interruption | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| C/eject | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| C/reconnect | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| D/existing | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| D/login | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| D/models | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| D/index | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| D/search | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| D/chat | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| D/offline | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| D/interruption | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| D/eject | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
-| D/reconnect | deferred | Pending attribution | Pending exact-RC2 physical qualification; no trial performed in this review, no RC1 hardware result transferred, and no exception approved. [Evidence](https://github.com/offlink-labs/offline-kit/blob/0665f996b5de01249edde415563787a0621ba493/docs/evidence/releases/v0.1.0-alpha.6-rc.2/review-preparation/gate-review-20261216/NEXT_GATES.md) |
+| privacy | deferred | Pending attribution |  Evidence pending |
+| licenses | deferred | Pending attribution |  Evidence pending |
+| clean-first-use | deferred | Pending attribution |  Evidence pending |
+| unsupported-media | deferred | Pending attribution |  Evidence pending |
+| disconnect-recovery | deferred | Pending attribution |  Evidence pending |
+| A/clean | deferred | Pending attribution |  Evidence pending |
+| A/login | deferred | Pending attribution |  Evidence pending |
+| A/models | deferred | Pending attribution |  Evidence pending |
+| A/index | deferred | Pending attribution |  Evidence pending |
+| A/search | deferred | Pending attribution |  Evidence pending |
+| A/chat | deferred | Pending attribution |  Evidence pending |
+| A/offline | deferred | Pending attribution |  Evidence pending |
+| A/interruption | deferred | Pending attribution |  Evidence pending |
+| A/eject | deferred | Pending attribution |  Evidence pending |
+| A/reconnect | deferred | Pending attribution |  Evidence pending |
+| B/clean | deferred | Pending attribution |  Evidence pending |
+| B/login | deferred | Pending attribution |  Evidence pending |
+| B/models | deferred | Pending attribution |  Evidence pending |
+| B/index | deferred | Pending attribution |  Evidence pending |
+| B/search | deferred | Pending attribution |  Evidence pending |
+| B/chat | deferred | Pending attribution |  Evidence pending |
+| B/offline | deferred | Pending attribution |  Evidence pending |
+| B/interruption | deferred | Pending attribution |  Evidence pending |
+| B/eject | deferred | Pending attribution |  Evidence pending |
+| B/reconnect | deferred | Pending attribution |  Evidence pending |
+| C/existing | deferred | Pending attribution |  Evidence pending |
+| C/login | deferred | Pending attribution |  Evidence pending |
+| C/models | deferred | Pending attribution |  Evidence pending |
+| C/index | deferred | Pending attribution |  Evidence pending |
+| C/search | deferred | Pending attribution |  Evidence pending |
+| C/chat | deferred | Pending attribution |  Evidence pending |
+| C/offline | deferred | Pending attribution |  Evidence pending |
+| C/interruption | deferred | Pending attribution |  Evidence pending |
+| C/eject | deferred | Pending attribution |  Evidence pending |
+| C/reconnect | deferred | Pending attribution |  Evidence pending |
+| D/existing | deferred | Pending attribution |  Evidence pending |
+| D/login | deferred | Pending attribution |  Evidence pending |
+| D/models | deferred | Pending attribution |  Evidence pending |
+| D/index | deferred | Pending attribution |  Evidence pending |
+| D/search | deferred | Pending attribution |  Evidence pending |
+| D/chat | deferred | Pending attribution |  Evidence pending |
+| D/offline | deferred | Pending attribution |  Evidence pending |
+| D/interruption | deferred | Pending attribution |  Evidence pending |
+| D/eject | deferred | Pending attribution |  Evidence pending |
+| D/reconnect | deferred | Pending attribution |  Evidence pending |
 
 ## Independent reader acceptance
 

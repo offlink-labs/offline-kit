@@ -30,5 +30,5 @@
     "privacy": "Review actual archive inventory and generated assets for private data.",
     "licenses": "Review distribution rights, corresponding source and bundled notices for this exact artifact."
   },
-  "ci": ["tests (ubuntu-24.04)", "tests (macos-15-intel)", "ui", "advisories", "Packaged manual release gate", "author-identity", "release-bundle-verification"]
+  "ci": ["tests (ubuntu-24.04)", "tests (macos-15-intel)", "ui", "advisories", "Packaged manual release gate", "author-identity", "release-bundle-verification", "beta-updater (ubuntu-24.04)", "beta-updater (macos-15)"]
 }

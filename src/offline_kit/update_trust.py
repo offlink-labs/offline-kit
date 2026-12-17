@@ -1,7 +1,8 @@
 """Offline TUF verification for caller-enrolled roots; no network or installation.
 
 Trust enrollment and monotonic clock/release state belong to the update engine.
-All filesystem writes here are disposable ngclient cache/target files.
+Direct filesystem writes are disposable ngclient cache/target files. Optional
+callbacks let the caller retain authenticated trust progress on later failure.
 """
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -221,8 +222,26 @@ class _OfflineFetcher(FetcherInterface):
             os.close(parent)
 
 
-def verify_bundle(bundle_dir, *, trusted_root, trusted_metadata, now, expected_platform):
-    """Return hash-bound release data; never persist trust or alter a workspace."""
+class _CallbackFailure(Exception):
+    def __init__(self, error):
+        self.error = error
+
+
+def _notify(callback, value):
+    if callback is not None:
+        try:
+            callback(value)
+        except Exception as error:
+            raise _CallbackFailure(error) from error
+
+
+def verify_bundle(bundle_dir, *, trusted_root, trusted_metadata, now, expected_platform,
+                  on_trusted_root=None, on_trusted_metadata=None):
+    """Verify a release; optional callbacks retain authenticated trust progress.
+
+    Authenticated metadata progress survives later refresh failures and is
+    reported before target interpretation/download. Without callbacks verification is pure.
+    """
     if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
         raise TrustError('Verification needs an aware trusted time')
     now = now.astimezone(timezone.utc)
@@ -258,7 +277,45 @@ def verify_bundle(bundle_dir, *, trusted_root, trusted_metadata, now, expected_p
                 # python-tuf 7.0.1 has no public injected-clock parameter. Keep this
                 # pinned adapter local; never patch process-global datetime behavior.
                 updater._trusted_set.reference_time = now
-                updater.refresh()
+                progress_notified = False
+                try:
+                    updater.refresh()
+                finally:
+                    # ngclient publishes root.json only after old/new signatures
+                    # authorize the rotation. Retain it even if later roles fail.
+                    root_raw = (cache / 'root.json').read_bytes()
+                    current_root = _metadata_policy(root_raw, 'root', now)
+                    previous_root = Metadata.from_bytes(trusted_root)
+                    if (current_root.signed.version < previous_root.signed.version or
+                            (current_root.signed.version == previous_root.signed.version and
+                             current_root.signed.to_dict() != previous_root.signed.to_dict())):
+                        raise TrustError('Trusted root must not roll back or change without a version increase')
+                    if current_root.signed.version > previous_root.signed.version:
+                        _notify(on_trusted_root, root_raw)
+                    progress = {'root.json': root_raw}
+                    for name in ('timestamp.json', 'snapshot.json', 'targets.json'):
+                        path = cache / name
+                        if not path.exists():
+                            continue
+                        raw = path.read_bytes()
+                        try:
+                            current = _metadata_policy(raw, name.removesuffix('.json'), now)
+                            if name in trusted_metadata:
+                                previous = Metadata.from_bytes(trusted_metadata[name])
+                                if (current.signed.version < previous.signed.version or
+                                        (current.signed.version == previous.signed.version and
+                                         current.signed.to_dict() != previous.signed.to_dict())):
+                                    continue
+                        except (TrustError, ValueError, KeyError, TypeError, exceptions.RepositoryError):
+                            # Preserve prior floors if a cached candidate violates
+                            # product policy, including after role key rotation.
+                            continue
+                        # ngclient writes each role only after authentication;
+                        # a later missing role must not discard this progress.
+                        progress[name] = raw
+                    if any(trusted_metadata.get(name) != raw for name, raw in progress.items()):
+                        _notify(on_trusted_metadata, progress)
+                        progress_notified = True
                 updated = {name:(cache / name).read_bytes() for name in
                            ('root.json','timestamp.json','snapshot.json','targets.json')}
                 for name, raw in updated.items():
@@ -270,6 +327,10 @@ def verify_bundle(bundle_dir, *, trusted_root, trusted_metadata, now, expected_p
                         if (current.signed.version == previous.signed.version and
                                 current.signed.to_dict() != previous.signed.to_dict()):
                             raise TrustError('Metadata changed without a version increase')
+                if not progress_notified:
+                    # A successful refresh also authenticates the newer clock,
+                    # even when every metadata byte is unchanged.
+                    _notify(on_trusted_metadata, dict(updated))
                 def target(path, limit):
                     package_inventory.canonical_path(path)
                     item = updater.get_targetinfo(path)
@@ -293,6 +354,8 @@ def verify_bundle(bundle_dir, *, trusted_root, trusted_metadata, now, expected_p
                 return VerifiedRelease(descriptor_bytes, archive, inventory_bytes, tuple(sorted(updated.items())))
         finally:
             os.close(fd)
+    except _CallbackFailure as failure:
+        raise failure.error
     except TrustError:
         raise
     except (exceptions.RepositoryError, exceptions.DownloadError, OSError, ValueError, KeyError, TypeError) as error:
