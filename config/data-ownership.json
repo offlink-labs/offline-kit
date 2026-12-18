@@ -4169,12 +4169,22 @@
     "restore": {
       "stores": [
         "backup-output",
-        "workspace-config",
-        "projects",
-        "library-state",
-        "product-identities",
+        "catalog",
+        "content-receipts",
+        "content-registry",
+        "google-client",
         "host-boundary",
-        "recovery-staging"
+        "host-temporary",
+        "index-boundary",
+        "knowledge",
+        "library-state",
+        "models",
+        "product-identities",
+        "projects",
+        "recovery-staging",
+        "runtime-boundary",
+        "ui-database",
+        "workspace-config"
       ],
       "operations": [
         "backup-restore"

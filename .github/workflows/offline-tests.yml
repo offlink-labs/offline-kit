@@ -112,3 +112,5 @@ jobs:
         run: python -m unittest discover -s tests -p test_update_migrations.py -v
       - name: Disposable Beta updater rehearsal
         run: python scripts/rehearse_beta_update.py --report "$RUNNER_TEMP/beta-updater.json"
+      - name: Trace disposable TUF transactions and workspace recovery
+        run: python scripts/trace_update_recovery.py --output-dir "$RUNNER_TEMP/update-recovery-traces"
