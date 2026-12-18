@@ -79,6 +79,10 @@ def classify(path):
         kind=content(m[2]);return container+[kind] if kind else []
     return []
 
+class FixtureInterruption(InterruptedError):
+    """Only an explicitly injected transaction fault may satisfy a trace phase."""
+
+
 class Observer(Trace):
     def audit(self,event,args):
         if self.active and event=='os.symlink':
@@ -105,7 +109,9 @@ def measure(observer,name,journey,operations,action,*,inventory,output,results):
     declared=set(inventory['journeys'][journey]['stores'])
     result={'phase':name,'journey':journey,'operations':operations,'outcome':outcome,'mutation_attempts':events,'persistent_changes':changes,'network':observer.network,'observed_stores':observed,'unclassified_paths':sorted({r['path'] for r in events+changes if not r['stores']}),'stores_missing_from_journey':sorted(set(observed)-declared),'operations_missing_from_journey':sorted(set(operations)-set(inventory['journeys'][journey]['operations']))}
     results.append(result)
-    (output/'trace.json').write_text(json.dumps({'scope':'Disposable Python audit events and persistent snapshots; not OS capture','inventory_sha256':hashlib.sha256((ROOT/'config/data-ownership.json').read_bytes()).hexdigest(),'phases':results},indent=2)+'\n')
+    inventory_bytes = (json.dumps(inventory, sort_keys=True, separators=(',', ':')) + '\n').encode('utf-8')
+    (output/'inventory.json').write_bytes(inventory_bytes)
+    (output/'trace.json').write_text(json.dumps({'scope':'Disposable Python audit events and persistent snapshots; not OS capture','inventory_sha256':hashlib.sha256(inventory_bytes).hexdigest(),'inventory_file':'inventory.json','phases':results},indent=2)+'\n')
     print(name,len(events),len(changes),'unclassified',result['unclassified_paths'],flush=True)
     return outcome
 
@@ -154,11 +160,13 @@ def run(output, *, inventory=None):
                 result=updater.rollback();assert all(updater.state()[k]==v for k,v in trust.items());return {'status':result['status'],'trust_floor_preserved':True}
             record(observer,'rollback','update',['beta-update-fixture'],rollback)
             def fail(point):
-                if point=='after_exchange':raise InterruptedError('synthetic interruption')
+                if point=='after_exchange':raise FixtureInterruption('after_exchange')
             updater.fault=fail
             def interrupted():
                 try:updater.apply(publisher.directory,now=NOW)
-                except InterruptedError:return {'interrupted_after_exchange':True}
+                except FixtureInterruption as exc:
+                    assert str(exc)=='after_exchange'
+                    return {'interrupted_after_exchange':True}
                 raise AssertionError('Fault not reached')
             record(observer,'interrupted-apply','update',['beta-update-fixture','beta-verify-offline'],interrupted)
             updater=BetaUpdater(parent)
@@ -180,11 +188,13 @@ def run(output, *, inventory=None):
             damaged.write_bytes(good)
             record(observer,'rollback-before-abandon','update',['beta-update-fixture'],rollback)
             def fail_copy(point):
-                if point=='after_copied':raise InterruptedError('synthetic partial stage')
+                if point=='after_copied':raise FixtureInterruption('after_copied')
             updater.fault=fail_copy
             def partial_stage():
                 try:updater.apply(publisher.directory,now=NOW)
-                except InterruptedError:return {'interrupted_after_copy':True}
+                except FixtureInterruption as exc:
+                    assert str(exc)=='after_copied'
+                    return {'interrupted_after_copy':True}
                 raise AssertionError('Copy fault not reached')
             record(observer,'interrupted-stage-copy','update',['beta-update-fixture','beta-verify-offline'],partial_stage)
             updater=BetaUpdater(parent)
