@@ -328,3 +328,24 @@ against inventory destinations and payloads. Record procedure revision, candidat
 result, reviewer role and durable evidence in the existing acceptance evidence.
 Repeat the applicable checks in #17. A report marked `capture-review-required`
 cannot close #38 or supply a passing physical or privacy acceptance result.
+
+## Trace updater and workspace recovery writes
+
+With the hash-locked CI and optional updater dependencies installed, run:
+
+```sh
+python3 scripts/trace_update_recovery.py --output-dir /tmp/update-recovery-traces
+```
+
+Use a new output directory. The tracer creates disposable signing authority and
+synthetic workspace data; it does not accept an existing user workspace. It checks
+TUF apply, rollback, interruption, resume and abandonment, then explicit workspace
+backup/restore and rejection paths. Unexpected network attempts and undeclared
+fixture paths fail the run. Observed stores and operations must belong to the
+corresponding journey in the ownership inventory.
+
+The updater CI jobs run this check on Linux and Apple Silicon macOS. Python audit
+events and persistent file hashes do not establish complete native syscall or
+packet capture. These fixtures do not qualify physical media, every supported
+data class, production enrollment or independent acceptance. Keep those gates
+open and bind any release observations to the exact archive digest.
