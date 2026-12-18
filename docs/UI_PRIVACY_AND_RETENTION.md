@@ -187,3 +187,13 @@ and native save-dialog verification remain follow-up work.
 ## Music
 
 Playlists and favorites are explicit library edits saved in the SSD's UI database. They survive retention cleanup, Clear listening history, Delete memory and Reset settings. Auto-save controls listening history and playback checkpoints. History expires according to the global retention period. Clear listening history removes listening events. Delete memory also clears the saved queue and position. Both actions invalidate older writes so an open tab cannot recreate cleared activity by retrying a pending request. Music leaves original recordings untouched.
+
+## Packaged launcher credential lifetime
+
+`offlink.launcher.session` is an origin/tab-scoped bearer credential in sessionStorage. Browser session restoration can persist and recover it, including older snapshots. Do not describe it as guaranteed memory-only storage or treat browser quit, tab close or crash as logout.
+
+A successful one-time handoff exchange atomically replaces all earlier credentials for that backend. Creating a pending link does not revoke an active credential. Explicit **Sign out** requires a valid credential, POST and the exact backend origin. Authorization and revocation occur under the same session lock: stale or invalid requests cannot revoke a newly exchanged credential. Successful sign out clears the active credentials and pending links without closing the backend; a later Open library action can create a fresh session.
+
+The UI waits for server confirmation before removing its tab credential and leaving the workspace view. Network or server failure is not reported as successful logout. A newer credential written to that tab while logout is pending must not be removed by the older response. The backend also rejects expired credentials after eight hours and clears authority on shutdown or workspace invalidation. Revocation blocks subsequent authorization, not requests already authorized or background jobs already running.
+
+Other browser tabs, session-restoration files and backups can retain invalid copies. No secure erasure is promised. Presentation preferences and saved library data remain. Browser restart qualification and the exact-candidate privacy gate stay separate from fixture regression results; the unpublished RC3 archive retains its original behavior.
