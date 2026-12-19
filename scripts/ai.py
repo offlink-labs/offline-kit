@@ -387,7 +387,7 @@ def question_intent(question):
 def term_forms(term):
     """Small inflection expansions, not synonyms or unrestricted prefix matching."""
     for family in ('take takes took taken taking', 'write writes wrote written writing',
-                   'store stores stored storing'):
+                   'store stores stored storing', 'move moves moved moving'):
         words = family.split()
         if term in words:
             return frozenset(words)
@@ -564,6 +564,23 @@ def source_scoped_lookup(question):
     return None
 
 
+def question_alternatives(query, tokens):
+    """Allow a single role-specific substitution after literal retrieval fails."""
+    if re.match(r'^\s*(?:which|what)\s+(?:cabinet|drawer|box|folder|shelf|container)\s+holds\b', query, re.I):
+        return {'holds': {'keep': {'relation': 'storage-verb'}}}
+    colour = re.match(r'^\s*(?:what|which)\s+(colou?r)\s+(?:does|do|did)\s+', query, re.I)
+    if colour:
+        # Keep an evidence requirement for the requested property. A subject
+        # and an action alone don't establish that a colour was given.
+        names = ('red orange yellow green blue indigo violet purple pink brown '
+                 'black white gray grey amber cyan magenta turquoise').split()
+        # A colour already in the subject cannot also fill the answer slot.
+        anchors = set().union(*(term_forms(token) for token in tokens))
+        return {colour[1].casefold(): {name: {'relation': 'colour-name'}
+                                      for name in names if name not in anchors}}
+    return {}
+
+
 def fts_retrieve(query, config=None, *, _expansion=None, path_scope=None, file_paths=None, _selected_complete=False, _selected_scan=False):
     config = config or load_config()
     rag = config["rag"]
@@ -724,7 +741,9 @@ def fts_retrieve(query, config=None, *, _expansion=None, path_scope=None, file_p
     if (not 2 <= len(tokens) <= 8 or re.search(r'\b(?:not|no|never|without|except|cannot|can\x27t|don\x27t|today|current|tomorrow|latest)\b', query, re.I)
             or re.search(r'[\d_.]', query)):
         return []
-    options = lexical_alternatives(tokens)
+    options = dict(lexical_alternatives(tokens))
+    for term, extra in question_alternatives(query, tokens).items():
+        options[term] = {**options.get(term, {}), **extra}
     for token in tokens:
         related = options.get(token, {})
         if not related:
