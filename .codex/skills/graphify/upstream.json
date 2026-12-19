@@ -1,0 +1,80 @@
+{
+  "repository": "https://github.com/Graphify-Labs/graphify",
+  "commit": "27692ddcecec0e183315329e8f418a7c1ff62244",
+  "package": "graphifyy",
+  "version": "0.9.130",
+  "files": [
+    {
+      "source": "graphify/skill-codex.md",
+      "path": "SKILL.md",
+      "git_blob_sha": "863147ea60f926f53055a7164002809ed47b6e40",
+      "sha256": "522a9ccb66e0a920b8c65c478734a43a2e568fce054e43d0d9c7e57e9805dabf"
+    },
+    {
+      "source": "LICENSE",
+      "path": "LICENSE",
+      "git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "source": "LICENSE-MIT",
+      "path": "LICENSE-MIT",
+      "git_blob_sha": "b1d9746fb5c6c39fd502e2ebe432a12ad9a097f3",
+      "sha256": "36ecff6bbb97aca1be64e95f42538cf796adde5864edac583e620643c096931a"
+    },
+    {
+      "source": "NOTICE",
+      "path": "NOTICE",
+      "git_blob_sha": "791bf88bb1e50572902dbbe9228153ea29846adf",
+      "sha256": "3448ea175bba09f6fed8a743000139fb4c7112de83f164355b5540b158576621"
+    },
+    {
+      "source": "graphify/skills/codex/references/add-watch.md",
+      "path": "references/add-watch.md",
+      "git_blob_sha": "349f8b409a30a2b53eacacdd390608b96a4d88a3",
+      "sha256": "1e77351815547334c7e030f018dba513b303d397bf73d11fac47df03ace3b3f4"
+    },
+    {
+      "source": "graphify/skills/codex/references/exports.md",
+      "path": "references/exports.md",
+      "git_blob_sha": "2c67cbffcb272b6e494226f1d0454d4fbca08dd1",
+      "sha256": "13ecd58be3826dc0172222579cf66ae64c5c1b780c468d40f4f7ca3e2b0f35b4"
+    },
+    {
+      "source": "graphify/skills/codex/references/extraction-spec.md",
+      "path": "references/extraction-spec.md",
+      "git_blob_sha": "2a2803b3665761b15de66e87fd641f6130a6c129",
+      "sha256": "c9583d72b8007722e33e90daa840e46da54fafcc4e638b97dae5c2c1f9832c45"
+    },
+    {
+      "source": "graphify/skills/codex/references/github-and-merge.md",
+      "path": "references/github-and-merge.md",
+      "git_blob_sha": "a41ea06e17c1676483356a2a06504a1bfb0870e4",
+      "sha256": "e5ebd90c7686f50363ff7a535556bc2f596d4c47ec1e6c8b95e11e36a0dfea2b"
+    },
+    {
+      "source": "graphify/skills/codex/references/hooks.md",
+      "path": "references/hooks.md",
+      "git_blob_sha": "fec29d3510841962f5ed41005a274358c0359d7d",
+      "sha256": "c3141e7124be8d1f0e96ff3895220a1b6318a644c4c6a60120e4aa6b1cd92d4a"
+    },
+    {
+      "source": "graphify/skills/codex/references/query.md",
+      "path": "references/query.md",
+      "git_blob_sha": "42521d28a63d6761f1614d9b9811c27e7a559f60",
+      "sha256": "314e98daa21478e697643ec5b7cef5a35d04c4eb410037b37e22ac457610a147"
+    },
+    {
+      "source": "graphify/skills/codex/references/transcribe.md",
+      "path": "references/transcribe.md",
+      "git_blob_sha": "b967f8379998b890945706b3c95fef23b2ec402f",
+      "sha256": "676a1e39aa6d43cdfcc416ec56616e36f7bad74066a82bd33a9485515b9a865c"
+    },
+    {
+      "source": "graphify/skills/codex/references/update.md",
+      "path": "references/update.md",
+      "git_blob_sha": "3e7782f2c72d535311e3df5b56ecfba355c3724d",
+      "sha256": "66a13120e96344c0c5c39c54d899b94244c1f50dad6b093af3d633f0a44a3654"
+    }
+  ]
+}

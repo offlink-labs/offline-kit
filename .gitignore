@@ -36,3 +36,6 @@ frontend/screen-review-dist/
 # Generated isolated ebook renderer
 frontend/public/reader.html
 frontend/public/reader-notices.txt
+
+# Graphify
+/graphify-out/
