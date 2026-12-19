@@ -12,13 +12,15 @@ In Finder, open your kit drive, then **offline-kit → knowledge**. Copy your fi
 
 ## 3. Make it searchable
 
-Leave the app running. Open a second Terminal window and run the commands below. They assume your drive is named `OFFLINE-KIT`. If you gave it another name, use that name in the first line.
+Setup indexes the files included with your kit. After you add or edit a document, refresh the index so Search can find the new text. You can do this offline.
+
+Leave the app running. In a second Terminal window, type `cd` followed by a space, drag your kit’s project folder from Finder into Terminal, and press **Return**. Then run
 
 ```sh
-cd "/Volumes/OFFLINE-KIT/offline-kit" && make index
+make index
 ```
 
-Wait for the command to finish. This refreshes the kit’s local index and works with Wi-Fi off.
+Wait for the `Catalog: total` summary and check that it ends in `errors 0`.
 
 ## 4. Find it offline
 
