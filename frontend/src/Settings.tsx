@@ -1,4 +1,4 @@
-import {localApi, hasLauncherSession} from './localApi';
+import {localApi, hasLauncherSession, signOutLauncher} from './localApi';
 import {Button} from '../../packages/ui/src/primitives';
 import {useConfirmation} from '../../packages/ui/src/confirm';
 import {Dropdown} from '../../packages/ui/src/Dropdown';
@@ -62,6 +62,11 @@ export function Settings({workspace,onStorage}:{workspace:WorkspaceView;onStorag
   return <section className="settings-page" aria-label="Settings">
     <header className="page-header"><h1 id="view-title" tabIndex={-1}>Settings</h1><p>A local workspace. No account required.</p></header>
     <PresentationSettings/>
+    {hasLauncherSession()&&<section className="panel settings-card" aria-label="Browser session"><h2>Browser session</h2>
+      <p>Sign out ends browser access to this open workspace. Closing a tab or restoring the browser does not reliably sign you out. Saved files and preferences remain.</p>
+      <Button disabled={busy} onClick={()=>{void action(async()=>{
+        if(await confirmAction('Sign out', 'End all browser sessions and pending sign-in links for this open workspace? This does not stop downloads or eject the drive.'))await signOutLauncher();
+      },'');}}>Sign out</Button></section>}
     <Confirmation open={deletePreview} title="Delete memory" description="Delete the saved memory listed below? Preferences, operational logs and referenced SSD source files remain."
       affected={['Saved conversations and messages','Conversation-owned files','Recent items and user activity','Music listening history and saved playback','Reading progress, bookmarks and per-book appearance settings']} confirmLabel="Delete memory" busy={busy} error={error}
       onCancel={()=>setDeletePreview(false)} onConfirm={()=>{void action(async()=>{await request('/api/memory','DELETE');setDeletePreview(false);},'Saved memory deleted. Preferences and SSD source files remain.');}}/>

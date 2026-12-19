@@ -42,6 +42,48 @@ class LauncherSessionsTests(unittest.TestCase):
         self.assertEqual(response.headers['referrer-policy'],'no-referrer')
         self.assertNotIn('www-authenticate',response.headers)
 
+    def test_new_exchange_revokes_restored_older_credentials(self):
+        older = self.sessions.consume(self.token())
+        pending = self.token()
+        self.assertTrue(self.sessions.valid(older))  # Creating a handoff alone is not logout.
+        current = self.sessions.consume(pending)
+        self.assertFalse(self.sessions.valid(older))
+        self.assertTrue(self.sessions.valid(current))
+        self.assertEqual(self.client.get('/api/data', headers={'Authorization':'Bearer '+older}).status_code, 401)
+
+    def test_logout_revokes_credentials_and_pending_handoffs_then_allows_reopen(self):
+        session = self.sessions.consume(self.token())
+        pending = self.token()
+        response = self.client.post('/api/launcher/logout', headers={
+            'Origin':self.sessions.origin, 'Authorization':'Bearer '+session})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {'revoked':True, 'scope':'all-browser-sessions'})
+        self.assertFalse(self.sessions.valid(session))
+        self.assertIsNone(self.sessions.consume(pending))
+        self.assertFalse(self.sessions.closed)
+        self.assertEqual(self.client.get('/api/data', headers={'Authorization':'Bearer '+session}).status_code, 401)
+        replacement = self.sessions.consume(self.token())
+        self.assertTrue(self.sessions.valid(replacement))
+        # A delayed request from the old page must not revoke a new handoff.
+        response = self.client.post('/api/launcher/logout', headers={
+            'Origin':self.sessions.origin, 'Authorization':'Bearer '+session})
+        self.assertEqual(response.status_code, 401)
+        self.assertTrue(self.sessions.valid(replacement))
+        self.assertEqual(self.client.get('/launcher/signed-out').status_code, 200)
+
+    def test_logout_rejects_missing_origin_bad_token_and_safe_methods(self):
+        session = self.sessions.consume(self.token())
+        for method, headers in (
+            ('POST', {'Authorization':'Bearer '+session}),
+            ('POST', {'Origin':'https://outside.invalid','Authorization':'Bearer '+session}),
+            ('POST', {'Origin':self.sessions.origin}),
+            ('GET', {'Origin':self.sessions.origin,'Authorization':'Bearer '+session}),
+        ):
+            with self.subTest(method=method, headers_present=list(headers)):
+                response = self.client.request(method, '/api/launcher/logout', headers=headers)
+                self.assertIn(response.status_code, (401,403,405))
+                self.assertTrue(self.sessions.valid(session))
+
     def test_expiry_latest_handoff_and_shutdown(self):
         old = self.token(); token = self.token()
         self.assertIsNone(self.sessions.consume(old))

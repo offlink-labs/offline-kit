@@ -180,7 +180,9 @@ explicit, previewed support-report exports use the same privacy boundary. UI cha
 the one global 90-day default retention control, deletion semantics, SSD-local
 storage boundary, redaction, and M7 backup exclusion rules are normative in
 [UI_PRIVACY_AND_RETENTION.md](UI_PRIVACY_AND_RETENTION.md). Browser storage is
-limited to non-sensitive presentation preferences. A cited source file is never
+limited to non-sensitive presentation preferences and the packaged launcher
+credential described in that contract. Browsers may persist that credential
+for session restoration; browser close is not logout. A cited source file is never
 conversation-owned content and must not be removed by conversation or memory
 deletion.
 

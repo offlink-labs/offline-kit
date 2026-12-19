@@ -44,7 +44,7 @@ Browsers should not receive arbitrary filesystem access. A user action passes a 
 - Serve UI and API same-origin; avoid permissive CORS.
 - Validate Host and Origin for state-changing requests; add CSRF protection where browser requests can mutate state.
 - Apply a restrictive Content Security Policy with scripts/styles/assets served locally.
-- Set `Cache-Control: no-store` on chat/history/settings responses. Browser storage may contain only non-sensitive presentation preferences; never cache prompts, responses, citations, or conversation-owned artifacts.
+- Set `Cache-Control: no-store` on chat/history/settings responses. Browser storage may contain non-sensitive presentation preferences and the packaged launcher credential governed by the [credential lifetime contract](../UI_PRIVACY_AND_RETENTION.md#packaged-launcher-credential-lifetime). Browser restoration may persist that credential. Never cache prompts, responses, citations, or conversation-owned artifacts.
 - Never log chat content, credentials or sensitive file contents by default.
 - Treat indexed documents and repository contents as untrusted data, not executable instructions.
 - Ensure network-required actions are visibly labeled and explicitly confirmed.

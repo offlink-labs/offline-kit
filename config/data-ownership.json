@@ -33,7 +33,9 @@
     "fixture-updater-retention": "Created only for explicitly initialized temporary Beta fixtures. No automatic expiry is implemented; the fixture owner retains or removes the disposable parent directory. This is not production enrollment.",
     "fixture-trust-preserve": "Trust state is outside exchanged kit folders. Verified metadata, release sequence and last-seen time must not decrease during application rollback. Retain until the disposable fixture is deliberately removed.",
     "fixture-journal-delete": "Completed switches or explicit pre-switch abandonment remove the transaction journal. Interrupted journals remain for recovery; deletion is logical, not forensic erasure.",
-    "fixture-copy-preserve": "Keep staged and previous installation copies, including later edits, until explicit fixture cleanup. Abandonment does not recursively delete staged bytes; rollback exchanges copies without lowering trust state."
+    "fixture-copy-preserve": "Keep staged and previous installation copies, including later edits, until explicit fixture cleanup. Abandonment does not recursively delete staged bytes; rollback exchanges copies without lowering trust state.",
+    "launcher-session-retention": "Browser restoration can retain or recover older client credentials. Authorization lasts at most eight hours, until a successful replacement handoff, explicit sign out, backend shutdown or workspace invalidation. Browser close is not logout.",
+    "launcher-session-delete": "Sign out revokes all browser credentials and pending handoff links for this backend, then removes the requesting tab copy when possible. Other tabs and browser-managed session files may retain invalid bytes; no secure erasure promise."
   },
   "stores": [
     {
@@ -2717,14 +2719,14 @@
       "location": "sessionStorage: offlink.launcher.session",
       "classification": "temporary",
       "sensitivity": "credential",
-      "purpose": "Packaged launcher bearer credential; sensitive even though temporary and origin-scoped.",
+      "purpose": "Packaged launcher bearer credential. Sensitive even though origin/tab-scoped; browser session restoration may persist and recover it.",
       "fields": [
         "session_token"
       ],
       "default": "Created when the corresponding feature is used.",
       "lifecycle": {
-        "retention": "session-retention",
-        "deletion": "browser-delete",
+        "retention": "launcher-session-retention",
+        "deletion": "launcher-session-delete",
         "backup": "backup-external",
         "upgrade": "upgrade-session",
         "rollback": "rollback-session"
@@ -4008,6 +4010,12 @@
       "source": "src/offline_kit/launcher_sessions.py",
       "method": "setItem",
       "expression": "'offlink.launcher.session'",
+      "store": "browser-launcher-session"
+    },
+    {
+      "source": "frontend/src/localApi.ts",
+      "method": "removeItem",
+      "expression": "launcherSessionKey",
       "store": "browser-launcher-session"
     }
   ],
