@@ -1,0 +1,4483 @@
+{
+  "schema_version": 1,
+  "policies": {
+    "until-managed": "No automatic expiry established for this store. Keep it until an explicit owner action.",
+    "history-retention": "UI history defaults to 90 days, accepts 1\u20133650 days and expires during application cleanup; idle/stopped processes do not erase it on a timer.",
+    "settings-retention": "Retained until reset; history retention does not expire settings.",
+    "diagnostic-retention": "90-day default UI retention, up to 2,000 events and 512 KiB per file; events.next and current file together may use 1 MiB.",
+    "session-retention": "Process/tab lifetime or explicit revocation; launcher authorization expires after eight hours. Browser session restoration may retain client bytes after authorization expires.",
+    "oauth-retention": "OAuth tokens and account identity remain in process memory until expiry or disconnect; client configuration remains a separate file.",
+    "temporary-retention": "Created for an operation. Normal cleanup removes temporary material; an interrupted process can leave artifacts requiring review.",
+    "container-policy": "Boundary only. Use the specific child-store policy; this entry grants no deletion or migration permission.",
+    "logical-delete": "Explicit logical deletion only; SQLite journals, SSD storage, external backups and exports can retain copies. Never delete source files because a citation references them.",
+    "history-delete": "Delete memory or the applicable per-item action removes governed records. Conversation artifact deletion is confined and retried through pending_deletions.",
+    "settings-delete": "Reset settings resets preferences but preserves conversations and source files.",
+    "music-delete": "Explicit playlist/favorite edits only. Delete memory, history retention and Reset settings preserve playlists and favorites.",
+    "diagnostic-delete": "Clear diagnostics removes events; Delete memory preserves them. Exported reports remain outside app deletion.",
+    "browser-delete": "Browser-controlled storage clearing; app memory deletion does not clear browser preferences or independently managed browser copies.",
+    "session-delete": "Revoke authorization and discard process state. This does not promise erasure of browser or OS memory.",
+    "temporary-delete": "Remove only operation-owned temporary files after validation; do not widen cleanup to source or user content.",
+    "backup-included": "Included by scripts/recovery.py metadata backup, subject to its symlink, filesystem and dependency-directory exclusions. Contents can include credentials.",
+    "backup-excluded": "Excluded from the current metadata backup. Whole-folder upgrade copies and external backup products have different scope.",
+    "backup-external": "User-managed export, backup or host state; not recursively included in the kit metadata backup.",
+    "upgrade-preserve": "#18 requirement: preserve this data and verify it after migration. The current Alpha.4 APFS helper clones the folder; this does not qualify a future Beta migration.",
+    "upgrade-shipped": "Replace only reviewed shipped files. Current upgrade uses a pinned file list; versioned package inventory and general compatibility policy remain open in #18/#50.",
+    "upgrade-rebuild": "#18 requirement: preserve or rebuild from verified originals without losing user data; check search results before switching. No general Beta migration is qualified.",
+    "upgrade-session": "Recreate transient sessions after restart; do not migrate live credentials or pending authorization.",
+    "rollback-preserve": "#18/#49 requirement: preserve post-upgrade edits or block until verified export. Current APFS folder swap keeps both copies but does not merge later edits.",
+    "rollback-shipped": "Restore the matching prior application with compatible data. Future/newer schema rejection and transition coverage remain open.",
+    "rollback-rebuild": "Rebuild only with a compatible implementation and verified sources; retain prior state until validation passes.",
+    "rollback-session": "Start a new session after rollback; never reuse live credentials.",
+    "setup-working-retention": "Setup publication files are removed on normal completion; the lock file remains. Interrupted publication may leave temporary files for inspection.",
+    "recovery-staging-retention": "Backup and restore use adjacent staging directories until publication. Finally blocks remove normal failed stages; abrupt process or host termination may leave them.",
+    "fixture-updater-retention": "Created only for explicitly initialized temporary Beta fixtures. No automatic expiry is implemented; the fixture owner retains or removes the disposable parent directory. This is not production enrollment.",
+    "fixture-trust-preserve": "Trust state is outside exchanged kit folders. Verified metadata, release sequence and last-seen time must not decrease during application rollback. Retain until the disposable fixture is deliberately removed.",
+    "fixture-journal-delete": "Completed switches or explicit pre-switch abandonment remove the transaction journal. Interrupted journals remain for recovery; deletion is logical, not forensic erasure.",
+    "fixture-copy-preserve": "Keep staged and previous installation copies, including later edits, until explicit fixture cleanup. Abandonment does not recursively delete staged bytes; rollback exchanges copies without lowering trust state."
+  },
+  "stores": [
+    {
+      "id": "workspace-boundary",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": ".",
+      "classification": "container",
+      "sensitivity": "private content or metadata",
+      "purpose": "Validated workspace root; child stores have separate ownership and retention.",
+      "fields": [
+        "workspace identity",
+        "child paths"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "container-policy",
+        "deletion": "container-policy",
+        "backup": "container-policy",
+        "upgrade": "container-policy",
+        "rollback": "container-policy"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'workspace': Role"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "workspace",
+          "authority": "workspace",
+          "relative": ".",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "workspace",
+          "authority": "workspace",
+          "relative": ".",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Directory or mixed assets; child records define their formats."
+    },
+    {
+      "id": "shipped-resources",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "resources",
+      "location": "scripts/, schemas/, packages/contracts/, config/app-metadata.json, bootstrap.sh, tests/fixtures/m5-evaluation.json",
+      "classification": "shipped",
+      "sensitivity": "public release material after archive review",
+      "purpose": "Reviewed application code, metadata, contracts and fixtures.",
+      "fields": [
+        "code",
+        "schemas",
+        "application metadata",
+        "fixtures"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-shipped",
+        "rollback": "rollback-shipped"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'scripts': Role"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "resources",
+          "authority": "resources",
+          "relative": ".",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "scripts",
+          "authority": "resources",
+          "relative": "scripts",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "schemas",
+          "authority": "resources",
+          "relative": "schemas",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "contracts",
+          "authority": "resources",
+          "relative": "packages/contracts",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "app_metadata",
+          "authority": "resources",
+          "relative": "config/app-metadata.json",
+          "directory": false
+        },
+        {
+          "mode": "legacy",
+          "role": "bootstrap",
+          "authority": "resources",
+          "relative": "bootstrap.sh",
+          "directory": false
+        },
+        {
+          "mode": "legacy",
+          "role": "evaluation",
+          "authority": "resources",
+          "relative": "tests/fixtures/m5-evaluation.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "resources",
+          "authority": "resources",
+          "relative": ".",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "scripts",
+          "authority": "resources",
+          "relative": "scripts",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "schemas",
+          "authority": "resources",
+          "relative": "schemas",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "contracts",
+          "authority": "resources",
+          "relative": "packages/contracts",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "app_metadata",
+          "authority": "resources",
+          "relative": "config/app-metadata.json",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "static-interface",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "static",
+      "location": "index.html, assets/",
+      "classification": "shipped",
+      "sensitivity": "public release material after archive review",
+      "purpose": "Compiled browser interface and bundled assets.",
+      "fields": [
+        "HTML",
+        "JavaScript",
+        "styles",
+        "fonts"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-shipped",
+        "rollback": "rollback-shipped"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'static_index': Role"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "static",
+          "authority": "static",
+          "relative": ".",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "static_index",
+          "authority": "static",
+          "relative": "index.html",
+          "directory": false
+        },
+        {
+          "mode": "legacy",
+          "role": "static_assets",
+          "authority": "static",
+          "relative": "assets",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "static",
+          "authority": "static",
+          "relative": ".",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "static_index",
+          "authority": "static",
+          "relative": "index.html",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "static_assets",
+          "authority": "static",
+          "relative": "assets",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "host-boundary",
+      "owner": "src/offline_kit/runtime_context.py",
+      "scope": "host",
+      "location": "RuntimeContext.host_state_root",
+      "classification": "container",
+      "sensitivity": "private content or metadata",
+      "purpose": "Native-launcher supplied host state boundary; this backend does not enumerate native launcher preferences outside it.",
+      "fields": [
+        "host state root",
+        "process HOME"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "container-policy",
+        "deletion": "container-policy",
+        "backup": "backup-external",
+        "upgrade": "container-policy",
+        "rollback": "container-policy"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/runtime_context.py",
+          "contains": "host_state_root"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "packaged",
+          "role": "host",
+          "authority": "host",
+          "relative": ".",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Directory or mixed assets; child records define their formats."
+    },
+    {
+      "id": "runtime-boundary",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "runtime/",
+      "classification": "container",
+      "sensitivity": "private content or metadata",
+      "purpose": "Runtime state contains durable records, transient credentials and service files; do not delete it as one cache.",
+      "fields": [
+        "feature-specific state"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "container-policy",
+        "deletion": "container-policy",
+        "backup": "backup-excluded",
+        "upgrade": "container-policy",
+        "rollback": "container-policy"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'runtime'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "runtime",
+          "authority": "workspace",
+          "relative": "runtime",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "runtime",
+          "authority": "workspace",
+          "relative": "runtime",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Directory or mixed assets; child records define their formats."
+    },
+    {
+      "id": "metadata-boundary",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "metadata/",
+      "classification": "container",
+      "sensitivity": "private content or metadata",
+      "purpose": "Metadata contains product identity and the downloaded knowledge directory.",
+      "fields": [
+        "identity",
+        "directory metadata"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "container-policy",
+        "deletion": "container-policy",
+        "backup": "container-policy",
+        "upgrade": "container-policy",
+        "rollback": "container-policy"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'metadata'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "metadata",
+          "authority": "workspace",
+          "relative": "metadata",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "metadata",
+          "authority": "workspace",
+          "relative": "metadata",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Directory or mixed assets; child records define their formats."
+    },
+    {
+      "id": "index-boundary",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "index/",
+      "classification": "container",
+      "sensitivity": "private content or metadata",
+      "purpose": "Indexes and library-state records differ in backup and rebuild policy.",
+      "fields": [
+        "catalogs",
+        "vectors",
+        "download state"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "container-policy",
+        "deletion": "container-policy",
+        "backup": "container-policy",
+        "upgrade": "container-policy",
+        "rollback": "container-policy"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'index'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "index",
+          "authority": "workspace",
+          "relative": "index",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "index",
+          "authority": "workspace",
+          "relative": "index",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Directory or mixed assets; child records define their formats."
+    },
+    {
+      "id": "content-boundary",
+      "owner": "src/offline_kit/content_install.py",
+      "scope": "workspace",
+      "location": "runtime/content/",
+      "classification": "container",
+      "sensitivity": "private content or metadata",
+      "purpose": "Content installation records and payload objects must be handled by their child-store policies.",
+      "fields": [
+        "plans",
+        "receipts",
+        "objects",
+        "journals"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "container-policy",
+        "deletion": "container-policy",
+        "backup": "backup-excluded",
+        "upgrade": "container-policy",
+        "rollback": "container-policy"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/content_install.py",
+          "contains": "BASE = 'runtime/content'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "content",
+          "authority": "workspace",
+          "relative": "runtime/content",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "content",
+          "authority": "workspace",
+          "relative": "runtime/content",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Directory or mixed assets; child records define their formats."
+    },
+    {
+      "id": "workspace-config",
+      "owner": "scripts/recovery.py",
+      "scope": "workspace",
+      "location": "config/ including ai.json, repositories.json, library-packs.json",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Local configuration and registry customizations may differ from shipped defaults.",
+      "fields": [
+        "model configuration",
+        "repository URLs",
+        "source catalog",
+        "local configuration"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-included",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "scripts/recovery.py",
+          "contains": "BACKUP_ROLES ="
+        },
+        {
+          "path": "src/offline_kit/content_catalog.py",
+          "contains": "SCHEMA_VERSION = 3"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "source_registry",
+          "authority": "workspace",
+          "relative": "config/library-packs.json",
+          "directory": false
+        },
+        {
+          "mode": "legacy",
+          "role": "ai_config",
+          "authority": "workspace",
+          "relative": "config/ai.json",
+          "directory": false
+        },
+        {
+          "mode": "legacy",
+          "role": "repository_registry",
+          "authority": "workspace",
+          "relative": "config/repositories.json",
+          "directory": false
+        },
+        {
+          "mode": "legacy",
+          "role": "config",
+          "authority": "workspace",
+          "relative": "config",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "ai_config",
+          "authority": "workspace",
+          "relative": "config/ai.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "repository_registry",
+          "authority": "workspace",
+          "relative": "config/repositories.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "config",
+          "authority": "workspace",
+          "relative": "config",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Mixed JSON configuration; content catalog schema 3 with explicit legacy migration support, independent of app version."
+    },
+    {
+      "id": "shipped-source-registry",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "resources",
+      "location": "config/library-packs.json (packaged mode)",
+      "classification": "shipped",
+      "sensitivity": "public source metadata",
+      "purpose": "Packaged runtime reads its bundled source registry rather than replacing workspace configuration.",
+      "fields": [
+        "pack IDs",
+        "source URLs",
+        "licenses",
+        "hashes",
+        "limits"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-shipped",
+        "rollback": "rollback-shipped"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "source = 'resources' if mode == 'packaged' else 'workspace'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "packaged",
+          "role": "source_registry",
+          "authority": "resources",
+          "relative": "config/library-packs.json",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "kit-identity",
+      "owner": "src/offline_kit/workspace_setup.py",
+      "scope": "workspace",
+      "location": "kit.json, setup-state.json",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Workspace identity, schema and setup progress guide first-use recovery.",
+      "fields": [
+        "kit ID",
+        "version",
+        "state",
+        "phase"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/workspace_setup.py",
+          "contains": "'setup-state.json'"
+        },
+        {
+          "path": "src/offline_kit/workspace_setup.py",
+          "contains": "FORMAT_VERSION = 1"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "kit",
+          "authority": "workspace",
+          "relative": "kit.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "kit",
+          "authority": "workspace",
+          "relative": "kit.json",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "kit.json format_version 1, min_reader_version 1 and min_writer_version 1; setup-state.json version 1."
+    },
+    {
+      "id": "knowledge",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "knowledge/ including knowledge/repos/ and knowledge/docs/offline-kit-sample",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Saved documents, local repository copies and installed sample content.",
+      "fields": [
+        "document bytes",
+        "Git history",
+        "source paths"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'knowledge'"
+        },
+        {
+          "path": "src/offline_kit/repository_library.py",
+          "contains": "def clone_remote"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "knowledge_repos",
+          "authority": "workspace",
+          "relative": "knowledge/repos",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "sample_install",
+          "authority": "workspace",
+          "relative": "knowledge/docs/offline-kit-sample",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "knowledge",
+          "authority": "workspace",
+          "relative": "knowledge",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "knowledge_repos",
+          "authority": "workspace",
+          "relative": "knowledge/repos",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "sample_install",
+          "authority": "workspace",
+          "relative": "knowledge/docs/offline-kit-sample",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "knowledge",
+          "authority": "workspace",
+          "relative": "knowledge",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "models",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "models/ including ollama/, embeddings/ and translation assets",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Staged weights, manifests and tokenizer or language assets.",
+      "fields": [
+        "weights",
+        "model identifiers",
+        "licenses",
+        "hashes"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'models'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "models",
+          "authority": "workspace",
+          "relative": "models",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "models",
+          "authority": "workspace",
+          "relative": "models",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "datasets",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "datasets/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "User-selected datasets.",
+      "fields": [
+        "source bytes",
+        "provenance"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'datasets'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "datasets",
+          "authority": "workspace",
+          "relative": "datasets",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "datasets",
+          "authority": "workspace",
+          "relative": "datasets",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "media",
+      "owner": "scripts/recovery.py",
+      "scope": "workspace",
+      "location": "media/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Explicit workspace backup preserves manually placed legacy media assets. This does not add the directory to the app library scanner.",
+      "fields": [
+        "media files",
+        "relative filenames"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "scripts/recovery.py",
+          "contains": "'datasets', 'maps', 'media'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "maps",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "maps/ including imports/ and packages/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Installed map assets, local import sources and receipts.",
+      "fields": [
+        "map bytes",
+        "source metadata",
+        "receipt",
+        "attribution"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'maps'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "map_imports",
+          "authority": "workspace",
+          "relative": "maps/imports",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "map_packages",
+          "authority": "workspace",
+          "relative": "maps/packages",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "maps",
+          "authority": "workspace",
+          "relative": "maps",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "map_imports",
+          "authority": "workspace",
+          "relative": "maps/imports",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "map_packages",
+          "authority": "workspace",
+          "relative": "maps/packages",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "maps",
+          "authority": "workspace",
+          "relative": "maps",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "projects",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "projects/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Personal projects and their Git history.",
+      "fields": [
+        "source files",
+        "Git objects",
+        "configuration",
+        "possible credentials"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-included",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'projects'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "projects",
+          "authority": "workspace",
+          "relative": "projects",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "projects",
+          "authority": "workspace",
+          "relative": "projects",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "repositories",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "repositories/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Managed reference repository checkouts.",
+      "fields": [
+        "source files",
+        "Git history",
+        "remote metadata"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'repositories'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "repositories",
+          "authority": "workspace",
+          "relative": "repositories",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "repositories",
+          "authority": "workspace",
+          "relative": "repositories",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "installers",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "installers/ including staged/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Staged installers with provenance. Staging does not authorize execution.",
+      "fields": [
+        "installer bytes",
+        "hashes",
+        "license",
+        "source metadata"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'installers'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "staged_installers",
+          "authority": "workspace",
+          "relative": "installers/staged",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "installers",
+          "authority": "workspace",
+          "relative": "installers",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "staged_installers",
+          "authority": "workspace",
+          "relative": "installers/staged",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "installers",
+          "authority": "workspace",
+          "relative": "installers",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "map-registry",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "maps/packages/regions/registry.json",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Active regional package selection and lifecycle state.",
+      "fields": [
+        "region versions",
+        "installed paths",
+        "state"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'map_registry': Role"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "map_registry",
+          "authority": "workspace",
+          "relative": "maps/packages/regions/registry.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "map_registry",
+          "authority": "workspace",
+          "relative": "maps/packages/regions/registry.json",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "catalog",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "index/catalog.sqlite and SQLite sidecars",
+      "classification": "rebuildable",
+      "sensitivity": "private content or metadata",
+      "purpose": "Searchable text, source metadata and integrated library records. Preserve before rebuild because registry and provenance recovery have separate dependencies.",
+      "fields": [
+        "paths",
+        "text excerpts",
+        "hashes",
+        "source URLs",
+        "repository records",
+        "music metadata",
+        "receipt links"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-rebuild",
+        "rollback": "rollback-rebuild"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'catalog': Role"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "catalog",
+          "authority": "workspace",
+          "relative": "index/catalog.sqlite",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "catalog",
+          "authority": "workspace",
+          "relative": "index/catalog.sqlite",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "library-state",
+      "owner": "scripts/recovery.py",
+      "scope": "workspace",
+      "location": "index/library-state.json",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Transfer status and provenance for downloaded library assets.",
+      "fields": [
+        "IDs",
+        "paths",
+        "hashes",
+        "source validators",
+        "status"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-included",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "scripts/recovery.py",
+          "contains": "'index/library-state.json'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "library_state",
+          "authority": "workspace",
+          "relative": "index/library-state.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "library_state",
+          "authority": "workspace",
+          "relative": "index/library-state.json",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "semantic-vectors",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "index/semantic-vectors.json",
+      "classification": "rebuildable",
+      "sensitivity": "private content or metadata",
+      "purpose": "Optional local embedding index; derived representations can reveal source material.",
+      "fields": [
+        "vectors",
+        "source identifiers",
+        "model identity"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-rebuild",
+        "rollback": "rollback-rebuild"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'semantic_vectors': Role"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "semantic_vectors",
+          "authority": "workspace",
+          "relative": "index/semantic-vectors.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "semantic_vectors",
+          "authority": "workspace",
+          "relative": "index/semantic-vectors.json",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "ui-database",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite and SQLite sidecars",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Physical UI database. Table entries below define different retention and deletion rules.",
+      "fields": [
+        "settings",
+        "conversation records",
+        "reading state",
+        "music state"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "container-policy",
+        "deletion": "container-policy",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "self.base = self.root / 'runtime' / 'ui'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "ui_state",
+          "authority": "workspace",
+          "relative": "runtime/ui/state.sqlite",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "ui_state",
+          "authority": "workspace",
+          "relative": "runtime/ui/state.sqlite",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "onboarding",
+      "owner": "src/offline_kit/onboarding.py",
+      "scope": "workspace",
+      "location": "runtime/onboarding/progress.json",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "First-use progress follows workspace identity.",
+      "fields": [
+        "kit ID",
+        "checklist events",
+        "progress"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/onboarding.py",
+          "contains": "STATE_PATH = 'runtime/onboarding/progress.json'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "onboarding_progress",
+          "authority": "workspace",
+          "relative": "runtime/onboarding/progress.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "onboarding_progress",
+          "authority": "workspace",
+          "relative": "runtime/onboarding/progress.json",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "content-registry",
+      "owner": "src/offline_kit/content_install.py",
+      "scope": "workspace",
+      "location": "runtime/content/registry.json",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Active installed pack versions and preserved installation history.",
+      "fields": [
+        "active",
+        "history",
+        "assets",
+        "schema_version"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/content_install.py",
+          "contains": "'schema_version':1,'active':{},'history':[], 'assets':{}"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "install_registry",
+          "authority": "workspace",
+          "relative": "runtime/content/registry.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "install_registry",
+          "authority": "workspace",
+          "relative": "runtime/content/registry.json",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "JSON schema_version 1."
+    },
+    {
+      "id": "content-index",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "runtime/content/index.json",
+      "classification": "rebuildable",
+      "sensitivity": "private content or metadata",
+      "purpose": "Receipt-derived library indexing lifecycle.",
+      "fields": [
+        "status",
+        "receipt references",
+        "index state"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-rebuild",
+        "rollback": "rollback-rebuild"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'content_index': Role"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "content_index",
+          "authority": "workspace",
+          "relative": "runtime/content/index.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "content_index",
+          "authority": "workspace",
+          "relative": "runtime/content/index.json",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "content-plans",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "runtime/content/plans/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Immutable reviewed installation selections.",
+      "fields": [
+        "pack selection",
+        "catalog identity",
+        "budget",
+        "plan ID"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'plans'"
+        },
+        {
+          "path": "src/offline_kit/content_plans.py",
+          "contains": "'plan_schema_version': 1"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "plans",
+          "authority": "workspace",
+          "relative": "runtime/content/plans",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "plans",
+          "authority": "workspace",
+          "relative": "runtime/content/plans",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "JSON plan_schema_version 1."
+    },
+    {
+      "id": "content-operations",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "runtime/content/operations/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Durable installation journals for resume and recovery.",
+      "fields": [
+        "phase",
+        "plan ID",
+        "receipt references",
+        "failure state"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'operations'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "operations",
+          "authority": "workspace",
+          "relative": "runtime/content/operations",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "operations",
+          "authority": "workspace",
+          "relative": "runtime/content/operations",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "JSON schema_version 1 installation journal."
+    },
+    {
+      "id": "content-transfers",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "runtime/content/transfers/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Resumable transfer metadata.",
+      "fields": [
+        "offsets",
+        "expected bytes",
+        "source validators"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'transfers'"
+        },
+        {
+          "path": "src/offline_kit/content_install.py",
+          "contains": "'state_schema_version':2"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "transfers",
+          "authority": "workspace",
+          "relative": "runtime/content/transfers",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "transfers",
+          "authority": "workspace",
+          "relative": "runtime/content/transfers",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "JSON state_schema_version 2."
+    },
+    {
+      "id": "content-objects",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "runtime/content/objects/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Verified content-addressed payloads.",
+      "fields": [
+        "payload bytes",
+        "content hash"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'objects'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "objects",
+          "authority": "workspace",
+          "relative": "runtime/content/objects",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "objects",
+          "authority": "workspace",
+          "relative": "runtime/content/objects",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "content-receipts",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "workspace",
+      "location": "runtime/content/receipts/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Immutable installation receipts and source attribution.",
+      "fields": [
+        "receipt",
+        "SOURCES.json",
+        "SOURCES.md",
+        "source URLs",
+        "licenses"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "'receipts'"
+        },
+        {
+          "path": "src/offline_kit/content_install.py",
+          "contains": "'receipt_schema_version':1"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "receipts",
+          "authority": "workspace",
+          "relative": "runtime/content/receipts",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "receipts",
+          "authority": "workspace",
+          "relative": "runtime/content/receipts",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "JSON receipt_schema_version 1 plus JSON/Markdown attribution."
+    },
+    {
+      "id": "content-staging",
+      "owner": "src/offline_kit/content_install.py",
+      "scope": "workspace",
+      "location": "runtime/content/staging/",
+      "classification": "temporary",
+      "sensitivity": "private content or metadata",
+      "purpose": "Incomplete downloads before validated object publication; retain resumable work until explicitly handled.",
+      "fields": [
+        "partial payloads",
+        "plan ID"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "temporary-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/content_install.py",
+          "contains": "staging = f'{BASE}/staging/"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "product-identities",
+      "owner": "scripts/recovery.py",
+      "scope": "workspace",
+      "location": "metadata/product/identities.json and identities.previous.json",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Stable product identities and the preceding identity snapshot.",
+      "fields": [
+        "identity mappings",
+        "previous version"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-included",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "scripts/recovery.py",
+          "contains": "'metadata/product/identities.json'"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "product_identities",
+          "authority": "workspace",
+          "relative": "metadata/product/identities.json",
+          "directory": false
+        },
+        {
+          "mode": "legacy",
+          "role": "previous_identities",
+          "authority": "workspace",
+          "relative": "metadata/product/identities.previous.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "product_identities",
+          "authority": "workspace",
+          "relative": "metadata/product/identities.json",
+          "directory": false
+        },
+        {
+          "mode": "packaged",
+          "role": "previous_identities",
+          "authority": "workspace",
+          "relative": "metadata/product/identities.previous.json",
+          "directory": false
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "cache",
+      "owner": "bootstrap.sh",
+      "scope": "workspace",
+      "location": "cache/ including uv/",
+      "classification": "rebuildable",
+      "sensitivity": "private content or metadata",
+      "purpose": "Dependency caches support offline reconstruction. Recreating them may require explicit downloads.",
+      "fields": [
+        "cached dependencies",
+        "archives",
+        "source metadata"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-rebuild",
+        "rollback": "rollback-rebuild"
+      },
+      "evidence": [
+        {
+          "path": "bootstrap.sh",
+          "contains": "UV_CACHE_DIR="
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "cache",
+          "authority": "workspace",
+          "relative": "cache",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "cache",
+          "authority": "workspace",
+          "relative": "cache",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "python-runtime",
+      "owner": "src/offline_kit/path_roles.py",
+      "scope": "resources",
+      "location": "python/, python/index-tools/, bin/ (legacy)",
+      "classification": "rebuildable",
+      "sensitivity": "private content or metadata",
+      "purpose": "Staged Python runtime, tools and shims; copied environments are not universally portable.",
+      "fields": [
+        "interpreter",
+        "packages",
+        "shims"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-rebuild",
+        "rollback": "rollback-rebuild"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/path_roles.py",
+          "contains": "index_tools=Role"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "bin",
+          "authority": "resources",
+          "relative": "bin",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "python",
+          "authority": "resources",
+          "relative": "python",
+          "directory": true
+        },
+        {
+          "mode": "legacy",
+          "role": "index_tools",
+          "authority": "resources",
+          "relative": "python/index-tools",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "raw-logs",
+      "owner": "bootstrap.sh",
+      "scope": "workspace",
+      "location": "logs/ including ollama.log",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Raw CLI and Ollama logs are separate from bounded UI diagnostics. No uniform redaction or expiry is established by diagnostics.",
+      "fields": [
+        "service output",
+        "raw errors",
+        "possible paths or content"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "bootstrap.sh",
+          "contains": "logs/ollama.log"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "logs",
+          "authority": "workspace",
+          "relative": "logs",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "logs",
+          "authority": "workspace",
+          "relative": "logs",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "backup-output",
+      "owner": "scripts/recovery.py",
+      "scope": "external",
+      "location": "user-selected backup destination; workspace backups/ if selected",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Explicit metadata snapshot containing selected configuration/projects and an integrity manifest.",
+      "fields": [
+        "selected files",
+        "paths",
+        "hashes",
+        "mode",
+        "manifest schema"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "scripts/recovery.py",
+          "contains": "'schema_version': 1, 'entries': entries"
+        }
+      ],
+      "roles": [
+        {
+          "mode": "legacy",
+          "role": "backups",
+          "authority": "workspace",
+          "relative": "backups",
+          "directory": true
+        },
+        {
+          "mode": "packaged",
+          "role": "backups",
+          "authority": "workspace",
+          "relative": "backups",
+          "directory": true
+        }
+      ],
+      "tables": [],
+      "format": "manifest.json schema_version 1 and selected original files."
+    },
+    {
+      "id": "upgrade-copy",
+      "owner": "scripts/upgrade_alpha4.py",
+      "scope": "external",
+      "location": "adjacent <kit>.alpha4-backup and .alpha5-rollback.json inside the upgraded copy",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Whole-folder APFS clone retained by the existing Alpha.4 upgrade helper. It can contain history excluded from metadata backups.",
+      "fields": [
+        "whole workspace bytes",
+        "prior application",
+        "inode marker"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "scripts/upgrade_alpha4.py",
+          "contains": "MARK = '.alpha5-rollback.json'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "APFS whole-folder clone plus a two-inode JSON marker; no general migration journal."
+    },
+    {
+      "id": "ui-settings",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#settings",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Auto-save, retention and display-name preferences.",
+      "fields": [
+        "id",
+        "auto_save",
+        "retention_days",
+        "display_name",
+        "updated_at"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "settings-retention",
+        "deletion": "settings-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "settings"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "settings"
+      ],
+      "format": "SQLite table settings; columns are checked against implementation."
+    },
+    {
+      "id": "ui-runtime-preferences",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#runtime_preferences",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Selected installed model and application paths.",
+      "fields": [
+        "key",
+        "value"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "settings-retention",
+        "deletion": "settings-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "runtime_preferences"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "runtime_preferences"
+      ],
+      "format": "SQLite table runtime_preferences; columns are checked against implementation."
+    },
+    {
+      "id": "ui-saved-translations",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#saved_translations",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Explicitly saved original and translated text.",
+      "fields": [
+        "id",
+        "pair",
+        "source",
+        "translated",
+        "created_at"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "history-retention",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "saved_translations"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "saved_translations"
+      ],
+      "format": "SQLite table saved_translations; columns are checked against implementation."
+    },
+    {
+      "id": "ui-reading-state",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#reading_state",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Book position, bookmarks and appearance, independent of Chat auto-save.",
+      "fields": [
+        "version",
+        "value",
+        "updated_at"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "history-retention",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "reading_state"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "reading_state"
+      ],
+      "format": "SQLite table reading_state; columns are checked against implementation."
+    },
+    {
+      "id": "ui-conversations",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#conversations",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Saved conversation metadata. Auto-save defaults on.",
+      "fields": [
+        "id",
+        "title",
+        "model",
+        "created_at",
+        "updated_at",
+        "expires_at",
+        "deleted"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "history-retention",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "conversations"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "conversations"
+      ],
+      "format": "SQLite table conversations; columns are checked against implementation."
+    },
+    {
+      "id": "ui-messages",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#messages",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Saved prompts, responses and citation references.",
+      "fields": [
+        "id",
+        "conversation_id",
+        "role",
+        "text",
+        "citations",
+        "model",
+        "created_at"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "history-retention",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "messages"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "messages"
+      ],
+      "format": "SQLite table messages; columns are checked against implementation."
+    },
+    {
+      "id": "ui-message-evidence-records",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#message_evidence_records",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Stored structured answer evidence linked to a message.",
+      "fields": [
+        "message_id",
+        "value"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "history-retention",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "message_evidence_records"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "message_evidence_records"
+      ],
+      "format": "SQLite table message_evidence_records; columns are checked against implementation."
+    },
+    {
+      "id": "ui-conversation-context",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#conversation_context",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Conversation follow-up context.",
+      "fields": [
+        "conversation_id",
+        "value"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "history-retention",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "conversation_context"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "conversation_context"
+      ],
+      "format": "SQLite table conversation_context; columns are checked against implementation."
+    },
+    {
+      "id": "ui-conversation-artifacts",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#conversation_artifacts",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "References to conversation-owned copies; cited sources remain separate.",
+      "fields": [
+        "id",
+        "conversation_id",
+        "relative_path",
+        "kind",
+        "created_at"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "history-retention",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "conversation_artifacts"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "conversation_artifacts"
+      ],
+      "format": "SQLite table conversation_artifacts; columns are checked against implementation."
+    },
+    {
+      "id": "ui-recent-activity",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#recent_activity",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Recent item references and actions.",
+      "fields": [
+        "id",
+        "item_id",
+        "action",
+        "created_at"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "history-retention",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "recent_activity"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "recent_activity"
+      ],
+      "format": "SQLite table recent_activity; columns are checked against implementation."
+    },
+    {
+      "id": "ui-user-activity",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#user_activity",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Minimal local action history.",
+      "fields": [
+        "id",
+        "action",
+        "created_at"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "history-retention",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "user_activity"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "user_activity"
+      ],
+      "format": "SQLite table user_activity; columns are checked against implementation."
+    },
+    {
+      "id": "ui-pending-deletions",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#pending_deletions",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Retry markers for interrupted confined deletion.",
+      "fields": [
+        "conversation_id"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "pending_deletions"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "pending_deletions"
+      ],
+      "format": "SQLite table pending_deletions; columns are checked against implementation."
+    },
+    {
+      "id": "ui-music-private",
+      "owner": "src/offline_kit/music_personal.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#music_private",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Playback checkpoint and write-invalidation revisions. Delete memory clears checkpoint; expiry of history does not by itself clear all state.",
+      "fields": [
+        "id",
+        "schema_version",
+        "revision",
+        "state",
+        "history_revision"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/music_personal.py",
+          "contains": "music_private"
+        },
+        {
+          "path": "src/offline_kit/music_personal.py",
+          "contains": "version[0] != 1"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "music_private"
+      ],
+      "format": "SQLite music_private table; schema_version 1 is checked before writes."
+    },
+    {
+      "id": "ui-music-playlists",
+      "owner": "src/offline_kit/music_personal.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#music_playlists",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Explicit library playlist edits, independent of history retention.",
+      "fields": [
+        "id",
+        "name",
+        "revision",
+        "items",
+        "item_count"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "music-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/music_personal.py",
+          "contains": "music_playlists"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "music_playlists"
+      ],
+      "format": "SQLite table music_playlists; columns are checked against implementation."
+    },
+    {
+      "id": "ui-music-favorites",
+      "owner": "src/offline_kit/music_personal.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#music_favorites",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Explicit favorite selections.",
+      "fields": [
+        "track_id"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "music-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/music_personal.py",
+          "contains": "music_favorites"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "music_favorites"
+      ],
+      "format": "SQLite table music_favorites; columns are checked against implementation."
+    },
+    {
+      "id": "ui-music-history",
+      "owner": "src/offline_kit/music_personal.py",
+      "scope": "workspace",
+      "location": "runtime/ui/state.sqlite#music_history",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Listening events controlled by auto-save and global history retention.",
+      "fields": [
+        "session_id",
+        "track_id",
+        "played_at"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "history-retention",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/music_personal.py",
+          "contains": "music_history"
+        }
+      ],
+      "roles": [],
+      "tables": [
+        "music_history"
+      ],
+      "format": "SQLite table music_history; columns are checked against implementation."
+    },
+    {
+      "id": "conversation-copies",
+      "owner": "src/offline_kit/ui_memory.py",
+      "scope": "workspace",
+      "location": "runtime/ui/conversations/<opaque-id>/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Conversation-owned artifacts removed through confined deletion; never the cited source.",
+      "fields": [
+        "artifact bytes",
+        "opaque conversation ID"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "history-retention",
+        "deletion": "history-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/ui_memory.py",
+          "contains": "parent = self.base / 'conversations'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "diagnostics",
+      "owner": "src/offline_kit/diagnostics.py",
+      "scope": "workspace",
+      "location": "runtime/ui/diagnostics/{events.json,events.next,store.lock}",
+      "classification": "user-owned",
+      "sensitivity": "operational metadata; no arbitrary text",
+      "purpose": "Bounded allowlisted operational events, independent of conversation auto-save.",
+      "fields": [
+        "timestamp",
+        "component",
+        "code",
+        "severity",
+        "duration_ms"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "diagnostic-retention",
+        "deletion": "diagnostic-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/diagnostics.py",
+          "contains": "MAX_EVENTS = 2000"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "knowledge-directory",
+      "owner": "src/offline_kit/knowledge_index.py",
+      "scope": "workspace",
+      "location": "metadata/knowledge-index/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "User-imported versioned directory and active pointer.",
+      "fields": [
+        "catalog.json",
+        "catalog.sqlite",
+        "manifest.json",
+        "current.json"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/knowledge_index.py",
+          "contains": "FOLDER = 'metadata/knowledge-index'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Catalog and manifest schema_version 1, with separate semantic directory version."
+    },
+    {
+      "id": "browser-presentation",
+      "owner": "packages/ui/src/preferences.ts",
+      "scope": "browser",
+      "location": "localStorage: offline-kit.presentation.v1 and offlink.layout.<tab>",
+      "classification": "user-owned",
+      "sensitivity": "presentation metadata",
+      "purpose": "Non-content presentation and layout preferences.",
+      "fields": [
+        "theme",
+        "textSize",
+        "motion",
+        "version",
+        "cards or table"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "browser-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "packages/ui/src/preferences.ts",
+          "contains": "preferenceKey='offline-kit.presentation.v1'"
+        },
+        {
+          "path": "frontend/src/useItemLayout.ts",
+          "contains": "offlink.layout.${tab}"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Presentation JSON version 1 and cards/table layout strings."
+    },
+    {
+      "id": "browser-launcher-session",
+      "owner": "src/offline_kit/launcher_sessions.py",
+      "scope": "browser",
+      "location": "sessionStorage: offlink.launcher.session",
+      "classification": "temporary",
+      "sensitivity": "credential",
+      "purpose": "Packaged launcher bearer credential; sensitive even though temporary and origin-scoped.",
+      "fields": [
+        "session_token"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "session-retention",
+        "deletion": "browser-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/launcher_sessions.py",
+          "contains": "sessionStorage.setItem('offlink.launcher.session'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Origin/tab-scoped 43-character bearer token; server holds a digest and expiry."
+    },
+    {
+      "id": "process-auth",
+      "owner": "src/offline_kit/launcher_sessions.py",
+      "scope": "process",
+      "location": "LauncherSessions and BrowserLogin memory",
+      "classification": "temporary",
+      "sensitivity": "credential",
+      "purpose": "One-time bootstrap and hashed launcher sessions, or configured CLI Basic authorization.",
+      "fields": [
+        "bootstrap token",
+        "token digests",
+        "expiry",
+        "Basic authorization"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "session-retention",
+        "deletion": "session-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/launcher_sessions.py",
+          "contains": "SESSION_SECONDS = 8 * 60 * 60"
+        },
+        {
+          "path": "src/offline_kit/browser_session.py",
+          "contains": "self.authorization ="
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "google-client",
+      "owner": "src/offline_kit/web.py",
+      "scope": "workspace",
+      "location": "runtime/google-client.json",
+      "classification": "user-owned",
+      "sensitivity": "credential/configuration",
+      "purpose": "User-provided installed OAuth client configuration.",
+      "fields": [
+        "client_id",
+        "client_secret",
+        "redirect configuration"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/web.py",
+          "contains": "'runtime/google-client.json'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "google-session",
+      "owner": "src/offline_kit/google_drive.py",
+      "scope": "process",
+      "location": "Google Drive connection memory",
+      "classification": "temporary",
+      "sensitivity": "credentials and account identity",
+      "purpose": "OAuth access token, account address and pending PKCE state; no persistent token store established here.",
+      "fields": [
+        "access token",
+        "expiry",
+        "email address",
+        "PKCE verifier",
+        "pending state"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "oauth-retention",
+        "deletion": "session-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/google_drive.py",
+          "contains": "self.token = None"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "support-preview",
+      "owner": "frontend/src/Diagnostics.tsx",
+      "scope": "browser",
+      "location": "Diagnostics component memory and temporary Blob URL",
+      "classification": "temporary",
+      "sensitivity": "bounded diagnostic metadata",
+      "purpose": "Exact JSON preview retained for at most ten minutes or until view closes/discard.",
+      "fields": [
+        "closed support report schema",
+        "preview expiry",
+        "workspace identity"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "temporary-retention",
+        "deletion": "session-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "frontend/src/Diagnostics.tsx",
+          "contains": "URL.createObjectURL"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "exports",
+      "owner": "frontend/src/Diagnostics.tsx",
+      "scope": "external",
+      "location": "browser/user-selected download destination",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Explicit support reports and receipt exports are user-managed copies.",
+      "fields": [
+        "report JSON",
+        "installation receipt",
+        "source attribution"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "frontend/src/Diagnostics.tsx",
+          "contains": "offline-kit-support-report.json"
+        },
+        {
+          "path": "frontend/src/InstalledPacks.tsx",
+          "contains": "installation-receipt.json"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Support report schema_version 1 or installation receipt schema; exported bytes are outside app retention."
+    },
+    {
+      "id": "host-temporary",
+      "owner": "src/offline_kit/workspace_setup.py",
+      "scope": "host",
+      "location": "OS temporary directory, operation-specific subdirectories",
+      "classification": "temporary",
+      "sensitivity": "private content or metadata",
+      "purpose": "Disposable setup/index construction can use host temp space. Content snapshots have a separate memory-only implementation.",
+      "fields": [
+        "temporary empty catalog",
+        "operation working files"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "temporary-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/workspace_setup.py",
+          "contains": "tempfile.TemporaryDirectory(prefix='offline-kit-empty-index-'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "process-content",
+      "owner": "src/offline_kit/sqlite_snapshot.py",
+      "scope": "process",
+      "location": "backend, reader, model and browser process memory",
+      "classification": "temporary",
+      "sensitivity": "private content or metadata",
+      "purpose": "Live prompts, documents, tokens and inference/context buffers. Memory residency is not forensic erasure; OS swap/crash behavior is outside this gate.",
+      "fields": [
+        "prompt",
+        "source excerpts",
+        "answer",
+        "model context",
+        "catalog snapshot",
+        "file preview"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "temporary-retention",
+        "deletion": "session-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/sqlite_snapshot.py",
+          "contains": "sqlite3.connect(':memory:')"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "service-control",
+      "owner": "bootstrap.sh",
+      "scope": "workspace",
+      "location": "runtime/ollama.pid and owned launcher service records",
+      "classification": "temporary",
+      "sensitivity": "private content or metadata",
+      "purpose": "Ownership/readiness records for local service lifecycle.",
+      "fields": [
+        "PID",
+        "service identity",
+        "readiness"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "temporary-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "bootstrap.sh",
+          "contains": "PIDFILE="
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Files/records interpreted by the cited owner; no common workspace-wide schema is assumed."
+    },
+    {
+      "id": "layout-markers",
+      "owner": "bootstrap.sh",
+      "scope": "workspace",
+      "location": ".offline-kit-layout.json and .offline-kit-layout.pending",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Reserved split-layout descriptor and pending marker. Current reader rejects activation; no split migration is implemented.",
+      "fields": [
+        "layout descriptor",
+        "pending activation marker"
+      ],
+      "default": "Not created by the current reader; presence is checked before normal access.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/paths.py",
+          "contains": "LAYOUT_VERSION = 1"
+        },
+        {
+          "path": "src/offline_kit/paths.py",
+          "contains": "DESCRIPTOR = '.offline-kit-layout.json'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Reserved layout version 1; activation unsupported."
+    },
+    {
+      "id": "game-core",
+      "owner": "src/offline_kit/game_player.py",
+      "scope": "workspace",
+      "location": "runtime/games/cores/sameboy_libretro.dylib",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "Pinned emulator core, checked before launch.",
+      "fields": [
+        "core bytes",
+        "SHA-256"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/game_player.py",
+          "contains": "CORE_DIR = 'runtime/games/cores'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Binary assets and operation-specific files; interpreted by the cited owner."
+    },
+    {
+      "id": "game-saves",
+      "owner": "src/offline_kit/game_player.py",
+      "scope": "workspace",
+      "location": "runtime/games/saves/<ROM-hash>/",
+      "classification": "user-owned",
+      "sensitivity": "private content or metadata",
+      "purpose": "User game saves, real-time clock/state files and per-game session lock.",
+      "fields": [
+        "srm",
+        "rtc",
+        "state",
+        "session.lock"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "until-managed",
+        "deletion": "logical-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/game_player.py",
+          "contains": "f'runtime/games/saves/{save_key}'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Binary assets and operation-specific files; interpreted by the cited owner."
+    },
+    {
+      "id": "game-temporary",
+      "owner": "src/offline_kit/game_player.py",
+      "scope": "host",
+      "location": "OS temp: offline-kit-game-*",
+      "classification": "temporary",
+      "sensitivity": "private content or metadata",
+      "purpose": "Verified private core and ROM copies plus a generated RetroArch configuration. Normal context cleanup follows child exit.",
+      "fields": [
+        "ROM bytes",
+        "core bytes",
+        "save-directory reference"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "temporary-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/game_player.py",
+          "contains": "tempfile.TemporaryDirectory(prefix='offline-kit-game-'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Binary assets and operation-specific files; interpreted by the cited owner."
+    },
+    {
+      "id": "signature-temporary",
+      "owner": "src/offline_kit/signed_downloads.py",
+      "scope": "host",
+      "location": "OS temp: public.pem and signature in a fresh directory",
+      "classification": "temporary",
+      "sensitivity": "public verification metadata",
+      "purpose": "Public key and detached signature files for offline OpenSSL verification; signed payload stays in memory.",
+      "fields": [
+        "public key",
+        "signature"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "temporary-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/signed_downloads.py",
+          "contains": "with tempfile.TemporaryDirectory() as tmp:"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Binary assets and operation-specific files; interpreted by the cited owner."
+    },
+    {
+      "id": "eject-temporary",
+      "owner": "src/offline_kit/drive_eject.py",
+      "scope": "host",
+      "location": "/private/tmp/offline-kit-eject-ui-*.command",
+      "classification": "temporary",
+      "sensitivity": "private content or metadata",
+      "purpose": "Local Terminal handoff script created outside the volume being ejected.",
+      "fields": [
+        "command text",
+        "workspace path"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "temporary-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/drive_eject.py",
+          "contains": "prefix='offline-kit-eject-ui-'"
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Binary assets and operation-specific files; interpreted by the cited owner."
+    },
+    {
+      "id": "map-staging",
+      "owner": "src/offline_kit/map_packages.py",
+      "scope": "workspace",
+      "location": "maps/staging/",
+      "classification": "temporary",
+      "sensitivity": "private content or metadata",
+      "purpose": "Partial map transfer/import files before verified publication. Failed operations must not remove source imports.",
+      "fields": [
+        "partial map bytes",
+        "import working files"
+      ],
+      "default": "Created when the corresponding feature is used.",
+      "lifecycle": {
+        "retention": "temporary-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/map_packages.py",
+          "contains": "self.root / \"maps/staging\""
+        }
+      ],
+      "roles": [],
+      "tables": [],
+      "format": "Binary assets and operation-specific files; interpreted by the cited owner."
+    },
+    {
+      "id": "setup-working",
+      "owner": "src/offline_kit/workspace_setup.py",
+      "scope": "workspace",
+      "location": ".setup.lock; .setup-<id>.tmp in workspace root or index",
+      "classification": "temporary",
+      "sensitivity": "private content or metadata",
+      "purpose": "Setup lock and atomic publication files. Temporary payloads can contain identity, progress or an empty catalog.",
+      "fields": [
+        "lock",
+        "identity/progress JSON",
+        "catalog bytes"
+      ],
+      "default": "Created during the requested operation.",
+      "format": "Operation-specific files; no independent schema.",
+      "lifecycle": {
+        "retention": "setup-working-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/workspace_setup.py",
+          "contains": "'.setup-'"
+        }
+      ],
+      "roles": [],
+      "tables": []
+    },
+    {
+      "id": "recovery-staging",
+      "owner": "scripts/recovery.py",
+      "scope": "external",
+      "location": "destination parent/.offline-kit-backup-<id> or .offline-kit-restore-<id>",
+      "classification": "temporary",
+      "sensitivity": "private content or metadata",
+      "purpose": "Private metadata copies held before atomic publication. They have the same sensitivity as the copied files.",
+      "fields": [
+        "selected files",
+        "paths",
+        "integrity manifest"
+      ],
+      "default": "Created during the requested operation.",
+      "format": "Operation-specific files; no independent schema.",
+      "lifecycle": {
+        "retention": "recovery-staging-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-excluded",
+        "upgrade": "upgrade-preserve",
+        "rollback": "rollback-preserve"
+      },
+      "evidence": [
+        {
+          "path": "scripts/recovery.py",
+          "contains": "'.offline-kit-restore-'"
+        }
+      ],
+      "roles": [],
+      "tables": []
+    },
+    {
+      "owner": "src/offline_kit/beta_update.py",
+      "scope": "host",
+      "classification": "user-owned",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-fixture-marker",
+      "location": "Temporary fixture parent/.beta-fixture.json",
+      "purpose": "Bind an explicitly disposable updater fixture to its instance ID. A marker does not enable a production install.",
+      "fields": [
+        "schema_version",
+        "instance",
+        "mode"
+      ],
+      "sensitivity": "fixture identities, local paths and integrity metadata; no private signing keys",
+      "format": "JSON schema_version 1 owned by the fixture updater.",
+      "lifecycle": {
+        "retention": "fixture-updater-retention",
+        "deletion": "logical-delete",
+        "backup": "backup-external",
+        "upgrade": "fixture-trust-preserve",
+        "rollback": "fixture-trust-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "'mode': 'disposable-keys-only'"
+        }
+      ]
+    },
+    {
+      "owner": "src/offline_kit/beta_update.py",
+      "scope": "host",
+      "classification": "user-owned",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-fixture-trust",
+      "location": "Temporary fixture parent/trust-state/state.json",
+      "purpose": "Persist public TUF metadata, sequence/time floor and active/retained installation identity outside directory exchanges.",
+      "fields": [
+        "schema_version",
+        "instance",
+        "trusted_root",
+        "metadata",
+        "sequence",
+        "reserved_archive_sha256",
+        "last_seen_time",
+        "active",
+        "previous",
+        "abandoned_stages",
+        "active.release_descriptor including acceptance_review_id",
+        "active.migration_verification",
+        "reserved_release_sha256"
+      ],
+      "sensitivity": "fixture identities, local paths and integrity metadata; no private signing keys",
+      "format": "JSON schema_version 1 owned by the fixture updater.",
+      "lifecycle": {
+        "retention": "fixture-updater-retention",
+        "deletion": "logical-delete",
+        "backup": "backup-external",
+        "upgrade": "fixture-trust-preserve",
+        "rollback": "fixture-trust-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "'reserved_archive_sha256': None"
+        },
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "reserved_release_sha256"
+        }
+      ]
+    },
+    {
+      "owner": "src/offline_kit/beta_update.py",
+      "scope": "host",
+      "classification": "user-owned",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-fixture-transaction",
+      "location": "Temporary fixture parent/trust-state/transaction.json",
+      "purpose": "Record durable update/rollback phase, snapshots and retained stage for resume or pre-switch abandonment.",
+      "fields": [
+        "kind",
+        "phase",
+        "stage",
+        "before",
+        "before_identity",
+        "old_active",
+        "plan",
+        "next_active",
+        "stage_identity",
+        "after",
+        "migration_verification",
+        "space_budget_bytes"
+      ],
+      "sensitivity": "fixture identities, local paths and integrity metadata; no private signing keys",
+      "format": "Update/rollback transaction JSON; shape follows the transaction kind and durable phase.",
+      "lifecycle": {
+        "retention": "fixture-updater-retention",
+        "deletion": "fixture-journal-delete",
+        "backup": "backup-external",
+        "upgrade": "fixture-copy-preserve",
+        "rollback": "fixture-copy-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "self.state_dir / 'transaction.json'"
+        }
+      ]
+    },
+    {
+      "owner": "src/offline_kit/beta_update.py",
+      "scope": "host",
+      "classification": "container",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-fixture-copies",
+      "location": "Temporary fixture parent/.kit.beta-stage-<uuid>/",
+      "purpose": "Retain the staged or previous full fixture installation, including later edits. Its sensitivity is the same as the copied workspace.",
+      "fields": [
+        "application bytes",
+        "workspace content",
+        "history and settings",
+        "credential configuration",
+        "indexes",
+        "integrity snapshots"
+      ],
+      "sensitivity": "All copied fixture content; history and credential configuration must remain private.",
+      "format": "Full directory copy; individual workspace formats retain their original owners.",
+      "lifecycle": {
+        "retention": "fixture-updater-retention",
+        "deletion": "logical-delete",
+        "backup": "backup-external",
+        "upgrade": "fixture-copy-preserve",
+        "rollback": "fixture-copy-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "'.kit.beta-stage-' + uuid.uuid4().hex"
+        }
+      ]
+    },
+    {
+      "owner": "src/offline_kit/beta_update.py",
+      "scope": "host",
+      "classification": "temporary",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-fixture-publication",
+      "location": "Temporary fixture parent/..beta-fixture.json.<uuid>.tmp or trust-state/.state.json.<uuid>.tmp and .transaction.json.<uuid>.tmp",
+      "purpose": "Publish marker, trust state and journal atomically with private file permissions; interrupted temporary files may require fixture cleanup.",
+      "fields": [
+        "marker JSON",
+        "trust-state JSON",
+        "transaction JSON"
+      ],
+      "sensitivity": "fixture identities, local paths and integrity metadata; no private signing keys",
+      "format": "Temporary JSON bytes identical in sensitivity to the destination record.",
+      "lifecycle": {
+        "retention": "fixture-updater-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-external",
+        "upgrade": "fixture-trust-preserve",
+        "rollback": "fixture-trust-preserve"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "temporary = path.with_name('.' + path.name + '.' + uuid.uuid4().hex + '.tmp')"
+        }
+      ]
+    },
+    {
+      "owner": "src/offline_kit/update_trust.py",
+      "scope": "host",
+      "classification": "temporary",
+      "default": "Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.",
+      "roles": [],
+      "tables": [],
+      "id": "beta-verifier-working",
+      "location": "OS temporary directory/offline-update-verifier-<id>/{metadata,targets}/",
+      "purpose": "Hold disposable python-tuf cache and target bytes while checking a locally supplied bundle. The custom fetcher reads local files; it does not use the synthetic HTTPS base as a network endpoint.",
+      "fields": [
+        "signed public metadata",
+        "release descriptor",
+        "package inventory",
+        "application archive"
+      ],
+      "sensitivity": "Public signing metadata and package bytes; no private signing keys or copied user history.",
+      "format": "python-tuf metadata cache and target files; context-managed temporary directory.",
+      "lifecycle": {
+        "retention": "temporary-retention",
+        "deletion": "temporary-delete",
+        "backup": "backup-external",
+        "upgrade": "upgrade-session",
+        "rollback": "rollback-session"
+      },
+      "evidence": [
+        {
+          "path": "src/offline_kit/update_trust.py",
+          "contains": "TemporaryDirectory(prefix='offline-update-verifier-'"
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "setup-online",
+      "owner": "bootstrap.sh",
+      "boundary": "external",
+      "trigger": "Explicit setup-online; individual installers may require separate approval.",
+      "destinations": "Configured provisioning sources, Homebrew/GitHub, Python package sources and model registry selected by setup.",
+      "payload": "Requests for tools, dependencies and model assets; network metadata and configured package identifiers.",
+      "stores": [
+        "installers",
+        "cache",
+        "python-runtime",
+        "models",
+        "workspace-config"
+      ],
+      "purpose": "Prepare tools and assets for offline use.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "bootstrap.sh",
+          "contains": "setup-online"
+        }
+      ]
+    },
+    {
+      "id": "pack-download",
+      "owner": "src/offline_kit/download_transport.py",
+      "boundary": "external",
+      "trigger": "User confirms a content installation or update plan.",
+      "destinations": "Reviewed catalog asset URLs and permitted mirrors; source manifest supplies exact destinations.",
+      "payload": "Asset requests, Range/validator headers and selected asset identity.",
+      "stores": [
+        "content-plans",
+        "content-transfers",
+        "content-staging",
+        "content-objects",
+        "content-receipts",
+        "content-registry"
+      ],
+      "purpose": "Retrieve bounded, verified content.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/download_transport.py",
+          "contains": "def open_https"
+        }
+      ]
+    },
+    {
+      "id": "legacy-library-download",
+      "owner": "scripts/library.py",
+      "boundary": "external",
+      "trigger": "Explicit library/content CLI download or refresh.",
+      "destinations": "Source URLs and reviewed mirrors from config/library-packs.json.",
+      "payload": "Asset URL, conditional/range headers and download metadata.",
+      "stores": [
+        "knowledge",
+        "library-state",
+        "workspace-config"
+      ],
+      "purpose": "Download legacy library assets.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "scripts/library.py",
+          "contains": "def _request"
+        }
+      ]
+    },
+    {
+      "id": "signed-catalog-refresh",
+      "owner": "src/offline_kit/signed_downloads.py",
+      "boundary": "external",
+      "trigger": "Explicit packaged catalog discovery/update operation.",
+      "destinations": "Signed catalog endpoints selected by download trust configuration.",
+      "payload": "Catalog/version requests; no local document body.",
+      "stores": [
+        "workspace-config",
+        "content-registry",
+        "signature-temporary"
+      ],
+      "purpose": "Check signed content discovery metadata.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/signed_downloads.py",
+          "contains": "def fetch"
+        }
+      ]
+    },
+    {
+      "id": "map-download",
+      "owner": "src/offline_kit/maps/downloads.py",
+      "boundary": "external",
+      "trigger": "User selects and confirms a map download.",
+      "destinations": "Reviewed provider source URL in the map source catalog.",
+      "payload": "Region/package request and transfer metadata.",
+      "stores": [
+        "maps",
+        "map-registry",
+        "map-staging"
+      ],
+      "purpose": "Retrieve a selected regional map.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/maps/downloads.py",
+          "contains": "download-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "repository-network",
+      "owner": "scripts/repos.py",
+      "boundary": "external",
+      "trigger": "Explicit clone, sync/pull or user-requested push. make sync also probes reachability.",
+      "destinations": "Registered/validated repository remotes; CLI probe uses github.com.",
+      "payload": "Repository requests; push sends selected committed source/history and configured authentication.",
+      "stores": [
+        "knowledge",
+        "repositories",
+        "projects",
+        "workspace-config"
+      ],
+      "purpose": "Manage user-selected remote repositories.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "scripts/repos.py",
+          "contains": "def git"
+        }
+      ]
+    },
+    {
+      "id": "google-connect",
+      "owner": "src/offline_kit/google_drive.py",
+      "boundary": "external",
+      "trigger": "User chooses Google Drive connection and completes browser authorization.",
+      "destinations": "accounts.google.com, oauth2.googleapis.com, www.googleapis.com; loopback callback on 127.0.0.1.",
+      "payload": "OAuth client identity, scopes, authorization code/PKCE; token requests and account lookup.",
+      "stores": [
+        "google-client",
+        "google-session"
+      ],
+      "purpose": "Authorize an optional external account.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/google_drive.py",
+          "contains": "https://accounts.google.com/o/oauth2/v2/auth?"
+        }
+      ]
+    },
+    {
+      "id": "google-upload",
+      "owner": "src/offline_kit/google_drive.py",
+      "boundary": "external",
+      "trigger": "User explicitly chooses a supported local file and confirms upload.",
+      "destinations": "www.googleapis.com/upload/drive/v3/files; returned docs.google.com editor URL.",
+      "payload": "Selected file bytes, file metadata and access token.",
+      "stores": [
+        "knowledge",
+        "google-session"
+      ],
+      "purpose": "Create an external editable copy.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/google_drive.py",
+          "contains": "https://www.googleapis.com/upload/drive/v3/files"
+        }
+      ]
+    },
+    {
+      "id": "web-search",
+      "owner": "frontend/src/Catalog.tsx",
+      "boundary": "external",
+      "trigger": "User selects Search the web with a nonempty query while online.",
+      "destinations": "https://www.google.com/search",
+      "payload": "Entered query in URL; external browser/session behavior applies.",
+      "stores": [
+        "process-content"
+      ],
+      "purpose": "Open the explicit external search action.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "frontend/src/Catalog.tsx",
+          "contains": "https://www.google.com/search?q="
+        }
+      ]
+    },
+    {
+      "id": "external-handoff",
+      "owner": "src/offline_kit/web.py",
+      "boundary": "external",
+      "trigger": "User follows provider, source, installer or external editor links.",
+      "destinations": "Displayed source/provider URL or selected external application; external app behavior is not controlled by kit retention.",
+      "payload": "Selected URL or local file handoff; subsequent external application requests depend on that application.",
+      "stores": [
+        "knowledge",
+        "installers",
+        "maps"
+      ],
+      "purpose": "Open user-selected external destinations.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/web.py",
+          "contains": "download_url"
+        }
+      ]
+    },
+    {
+      "id": "local-inference",
+      "owner": "scripts/ai.py",
+      "boundary": "loopback",
+      "trigger": "Chat/CLI question or readiness probe on a provisioned runtime.",
+      "destinations": "Configured fixed loopback Ollama endpoint; managed port 11435.",
+      "payload": "Prompt, selected model, retrieved source excerpts and inference parameters.",
+      "stores": [
+        "process-content",
+        "models",
+        "catalog",
+        "ui-messages"
+      ],
+      "purpose": "Run local inference without a hosted fallback.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "scripts/ai.py",
+          "contains": "def generate_answer"
+        }
+      ]
+    },
+    {
+      "id": "local-browser-api",
+      "owner": "frontend/src/localApi.ts",
+      "boundary": "loopback",
+      "trigger": "Open the kit and use local APIs.",
+      "destinations": "Owned loopback UI/backend and separate reader origin where configured.",
+      "payload": "Local queries, content, API state and origin-scoped authorization.",
+      "stores": [
+        "browser-launcher-session",
+        "process-auth",
+        "ui-database",
+        "catalog"
+      ],
+      "purpose": "Connect the browser to the local service.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "frontend/src/localApi.ts",
+          "contains": "Authorization"
+        }
+      ]
+    },
+    {
+      "id": "index-local",
+      "owner": "src/offline_kit/content_index.py",
+      "boundary": "local-file",
+      "trigger": "Explicit index run or receipt-driven indexing.",
+      "destinations": "Workspace catalog and derived indexes.",
+      "payload": "Local text, metadata, source and receipt records.",
+      "stores": [
+        "knowledge",
+        "catalog",
+        "content-index",
+        "semantic-vectors"
+      ],
+      "purpose": "Build local search data; local indexing alone does not contact a remote.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/content_index.py",
+          "contains": "CREATE TABLE"
+        }
+      ]
+    },
+    {
+      "id": "export-local",
+      "owner": "frontend/src/Diagnostics.tsx",
+      "boundary": "local-file",
+      "trigger": "User reviews and saves a report or receipt.",
+      "destinations": "Browser download destination.",
+      "payload": "Exactly selected report bytes or receipt; no upload is part of export.",
+      "stores": [
+        "support-preview",
+        "diagnostics",
+        "exports"
+      ],
+      "purpose": "Save an explicit user-managed copy.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "frontend/src/Diagnostics.tsx",
+          "contains": "URL.createObjectURL"
+        }
+      ]
+    },
+    {
+      "id": "backup-restore",
+      "owner": "scripts/recovery.py",
+      "boundary": "local-file",
+      "trigger": "User invokes metadata backup, explicitly selects workspace scope, or acknowledges private-data restore to an absent/empty target.",
+      "destinations": "Explicit backup destination and validated restore root.",
+      "payload": "Schema 1 selected config/projects and metadata; opt-in schema 2 closed workspace data scope including private UI state and credential configuration. SHA-256 manifest and scoped integrity records.",
+      "stores": [
+        "backup-output",
+        "workspace-config",
+        "projects",
+        "library-state",
+        "product-identities",
+        "kit-identity",
+        "knowledge",
+        "models",
+        "datasets",
+        "maps",
+        "media",
+        "repositories",
+        "installers",
+        "catalog",
+        "ui-database",
+        "conversation-copies",
+        "google-client",
+        "game-saves",
+        "content-registry",
+        "content-index",
+        "content-plans",
+        "content-objects",
+        "content-receipts"
+      ],
+      "purpose": "Create or restore a scoped local snapshot; metadata remains the default.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "scripts/recovery.py",
+          "contains": "INCLUDED ="
+        },
+        {
+          "path": "scripts/recovery.py",
+          "contains": "WORKSPACE_INCLUDED ="
+        }
+      ]
+    },
+    {
+      "id": "upgrade-local",
+      "owner": "scripts/upgrade_alpha4.py",
+      "boundary": "local-file",
+      "trigger": "Explicit stopped Alpha.4 upgrade or rollback on APFS.",
+      "destinations": "Separate target folder and adjacent APFS clone.",
+      "payload": "Whole folder clone, reviewed replacement files and rollback marker.",
+      "stores": [
+        "upgrade-copy",
+        "kit-identity",
+        "ui-database",
+        "knowledge",
+        "models"
+      ],
+      "purpose": "Apply the existing bounded upgrade mechanism; Beta transitions remain unqualified.",
+      "default": "Only on the stated operation; no background upload is established here.",
+      "evidence": [
+        {
+          "path": "scripts/upgrade_alpha4.py",
+          "contains": "native('renamex_np'"
+        }
+      ]
+    },
+    {
+      "id": "model-download",
+      "owner": "bootstrap.sh",
+      "boundary": "external",
+      "trigger": "Explicit online setup pulls a missing configured model.",
+      "destinations": "Registry and blob endpoints selected by installed Ollama and the requested tag. Exact redirects need child-process observation.",
+      "payload": "Requested model tag and registry/blob requests; no local source text is needed for acquisition.",
+      "stores": [
+        "models",
+        "raw-logs"
+      ],
+      "purpose": "Stage weights before disconnected inference.",
+      "default": "Only after the described online action.",
+      "evidence": [
+        {
+          "path": "bootstrap.sh",
+          "contains": "ollama pull"
+        }
+      ]
+    },
+    {
+      "id": "custom-map-ranges",
+      "owner": "src/offline_kit/maps/world.py",
+      "boundary": "external",
+      "trigger": "User plans or downloads a custom map area.",
+      "destinations": "build.protomaps.com date-selected PMTiles archive over HTTPS.",
+      "payload": "Range requests for metadata and selected tile byte ranges; access patterns can reveal geographic interest.",
+      "stores": [
+        "maps",
+        "process-content"
+      ],
+      "purpose": "Plan and extract a selected area from a remote archive.",
+      "default": "Only after the described online action.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/maps/world.py",
+          "contains": "self.url = 'https://build.protomaps.com/'"
+        }
+      ]
+    },
+    {
+      "id": "setup-local",
+      "owner": "src/offline_kit/workspace_setup.py",
+      "boundary": "local-file",
+      "trigger": "Explicit create/open/resume workspace request.",
+      "destinations": "Selected workspace and host temporary empty-catalog directory.",
+      "payload": "Kit identity, setup progress, empty catalog and setup lock/publication files.",
+      "stores": [
+        "kit-identity",
+        "setup-working",
+        "catalog",
+        "host-temporary"
+      ],
+      "purpose": "Create and resume a local workspace without downloading models or installers.",
+      "default": "Runs only after a workspace setup request.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/workspace_setup.py",
+          "contains": "class WorkspaceSetup:"
+        }
+      ]
+    },
+    {
+      "id": "beta-update-fixture",
+      "owner": "src/offline_kit/beta_update.py",
+      "boundary": "local-file",
+      "trigger": "Explicit initialize/apply/resume/abandon/rollback call on a marked temporary fixture; no production apply CLI.",
+      "destinations": "Selected temporary fixture parent, external trust-state directory and retained sibling kit copies.",
+      "payload": "Public trust metadata and integrity identities; copied application/workspace bytes including private history and credential configuration.",
+      "stores": [
+        "beta-fixture-marker",
+        "beta-fixture-trust",
+        "beta-fixture-transaction",
+        "beta-fixture-copies",
+        "beta-fixture-publication"
+      ],
+      "purpose": "Rehearse signed application transitions and recovery without enrolling a production installation.",
+      "default": "Disabled outside marked disposable temporary fixtures.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/beta_update.py",
+          "contains": "class BetaUpdater:"
+        }
+      ]
+    },
+    {
+      "id": "beta-verify-offline",
+      "owner": "src/offline_kit/update_trust.py",
+      "boundary": "local-file",
+      "trigger": "Explicit verification of a locally supplied bundle against the fixture public trust root and cached metadata.",
+      "destinations": "Local bundle files and disposable verifier cache; offline.invalid is a synthetic fetcher namespace, not contacted.",
+      "payload": "Public metadata, release descriptor, inventory and application archive bytes; no network transmission.",
+      "stores": [
+        "beta-fixture-trust",
+        "beta-verifier-working"
+      ],
+      "purpose": "Use the maintained TUF client to validate local update evidence before staging.",
+      "default": "No network fetcher is configured.",
+      "evidence": [
+        {
+          "path": "src/offline_kit/update_trust.py",
+          "contains": "class _OfflineFetcher"
+        }
+      ]
+    }
+  ],
+  "browser_accesses": [
+    {
+      "source": "frontend/src/localApi.ts",
+      "method": "getItem",
+      "expression": "launcherSessionKey",
+      "store": "browser-launcher-session"
+    },
+    {
+      "source": "frontend/src/useItemLayout.ts",
+      "method": "getItem",
+      "expression": "key",
+      "store": "browser-presentation"
+    },
+    {
+      "source": "frontend/src/useItemLayout.ts",
+      "method": "setItem",
+      "expression": "key",
+      "store": "browser-presentation"
+    },
+    {
+      "source": "frontend/src/useWorkspace.ts",
+      "method": "getItem",
+      "expression": "'offlink.launcher.session'",
+      "store": "browser-launcher-session"
+    },
+    {
+      "source": "packages/ui/src/preferences.ts",
+      "method": "getItem",
+      "expression": "preferenceKey",
+      "store": "browser-presentation"
+    },
+    {
+      "source": "packages/ui/src/preferences.ts",
+      "method": "setItem",
+      "expression": "preferenceKey",
+      "store": "browser-presentation"
+    },
+    {
+      "source": "src/offline_kit/launcher_sessions.py",
+      "method": "setItem",
+      "expression": "'offlink.launcher.session'",
+      "store": "browser-launcher-session"
+    }
+  ],
+  "metadata_backup_includes": [
+    "config",
+    "projects",
+    "index/library-state.json",
+    "metadata/product/identities.json",
+    "metadata/product/identities.previous.json"
+  ],
+  "diagnostics": {
+    "event_fields": {
+      "timestamp": "Bounded operational metadata; no free-text user content.",
+      "component": "Bounded operational metadata; no free-text user content.",
+      "code": "Bounded operational metadata; no free-text user content.",
+      "severity": "Bounded operational metadata; no free-text user content.",
+      "duration_ms": "Bounded operational metadata; no free-text user content."
+    },
+    "report_fields": {
+      "application.build": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "application.mode": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "application.name": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "components.catalog": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "components.model_service": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "components.selected_model": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "created_at": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "diagnostics.events[].code": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "diagnostics.events[].component": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "diagnostics.events[].duration_ms": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "diagnostics.events[].severity": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "diagnostics.events[].timestamp": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "diagnostics.status": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "schema_version": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "system.architecture": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "system.os": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "system.os_version": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "workspace.free_gb": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "workspace.status": "Allowlisted support metadata; reviewed for intentional explicit export.",
+      "workspace.total_gb": "Allowlisted support metadata; reviewed for intentional explicit export."
+    },
+    "events": {
+      "backend_started": "Predefined operational event; no arbitrary message or payload.",
+      "backend_stopped": "Predefined operational event; no arbitrary message or payload.",
+      "index_completed": "Predefined operational event; no arbitrary message or payload.",
+      "index_failed": "Predefined operational event; no arbitrary message or payload.",
+      "index_cancelled": "Predefined operational event; no arbitrary message or payload."
+    }
+  },
+  "journeys": {
+    "setup": {
+      "stores": [
+        "kit-identity",
+        "onboarding",
+        "installers",
+        "cache",
+        "models",
+        "host-temporary",
+        "catalog",
+        "index-boundary",
+        "knowledge",
+        "raw-logs",
+        "runtime-boundary",
+        "setup-working",
+        "workspace-boundary",
+        "workspace-config"
+      ],
+      "operations": [
+        "setup-online",
+        "local-browser-api",
+        "model-download",
+        "setup-local"
+      ],
+      "procedure": "Trace fresh, prepared and interrupted setup; compare writes and requests with the inventory.",
+      "observation": "pending",
+      "fixture_evidence": "docs/reviews/data-journeys/trace.json"
+    },
+    "chat": {
+      "stores": [
+        "ui-conversations",
+        "ui-messages",
+        "process-content",
+        "models",
+        "browser-launcher-session",
+        "runtime-boundary",
+        "ui-database"
+      ],
+      "operations": [
+        "local-inference",
+        "local-browser-api"
+      ],
+      "procedure": "Trace saved and session-only questions, refusal, restart and deletion with synthetic markers.",
+      "observation": "pending",
+      "fixture_evidence": "docs/reviews/data-journeys/trace.json"
+    },
+    "indexing": {
+      "stores": [
+        "knowledge",
+        "catalog",
+        "content-index",
+        "semantic-vectors",
+        "index-boundary"
+      ],
+      "operations": [
+        "index-local"
+      ],
+      "procedure": "Index synthetic files twice; record paths, sidecars and child-process activity.",
+      "observation": "pending",
+      "fixture_evidence": "docs/reviews/data-journeys/trace.json"
+    },
+    "export": {
+      "stores": [
+        "diagnostics",
+        "support-preview",
+        "exports",
+        "runtime-boundary"
+      ],
+      "operations": [
+        "export-local"
+      ],
+      "procedure": "Compare preview and saved bytes; observe browser writes and confirm no upload.",
+      "observation": "pending",
+      "fixture_evidence": "docs/reviews/data-journeys/trace.json"
+    },
+    "update": {
+      "stores": [
+        "upgrade-copy",
+        "kit-identity",
+        "ui-database",
+        "knowledge",
+        "models",
+        "catalog",
+        "diagnostics",
+        "host-temporary",
+        "index-boundary",
+        "projects",
+        "raw-logs",
+        "runtime-boundary",
+        "setup-working",
+        "shipped-resources",
+        "static-interface",
+        "workspace-boundary",
+        "workspace-config",
+        "beta-fixture-marker",
+        "beta-fixture-trust",
+        "beta-fixture-transaction",
+        "beta-fixture-copies",
+        "beta-fixture-publication",
+        "beta-verifier-working"
+      ],
+      "operations": [
+        "upgrade-local",
+        "beta-update-fixture",
+        "beta-verify-offline"
+      ],
+      "procedure": "Trace supported fixture upgrade and rollback, including edits after upgrade; retain before/after hashes. Beta fixture tests additionally exercise signed Alpha.5-to-Beta.1 and Beta.1-to-Beta.2 transitions; existing trace.json is legacy-helper evidence, not a Beta OS traffic trace.",
+      "observation": "pending",
+      "fixture_evidence": "docs/reviews/data-journeys/trace.json"
+    },
+    "restore": {
+      "stores": [
+        "backup-output",
+        "catalog",
+        "content-receipts",
+        "content-registry",
+        "google-client",
+        "host-boundary",
+        "host-temporary",
+        "index-boundary",
+        "knowledge",
+        "library-state",
+        "models",
+        "product-identities",
+        "projects",
+        "recovery-staging",
+        "runtime-boundary",
+        "ui-database",
+        "workspace-config"
+      ],
+      "operations": [
+        "backup-restore"
+      ],
+      "procedure": "Restore into a disposable empty target and prove both inclusions and exclusions; keep the original separate.",
+      "observation": "pending",
+      "fixture_evidence": "docs/reviews/data-journeys/trace.json"
+    }
+  },
+  "limitations": [
+    "This inventory covers the reviewed desktop checkout in legacy and packaged modes. Mobile/PWA prototypes, developer experiments, CI build caches and unrelated host applications are outside its runtime coverage.",
+    "Evidence anchors establish source correspondence, not complete behavioral tracing. Six journey observations remain pending; unknown observed writes or destinations block acceptance until classified.",
+    "UI settings, history, reading state, playlists and credentials have different retention and backup rules. No broad runtime-directory deletion is authorized.",
+    "The browser launcher session credential is implemented behavior that conflicts with the older presentation-only browser-storage wording in UI_PRIVACY_AND_RETENTION.md. Reconcile that contract in a separately reviewed privacy change; this inventory does not erase the discrepancy.",
+    "The current metadata backup excludes UI state, models and source knowledge. #18 requires preservation across upgrades and a separately specified recovery policy; this inventory does not claim full-drive restore coverage.",
+    "Native launcher preferences outside the supplied host-state boundary, OS swap/crash reports and external applications require host observation. No zero-host-write or forensic-erasure claim is made.",
+    "Production transition support, newer-schema rejection, disk budgets, interruption recovery and reverse compatibility remain open in #18 and #47\u2013#49. Existing clone/swap behavior is not Beta qualification.",
+    "Exact download domains depend on the reviewed catalog, selected models and host package tools. Observe the selected configuration and child processes under #38 before claiming zero unexplained traffic.",
+    "Independent documentation reader acceptance under #40 remains open. This reference is generated from the inventory and is not a second maintained policy source.",
+    "Path layout version 1 is reserved by the current path service. The presence of a version constant does not establish an implemented split-layout migration.",
+    "Six disposable API-level journeys are traced in docs/reviews/data-journeys/README.md. Model, browser download and native APFS operations use stated substitutions. Full journey observation remains pending; Python audit events cannot expose every transient native write or packet."
+  ],
+  "network_interfaces": [
+    {
+      "source": "scripts/library.py",
+      "module": "urllib.request",
+      "operations": [
+        "legacy-library-download"
+      ]
+    },
+    {
+      "source": "src/offline_kit/cli_server.py",
+      "module": "socket",
+      "operations": [
+        "local-browser-api"
+      ]
+    },
+    {
+      "source": "src/offline_kit/download_transport.py",
+      "module": "urllib.request",
+      "operations": [
+        "pack-download",
+        "legacy-library-download"
+      ]
+    },
+    {
+      "source": "src/offline_kit/google_drive.py",
+      "module": "urllib.request",
+      "operations": [
+        "google-connect",
+        "google-upload"
+      ]
+    },
+    {
+      "source": "src/offline_kit/launcher_server.py",
+      "module": "socket",
+      "operations": [
+        "local-browser-api"
+      ]
+    },
+    {
+      "source": "src/offline_kit/map_packages.py",
+      "module": "urllib.request",
+      "operations": [
+        "map-download"
+      ]
+    },
+    {
+      "source": "src/offline_kit/maps/downloads.py",
+      "module": "urllib.request",
+      "operations": [
+        "map-download"
+      ]
+    },
+    {
+      "source": "src/offline_kit/maps/world.py",
+      "module": "urllib.request",
+      "operations": [
+        "custom-map-ranges"
+      ]
+    },
+    {
+      "source": "src/offline_kit/repository_library.py",
+      "module": "socket",
+      "operations": [
+        "repository-network"
+      ]
+    },
+    {
+      "source": "src/offline_kit/sample_answer.py",
+      "module": "http.client",
+      "operations": [
+        "local-inference"
+      ]
+    },
+    {
+      "source": "src/offline_kit/signed_downloads.py",
+      "module": "http.client",
+      "operations": [
+        "signed-catalog-refresh"
+      ]
+    },
+    {
+      "source": "src/offline_kit/signed_downloads.py",
+      "module": "urllib.request",
+      "operations": [
+        "signed-catalog-refresh"
+      ]
+    },
+    {
+      "source": "src/offline_kit/web.py",
+      "module": "http.client",
+      "operations": [
+        "local-inference",
+        "local-browser-api"
+      ]
+    }
+  ],
+  "fixture_trace_rules": [
+    {
+      "pattern": "<existing-fixture-ancestor>",
+      "store": "host-boundary"
+    },
+    {
+      "pattern": "tmp/offline-kit-empty-index-<id>(/index(/catalog\\.sqlite(-journal|-wal|-shm)?)?)?",
+      "store": "host-temporary"
+    },
+    {
+      "pattern": "exports/offline-kit-support-report\\.json",
+      "store": "exports"
+    },
+    {
+      "pattern": "\\.offline-kit-(backup|restore)-<id>(/(config|projects)(/(fixture\\.json|fixture\\.txt))?|/manifest\\.json)?",
+      "store": "recovery-staging"
+    },
+    {
+      "pattern": "backup/(manifest\\.json|config/fixture\\.json|projects/fixture\\.txt)",
+      "store": "backup-output"
+    },
+    {
+      "pattern": "restored/config/fixture\\.json",
+      "store": "workspace-config"
+    },
+    {
+      "pattern": "restored/projects/fixture\\.txt",
+      "store": "projects"
+    },
+    {
+      "pattern": "swap",
+      "store": "host-temporary"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?",
+      "store": "workspace-boundary"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/\\.setup(?:\\.lock|-<id>\\.tmp)",
+      "store": "setup-working"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/index/\\.setup-<id>\\.tmp",
+      "store": "setup-working"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/(kit\\.json|setup-state\\.json)",
+      "store": "kit-identity"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/index",
+      "store": "index-boundary"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/index/catalog\\.sqlite(-journal|-wal|-shm)?",
+      "store": "catalog"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/runtime(/ui)?",
+      "store": "runtime-boundary"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/runtime/ui/state\\.sqlite(-journal|-wal|-shm)?",
+      "store": "ui-database"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/runtime/ui/diagnostics(/(events\\.json|events\\.next|store\\.lock))?",
+      "store": "diagnostics"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/config(/fixture\\.json)?",
+      "store": "workspace-config"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/projects(/fixture\\.txt)?",
+      "store": "projects"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/knowledge(/note\\.txt)?",
+      "store": "knowledge"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/logs",
+      "store": "raw-logs"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/frontend(/dist(\\.alpha4)?(/index\\.html)?)?",
+      "store": "static-interface"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/manual(\\.alpha4)?(/index\\.html)?",
+      "store": "static-interface"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/scripts(/fixture\\.py)?",
+      "store": "shipped-resources"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/config/alpha4-upgrade\\.json",
+      "store": "shipped-resources"
+    },
+    {
+      "pattern": "ssd/Kit(?:\\.alpha4-backup)?/\\.alpha5-rollback\\.json",
+      "store": "upgrade-copy"
+    }
+  ],
+  "recovery_contract": {
+    "metadata_backup": {
+      "mode": "selected files with SHA-256 manifest; separate destination",
+      "included": [
+        "config",
+        "projects",
+        "index/library-state.json",
+        "metadata/product/identities.json",
+        "metadata/product/identities.previous.json"
+      ],
+      "excluded_examples": [
+        "runtime/ui/state.sqlite",
+        "knowledge/fixture.txt",
+        "index/catalog.sqlite",
+        "models/fixture.bin"
+      ],
+      "failure_rule": "verify checksum and path allowlist before restoring into an absent or empty target"
+    },
+    "folder_upgrade": {
+      "mode": "whole-folder APFS clone and exchange",
+      "rollback": "later data edits block rollback by default; --retain-upgraded-copy keeps them in the adjacent copy",
+      "note": "metadata backup and folder rollback have different scopes; neither merges edits"
+    },
+    "workspace_backup": {
+      "schema_version": 2,
+      "scope": "workspace",
+      "included": [
+        "config",
+        "projects",
+        "knowledge",
+        "models",
+        "datasets",
+        "maps",
+        "media",
+        "repositories",
+        "installers/staged",
+        "index",
+        "metadata",
+        "kit.json",
+        "setup-state.json",
+        "runtime/ui",
+        "runtime/onboarding/progress.json",
+        "runtime/google-client.json",
+        "runtime/games/saves",
+        "runtime/content/registry.json",
+        "runtime/content/index.json",
+        "runtime/content/objects",
+        "runtime/content/receipts",
+        "runtime/content/plans"
+      ],
+      "excluded": [
+        "runtime/ui/diagnostics",
+        "maps/staging"
+      ],
+      "excluded_controls": [
+        "runtime/ui and index SQLite -wal/-shm/-journal sidecars",
+        "runtime/games/saves/<game>/session.lock"
+      ],
+      "skipped_directories": [
+        ".cache",
+        ".venv",
+        "__pycache__",
+        "node_modules",
+        "venv"
+      ],
+      "private_data": true,
+      "conditions": "Explicit --scope workspace; stop apps and close SQLite sidecars. Pending content operations and map staging block creation. Completed content download staging, operations and transfer records are omitted; frozen plans, objects and receipts remain.",
+      "restore": "Verify the closed scope and every checksum before staging. Require --acknowledge-private-data because older history and credentials may return. Restore only to an absent/empty folder. Generate a new empty .setup.lock when kit.json is present; select the restored kit to bind its new volume and directory identity.",
+      "limits": "Unencrypted file copy: choose protected separate storage. App code, host/browser state, live credentials, arbitrary root files and empty directories are outside scope. Physical separate-drive and 20 GB acceptance remain open."
+    }
+  }
+}

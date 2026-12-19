@@ -1,0 +1,116 @@
+{
+  "relocated-ui": {
+    "browser": "159.0.8154.59",
+    "uniquePassage": true,
+    "chat": [
+      {
+        "expected": "cobalt",
+        "http": 200,
+        "verified": true,
+        "citations": 1
+      },
+      {
+        "expected": "tuesday",
+        "http": 200,
+        "verified": true,
+        "citations": 1
+      },
+      {
+        "expected": null,
+        "http": 503,
+        "verified": true,
+        "citations": 0
+      }
+    ],
+    "map1440": true,
+    "map390": true
+  },
+  "second-move": {
+    "baseline": [
+      2,
+      286.5
+    ],
+    "launch_seconds": 2.67,
+    "gemma3:1b cold": {
+      "seconds": 3.112,
+      "load_ms": 2570,
+      "pressure": [
+        1,
+        2
+      ],
+      "swap_max_MiB": 286.5,
+      "resident_model_MiB": 839.0
+    },
+    "gemma3:1b warm": {
+      "seconds": 0.09,
+      "load_ms": 2,
+      "pressure": [
+        2
+      ],
+      "swap_max_MiB": 286.5,
+      "resident_model_MiB": 839.0
+    },
+    "gemma3:1b unloaded": [
+      2,
+      286.5
+    ],
+    "qwen2.5-coder:3b cold": {
+      "seconds": 13.336,
+      "load_ms": 12901,
+      "pressure": [
+        2
+      ],
+      "swap_max_MiB": 656.62,
+      "resident_model_MiB": 2063.3
+    },
+    "qwen2.5-coder:3b warm": {
+      "seconds": 0.087,
+      "load_ms": 9,
+      "pressure": [
+        2
+      ],
+      "swap_max_MiB": 656.62,
+      "resident_model_MiB": 2063.3
+    },
+    "qwen2.5-coder:3b unloaded": [
+      1,
+      656.62
+    ],
+    "after": [
+      1,
+      656.62
+    ],
+    "host_preserved": true,
+    "stopped": true
+  },
+  "second-move-ui": {
+    "browser": "159.0.8154.59",
+    "uniquePassage": true,
+    "chat": [
+      {
+        "expected": "cobalt",
+        "http": 200,
+        "verified": true,
+        "citations": 1
+      },
+      {
+        "expected": "tuesday",
+        "http": 200,
+        "verified": true,
+        "citations": 1
+      },
+      {
+        "expected": null,
+        "http": 503,
+        "verified": true,
+        "citations": 0
+      }
+    ],
+    "map1440": true,
+    "map390": true
+  },
+  "patched_files": {
+    "scripts/serve_ui_offline.sh": "adb785923b9b0d0e8fdf0467d63a9b76debe756c04d40854b1905d6abe3e535d",
+    "scripts/relocate_venv.py": "21cf946ab50f8a767a1d3dc4ca087781dcac7788d601098052bf70c5a1f672fc"
+  }
+}

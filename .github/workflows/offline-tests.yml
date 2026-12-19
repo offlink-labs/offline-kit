@@ -37,6 +37,12 @@ jobs:
           test "${{ runner.arch }}" = "X64"
           test "$(uname -m)" = "x86_64"
           python -c 'import platform; assert platform.machine() == "x86_64", platform.machine()'
+      - name: Data ownership inventory and generated reference
+        run: |
+          python scripts/check_data_inventory.py
+          python -m unittest discover -s tests -p test_data_inventory.py -v
+      - name: Release traceability and generated status
+        run: python scripts/release_traceability.py --check
       - name: Install FFmpeg test tools
         run: |
           if [ "${{ runner.os }}" = "Linux" ]; then
@@ -52,24 +58,7 @@ jobs:
             sudo apt-get "${apt_options[@]}" update
             sudo apt-get "${apt_options[@]}" install --yes ffmpeg
           else
-            # Intel Homebrew can compile the entire build chain from source.
-            # Isolate the two test utilities from the kit and the system PATH.
-            tools="$RUNNER_TEMP/media-tools"
-            mkdir "$tools"
-            install_media_tool() {
-              local name="$1" digest="$2" archive="$tools/$1.zip"
-              curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 \
-                --max-time 120 --max-filesize 35000000 \
-                "https://evermeet.cx/ffmpeg/$name-9.1.zip" -o "$archive"
-              echo "$digest  $archive" | shasum -a 256 -c -
-              unzip -p "$archive" "$name" > "$tools/$name"
-              chmod 755 "$tools/$name"
-              lipo "$tools/$name" -verify_arch x86_64
-              "$tools/$name" -version
-            }
-            install_media_tool ffmpeg 9962f7b3c01af9ac89673c91df9ef998343a280ac0857c295e2d2a301820598a
-            install_media_tool ffprobe fe81b028c213d6387a5c6b315692b3ceddcd31eb6dae55bbcae257a862573918
-            echo "$tools" >> "$GITHUB_PATH"
+            python .github/scripts/install_media_tools.py
           fi
       - name: Install hash-locked CI dependencies
         run: |
@@ -77,6 +66,8 @@ jobs:
           python -m pip check
       - name: Unit and temporary SSD tests (required web and PDF coverage)
         run: python scripts/run_ci_tests.py
+      - name: Disposable data journey traces
+        run: python scripts/trace_data_journeys.py --output "$RUNNER_TEMP/data-journeys.json"
       - name: Offline release checks
         run: python scripts/check_release.py --root .
       - name: Upgrade and rollback rehearsal
@@ -87,3 +78,39 @@ jobs:
         run: |
           make plan
           make content-plan PROFILE=starter
+
+  beta-updater:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Verify supported Apple Silicon runner
+        if: runner.os == 'macOS'
+        run: |
+          test "${{ runner.arch }}" = "ARM64"
+          test "$(uname -m)" = "arm64"
+          python -c 'import platform; assert platform.machine() == "arm64"'
+      - name: Install hash-locked test and optional updater dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.txt -r requirements-updater.txt
+          python -m pip check
+      - name: Offline publisher trust and transaction failure tests
+        run: python -m unittest discover -s tests/updater -v
+      - name: Supported migration matrix tests
+        run: python -m unittest discover -s tests -p test_update_migrations.py -v
+      - name: Disposable Beta updater rehearsal
+        run: python scripts/rehearse_beta_update.py --report "$RUNNER_TEMP/beta-updater.json"
+      - name: Trace disposable TUF transactions and workspace recovery
+        run: python scripts/trace_update_recovery.py --output-dir "$RUNNER_TEMP/update-recovery-traces"

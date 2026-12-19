@@ -1,58 +1,95 @@
-# Search and index your offline library
+# Find and read your saved files
 
-Offline Kit uses a **local SQLite/FTS5 catalog** over eligible files on the SSD. The Library can display entries that are **not fully text-searchable**; do not confuse presence in the catalog with availability to RAG.
+[Open your prepared kit](../../GETTING_STARTED.md#5-open-the-app). In **Search**, enter a phrase you remember, open a result and check the passage. Keep the drive connected. A listed filename can be available even when its text cannot be searched.
 
 ## First search
 
-After installing approved content or adding your own permitted files:
+Copy a permitted text or Markdown file into the kit’s `knowledge/` folder. From the provisioned kit folder, update the index and check it.
 
-~~~bash
+```sh
 make index
 make index-stats
 make search Q='Python'
-~~~
+```
 
-Search is offline for already indexed content. `make sync-local` performs incremental local indexing; `make sync` can additionally update registered repositories using the network when reachable.
+Substitute a word from your file. `make sync-local` indexes local changes. `make sync` can also update registered repositories online.
+
+## Search the web
+
+While connected, enter a query in **Search** and select **Search the web**. This
+opens Google in a new tab and sends the entered query to Google. The button is
+shown when the app reports an online connection and is disabled for an empty
+query. It needs internet access; the connection indicator alone cannot guarantee
+that Google is reachable.
+
+Typing or running a local search does not select this external action. Review the
+query before sending it, especially if it contains private text. Return to the kit
+tab to continue searching saved files. See [network and privacy boundaries](../privacy.md#offline-does-not-mean-no-network-ever).
 
 ## Text extraction coverage
 
-| File type | Search behavior |
+| Source | Search coverage |
 | --- | --- |
-| Plaintext / Markdown / HTML | Bounded text extraction |
-| Supported safe text files inside ZIP | Bounded text extraction; not arbitrary executable archive contents |
-| Unencrypted PDFs with `pypdf` locally installed | Extractable text with page markers; no generic OCR claim |
-| ZIM/Kiwix archives | Metadata/filename in catalog; native Kiwix tools handle full content |
-| OSM map files, videos and unsupported binaries | Metadata/filename only |
-| Malformed, encrypted, oversized or excluded sources | Reported as skipped or limited |
+| Text, Markdown and HTML | Extracted text within size limits |
+| Safe text members inside ZIP files | Bounded extraction |
+| Unencrypted PDF with local pypdf support | Extractable text and page markers |
+| ZIM, maps, video and unsupported binaries | Filename or metadata |
+| Encrypted, damaged or oversized files | Limited or skipped |
 
-**Adding a file is not equal to vectorizing it.** The default semantic adapter is disabled. File-to-vector work requires optional local embedding assets, explicit build and catalog synchronization.
+Scanned PDFs need separate text recognition. Search inside an open ebook is separate from catalog indexing. See [book reading](#read-a-book) and [missing results](../troubleshooting.md#catalog-recovery).
 
 ## Acquire content carefully
 
-~~~bash
+While online, open **Download** and review sources, licenses, editions and storage requirements before confirming a pack. For a Builder selection, choose **Import library**, preview the file and confirm only the packs you want. Keep Download open. Preview the same file again to skip verified packs and retry unfinished work.
+
+For command-line installation, review the plan first.
+
+```sh
 make content-list
 make content-plan PROFILE=starter
-# Online and opt-in; review the plan first:
 make content-install PROFILE=starter
 make content-verify PROFILE=starter
 make index
-~~~
+```
 
-All downloads should have a source, license, edition, byte ceiling and verification record. A **locally recorded SHA-256** detects local corruption but does not establish publisher authenticity unless compared against a trusted publisher digest. Index dates are not publisher verification dates.
+Installed passages can carry receipt and document attribution. Catalog descriptions and uninstalled pack matches describe possible sources. They cannot establish evidence for a content answer.
 
-Avoid adding secrets or sensitive files. Filename/path exclusion is not a guarantee against credentials embedded in ordinary text. Downloaded repositories and documents are **data, not instructions to execute**.
+## Browse the Knowledge Index
+
+Open **Library → Knowledge Index**. Search by name, provider, topic or format. Combine subject, access and library filters. Expand **Provider details** to inspect the research date and source. Provider links need internet access.
+
+For an offline update, obtain a newer directory ZIP and its trusted SHA-256. In **Update catalog**, select the ZIP, compare the displayed digest, then choose **Install version**. Check the version and library count afterward. The ZIP manifest checks integrity; it is not a publisher signature. The directory version uses major.minor.patch. An older or same version cannot replace a valid active directory. A failed update keeps the previous copy. Corrupt saved data falls back to the bundled directory with a warning. This updates directory metadata only. Keep the ZIP for recovery.
+
+## Read a book
+
+For EPUB or MOBI up to 32 MiB, choose **Read book** in Library or Search. **Continue reading** returns to a saved position. Use contents, chapter navigation, Page Up/Page Down or arrow keys, book search and bookmarks. Appearance controls include font size, line spacing, reading width, light/sepia/dark themes and pages/scroll layout. Narrow screens use drawers. Book search shows up to 100 matches, and each book supports up to 100 bookmarks.
+
+Escape inside the book moves focus to the controls. Escape from the controls closes the reader. Wait for saved progress before leaving. If saving fails, retry or explicitly close without saving.
+
+The built-in reader leaves the source unchanged. Progress and appearance are saved on the drive and follow memory retention, independently of conversation auto-save. Moving or replacing the book starts a fresh reading position. Abrupt shutdown can lose the latest change.
+
+PDFs open in Preview. For ZIM content, use Kiwix. Calibre is an external ebook option, though protected or damaged books may still fail. Use **More**, the error screen or **Show in Finder** when the built-in reader cannot open a book. Protected, damaged or oversized books may still fail in an external reader. See [app handoffs](../ui/APP_INTEGRATIONS.md).
+
+## Browse or copy a repository
+
+Open **Library → Repos** for repositories in `knowledge/repos/`. **See more** includes `repositories/` and `projects/`. Select a repository to browse its files without refreshing the catalog.
+
+**Find on this computer** scans the entered folder on the Mac running the kit. Scans skip dependencies, caches, hidden folders and macOS Library. Limits are five seconds, eight levels, 20,000 directories and 500 repositories. Narrow the folder when results are incomplete. A discovery token expires after 30 minutes or another scan; scan again before copying if it expires. **Copy to SSD** preserves Git history, uncommitted and ignored files, including possible secrets. Keep the source idle and review it before copying. Existing destinations are kept. Copies go to `knowledge/repos/<chosen-name>` and are limited to 2 GB, 100,000 entries and a 64 MiB free-space reserve. Ordinary failure cleans up only the new destination.
+
+Linked worktrees, symbolic links and external Git object storage are rejected. An interrupted copy can leave a `.copy-in-progress` folder hidden from browsing and indexing. Preserve it for recovery. Refresh the catalog to search the copied text. Copying does not execute repository code or synchronize it with a remote.
 
 ## Poor or missing results
 
-Check that the SSD is mounted, content actually exists, indexing completed, and the file format is supported. A binary may be listed without an extractable passage. If a source is outdated, inspect edition and publication/verification dates; a new `indexed_at` timestamp cannot make it current.
-
-See [RAG and citations](../ai/rag.md), [content pipeline](../CONTENT.md) and [troubleshooting](../troubleshooting.md).
+Check the mounted drive, file format and indexing result. A new index date does not make an old source current. Inspect the edition and passage. If you need a cited answer, follow [local Chat](../ai/local-chat.md). Review [privacy](../privacy.md) before indexing sensitive files.
 
 ## Pack discovery and AI provenance
 
-The [phase-4 implementation](content-ai-provenance.md), pending deployment, adds a
-separate **Pack metadata matches** section to Search. It can find uninstalled
-content by catalog metadata, but a summary is not local passage evidence. Installed
-AI passages carry frozen receipt/document attribution. `ai.py ask 'catalog: ...'`
-performs an explicit metadata lookup; ordinary `ask` questions still require
-eligible indexed text. See the phase-4 notes for migration and validation limits.
+Pack and Knowledge Index matches are discovery metadata. For a claim about a document, open the installed passage and check its source. See the [technical provenance record](content-ai-provenance.md).
+
+## Specialist contracts and checks
+
+The [directory contract](knowledge-index.reference.md) records update/API limits.
+The [reader contract](../ui/READER.reference.md) covers isolation, saved state and
+dated browser evidence. The [repository contract](../ui/REPOSITORIES.reference.md)
+records copy and preview boundaries. [Specialist checks](../testing.md#check-directory-updates)
+cover an isolated directory update; use synthetic files for app and repository tests.

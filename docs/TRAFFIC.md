@@ -1,6 +1,7 @@
-# Repository traffic
+# Collect and read repository traffic
 
-The workflow runs at 04:27 UTC on release. It stores three CSVs as one
+The [traffic workflow](../.github/workflows/traffic.yml) is scheduled for 04:27 UTC
+and accepts manual runs on the `release` branch. It stores three CSVs as one
 AES-256-GCM encrypted file on the public traffic-history branch. Commit dates
 are public. Never commit plaintext exports or keys.
 
@@ -15,7 +16,7 @@ are public. Never commit plaintext exports or keys.
 3. After merging into release, run Daily repository traffic manually once.
    Verify a new traffic-history commit and decrypt it. A failed run leaves
    the previous commit intact. Investigate failures before 14 days elapse.
-   Public repositories may have schedules disabled after 60 days of inactivity.
+   Check that scheduled runs continue; a configured schedule alone does not prove collection.
 
 ## Export outside the checkout
 
@@ -31,11 +32,14 @@ private destination. The export replaces same-named files there.
   gh api 'repos/offlink-labs/offline-kit/contents/traffic.enc?ref=traffic-history' \
     -H 'Accept: application/vnd.github.raw+json' > "$dest/traffic.enc"
   read -rsp 'Archive key: ' TRAFFIC_KEY
+  printf '\n'
   export TRAFFIC_KEY
   node scripts/traffic.mjs export "$dest/traffic.enc" "$dest"
   echo "$dest"
 )
 ```
+
+## Read the exported counts
 
 Daily and weekly dates are GitHub UTC bucket starts. The first and current
 buckets may be partial. Blank cells mean missing data. The collector refreshes

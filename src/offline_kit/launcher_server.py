@@ -210,18 +210,16 @@ def main():
             parser.error('Launcher startup requires workspace identities and private stdio control')
         # No request paths, tokens, exceptions or library contents in logging output.
         logging.disable(logging.CRITICAL)
+        from .workspace_setup import SetupError, WorkspaceSetup
         try:
             # Foundation may already establish the child as group leader.
             if os.getpgrp() != os.getpid():
                 os.setsid()
             if os.getpgrp() != os.getpid():
                 raise RuntimeError('Owned process group unavailable')
-            from .workspace_setup import WorkspaceSetup
-            selected = WorkspaceSetup(args.resource_root).open({
-                'path':str(args.workspace), 'expected_workspace_identity':args.expected_workspace_identity,
+            selected = WorkspaceSetup(args.resource_root).dispatch({
+                'action':'start', 'path':str(args.workspace), 'expected_workspace_identity':args.expected_workspace_identity,
                 'expected_kit_id':args.expected_kit_id, 'expected_volume_uuid':args.expected_volume_uuid})
-            if selected['state'] != 'ready':
-                raise ValueError('Setup incomplete')
             context = RuntimeContext(args.resource_root, args.workspace, args.host_state_root, args.static_root)
             if context.workspace_identity_token != selected['workspace_identity']:
                 raise ValueError('Workspace changed after selection')
@@ -235,6 +233,9 @@ def main():
                 code, message = 'workspace_busy', 'Another launcher is using this kit. Close it and try again.'
             elif code in ('drive_changed', 'kit_changed', 'drive_unavailable', 'external_drive_required'):
                 code, message = 'workspace_unavailable', 'Reconnect the selected SSD and select the kit again.'
+            elif isinstance(error, SetupError):
+                # Preserve the shared service's safe, actionable retry guidance.
+                code, message = error.code, str(error)
             else:
                 code, message = 'startup_failed', 'The library could not start. Reconnect the SSD and try again.'
             print(json.dumps({'event':'error','code':code, 'message':message}), flush=True)

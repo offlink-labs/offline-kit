@@ -1,0 +1,1100 @@
+{
+  "schema_version": 1,
+  "scope": "disposable API-level fixtures",
+  "inventory_sha256": "62ae8eb909b3626d07c9b28bba31e29e481042d7607b37d6b6fced0e5b7afb79",
+  "implementation_sha256": {
+    "scripts/trace_data_journeys.py": "963c12d206cc0937de2de5b1498a9a08e7590ddf530c5c00b2d64641148f5800",
+    "src/offline_kit/workspace_setup.py": "1ce6ff7820e22b8d2fa0a353d5b75ff616526862eb288be9b62cee355536a41c",
+    "src/offline_kit/ui_memory.py": "3768a519fc761597b970341554ca811742f77a91a60ea44a1716d1a78d2a9cf1",
+    "src/offline_kit/diagnostics.py": "35f3285ae6d4c888ae67ae99392671c9e1d5a096974e9ec61a2c7dcef02b10d3",
+    "scripts/index.py": "4b59b16b4d6731108f8c597935a6954a34981008d94f21792e4aa6463736d582",
+    "scripts/ai.py": "0dc5a5417057d29f30c58e0be89de6c6b4367cfc8aa73cae81e1a4d35d48c4df",
+    "scripts/recovery.py": "32de7812aff77994895c8254edb570b9755856a068e447b17ab55dc358e1ad0e",
+    "scripts/upgrade_alpha4.py": "c3a2c3d11d4d4b8b2d01b56fead5a149389e7b79d4f492e0d1451a97d46fe01a"
+  },
+  "substitutions": [
+    "Setup volume inspection supplied by fixture; no installer runs.",
+    "Model request redirected from validated production loopback URL to disposable loopback HTTP server.",
+    "Export uses production diagnostic projection; browser download is simulated.",
+    "Update uses small synthetic manifest, emulated clone/swap, mocked APFS and stopped-process inspection.",
+    "Recovery uses real metadata copy/verify/restore with mount enforcement disabled."
+  ],
+  "limits": [
+    "Audit events are attempted mutations; snapshots verify persistent file changes. Native SQLite sidecars created and removed between snapshots are not observable through this hook.",
+    "The swap path is a harness-only stand-in for native atomic exchange. Existing ancestor mkdir attempts fail with EEXIST; no ancestor content is changed.",
+    "No OS packet capture, browser storage trace, real model process, child processes or physical-drive failure qualification.",
+    "Fixture preparation and cleanup are outside journey observations. Full #37 and #18 acceptance remains open."
+  ],
+  "journeys": [
+    {
+      "journey": "setup",
+      "checks": {
+        "created_ready": true,
+        "open_resume_preserve_identity": true
+      },
+      "mutation_attempts": [
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit",
+          "store": "workspace-boundary"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit/.setup.lock",
+          "store": "setup-working"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit/.setup-<id>.tmp",
+          "store": "setup-working"
+        },
+        {
+          "event": "os.link.source",
+          "path": "ssd/Kit/.setup-<id>.tmp",
+          "store": "setup-working"
+        },
+        {
+          "event": "os.link.destination",
+          "path": "ssd/Kit/kit.json",
+          "store": "kit-identity"
+        },
+        {
+          "event": "os.remove",
+          "path": "ssd/Kit/.setup-<id>.tmp",
+          "store": "setup-working"
+        },
+        {
+          "event": "os.rename.source",
+          "path": "ssd/Kit/.setup-<id>.tmp",
+          "store": "setup-working"
+        },
+        {
+          "event": "os.rename.destination",
+          "path": "ssd/Kit/setup-state.json",
+          "store": "kit-identity"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit/knowledge",
+          "store": "knowledge"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit/index",
+          "store": "index-boundary"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit/runtime",
+          "store": "runtime-boundary"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit/config",
+          "store": "workspace-config"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit/logs",
+          "store": "raw-logs"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "tmp/offline-kit-empty-index-<id>",
+          "store": "host-temporary"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "tmp/offline-kit-empty-index-<id>/index",
+          "store": "host-temporary"
+        },
+        {
+          "event": "open",
+          "path": "tmp/offline-kit-empty-index-<id>/index/catalog.sqlite",
+          "store": "host-temporary"
+        },
+        {
+          "event": "os.remove",
+          "path": "tmp/offline-kit-empty-index-<id>/index/catalog.sqlite",
+          "store": "host-temporary"
+        },
+        {
+          "event": "os.rmdir",
+          "path": "tmp/offline-kit-empty-index-<id>/index",
+          "store": "host-temporary"
+        },
+        {
+          "event": "os.rmdir",
+          "path": "tmp/offline-kit-empty-index-<id>",
+          "store": "host-temporary"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit/index/.setup-<id>.tmp",
+          "store": "setup-working"
+        },
+        {
+          "event": "os.link.source",
+          "path": "ssd/Kit/index/.setup-<id>.tmp",
+          "store": "setup-working"
+        },
+        {
+          "event": "os.link.destination",
+          "path": "ssd/Kit/index/catalog.sqlite",
+          "store": "catalog"
+        },
+        {
+          "event": "os.remove",
+          "path": "ssd/Kit/index/.setup-<id>.tmp",
+          "store": "setup-working"
+        },
+        {
+          "event": "os.rename.destination",
+          "path": "ssd/Kit/kit.json",
+          "store": "kit-identity"
+        }
+      ],
+      "persistent_changes": [
+        {
+          "path": "ssd/Kit/.setup.lock",
+          "before_sha256": null,
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "store": "setup-working"
+        },
+        {
+          "path": "ssd/Kit/index/catalog.sqlite",
+          "before_sha256": null,
+          "after_sha256": "03151c6dc9f4da96ee1b3c83e44cd58a6ca1aa0348344cb3fdb1ffdb8235af06",
+          "store": "catalog"
+        },
+        {
+          "path": "ssd/Kit/kit.json",
+          "before_sha256": null,
+          "after_sha256": "e3741fbd6b4ddb1e68fa685222a7c2a13406acb6c3cd76bcf28a8a4ab8dd71ec",
+          "store": "kit-identity"
+        },
+        {
+          "path": "ssd/Kit/setup-state.json",
+          "before_sha256": null,
+          "after_sha256": "1f82d2b38806a82b60e15bcf1008f2996ebfb3d2b20846af96e1385edde27575",
+          "store": "kit-identity"
+        }
+      ],
+      "network": [],
+      "observed_operations": [
+        "setup-local"
+      ],
+      "operations_missing_from_journey": [],
+      "unclassified_paths": [],
+      "stores_missing_from_journey": [],
+      "observed_stores": [
+        "catalog",
+        "host-temporary",
+        "index-boundary",
+        "kit-identity",
+        "knowledge",
+        "raw-logs",
+        "runtime-boundary",
+        "setup-working",
+        "workspace-boundary",
+        "workspace-config"
+      ]
+    },
+    {
+      "journey": "indexing",
+      "checks": {
+        "one_indexed_file_after_repeat": true,
+        "source_unchanged": true
+      },
+      "mutation_attempts": [
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit/index",
+          "store": "index-boundary"
+        }
+      ],
+      "persistent_changes": [
+        {
+          "path": "ssd/Kit/index/catalog.sqlite",
+          "before_sha256": "03151c6dc9f4da96ee1b3c83e44cd58a6ca1aa0348344cb3fdb1ffdb8235af06",
+          "after_sha256": "8e7643a200698727ea26f0eb167ecd632a0ef159d71b31a9d155c951e73ff702",
+          "store": "catalog"
+        }
+      ],
+      "network": [],
+      "observed_operations": [
+        "index-local"
+      ],
+      "operations_missing_from_journey": [],
+      "unclassified_paths": [],
+      "stores_missing_from_journey": [],
+      "observed_stores": [
+        "catalog",
+        "index-boundary"
+      ]
+    },
+    {
+      "journey": "chat",
+      "checks": {
+        "exchange_persisted": true,
+        "restart_preserves_saved_exchange": true,
+        "auto_save_off_respected": true,
+        "delete_memory_clears_exchange": true,
+        "intended_endpoint_verified": true
+      },
+      "mutation_attempts": [
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit/runtime/ui",
+          "store": "runtime-boundary"
+        }
+      ],
+      "persistent_changes": [
+        {
+          "path": "ssd/Kit/runtime/ui/state.sqlite",
+          "before_sha256": null,
+          "after_sha256": "b66d690667a0e6bb41e97bf3553f353e078330ecd5759362a70a4b68283f0b7d",
+          "store": "ui-database"
+        }
+      ],
+      "network": [
+        {
+          "event": "socket.getaddrinfo",
+          "destination": "fixture-loopback",
+          "allowed": true
+        },
+        {
+          "event": "socket.connect",
+          "destination": "fixture-loopback",
+          "allowed": true
+        }
+      ],
+      "observed_operations": [
+        "local-inference"
+      ],
+      "operations_missing_from_journey": [],
+      "unclassified_paths": [],
+      "stores_missing_from_journey": [],
+      "observed_stores": [
+        "runtime-boundary",
+        "ui-database"
+      ]
+    },
+    {
+      "journey": "export",
+      "checks": {
+        "private_fields_excluded": true,
+        "saved_bytes_equal_preview": true
+      },
+      "mutation_attempts": [
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit/runtime",
+          "store": "runtime-boundary"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit/runtime/ui",
+          "store": "runtime-boundary"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit/runtime/ui/diagnostics",
+          "store": "diagnostics"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit/runtime/ui/diagnostics/store.lock",
+          "store": "diagnostics"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit/runtime/ui/diagnostics/events.next",
+          "store": "diagnostics"
+        },
+        {
+          "event": "os.rename.source",
+          "path": "ssd/Kit/runtime/ui/diagnostics/events.next",
+          "store": "diagnostics"
+        },
+        {
+          "event": "os.rename.destination",
+          "path": "ssd/Kit/runtime/ui/diagnostics/events.json",
+          "store": "diagnostics"
+        },
+        {
+          "event": "os.remove",
+          "path": "ssd/Kit/runtime/ui/diagnostics/events.next",
+          "store": "diagnostics"
+        },
+        {
+          "event": "open",
+          "path": "exports/offline-kit-support-report.json",
+          "store": "exports"
+        }
+      ],
+      "persistent_changes": [
+        {
+          "path": "exports/offline-kit-support-report.json",
+          "before_sha256": null,
+          "after_sha256": "29a9c54417e5c4edc0487a86783f719e7451632dfad7a0f58b4b1fe732b3095d",
+          "store": "exports"
+        },
+        {
+          "path": "ssd/Kit/runtime/ui/diagnostics/events.json",
+          "before_sha256": null,
+          "after_sha256": "e659876ac32affe06ae8a99e6da4c47d68b636c4b22d4d4ffe637db91f57a2c7",
+          "store": "diagnostics"
+        },
+        {
+          "path": "ssd/Kit/runtime/ui/diagnostics/store.lock",
+          "before_sha256": null,
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "store": "diagnostics"
+        }
+      ],
+      "network": [],
+      "observed_operations": [
+        "export-local"
+      ],
+      "operations_missing_from_journey": [],
+      "unclassified_paths": [],
+      "stores_missing_from_journey": [],
+      "observed_stores": [
+        "diagnostics",
+        "exports",
+        "runtime-boundary"
+      ]
+    },
+    {
+      "journey": "restore",
+      "checks": {
+        "metadata_round_trip": true,
+        "ui_and_knowledge_excluded": true
+      },
+      "mutation_attempts": [
+        {
+          "event": "os.mkdir",
+          "path": "<existing-fixture-ancestor>",
+          "store": "host-boundary"
+        },
+        {
+          "event": "os.mkdir",
+          "path": ".offline-kit-backup-<id>",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "os.mkdir",
+          "path": ".offline-kit-backup-<id>/config",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "open",
+          "path": ".offline-kit-backup-<id>/config/fixture.json",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "os.mkdir",
+          "path": ".offline-kit-backup-<id>/projects",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "open",
+          "path": ".offline-kit-backup-<id>/projects/fixture.txt",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "open",
+          "path": ".offline-kit-backup-<id>/manifest.json",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "os.mkdir",
+          "path": ".offline-kit-restore-<id>",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "os.mkdir",
+          "path": ".offline-kit-restore-<id>/config",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "open",
+          "path": ".offline-kit-restore-<id>/config/fixture.json",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "os.chmod",
+          "path": ".offline-kit-restore-<id>/config/fixture.json",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "os.mkdir",
+          "path": ".offline-kit-restore-<id>/projects",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "open",
+          "path": ".offline-kit-restore-<id>/projects/fixture.txt",
+          "store": "recovery-staging"
+        },
+        {
+          "event": "os.chmod",
+          "path": ".offline-kit-restore-<id>/projects/fixture.txt",
+          "store": "recovery-staging"
+        }
+      ],
+      "persistent_changes": [
+        {
+          "path": "backup/config/fixture.json",
+          "before_sha256": null,
+          "after_sha256": "218589323cbe80b7ed077e3ee36f1663e7cb5f8f4e4ad02c938ad8a5c2c5a6b9",
+          "store": "backup-output"
+        },
+        {
+          "path": "backup/manifest.json",
+          "before_sha256": null,
+          "after_sha256": "04576ebcbef0950135463abf3a37fd51f25301de0956361753dd33eeb4a95907",
+          "store": "backup-output"
+        },
+        {
+          "path": "backup/projects/fixture.txt",
+          "before_sha256": null,
+          "after_sha256": "ff7f12b46f8ce644e57075c1987e946b10662cb177a047668edc267646eec4aa",
+          "store": "backup-output"
+        },
+        {
+          "path": "restored/config/fixture.json",
+          "before_sha256": null,
+          "after_sha256": "218589323cbe80b7ed077e3ee36f1663e7cb5f8f4e4ad02c938ad8a5c2c5a6b9",
+          "store": "workspace-config"
+        },
+        {
+          "path": "restored/projects/fixture.txt",
+          "before_sha256": null,
+          "after_sha256": "ff7f12b46f8ce644e57075c1987e946b10662cb177a047668edc267646eec4aa",
+          "store": "projects"
+        }
+      ],
+      "network": [],
+      "observed_operations": [
+        "backup-restore"
+      ],
+      "operations_missing_from_journey": [],
+      "unclassified_paths": [],
+      "stores_missing_from_journey": [],
+      "observed_stores": [
+        "backup-output",
+        "host-boundary",
+        "projects",
+        "recovery-staging",
+        "workspace-config"
+      ]
+    },
+    {
+      "journey": "update",
+      "checks": {
+        "ui_state_preserved_on_update": true,
+        "rollback_restores_old_copy": true,
+        "later_edit_blocked_by_default": true,
+        "later_edit_retained_in_adjacent_copy_only": true
+      },
+      "mutation_attempts": [
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup",
+          "store": "workspace-boundary"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/.setup.lock",
+          "store": "setup-working"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/.setup.lock",
+          "store": "setup-working"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/.setup.lock",
+          "store": "setup-working"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/frontend",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/frontend/dist",
+          "store": "static-interface"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/frontend/dist/index.html",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/frontend/dist/index.html",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/frontend/dist/index.html",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/frontend/dist",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/frontend/dist",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/frontend",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/frontend",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/config",
+          "store": "workspace-config"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/config/fixture.json",
+          "store": "workspace-config"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/config/fixture.json",
+          "store": "workspace-config"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/config/fixture.json",
+          "store": "workspace-config"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/config",
+          "store": "workspace-config"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/config",
+          "store": "workspace-config"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/projects",
+          "store": "projects"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/projects/fixture.txt",
+          "store": "projects"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/projects/fixture.txt",
+          "store": "projects"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/projects/fixture.txt",
+          "store": "projects"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/projects",
+          "store": "projects"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/projects",
+          "store": "projects"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/runtime",
+          "store": "runtime-boundary"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui",
+          "store": "runtime-boundary"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/state.sqlite",
+          "store": "ui-database"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/state.sqlite",
+          "store": "ui-database"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/state.sqlite",
+          "store": "ui-database"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics",
+          "store": "diagnostics"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics/events.json",
+          "store": "diagnostics"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics/events.json",
+          "store": "diagnostics"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics/events.json",
+          "store": "diagnostics"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics/store.lock",
+          "store": "diagnostics"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics/store.lock",
+          "store": "diagnostics"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics/store.lock",
+          "store": "diagnostics"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics",
+          "store": "diagnostics"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics",
+          "store": "diagnostics"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui",
+          "store": "runtime-boundary"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/runtime/ui",
+          "store": "runtime-boundary"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/runtime",
+          "store": "runtime-boundary"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/runtime",
+          "store": "runtime-boundary"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/manual",
+          "store": "static-interface"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/manual/index.html",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/manual/index.html",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/manual/index.html",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/manual",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/manual",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/logs",
+          "store": "raw-logs"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/logs",
+          "store": "raw-logs"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/logs",
+          "store": "raw-logs"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/knowledge",
+          "store": "knowledge"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/knowledge/note.txt",
+          "store": "knowledge"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/knowledge/note.txt",
+          "store": "knowledge"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/knowledge/note.txt",
+          "store": "knowledge"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/knowledge",
+          "store": "knowledge"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/knowledge",
+          "store": "knowledge"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/scripts",
+          "store": "shipped-resources"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/scripts/fixture.py",
+          "store": "shipped-resources"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/scripts/fixture.py",
+          "store": "shipped-resources"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/scripts/fixture.py",
+          "store": "shipped-resources"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/scripts",
+          "store": "shipped-resources"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/scripts",
+          "store": "shipped-resources"
+        },
+        {
+          "event": "os.mkdir",
+          "path": "ssd/Kit.alpha4-backup/index",
+          "store": "index-boundary"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/index/catalog.sqlite",
+          "store": "catalog"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/index/catalog.sqlite",
+          "store": "catalog"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/index/catalog.sqlite",
+          "store": "catalog"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/index",
+          "store": "index-boundary"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/index",
+          "store": "index-boundary"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/setup-state.json",
+          "store": "kit-identity"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/setup-state.json",
+          "store": "kit-identity"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/setup-state.json",
+          "store": "kit-identity"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/kit.json",
+          "store": "kit-identity"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/kit.json",
+          "store": "kit-identity"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/kit.json",
+          "store": "kit-identity"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup",
+          "store": "workspace-boundary"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup",
+          "store": "workspace-boundary"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/config/alpha4-upgrade.json",
+          "store": "shipped-resources"
+        },
+        {
+          "event": "os.utime",
+          "path": "ssd/Kit.alpha4-backup/config/alpha4-upgrade.json",
+          "store": "shipped-resources"
+        },
+        {
+          "event": "os.chmod",
+          "path": "ssd/Kit.alpha4-backup/config/alpha4-upgrade.json",
+          "store": "shipped-resources"
+        },
+        {
+          "event": "os.rename.source",
+          "path": "ssd/Kit.alpha4-backup/frontend/dist",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.rename.destination",
+          "path": "ssd/Kit.alpha4-backup/frontend/dist.alpha4",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.rename.source",
+          "path": "ssd/Kit.alpha4-backup/manual",
+          "store": "static-interface"
+        },
+        {
+          "event": "os.rename.destination",
+          "path": "ssd/Kit.alpha4-backup/manual.alpha4",
+          "store": "static-interface"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit.alpha4-backup/.alpha5-rollback.json",
+          "store": "upgrade-copy"
+        },
+        {
+          "event": "os.rename.source",
+          "path": "ssd/Kit",
+          "store": "workspace-boundary"
+        },
+        {
+          "event": "os.rename.destination",
+          "path": "swap",
+          "store": "host-temporary"
+        },
+        {
+          "event": "os.rename.source",
+          "path": "ssd/Kit.alpha4-backup",
+          "store": "workspace-boundary"
+        },
+        {
+          "event": "os.rename.destination",
+          "path": "ssd/Kit",
+          "store": "workspace-boundary"
+        },
+        {
+          "event": "os.rename.source",
+          "path": "swap",
+          "store": "host-temporary"
+        },
+        {
+          "event": "os.rename.destination",
+          "path": "ssd/Kit.alpha4-backup",
+          "store": "workspace-boundary"
+        },
+        {
+          "event": "open",
+          "path": "ssd/Kit/projects/fixture.txt",
+          "store": "projects"
+        }
+      ],
+      "persistent_changes": [
+        {
+          "path": "ssd/Kit.alpha4-backup/.alpha5-rollback.json",
+          "before_sha256": null,
+          "after_sha256": "817a4ecd446d59584a3c785ce9269785c15c764b2c180b441eaa50ae2fd9095b",
+          "store": "upgrade-copy"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/.setup.lock",
+          "before_sha256": null,
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "store": "setup-working"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/config/alpha4-upgrade.json",
+          "before_sha256": null,
+          "after_sha256": "963699bd6b755aca1590be1ff922046b3b91783e0197d247cf00d8d5b44ac801",
+          "store": "shipped-resources"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/config/fixture.json",
+          "before_sha256": null,
+          "after_sha256": "218589323cbe80b7ed077e3ee36f1663e7cb5f8f4e4ad02c938ad8a5c2c5a6b9",
+          "store": "workspace-config"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/frontend/dist.alpha4/index.html",
+          "before_sha256": null,
+          "after_sha256": "dd842600456cdda66a29d2ffd4e6c3c0e9bbdf4201883abdfe1189862f48418b",
+          "store": "static-interface"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/frontend/dist/index.html",
+          "before_sha256": null,
+          "after_sha256": "72168ecf589ac573fc209766fafd6d9ca3933cb2c574bd74199d19210dede80a",
+          "store": "static-interface"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/index/catalog.sqlite",
+          "before_sha256": null,
+          "after_sha256": "8e7643a200698727ea26f0eb167ecd632a0ef159d71b31a9d155c951e73ff702",
+          "store": "catalog"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/kit.json",
+          "before_sha256": null,
+          "after_sha256": "e3741fbd6b4ddb1e68fa685222a7c2a13406acb6c3cd76bcf28a8a4ab8dd71ec",
+          "store": "kit-identity"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/knowledge/note.txt",
+          "before_sha256": null,
+          "after_sha256": "502110b20eac796e319100cb7830a4631e9567a019dad5e5dd6c35abed4a0b5e",
+          "store": "knowledge"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/manual.alpha4/index.html",
+          "before_sha256": null,
+          "after_sha256": "dd842600456cdda66a29d2ffd4e6c3c0e9bbdf4201883abdfe1189862f48418b",
+          "store": "static-interface"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/manual/index.html",
+          "before_sha256": null,
+          "after_sha256": "72168ecf589ac573fc209766fafd6d9ca3933cb2c574bd74199d19210dede80a",
+          "store": "static-interface"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/projects/fixture.txt",
+          "before_sha256": null,
+          "after_sha256": "1cc956792ff277829cbc6d4c077555c83f090065e0eb6c58e3c157f6dd1e7a18",
+          "store": "projects"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics/events.json",
+          "before_sha256": null,
+          "after_sha256": "e659876ac32affe06ae8a99e6da4c47d68b636c4b22d4d4ffe637db91f57a2c7",
+          "store": "diagnostics"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/diagnostics/store.lock",
+          "before_sha256": null,
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "store": "diagnostics"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/runtime/ui/state.sqlite",
+          "before_sha256": null,
+          "after_sha256": "b66d690667a0e6bb41e97bf3553f353e078330ecd5759362a70a4b68283f0b7d",
+          "store": "ui-database"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/scripts/fixture.py",
+          "before_sha256": null,
+          "after_sha256": "72168ecf589ac573fc209766fafd6d9ca3933cb2c574bd74199d19210dede80a",
+          "store": "shipped-resources"
+        },
+        {
+          "path": "ssd/Kit.alpha4-backup/setup-state.json",
+          "before_sha256": null,
+          "after_sha256": "1f82d2b38806a82b60e15bcf1008f2996ebfb3d2b20846af96e1385edde27575",
+          "store": "kit-identity"
+        }
+      ],
+      "network": [],
+      "observed_operations": [
+        "upgrade-local"
+      ],
+      "operations_missing_from_journey": [],
+      "unclassified_paths": [],
+      "stores_missing_from_journey": [],
+      "observed_stores": [
+        "catalog",
+        "diagnostics",
+        "host-temporary",
+        "index-boundary",
+        "kit-identity",
+        "knowledge",
+        "projects",
+        "raw-logs",
+        "runtime-boundary",
+        "setup-working",
+        "shipped-resources",
+        "static-interface",
+        "ui-database",
+        "upgrade-copy",
+        "workspace-boundary",
+        "workspace-config"
+      ]
+    }
+  ]
+}

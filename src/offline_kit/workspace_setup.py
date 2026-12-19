@@ -484,6 +484,15 @@ class WorkspaceSetup:
                 self._check(path, guard, pin)
                 return self._result(path, volume, pin, data, ready)
 
+    def start(self, request):
+        """Read-only readiness decision shared by the setup bridge and launcher."""
+        selected = self.open(request)
+        if selected.get('recovery_status') == 'catalog_recovery_required':
+            raise SetupError('catalog_recovery_required', selected['recovery_message'])
+        if selected['state'] != 'ready':
+            raise SetupError('setup_incomplete', 'Setup is incomplete. Select this kit and resume setup before starting it.')
+        return selected
+
     def resume(self, request):
         if not isinstance(request.get('expected_workspace_identity'), str):
             raise SetupError('selection_required', 'Select and review the workspace before resuming setup.')
@@ -593,7 +602,7 @@ class WorkspaceSetup:
             return self._result(path, volume, pin, data, True)
 
     def dispatch(self, request):
-        if not isinstance(request, dict) or request.get('action') not in ('inspect','create','open','resume','repair_samples'):
+        if not isinstance(request, dict) or request.get('action') not in ('inspect','create','open','start','resume','repair_samples'):
             raise SetupError('invalid_request', 'Choose a supported setup action.')
         from .sample_library import SampleError, load_bundle
         try:

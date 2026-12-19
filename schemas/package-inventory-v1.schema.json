@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Offline Kit package inventory v1",
+  "description": "Integrity metadata only. scripts/package_inventory.py additionally enforces canonical Unicode paths, duplicate-key rejection, and case/file-directory collision checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "package_id", "package_version", "source_commit", "archive", "files"],
+  "properties": {
+    "schema_version": {"const": 1, "type": "integer"},
+    "package_id": {"$ref": "#/$defs/identifier"},
+    "package_version": {"$ref": "#/$defs/identifier"},
+    "source_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "archive": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "bytes", "sha256"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 255, "pattern": "^[^/\\\\:]+$"},
+        "bytes": {"$ref": "#/$defs/bytes"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "files": {
+      "type": "array", "minItems": 1, "maxItems": 20000,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["path", "bytes", "sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "maxLength": 4096},
+          "bytes": {"$ref": "#/$defs/bytes"},
+          "sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}$"},
+    "bytes": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

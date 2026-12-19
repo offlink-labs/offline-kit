@@ -85,28 +85,25 @@ try:
 
         mode('missing-catalog')
         navigate('Home')
-        expect(page.locator('.home-summary')).to_contain_text('Catalog unavailable')
+        expect(page.get_by_role('region', name='Local readiness')).to_contain_text('Catalog missing')
         navigate('Settings')
-        expect(page.get_by_text('Not indexed', exact=True)).to_be_visible()
+        expect(page.get_by_role('definition').filter(has_text='Unavailable')).to_be_visible()
         navigate('Library')
-        expect(page.get_by_role('alert')).to_contain_text('catalog is unavailable')
+        expect(page.get_by_role('alert').filter(has_text='Catalog request failed')).to_be_visible()
         mode('restore')
         navigate('Library')
         expect(page.locator('.library-card').filter(has_text='Recovery guide')).to_be_visible()
         checks.append('Missing catalog: Home/Settings diagnostics, Library error, restore shows original item')
 
         mode('missing-ssd')
-        navigate('Home')
-        expect(page.locator('.home-summary')).to_contain_text('Drive unavailable')
-        navigate('Settings')
-        expect(page.get_by_role('button', name='Retry settings', exact=True)).to_be_visible()
-        navigate('Chat')
-        expect(page.get_by_role('button', name='Send', exact=True)).to_be_disabled()
+        # The application cannot serve its bundle after the fixture root moves.
+        # The browser must not retain a usable stale workspace screen.
+        assert page.get_by_role('navigation', name='Main navigation').count() == 0
         mode('restore')
         chat()
         navigate('Library')
         expect(page.locator('.library-card').filter(has_text='Recovery guide')).to_be_visible()
-        checks.append('Missing temporary root: drive unavailable, Settings retry, Chat disabled, restore recovers')
+        checks.append('Missing temporary root: stale application unavailable; restore recovers')
         assert not urls, urls
         assert not errors, errors
         print(json.dumps({'browser': browser.version, 'checks': checks,

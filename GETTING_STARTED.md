@@ -1,135 +1,130 @@
-# Getting started
+# Get started with Offline Kit
 
-This guide takes you from a fresh checkout to the OFFLINE-KIT browser app on a compatible Mac.
+If you’ve used this drive on this Mac before, unlock it and [open the app](#5-open-the-app). On a different Mac, [check the runtime first](docs/OFFLINE_REBUILD.md#alternate-paths-and-accounts).
 
-## Alpha.6 RC1 physical test build
-
-From the folder containing both supplied files, run `shasum -a 256 -c offline-kit-alpha6-rc1.tar.gz.sha256`. Stop if verification fails. Extract the verified archive into an empty folder. Keep your earlier installation intact. See the [candidate notes](docs/releases/v0.1.0-alpha.6-rc.1.md).
+For a new kit, stay online through setup. Before you disconnect, you’ll find a sample train ticket. Then you’ll look it up again offline.
 
 ## What you need
 
 - An Apple Silicon Mac running macOS 14 or later.
-- A dedicated external SSD or USB flash drive formatted as APFS (encryption recommended). Setup expects the working copy to live somewhere below `/Volumes/<drive-name>`.
-- An internet connection for the initial software and model setup.
-- Enough free SSD space for the runtime, local AI models, and any content packs you choose to add. The two default models use about 2.7 GB in total; the starter content profile is optional.
-
-OFFLINE-KIT is designed for a portable SSD workspace. It is not a one-click Mac app, and setup installs host tools on macOS. Use a drive dedicated to this workspace. Formatting erases the selected disk; skip formatting if the drive already has a suitable filesystem and back up anything you need.
+- A writable external SSD or USB flash drive formatted as APFS. We recommend encryption. An SSD usually handles indexing faster.
+- About 2.7 GB for the two default models, plus room for the extracted kit, Python, caches, index and any content you choose.
+- Apple Command Line Tools for online setup. You can check for them before using Make.
 
 ## 1. Prepare the SSD
 
-FAT32 and exFAT are not supported. Check the existing format with `diskutil info /Volumes/OFFLINE-KIT`. Back up all files before formatting. If the drive is new or you intend to erase it, use Disk Utility to format the external drive as **APFS (Encrypted)** with the name `OFFLINE-KIT`. Confirm that Disk Utility has selected the external physical disk before erasing.
+Connect and unlock your drive. In Finder, check its name and available space. These examples use a drive called `OFFLINE-KIT`. Substitute your drive’s name and keep the quotes around paths with spaces.
 
-After mounting, the drive should appear at:
-
-```text
-/Volumes/OFFLINE-KIT
+```sh
+diskutil info "/Volumes/OFFLINE-KIT"
 ```
+
+If the format is APFS and you can write to the drive, keep it as it is. FAT32 and exFAT lack features the kit needs for private files and links.
+
+**Erasing a drive destroys its contents.** If the format is incompatible, use a different APFS drive or verify a separate backup first. Only if you intend to erase the drive, open Disk Utility, choose **View → Show All Devices** and identify the external disk by name and capacity. Choose GUID Partition Map and APFS (Encrypted). Keep the password somewhere safe.
 
 ## 2. Put the project on the SSD
 
-Download the named setup archive under Assets on the [GitHub release page](https://github.com/offlink-labs/offline-kit/releases). Extract it into an empty folder on the SSD. These instructions use this example location:
+Under **Assets** on the [Alpha.5 release page](https://github.com/offlink-labs/offline-kit/releases/tag/v0.1.0-alpha.5), download `offline-kit-alpha5.tar.gz` and its `.sha256` file into the same folder. The automatic source archives omit the built interface.
 
-```text
-/Volumes/OFFLINE-KIT/offline-kit
+In Terminal, open the download folder and check the archive. For files saved in Downloads, use the following commands.
+
+```sh
+cd ~/Downloads
+shasum -a 256 -c offline-kit-alpha5.tar.gz.sha256
 ```
 
-The folder should contain `bootstrap.sh`, `Makefile`, `scripts/`, and `frontend/dist/`. A clean source clone does not include all runtime dependencies, model weights or a compiled UI. Stage a verified bundle or follow the [UI build instructions](docs/ui/TECHNICAL_ARCHITECTURE.md) and [offline rebuild guide](docs/OFFLINE_REBUILD.md); the normal launcher does not build the UI. Keep the folder name `offline-kit`; commands below use that path.
+Wait for **OK**. If the check fails, stop and download both files again. Extract the verified archive into an empty folder on the external drive. Keep any earlier installation separate. For an Alpha.4 upgrade, follow the [upgrade and rollback instructions](docs/releases/v0.1.0-alpha.5.md#optional-upgrade-from-alpha4) in the release notes.
+
+Find the folder containing `bootstrap.sh`, `Makefile`, `scripts/` and `frontend/dist/index.html`. Use that folder for the remaining commands.
 
 ## 3. Check the setup plan
 
-Open Terminal and run:
-
 ```sh
-cd /Volumes/OFFLINE-KIT/offline-kit
+cd "/Volumes/OFFLINE-KIT/offline-kit"
 bash bootstrap.sh plan
-```
-
-Complete the online setup in step 4 before running library, content, or indexing Make targets. Those commands use the provisioned Python when available.
-
-This read-only plan reports the Mac, available tools, and what online setup would install. Run it from the external drive to check the volume metadata. Resolve any storage errors before continuing, then run `bash bootstrap.sh storage-check` to test permissions and links using temporary files. If the selected Apple Command Line Tools are missing, check without invoking Make:
-
-```sh
 bash bootstrap.sh developer-tools
+bash bootstrap.sh storage-check
 ```
 
-Follow the instructions it prints, then rerun the plan. The online setup requires working Git and Make from Apple's Command Line Tools.
+Read the plan before installing anything. If Git or Make is missing, follow [Set up Git and Make](docs/OFFLINE_REBUILD.md#before-git-or-make-on-a-new-mac) and repeat the check. The storage check creates temporary files to test permissions and links. If it fails, [check the drive](docs/troubleshooting.md#check-the-drive) before continuing.
 
 ## 4. Set up the local runtime
 
-When you are ready to install the listed tools and download the two default models:
+Online setup uses Homebrew to install missing tools including Git, uv and Ollama. It asks before installing Homebrew and installs VS Code if it finds neither VS Code nor Cursor. It creates the Python environment on your drive, downloads missing `gemma3:1b` and `qwen2.5-coder:3b` models, tests local inference and indexes the library.
 
 ```sh
 bash bootstrap.sh setup-online
-make doctor
+bash bootstrap.sh doctor
 ```
 
-Offline Kit uses its own loopback Ollama endpoint on port 11435. An existing Ollama desktop service on port 11434 can remain running. If port 11435 is occupied, setup stops without terminating any unrelated service.
-
-Setup uses Homebrew for missing host tools and asks before installing Homebrew. It also installs VS Code if neither VS Code nor Cursor is already present. It creates runtime folders on the SSD, sets up the Python sample environment, starts the local Ollama service, downloads `gemma3:1b` and `qwen2.5-coder:3b`, then checks local inference. It does not install the large optional knowledge archives.
+Look for **Online setup complete**. If a download stops, [resume setup](docs/troubleshooting.md#resume-setup) in the same folder. Wait for setup to finish before running content or indexing commands.
 
 ## 5. Open the app
 
-Start the browser app:
+In Terminal, open the folder containing `bootstrap.sh` on the mounted drive.
 
 ```sh
+cd "/Volumes/OFFLINE-KIT/offline-kit"
 bash scripts/serve_ui_offline.sh
 ```
 
-Leave Terminal open. When launched interactively in Terminal, the app opens in your default browser after the local server is ready. If no browser opens, use the printed address (usually [http://127.0.0.1:8011/](http://127.0.0.1:8011/)). Select **Search** to try the sample library. The app is served from your Mac; it is not a public website. Home, Search, Library, Download, and Settings are available. Search, Library, and Chat share offline artist, author, and book passage lookups. Other Chat questions use the local Ollama model with eligible indexed sources.
+Leave Terminal open. Your default browser should open on this Mac. If it doesn’t, open the local address printed in Terminal, usually `http://127.0.0.1:8011/`. The standard launcher opens directly. If you configured password login, use the credentials for that configuration.
 
-Your kit includes two introductory exercises. Start with [Start Here](knowledge/START_HERE.md). Go straight to **Find your platform** and search for **Moonberry Express** in the app. Then try [Add Your First File](knowledge/ADD_YOUR_FIRST_FILE.md) with something of your own.
+The launcher and Python CLI check the same workspace, built interface and local runtime before starting the browser service. Missing interface or runtime files stop startup with a repair message. A missing search index or model allows the recovery tools to open; follow the warning to restore Search or Chat. These checks do not download files.
 
-Press **Ctrl-C** in the Terminal window to stop the browser app.
+To leave the browser closed at launch, use `OFFLINE_KIT_NO_BROWSER=1 bash scripts/serve_ui_offline.sh`. The Python CLI also accepts `--no-browser`.
 
-To start without opening a browser, run `OFFLINE_KIT_NO_BROWSER=1 bash scripts/serve_ui_offline.sh`. Redirected/noninteractive launches and private login-FD handoffs do not open a browser. Direct CLI users can also pass `--no-browser` to `python -m offline_kit.cli_server`. Existing authentication still applies; credentials are never placed in the opened URL.
+Open **Search**, enter **Moonberry Express** and open **Start Here**. Find the platform number on the ticket. If you can’t find it, [check the catalog](docs/troubleshooting.md#catalog-recovery).
 
 ## 6. Add optional starter content
 
-Review the starter pack plan before downloading anything:
+The ticket exercise works without extra packs. To add a pack, open another Terminal window in the kit folder while online. Review the sources and estimated size first.
 
 ```sh
 make content-plan PROFILE=starter
 ```
 
-If the sources and storage estimate look right, install the pack and refresh the local index:
+If you want these files, run the following commands with a 2 GB download limit.
 
 ```sh
 make content-install PROFILE=starter MAX_GB=2
 make index
+make content-status PROFILE=starter
 ```
 
-Downloads are opt-in. See `make content-list` for available profiles and `make content-status PROFILE=starter` to check the local pack. For a different pack, review its plan before installing.
+Use `make content-list` to see other profiles. To test a file of your own, copy a short, non-sensitive text file into `knowledge/` and run `make index`. See [Add Your First File](knowledge/ADD_YOUR_FIRST_FILE.md). The index can contain text from those files.
 
 ## 7. Try it without internet
 
-After the software, models, and any selected content are installed, disconnect Wi-Fi and reopen the app. First use Search with a phrase from indexed content and inspect a matching passage. Then open Chat, confirm the local model is ready, and ask a question answered by that passage. Without matching eligible content, Chat can refuse with “No matching catalog content found”; that does not by itself mean model setup failed. `make chat` provides ordinary CLI model chat without catalog retrieval. UI Chat answers cite retrieved local material; unsupported content may not be indexed or answerable.
+1. Turn off Wi-Fi and disconnect Ethernet and any other internet connection.
+2. Search for **Moonberry Express** again. Open the [ticket](knowledge/START_HERE.md) in the app and check the platform number.
+3. In **Chat**, check that a model is ready. Ask about a fact in an indexed document. Open the citation and compare the answer with the passage. If Chat finds no matching content, [check the source and model separately](docs/troubleshooting.md#check-chat).
+4. Try a file you’ll need later. Check that you can read the passage you need, even if the filename already appears in Search.
 
-To stop the local services and safely eject the SSD:
+## Safe shutdown and removal
+
+Press **Control-C** in the launcher window. Close files and any other Terminal windows using the drive. From your home folder, run the eject script using your actual kit path.
 
 ```sh
 cd ~
-bash /Volumes/OFFLINE-KIT/offline-kit/scripts/eject_offline.sh
+bash "/Volumes/OFFLINE-KIT/offline-kit/scripts/eject_offline.sh"
 ```
 
-Wait for the terminal to report **Safe to unplug** before removing the drive.
+Wait for **Safe to unplug**. If the drive is busy, [check what’s still open](docs/troubleshooting.md#eject-a-busy-drive). Reconnect, unlock and open the app again while offline. Check that the ticket is still there.
 
 ## Troubleshooting and limits
 
-See [Common onboarding issues](docs/onboarding/TROUBLESHOOTING.md), [Storage compatibility](docs/onboarding/STORAGE_COMPATIBILITY.md), and the [first-run checklist](docs/onboarding/FIRST_RUN_CHECKLIST.md).
-
-- If setup says the checkout is not under `/Volumes`, move the project folder onto the mounted external SSD and rerun it.
-- If `make` prompts you to install developer tools, stop and follow the output of `bash bootstrap.sh developer-tools`.
-- If Chat is unavailable, the rest of the browser app may still work. See [automated offline Ollama setup](docs/OLLAMA_OFFLINE_SETUP.md).
-- Setup and runtime are currently targeted at Apple Silicon Macs on macOS 14 or later. Other hardware and operating systems are not covered by this alpha path.
-- The local index can include text from files you add. Keep the SSD encrypted and review the technical guide's indexing limits before indexing personal files.
-- Offline coverage depends on what you install beforehand. Content freshness, completeness, and retrieval quality vary; test the exact material you need before relying on it.
-
-For the full setup, recovery, privacy, portability, and feature details, see [TECHNICAL_GUIDE.md](TECHNICAL_GUIDE.md) and the linked project documentation.
-
-## Questions and recommendations
-
-Email us at [support@offlinekit.org](mailto:support@offlinekit.org).
+[Find a setup or search problem](docs/troubleshooting.md), [rebuild a runtime](docs/OFFLINE_REBUILD.md) or [check what a backup includes](docs/RECOVERY.md).
 
 ## Take a map offline
 
-In **Library → Maps**, choose **Custom area** on the world map. Search for a place or enter coordinates, frame the area, check its size and choose **Download and install**. Follow the [custom map guide](docs/maps/CUSTOM_AREAS.md) to verify it after disconnecting.
+While online, open **Library → Maps → Custom area**. Check coverage and size before downloading. [Verify your map offline](docs/maps/CUSTOM_AREAS.md).
+
+## Questions and recommendations
+
+[Review what to include in a support request](docs/troubleshooting.md#make-a-good-bug-report) before emailing [support@offlinekit.org](mailto:support@offlinekit.org).
+
+<a id="alpha6-rc1-physical-test-build"></a>
+
+For an assigned Alpha.6 RC1 trial, use the [candidate notes](docs/releases/v0.1.0-alpha.6-rc.1.md) in `docs/releases/v0.1.0-alpha.6-rc.1.md` and the checksum supplied with that build.

@@ -18,6 +18,7 @@ class UpgradeTests(unittest.TestCase):
         self.assertIn('scripts/ai.py', old)
         self.assertIn('THIRD_PARTY_NOTICES.md', old)
         self.assertIn('docs/releases/v0.1.0-alpha.6-rc.1.md', ADDITIONS)
+        self.assertIn('src/offline_kit/legacy_startup.py', ADDITIONS)
         self.assertFalse(set(old).intersection(ADDITIONS))
         for name in ADDITIONS:
             self.assertTrue(checked(SOURCE, name).is_file())
@@ -72,13 +73,46 @@ class UpgradeTests(unittest.TestCase):
                  mock.patch.object(Path, 'parents', property(lambda path:
                      (Path('/Volumes/fixture'),) if path == target else original_parents.__get__(path))), \
                  mock.patch.object(upgrade_alpha4.subprocess, 'check_output',
-                                   return_value=plistlib.dumps({'FilesystemType':'apfs'})):
+                                   return_value=plistlib.dumps({'FilesystemType':'apfs', 'VolumeUUID':'fixture-volume', 'DeviceIdentifier':'fixture-disk', 'MountPoint':'/Volumes/fixture'})):
                 upgrade_alpha4.upgrade(target)
-                for name in ('src/offline_kit/diagnostics.py', 'frontend/src/Diagnostics.tsx',
+                for name in ('src/offline_kit/diagnostics.py', 'src/offline_kit/legacy_startup.py',
+                             'frontend/src/Diagnostics.tsx',
                              'frontend/src/Settings.tsx', 'docs/ui/LOCAL_DIAGNOSTICS.md'):
                     self.assertEqual((target/name).read_bytes(), (source/name).read_bytes())
                 self.assertEqual((target/'private-note.txt').read_text(), 'synthetic retained data')
-                upgrade_alpha4.upgrade(target, rollback=True)
+                backup = target.with_name('kit.alpha4-backup')
+                self.assertEqual(upgrade_alpha4.user_files(target),
+                                 upgrade_alpha4.user_files(backup, previous=True))
+                shipped = target/'config/alpha4-upgrade.json'
+                original = shipped.read_bytes()
+                shipped.write_text('edited configuration')
+                with self.assertRaisesRegex(ValueError, 'Rollback is blocked'):
+                    upgrade_alpha4.upgrade(target, rollback=True)
+                shipped.unlink()
+                with self.assertRaisesRegex(ValueError, 'Rollback is blocked'):
+                    upgrade_alpha4.upgrade(target, rollback=True)
+                shipped.write_bytes(original)
+                (target/'projects').mkdir()
+                (target/'projects/later.txt').write_text('later synthetic edit')
+                (target/'private-note.txt').unlink()
+                with self.assertRaisesRegex(ValueError, 'Rollback is blocked'):
+                    upgrade_alpha4.upgrade(target, rollback=True)
+                self.assertEqual((target/'projects/later.txt').read_text(), 'later synthetic edit')
+                self.assertTrue((target/'src/offline_kit/diagnostics.py').exists())
+                calls = []
+                def concurrent_edit(_):
+                    calls.append(True)
+                    if len(calls) == 3:
+                        (target/'projects/later.txt').write_text('changed again')
+                with mock.patch.object(upgrade_alpha4, 'stopped', side_effect=concurrent_edit), \
+                     mock.patch.object(upgrade_alpha4, 'native') as exchange:
+                    with self.assertRaisesRegex(ValueError, 'changed during rollback check'):
+                        upgrade_alpha4.upgrade(target, rollback=True, retain_upgraded_copy=True)
+                    exchange.assert_not_called()
+                (target/'projects/later.txt').write_text('later synthetic edit')
+                upgrade_alpha4.upgrade(target, rollback=True, retain_upgraded_copy=True)
+                self.assertEqual((target.with_name('kit.alpha4-backup')/'projects/later.txt').read_text(), 'later synthetic edit')
+                self.assertFalse((target.with_name('kit.alpha4-backup')/'private-note.txt').exists())
                 self.assertFalse((target/'src/offline_kit/diagnostics.py').exists())
                 self.assertEqual((target/'frontend/dist/index.html').read_text(), 'original')
                 self.assertEqual((target/'private-note.txt').read_text(), 'synthetic retained data')

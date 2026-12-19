@@ -5,21 +5,23 @@ Automated checks do not replace manual privacy, license or physical review.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
-import shutil
+import stat
 import subprocess
 import tarfile
 import tempfile
 
 import build_ui
 import check_release
+import package_inventory
 
 REQUIRED = {
     'bootstrap.sh', 'Makefile', 'GETTING_STARTED.md', 'TECHNICAL_GUIDE.md',
     'LICENSE', 'THIRD_PARTY_NOTICES.md', 'config/release-dependencies.json',
     'resources/maps/DATA_NOTICE.md',
-    'scripts/serve_ui_offline.sh', 'scripts/onboarding_storage.sh',
+    'scripts/serve_ui_offline.sh', 'scripts/onboarding_storage.sh', 'scripts/relocate_venv.py',
     'frontend/dist/index.html', 'manual/index.html',
     'docs/onboarding/TROUBLESHOOTING.md',
     'docs/onboarding/STORAGE_COMPATIBILITY.md',
@@ -45,7 +47,23 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def verify(archive, out, *, required=REQUIRED, source_commit=None):
+def _fingerprint(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def verify(archive, out, *, required=REQUIRED, source_commit=None, package_version=None, expected_inventory=None):
+    if expected_inventory is not None and package_version is None:
+        raise ValueError('An expected inventory requires an explicit package version')
+    # Verify and hash the same regular file; never follow a replaced archive path.
+    with os.fdopen(os.open(archive, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as stream:
+        initial = os.fstat(stream.fileno())
+        if not stat.S_ISREG(initial.st_mode):
+            raise ValueError('Archive must be a regular file')
+        return _verify(archive, out, stream, initial, required=required,
+                       source_commit=source_commit, package_version=package_version, expected_inventory=expected_inventory)
+
+
+def _verify(archive, out, stream, initial, *, required, source_commit, package_version, expected_inventory):
     # Trust the checkout's manifest, never a replacement supplied by the archive.
     manifest = check_release.ROOT / 'config/map-viewer.json'
     assets = json.loads(manifest.read_text())['assets']
@@ -60,18 +78,21 @@ def verify(archive, out, *, required=REQUIRED, source_commit=None):
         raise ValueError('Invalid gazetteer destination')
     overview[gazetteer['path']] = {k: gazetteer[k] for k in ('bytes', 'sha256')}
     files = {}
+    inventory_paths = package_inventory.InventoryPaths()
     review = []
     total = 0
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
-        with tarfile.open(archive, 'r:gz') as bundle:
+        with tarfile.open(fileobj=stream, mode='r:gz') as bundle:
             for member in bundle:
                 parts = PurePosixPath(member.name).parts
                 if (not member.isfile() or len(parts) < 2 or parts[0] != 'offline-kit'
                         or any(p in ('..', '.') for p in parts)
                         or '\\' in member.name):
                     raise ValueError('Unsafe archive member')
-                name = '/'.join(parts[1:])
+                # Validate the original spelling before PurePosixPath can collapse aliases.
+                package_inventory.canonical_path(member.name)
+                name = inventory_paths.add('/'.join(parts[1:]))
                 if name in files or '.git' in parts:
                     raise ValueError('Duplicate or private history member')
                 if ((parts[1] in PRIVATE and name not in check_release.ONBOARDING_FILES
@@ -111,14 +132,34 @@ def verify(archive, out, *, required=REQUIRED, source_commit=None):
             raise ValueError('Unexpected project license')
         for name in ('bootstrap.sh', 'scripts/serve_ui_offline.sh', 'scripts/onboarding_storage.sh'):
             subprocess.run(['bash', '-n', str(root / name)], check=True)
-        shutil.copyfile(root / 'config/release-dependencies.json', out / 'release-dependencies.json')
-    sha = digest(archive)
-    (out / (archive.name + '.sha256')).write_text(f'{sha}  {archive.name}\n')
+        dependencies = (root / 'config/release-dependencies.json').read_bytes()
+    stream.seek(0)
+    sha = hashlib.file_digest(stream, 'sha256').hexdigest()
+    current = archive.lstat()
+    if (not stat.S_ISREG(current.st_mode) or
+            _fingerprint(os.fstat(stream.fileno())) != _fingerprint(initial) or
+            _fingerprint(current) != _fingerprint(initial)):
+        raise ValueError('Archive changed during verification')
     source = source_commit or subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     report = {'source_commit': source, 'archive': archive.name, 'sha256': sha,
               'files': files, 'local_path_review': review, 'automated_checks': 'passed',
               'human_privacy_and_license_review': 'pending',
               'physical_validation': 'pending', 'reproducibility': 'not measured'}
+    inventory = package_inventory.build(files=files, source_commit=source,
+        package_version=package_version, archive={'name':archive.name, 'bytes':initial.st_size, 'sha256':sha})
+    if expected_inventory is not None:
+        with os.fdopen(os.open(expected_inventory, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as supplied:
+            info = os.fstat(supplied.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_size > 16 * 1024**2:
+                raise ValueError('Package inventory must be a bounded regular file')
+            raw = supplied.read(16 * 1024**2 + 1)
+        if len(raw) > 16 * 1024**2:
+            raise ValueError('Package inventory exceeds the size limit')
+        package_inventory.validate_against(package_inventory.loads(raw), files=files,
+            archive=inventory['archive'], source_commit=source, package_version=package_version)
+    (out / 'release-dependencies.json').write_bytes(dependencies)
+    (out / (archive.name + '.sha256')).write_text(f'{sha}  {archive.name}\n')
+    (out / 'package-inventory.json').write_text(package_inventory.dumps(inventory))
     (out / 'rc-inventory.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
     print(f'{len(files)} files verified; {len(review)} local-path review findings; SHA-256 {sha}')
     return report
@@ -128,5 +169,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('out', type=Path)
+    parser.add_argument('--package-version', help='Release identity; defaults to revision-<source commit>')
+    parser.add_argument('--inventory', type=Path, help='Compare supplied inventory with independently verified bytes; requires --package-version')
     args = parser.parse_args()
-    verify(args.archive, args.out)
+    verify(args.archive, args.out, package_version=args.package_version, expected_inventory=args.inventory)

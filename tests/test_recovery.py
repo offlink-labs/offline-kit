@@ -53,6 +53,46 @@ class RecoveryTests(unittest.TestCase):
         self.assertFalse((restored / 'runtime/ui').exists())
         self.assertFalse((restored / 'projects/myapp/.venv').exists())
 
+    def test_contract_matrix_round_trip_and_corruption(self):
+        (self.root / 'knowledge').mkdir()
+        (self.root / 'knowledge/fixture.txt').write_text('excluded source')
+        (self.root / 'models').mkdir()
+        (self.root / 'models/fixture.bin').write_bytes(b'excluded model')
+        (self.root / 'metadata/product').mkdir(parents=True)
+        (self.root / 'metadata/product/identities.json').write_text('{"fixture":1}')
+        selected = {p.as_posix() for p in recovery.selected_files(self.root)}
+        for included in ('config/settings.json', 'projects/myapp/main.py',
+                         'index/library-state.json', 'metadata/product/identities.json'):
+            self.assertIn(included, selected)
+        for excluded in ('runtime/ui/state.sqlite', 'knowledge/fixture.txt',
+                         'index/catalog.sqlite', 'models/fixture.bin'):
+            self.assertNotIn(excluded, selected)
+        recovery.create(self.root, self.backup, self.guard())
+        restored = self.base / 'restored'
+        recovery.restore(self.backup, restored, self.guard())
+        for included in selected:
+            self.assertEqual((restored / included).read_bytes(), (self.root / included).read_bytes())
+        for excluded in ('runtime/ui/state.sqlite', 'knowledge/fixture.txt',
+                         'index/catalog.sqlite', 'models/fixture.bin'):
+            self.assertFalse((restored / excluded).exists())
+        (self.backup / 'projects/myapp/main.py').write_text('tampered')
+        with self.assertRaisesRegex(recovery.RecoveryError, 'checksum mismatch'):
+            recovery.restore(self.backup, self.base / 'rejected', self.guard())
+        self.assertFalse((self.base / 'rejected').exists())
+
+    def test_new_source_file_during_backup_blocks_publication(self):
+        original = recovery._copy_file
+        def adding_file(*args, **kwargs):
+            result = original(*args, **kwargs)
+            (self.root / 'projects/late-note.txt').write_text('must not be omitted')
+            return result
+        with patch.object(recovery, '_copy_file', side_effect=adding_file):
+            with self.assertRaisesRegex(recovery.RecoveryError, 'source changed'):
+                recovery.create(self.root, self.backup, self.guard())
+        self.assertFalse(self.backup.exists())
+        self.assertEqual((self.root / 'projects/late-note.txt').read_text(), 'must not be omitted')
+        self.assertEqual(list(self.base.glob('.offline-kit-backup-*')), [])
+
     def test_corrupt_backup_cannot_restore(self):
         recovery.create(self.root, self.backup, self.guard())
         (self.backup / 'config/settings.json').write_text('corrupt')

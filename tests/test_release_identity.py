@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import unittest
 
 WORKFLOW = Path(__file__).resolve().parents[1] / '.github/workflows/release-guards.yml'
@@ -46,3 +47,32 @@ class ReleaseIdentityTests(unittest.TestCase):
                        {'count': 2}, {'head': 'different'}):
             with self.subTest(params=params):
                 self.assertFalse(self.accepted(**params))
+
+    def test_stacked_comparison_covers_release_ancestry(self):
+        script = re.search(r'        run: \|\n(.*?)\n  release-bundle',
+                           WORKFLOW.read_text(), re.S).group(1)
+        script = '\n'.join(line[10:] for line in script.splitlines())
+        # Exercise the actual workflow shell with a deterministic GitHub API.
+        for event, base_ref, expected in (
+                ('pull_request', 'codex/release-quality-hardening', 'release-tip'),
+                ('pull_request', 'codex/documentation-consolidation-40', 'release-tip'),
+                ('pull_request', 'release', 'event-base'),
+                ('push', '', 'event-base')):
+            with self.subTest(event=event, base_ref=base_ref), tempfile.TemporaryDirectory() as tmp:
+                gh = Path(tmp) / 'gh'
+                gh.write_text("#!/bin/bash\n"
+                              "if [[ \"$2\" == */git/ref/heads/release ]]; then\n"
+                              "  echo release-tip\nelse\n"
+                              "  printf '%s\\n' \"$*\" > \"$CAPTURE\"\n"
+                              "  echo '[{\"total_commits\":1,\"commits\":[{\"sha\":\"candidate\",\"author\":{\"login\":\"arelis-offlink\"},\"committer\":{\"login\":\"arelis-offlink\"},\"commit\":{\"message\":\"test\"}}]}]'\nfi\n")
+                gh.chmod(0o755)
+                capture = Path(tmp) / 'calls'
+                result = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', script],
+                    capture_output=True, text=True, env={**os.environ,
+                        'PATH': tmp + os.pathsep + os.environ['PATH'],
+                        'CAPTURE': str(capture), 'AUTHOR': 'arelis-offlink',
+                        'GITHUB_REPOSITORY': 'example/kit', 'HEAD_SHA': 'candidate',
+                        'BASE_SHA': 'event-base', 'BASE_REF': base_ref,
+                        'GITHUB_EVENT_NAME': event})
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(f'compare/{expected}...candidate?', capture.read_text())

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "findings": [
+    {
+      "id": "J01",
+      "category": "inventory-omission",
+      "status": "classified",
+      "priority": "P1",
+      "issue": 37,
+      "detail": "Setup lock and atomic publication files now classified as setup-working."
+    },
+    {
+      "id": "J02",
+      "category": "inventory-omission",
+      "status": "classified",
+      "priority": "P1",
+      "issue": 37,
+      "detail": "Backup/restore staging with private selected payloads now classified as recovery-staging."
+    },
+    {
+      "id": "J03",
+      "category": "operation-omission",
+      "status": "classified",
+      "priority": "P1",
+      "issue": 37,
+      "detail": "Local workspace creation now mapped to setup-local; online download operations remain separate."
+    },
+    {
+      "id": "J04",
+      "category": "journey-mapping",
+      "status": "classified",
+      "priority": "P1",
+      "issue": 37,
+      "detail": "Added 26 observed store-to-journey references; no new product writes introduced."
+    },
+    {
+      "id": "J05",
+      "category": "recovery-contract",
+      "status": "contract-and-fixtures-complete; product-scope-review-open",
+      "priority": "P0",
+      "issue": 18,
+      "detail": "Metadata backup include/exclude matrix is documented and tested with round-trip, corruption and interruption. Product recovery scope remains to approve."
+    },
+    {
+      "id": "J06",
+      "category": "rollback-edits",
+      "status": "blocking-choice-implemented; merge-flow-open",
+      "priority": "P0",
+      "issue": 18,
+      "detail": "Rollback blocks later data changes unless --retain-upgraded-copy is explicit; later edits remain verified in adjacent copy, with no merge into active older copy."
+    },
+    {
+      "id": "J07",
+      "category": "interruption-coverage",
+      "status": "open",
+      "priority": "P1",
+      "issue": 37,
+      "detail": "Crash remnants, permissions and safe orphan cleanup require failure-injection observations."
+    },
+    {
+      "id": "J08",
+      "category": "observation-coverage",
+      "status": "open",
+      "priority": "P1",
+      "issue": 37,
+      "detail": "Production-bundle browser support-report flow passed. Other browser journeys, real model processes, transient native sidecars, OS traffic and physical APFS behavior remain unqualified."
+    }
+  ]
+}

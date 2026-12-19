@@ -13,9 +13,9 @@ export default defineConfig({
     sidebar: [
       { label: 'Handbook', items: [
         { label: 'Overview', link: '/' },
-        'first-run', 'onboarding', 'system-requirements', 'storage-compatibility',
-        'installation', 'onboarding-troubleshooting', 'onboarding-recovery', 'first-run-checklist',
-        'restore', 'cli-setup', 'commands',
+        'first-run', 'offline-rebuild', 'troubleshooting',
+        'privacy', 'restore', 'search-coverage', 'local-chat', 'custom-maps', 'music', 'app-handoffs', 'commands', 'content-catalog', 'contributing', 'specialist-tests', 'map-operations',
+        'release-acceptance', 'release-rollback', 'traffic-reporting',
       ] },
     ],
   })],

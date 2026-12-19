@@ -1,0 +1,77 @@
+{
+  "implementation_revision": "2ec2ab835a64ffb66a72f91d1d9f55efc39c4c72",
+  "branch": "codex/release-quality-hardening",
+  "test_scope": "Disposable local fixtures only",
+  "manifest_limit_bytes": 16777216,
+  "boundary_tests": {
+    "count": 4,
+    "result": "passed",
+    "covers": [
+      "Both scopes round-trip exactly at serialized byte limit",
+      "One byte over limit rejects before copying, staging or publication",
+      "Reader refuses file growth after initial stat",
+      "Final encoding rejects unexpected growth and cleans staged data"
+    ]
+  },
+  "original_failure_reproduction": {
+    "files": 10000,
+    "path_kind": "four long Unicode directory components",
+    "previous_manifest_bytes": 18530929,
+    "fixed_result": "Rejected before staging or copying; no published backup; source files preserved",
+    "temporary_fixtures_cleaned": true
+  },
+  "unit_tests": 1790,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "handbooks": {
+    "website_pages": 56,
+    "offline_pages": 56,
+    "required_chapters": 8,
+    "local_targets": 476,
+    "external_requests": 0,
+    "browser_failures": 0,
+    "release_gate_tests": 11,
+    "source_editions": 2,
+    "matching_source_attachments": 54
+  },
+  "inventory": {
+    "stores": 77,
+    "operations": 19,
+    "result": "passed"
+  },
+  "release_traceability": "passed; existing pending acceptance remains rejected",
+  "shell_syntax": "passed",
+  "read_only_plans": [
+    "make plan",
+    "make content-plan PROFILE=starter"
+  ],
+  "open": [
+    "Production key enrollment",
+    "Physical trials",
+    "Independent acceptance",
+    "Release-target identity and bundle verification gates before merge"
+  ],
+  "hosted_ci": "Not yet run for this commit when local evidence was recorded",
+  "commands": [
+    "python3 -m unittest discover -s tests -p test_recovery_manifest_limits.py -v",
+    "python3 scripts/run_ci_tests.py --report unit-tests.json",
+    "python3 scripts/rehearse_workspace_recovery.py --work-dir /private/tmp",
+    "python3 scripts/check_data_inventory.py",
+    "python3 scripts/check_release.py --root .",
+    "python3 scripts/release_traceability.py --check",
+    "npm --prefix docs/site run build",
+    "make manual MANUAL_OUTPUT=/private/tmp/recovery-bound-handbook",
+    "python3 tests/ui/check_packaged_manual.py /private/tmp/recovery-bound-handbook",
+    "python3 tests/ui/test_manual_release_gate.py -q",
+    "python3 tests/ui/test_handbook_sources.py -q",
+    "bash -n bootstrap.sh scripts/eject_offline.sh scripts/serve_ui_offline.sh scripts/ssd_mount.sh",
+    "make plan",
+    "make content-plan PROFILE=starter"
+  ],
+  "evidence_sha256": {
+    "source-scan.json": "cf14be8c6689dedfd5f98a75d32d67407fab1cf620412060d2bb6f855c6be2ae",
+    "unit-tests.json": "b6b0cdf2a407976063f32406c0b3596bca2f55dbfbd1b922c5478d24110f89a4",
+    "workspace-rehearsal.json": "38395d8c993a196b1c58b317281e8334bb71c8610f1642f2cf0e12cb28d78c81"
+  }
+}
