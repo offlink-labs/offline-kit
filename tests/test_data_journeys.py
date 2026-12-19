@@ -84,6 +84,19 @@ class JourneyTraceTests(unittest.TestCase):
         self.assertIsNone(self.trace.classify('ssd/Kit/runtime/new-secret.json'))
         self.assertIsNone(self.trace.classify('ssd/Kit.alpha4-backup/runtime/new-secret.json'))
 
+    def test_direct_index_scan_rejects_even_transient_diagnostics(self):
+        self.assertIn('diagnostics', self.inventory['journeys']['indexing']['stores'])
+        path = self.base / 'ssd/Kit/runtime/ui/diagnostics/events.next'
+        path.parent.mkdir(parents=True)
+
+        def action():
+            path.write_text('[]')
+            path.unlink()
+            return {}
+
+        with self.assertRaisesRegex(RuntimeError, 'Direct index scan wrote diagnostics'):
+            self.trace.run('indexing', action, self.inventory)
+
     def test_changed_journey_membership_is_reported(self):
         self.inventory['journeys']['export']['stores'] = []
         (self.base / 'exports').mkdir()

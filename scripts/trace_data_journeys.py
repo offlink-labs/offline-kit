@@ -148,6 +148,9 @@ class Trace:
         operations = {'setup': 'setup-local', 'chat': 'local-inference', 'indexing': 'index-local', 'export': 'export-local', 'update': 'upgrade-local', 'restore': 'backup-restore'}
         declared = set(inventory['journeys'][name]['stores'])
         observed = {e['store'] for e in events + changes if e['store']}
+        # Only the browser job wrapper records index outcomes. This fixture calls index.scan directly.
+        if name == 'indexing' and 'diagnostics' in observed:
+            raise RuntimeError('Direct index scan wrote diagnostics outside the browser job')
         return {'journey': name, 'checks': checks, 'mutation_attempts': events, 'persistent_changes': changes,
                 'network': list(self.network), 'observed_operations': [operations[name]],
                 'operations_missing_from_journey': sorted({operations[name]} - set(inventory['journeys'][name]['operations'])), 'unclassified_paths': sorted({e['path'] for e in events + changes if not e['store']}),

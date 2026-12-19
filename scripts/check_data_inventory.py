@@ -185,6 +185,11 @@ def validate(data, root=ROOT):
         require(bool(entry.get('stores')) and all(s in known for s in entry.get('stores', [])), f'{journey}: missing/unknown stores')
         require(bool(entry.get('operations')) and all(s in opids for s in entry.get('operations', [])), f'{journey}: missing/unknown operations')
         require(text(entry.get('procedure')) and entry.get('observation') == 'pending', f'{journey}: observation needs separate evidence record')
+        # The direct fixture calls bypass the browser routes and the index job wrapper.
+        if journey in ('indexing', 'export'):
+            require('local-browser-api' in entry.get('operations', []), f'{journey}: missing local-browser-api')
+        if journey == 'indexing':
+            require('diagnostics' in entry.get('stores', []), 'indexing: missing diagnostics')
     rules = data.get('fixture_trace_rules', [])
     require(isinstance(rules, list) and bool(rules), 'Missing fixture trace rules')
     patterns = []
