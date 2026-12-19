@@ -36,7 +36,8 @@ export async function signOutLauncher(): Promise<void> {
   });
   if (!response.ok) throw new Error('Sign out could not be confirmed. Keep this page open and retry, or quit Offline Kit to end its browser sessions.');
   // Another handoff may have replaced this tab's identity while logout awaited.
-  if (launcherSession() !== token) return;
+  const current = launcherSession();
+  if (current !== null && current !== token) return;
   try { sessionStorage.removeItem(launcherSessionKey); } catch { /* server revocation still holds */ }
   location.replace('/launcher/signed-out');
 }

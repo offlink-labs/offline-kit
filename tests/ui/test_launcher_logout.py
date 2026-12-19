@@ -116,6 +116,27 @@ class LauncherLogoutBrowserTests(unittest.TestCase):
                         self.assertEqual(page.evaluate("sessionStorage.getItem('offlink.launcher.session')"), newer[0])
                         self.assertTrue(sessions.valid(newer[0]))
                         self.assertNotIn('/launcher/signed-out', page.url)
+                        # Storage may become unavailable after the server has revoked
+                        # access. Still leave the workspace instead of treating a
+                        # failed read as a newer credential.
+                        page.unroute('**/api/launcher/logout')
+                        blocked_storage_token = handoff()
+                        page.get_by_role('navigation', name='Main navigation').get_by_role('button', name='Settings', exact=True).click()
+                        def block_storage_after_revocation(route):
+                            response = route.fetch()
+                            self.assertEqual(response.status, 200)
+                            page.evaluate("""() => {
+                                Storage.prototype.getItem = () => { throw new DOMException('Fixture blocked', 'SecurityError'); };
+                                Storage.prototype.removeItem = () => { throw new DOMException('Fixture blocked', 'SecurityError'); };
+                            }""")
+                            route.fulfill(response=response)
+                        page.route('**/api/launcher/logout', block_storage_after_revocation)
+                        page.get_by_role('button', name='Sign out', exact=True).click()
+                        page.get_by_role('dialog').get_by_role('button', name='Sign out', exact=True).click()
+                        page.wait_for_url(sessions.origin + '/launcher/signed-out', timeout=5000)
+                        expect(page.get_by_role('heading', name='Signed out', exact=True)).to_be_visible()
+                        self.assertFalse(sessions.valid(blocked_storage_token))
+                        self.assertEqual(page.evaluate("sessionStorage.getItem('offlink.launcher.session')"), blocked_storage_token)
                         self.assertFalse(external)
                     finally:
                         browser.close()

@@ -10,7 +10,9 @@ The UI is account-free and local-first. It does not use cloud sync, hosted
 authentication, analytics, remote telemetry, or third-party credentials. Local
 diagnostics and explicit support-report exports are described below. Browser
 `localStorage`/IndexedDB may retain only non-sensitive presentation preferences,
-such as sidebar state, color/contrast choice, and text-size preference.
+such as sidebar state, color/contrast choice, and text-size preference. Packaged
+launchers also use a sensitive sessionStorage credential; its restoration and
+revocation rules are defined in [credential lifetime](#packaged-launcher-credential-lifetime).
 
 Chat history is saved locally by default. The single global retention setting is
 **90 days** by default. It governs saved conversations and messages,
@@ -27,8 +29,10 @@ wear-leveling, and separately managed backups can retain remnants.
 
 ## SSD-local state model
 
-All sensitive UI state is confined to the validated, expected mounted SSD root
-under `runtime/ui/` and is excluded from Git. The implementation uses a single SQLite database such as
+Saved UI content and activity are confined to the validated, expected mounted
+SSD root under `runtime/ui/` and are excluded from Git. The packaged launcher
+credential is held separately in browser sessionStorage and may also survive in
+browser-managed restoration files. The implementation uses a single SQLite database such as
 `runtime/ui/state.sqlite` plus per-conversation artifact directories such as
 `runtime/ui/conversations/<conversation-id>/`. No browser-cloud synchronization
 is allowed.
@@ -127,8 +131,9 @@ guarantees.
 - Startup cleanup retries an interrupted UI-owned deletion without touching an
   out-of-scope path; traversal/symlink attempts fail closed. Concurrent
   save/delete/retention-change requests serialize safely.
-- Browser storage contains presentation preferences only; no prompt text,
-  citations, account token, or source content. Chat/history API responses set
+- Browser storage contains presentation preferences and, for packaged launchers,
+  the launcher credential; no prompt text, citations, third-party account token,
+  or source content. Chat/history API responses set
   `Cache-Control: no-store`, and browser/cache/crash/log inspection confirms
   no retained prompt or response text.
 - Backup planning excludes UI memory by default and clearly labels the optional
@@ -194,6 +199,6 @@ Playlists and favorites are explicit library edits saved in the SSD's UI databas
 
 A successful one-time handoff exchange atomically replaces all earlier credentials for that backend. Creating a pending link does not revoke an active credential. Explicit **Sign out** requires a valid credential, POST and the exact backend origin. Authorization and revocation occur under the same session lock: stale or invalid requests cannot revoke a newly exchanged credential. Successful sign out clears the active credentials and pending links without closing the backend; a later Open library action can create a fresh session.
 
-The UI waits for server confirmation before removing its tab credential and leaving the workspace view. Network or server failure is not reported as successful logout. A newer credential written to that tab while logout is pending must not be removed by the older response. The backend also rejects expired credentials after eight hours and clears authority on shutdown or workspace invalidation. Revocation blocks subsequent authorization, not requests already authorized or background jobs already running.
+The UI waits for server confirmation before removing its tab credential and leaving the workspace view. Network or server failure is not reported as successful logout. A newer credential written to that tab while logout is pending must not be removed by the older response. If storage becomes unreadable or cannot be cleared after confirmed revocation, the UI still leaves the workspace view. The backend also rejects expired credentials after eight hours and clears authority on shutdown or workspace invalidation. Revocation blocks subsequent authorization, not requests already authorized or background jobs already running.
 
 Other browser tabs, session-restoration files and backups can retain invalid copies. No secure erasure is promised. Presentation preferences and saved library data remain. Browser restart qualification and the exact-candidate privacy gate stay separate from fixture regression results; the unpublished RC3 archive retains its original behavior.
