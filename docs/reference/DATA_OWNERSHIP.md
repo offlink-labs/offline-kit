@@ -55,6 +55,8 @@ Container entries describe boundaries, not recursive ownership. Specific entries
 - **fixture-trust-preserve:** Trust state is outside exchanged kit folders. Verified metadata, release sequence and last-seen time must not decrease during application rollback. Retain until the disposable fixture is deliberately removed.
 - **fixture-journal-delete:** Completed switches or explicit pre-switch abandonment remove the transaction journal. Interrupted journals remain for recovery; deletion is logical, not forensic erasure.
 - **fixture-copy-preserve:** Keep staged and previous installation copies, including later edits, until explicit fixture cleanup. Abandonment does not recursively delete staged bytes; rollback exchanges copies without lowering trust state.
+- **launcher-session-retention:** Browser restoration can retain or recover older client credentials. Authorization lasts at most eight hours, until a successful replacement handoff, explicit sign out, backend shutdown or workspace invalidation. Browser close is not logout.
+- **launcher-session-delete:** Sign out revokes all browser credentials and pending handoff links for this backend, then removes the requesting tab copy when possible. Other tabs and browser-managed session files may retain invalid bytes; no secure erasure promise.
 
 ## Stores
 
@@ -768,14 +770,14 @@ Non-content presentation and layout preferences.
 
 ### browser-launcher-session
 
-Packaged launcher bearer credential; sensitive even though temporary and origin-scoped.
+Packaged launcher bearer credential. Sensitive even though origin/tab-scoped; browser session restoration may persist and recover it.
 
 - Owner: src/offline_kit/launcher_sessions.py. Classification: **temporary**. Sensitivity: credential.
 - Location: browser — `sessionStorage: offlink.launcher.session`.
 - Fields: session_token.
 - Format: Origin/tab-scoped 43-character bearer token; server holds a digest and expiry.
 - Default: Created when the corresponding feature is used.
-- Lifecycle: retention: **session-retention**; deletion: **browser-delete**; backup: **backup-external**; upgrade: **upgrade-session**; rollback: **rollback-session**.
+- Lifecycle: retention: **launcher-session-retention**; deletion: **launcher-session-delete**; backup: **backup-external**; upgrade: **upgrade-session**; rollback: **rollback-session**.
 - Implementation: [src/offline_kit/launcher_sessions.py](../../src/offline_kit/launcher_sessions.py) (`sessionStorage.setItem('offlink.launcher.session'`).
 
 ### process-auth

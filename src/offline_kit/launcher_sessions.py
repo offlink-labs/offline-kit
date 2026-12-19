@@ -1,4 +1,4 @@
-"""Ephemeral browser handoff for an owned launcher backend; no disk secrets."""
+"""In-memory backend authority for browser handoffs; browsers may persist tokens."""
 import base64
 import hashlib
 import json
@@ -78,8 +78,9 @@ class LauncherSessions:
             if self.closed or expiry is None:
                 return None
             session = secrets.token_urlsafe(32)
-            if len(self._sessions) >= 32:
-                self._sessions.pop(next(iter(self._sessions)))
+            # A newly exchanged handoff replaces every older browser credential,
+            # including credentials recovered from an older browser snapshot.
+            self._sessions.clear()
             self._sessions[self._digest(session)] = self.clock() + SESSION_SECONDS
             return session
 
@@ -87,6 +88,16 @@ class LauncherSessions:
         with self._lock:
             self._prune()
             return not self.closed and self._digest(token) in self._sessions
+
+    def revoke(self, token):
+        """Atomically authorize logout and invalidate sessions and pending links."""
+        with self._lock:
+            self._prune()
+            if self.closed or self._digest(token) not in self._sessions:
+                return False
+            self._sessions.clear()
+            self._bootstrap.clear()
+            return True
 
     def close(self):
         with self._lock:
@@ -123,6 +134,22 @@ class LauncherSessions:
                 # The packaged UI and isolated renderer are immutable. Only API
                 # responses contain workspace data and require the bearer token.
                 response = await call_next(request)
+            elif safe_method and path == '/launcher/signed-out':
+                response = HTMLResponse('<!doctype html><html lang="en"><meta charset="utf-8">'
+                    '<meta name="viewport" content="width=device-width"><title>Signed out</title>'
+                    '<h1>Signed out</h1><p>Choose Open library in Offline Kit to sign in again.</p>'
+                    '<p>Your saved library and preferences remain. Sign out does not eject the drive.</p></html>')
+                response.headers['Content-Security-Policy'] = "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+            elif path == '/api/launcher/logout':
+                scheme, _, token = request.headers.get('authorization', '').partition(' ')
+                if request.method != 'POST':
+                    response = JSONResponse({'detail':'Use POST to sign out'}, status_code=405, headers={'Allow':'POST'})
+                elif origin != self.origin:
+                    response = JSONResponse({'detail':'Same-origin access required'}, status_code=403)
+                elif scheme.lower() != 'bearer' or not self.revoke(token):
+                    response = JSONResponse({'detail':'Launcher credential expired or replaced'}, status_code=401)
+                else:
+                    response = JSONResponse({'revoked':True, 'scope':'all-browser-sessions'})
             elif path == '/launcher/bootstrap' and request.method in ('GET', 'HEAD'):
                 response = HTMLResponse(_PAGE if request.method == 'GET' else '')
                 response.headers['Content-Security-Policy'] = _CSP

@@ -44,3 +44,11 @@ Review sensitive files before indexing them. Treat downloaded documents and repo
 Each release needs its own archive privacy review. That review does not establish that all Git history, accounts or external copies have been reviewed. See [safe support reporting](troubleshooting.md#make-a-good-bug-report), [recovery](RECOVERY.md) and [setup](../GETTING_STARTED.md).
 
 For process and browser capture requirements, see [review captured network observations](testing.md#review-captured-network-observations). Automated fixture checks do not replace that review.
+
+## Packaged browser sign out
+
+In the packaged app, use **Settings → Browser session → Sign out** to revoke browser access to the open workspace. A successful sign out invalidates all current browser credentials and pending sign-in links for that backend, then clears this tab's credential when browser storage permits. The signed-out page confirms the server response. If confirmation fails, retry or quit Offline Kit; closing the browser alone does not confirm revocation.
+
+A successful new **Open library** handoff replaces earlier browser credentials. Older tabs and restored browser snapshots must sign in again. Authorization also expires after eight hours and ends when the backend closes or the workspace becomes invalid. Requests already authorized may finish; sign out does not stop downloads, delete saved content or eject the drive.
+
+Browsers can restore sessionStorage after a normal quit or crash, including an older credential. Browser close is not logout. Other tabs and browser-managed copies may retain invalid bytes after revocation; clearing the current tab is not secure erasure. These rules apply to packaged launcher credentials. CLI password sessions retain their separate controls.
