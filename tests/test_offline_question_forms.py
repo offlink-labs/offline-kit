@@ -23,6 +23,9 @@ class OfflineQuestionForms(unittest.TestCase):
             "colour": "The pier lamp flashes amber during storms.",
             "noise": "The clock flashes during storms. It has no markings.",
             "subject": "The red light flashes during storms.",
+            "paint": "The bell flashes at dawn. The gate is red.",
+            "other": "The museum keeps the charts. The cabinet is empty.",
+            "music": "The radio plays blues.",
             "split": "The vault keeps the plans.\n\nA cabinet is empty.",
         }.items():
             (docs / (name + ".txt")).write_text(text)
@@ -42,6 +45,15 @@ class OfflineQuestionForms(unittest.TestCase):
                 self.assertEqual([p["path"] for p in passages], [f"knowledge/{name}.txt"])
                 self.assertTrue(passages[0]["source_sha256"])
                 self.assertEqual(ai.fts_retrieve(q, file_paths=["knowledge/noise.txt"]), [])
+
+    def test_substitutions_require_local_support(self):
+        for q in [
+            "What color does the bell flash at dawn?",
+            "Which cabinet holds the museum charts?",
+            "What color does the radio play?",
+        ]:
+            with self.subTest(q=q):
+                self.assertEqual(ai.fts_retrieve(q), [])
 
     def test_missing_or_wrong_scope(self):
         for q in [
