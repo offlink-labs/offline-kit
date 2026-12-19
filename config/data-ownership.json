@@ -4116,12 +4116,14 @@
         "catalog",
         "content-index",
         "semantic-vectors",
-        "index-boundary"
+        "index-boundary",
+        "diagnostics"
       ],
       "operations": [
-        "index-local"
+        "index-local",
+        "local-browser-api"
       ],
-      "procedure": "Index synthetic files twice; record paths, sidecars and child-process activity.",
+      "procedure": "Index synthetic files twice. Record paths, sidecars and child processes. Start a browser index job through POST /api/jobs/index and check for index_completed in diagnostics before opening a report.",
       "observation": "pending",
       "fixture_evidence": "docs/reviews/data-journeys/trace.json"
     },
@@ -4133,9 +4135,10 @@
         "runtime-boundary"
       ],
       "operations": [
-        "export-local"
+        "export-local",
+        "local-browser-api"
       ],
-      "procedure": "Compare preview and saved bytes; observe browser writes and confirm no upload.",
+      "procedure": "Create a preview through POST /api/diagnostics/report on loopback. Compare it with the saved bytes, observe browser writes and check for uploads.",
       "observation": "pending",
       "fixture_evidence": "docs/reviews/data-journeys/trace.json"
     },

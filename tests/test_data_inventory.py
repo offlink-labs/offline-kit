@@ -124,6 +124,17 @@ class DataInventoryTests(unittest.TestCase):
         data['journeys']['restore']['stores'].append('unknown')
         self.assert_invalid('restore: missing/unknown stores', data)
 
+    def test_missing_browser_journey_mappings_block(self):
+        for journey, field, mapping in (
+            ('indexing', 'stores', 'diagnostics'),
+            ('indexing', 'operations', 'local-browser-api'),
+            ('export', 'operations', 'local-browser-api'),
+        ):
+            with self.subTest(journey=journey, mapping=mapping):
+                data = copy.deepcopy(self.data)
+                data['journeys'][journey][field].remove(mapping)
+                self.assert_invalid(f'{journey}: missing {mapping}', data)
+
     def test_check_is_read_only_and_stale_generated_document_fails(self):
         config = self.root / inventory.INVENTORY
         config.parent.mkdir(parents=True, exist_ok=True)

@@ -107,8 +107,13 @@ class ReportAPITests(unittest.TestCase):
                     break
                 time.sleep(.01)
             self.assertEqual(job['state'], 'completed')
-            events = client.post('/api/diagnostics/report', headers=headers).json()['diagnostics']['events']
-            event = next(row for row in events if row['code'] == 'index_completed')
+            # Confirm the job persisted the event before the report reads diagnostics.
+            stored = json.loads((self.root / 'runtime/ui/diagnostics/events.json').read_text())
+            event = next(row for row in stored if row['code'] == 'index_completed')
+            report = client.post('/api/diagnostics/report', headers=headers)
+            self.assertEqual(report.status_code, 200)
+            events = report.json()['diagnostics']['events']
+            self.assertIn(event, events)
             self.assertGreaterEqual(event['duration_ms'], 0)
             self.assertNotIn(response.json()['id'], json.dumps(events))
 
