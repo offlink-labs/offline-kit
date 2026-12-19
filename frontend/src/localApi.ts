@@ -38,6 +38,9 @@ export async function signOutLauncher(): Promise<void> {
   // Another handoff may have replaced this tab's identity while logout awaited.
   const current = launcherSession();
   if (current !== null && current !== token) return;
-  try { sessionStorage.removeItem(launcherSessionKey); } catch { /* server revocation still holds */ }
+  // If reading storage failed, we cannot tell which credential a delete would affect.
+  if (current === token) {
+    try { sessionStorage.removeItem(launcherSessionKey); } catch { /* server revocation still holds */ }
+  }
   location.replace('/launcher/signed-out');
 }

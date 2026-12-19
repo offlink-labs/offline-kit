@@ -137,6 +137,28 @@ class LauncherLogoutBrowserTests(unittest.TestCase):
                         expect(page.get_by_role('heading', name='Signed out', exact=True)).to_be_visible()
                         self.assertFalse(sessions.valid(blocked_storage_token))
                         self.assertEqual(page.evaluate("sessionStorage.getItem('offlink.launcher.session')"), blocked_storage_token)
+                        # A failed read does not imply a failed delete. Never remove
+                        # an unverified credential after a concurrent handoff.
+                        page.unroute('**/api/launcher/logout')
+                        previous = handoff()
+                        page.get_by_role('navigation', name='Main navigation').get_by_role('button', name='Settings', exact=True).click()
+                        def replace_before_failed_read(route):
+                            response = route.fetch()
+                            self.assertEqual(response.status, 200)
+                            token = sessions.consume(sessions.handoff().split('#')[1])
+                            newer.append(token)
+                            page.evaluate("""token => {
+                                sessionStorage.setItem('offlink.launcher.session', token);
+                                Storage.prototype.getItem = () => { throw new DOMException('Fixture blocked', 'SecurityError'); };
+                            }""", token)
+                            route.fulfill(response=response)
+                        page.route('**/api/launcher/logout', replace_before_failed_read)
+                        page.get_by_role('button', name='Sign out', exact=True).click()
+                        page.get_by_role('dialog').get_by_role('button', name='Sign out', exact=True).click()
+                        page.wait_for_url(sessions.origin + '/launcher/signed-out', timeout=5000)
+                        self.assertFalse(sessions.valid(previous))
+                        self.assertTrue(sessions.valid(newer[-1]))
+                        self.assertTrue(page.evaluate("token => sessionStorage.getItem('offlink.launcher.session') === token", newer[-1]))
                         self.assertFalse(external)
                     finally:
                         browser.close()
