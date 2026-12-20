@@ -6,11 +6,11 @@ Candidate **v0.1.0-alpha.6-rc.2**. Recorded decision: **reject**.
 
 Source revision: `93949f3fee0f73f6799a5042b58bdae884432e20`. Archive SHA-256: `ef334e1256ce2b4f086509224205b02d848f53b3a07f6c715e5abadd7fff4f7e`.
 
-[Acceptance record](evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-beta-updater-policy-pending.json) · review ID `ca7daa2e9185b0042415ef3c7a98c8def99ff63dd501900c6e4fc099f70f14ef`.
+[Acceptance record](evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-browser-session-policy-pending.json) · review ID `613d0f270f24d36a0e0415a28ac55aa96d4e28745ea749b1075eac10ff01c45d`.
 
 This page reports the nominated candidate, not the latest checkout. A new candidate needs its own record and digest. Passing this index check does not verify archive bytes or authorize distribution; follow [release acceptance](RELEASE_ACCEPTANCE.md).
 
-Candidate identity copied from the earlier record. No new archive inspection, CI collection, hardware run or independent review was performed. Every check is pending; exact-archive verification and fresh evidence remain required.
+Candidate identity copied from the earlier record. No new archive inspection, CI collection, hardware run or independent review was performed for this historical candidate. Every check is pending; exact-archive verification and fresh evidence remain required.
 
 ## Find the task
 
@@ -49,6 +49,7 @@ These are related acceptance checks and test/procedure references from the curre
 | ui | missing |
 | advisories | missing |
 | Packaged manual release gate | missing |
+| Packaged browser session tests | missing |
 | author-identity | missing |
 | release-bundle-verification | missing |
 | beta-updater (ubuntu-24.04) | missing |

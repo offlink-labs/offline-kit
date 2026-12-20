@@ -34,7 +34,7 @@
     "docs/architecture.md"
   ],
   "release-status": [
-    "docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-beta-updater-policy-pending.json",
+    "docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-browser-session-policy-pending.json",
     "tests/test_release_traceability.py"
   ],
   "update-compatibility": [

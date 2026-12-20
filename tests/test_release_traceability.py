@@ -44,6 +44,7 @@ class ReleaseTraceabilityTests(unittest.TestCase):
         self.assertIn('licenses | deferred', page)
         self.assertIn('beta-updater (ubuntu-24.04) | missing', page)
         self.assertIn('beta-updater (macos-15) | missing', page)
+        self.assertIn('Packaged browser session tests | missing', page)
         self.assertIn('No new archive inspection', page)
 
     def test_empty_collector_reviewer_stays_pending_in_rejected_record(self):

@@ -27,6 +27,7 @@ docs/evidence/releases/v0.1.0-alpha.4/pr21/report.md
 docs/evidence/releases/v0.1.0-alpha.6-rc.1/local-trial/TEST-PLAN.md
 docs/evidence/releases/v0.1.0-alpha.6-rc.1/privacy-storage-fix/RESULTS.md
 docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-beta-updater-policy-pending.json
+docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-browser-session-policy-pending.json
 docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-current-pending.json
 docs/knowledge/content-ai-provenance.md
 docs/maps/MAP_05.md
