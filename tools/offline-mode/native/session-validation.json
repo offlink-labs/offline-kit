@@ -1,0 +1,68 @@
+{
+  "base_commit": "c862f3b4b70ed6946e11e99094b5aafa3c59870a",
+  "branch": "codex/native-session-protocol",
+  "scope": "Reviewed native session protocol and OS-bound XPC verifier; transport and activation gated",
+  "repository_suite": {
+    "platform": "darwin",
+    "python": "3.13.7",
+    "tests_run": 1867,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "native_policy_fixtures": 25,
+  "session_protocol_fixtures": 89,
+  "production_typecheck": "passed without fixture compilation flag",
+  "checks": {
+    "both_handbook_sources": "passed",
+    "inventory": "83 stores, 21 operations; passed",
+    "traceability": "passed",
+    "source_release_scan": "passed",
+    "shell_syntax": "passed",
+    "read_only_plans": "passed",
+    "diff_check": "passed"
+  },
+  "source_sha256": {
+    "tools/offline-mode/native/SessionProtocol.swift": "e074a366fa6643c02aec6c73a2c5928901a512dc1b79669f9a252be704f6c96b",
+    "tools/offline-mode/native/SESSION_PROTOCOL.md": "0d603256fad9451c5a314331c8e53c1b3ce40fc56c5a9e0a0687d10bb4304781",
+    "tools/offline-mode/native/README.md": "7f590eed35925cf9893ba24a624148b69494fa99892790d91f859e6ee2b48afc",
+    "tests/native/session_protocol/main.swift": "30c3abb7821c446d4eae0c5dfe072b22df0a2e5b64a3e0cfb17fe0ec906524aa",
+    "tests/ui/check_native_offline_policy.py": "dc4a6bc0e83e01e735053408a57a630f4fd8845cb62fc6d53db6ac3ecce6881e",
+    "tools/offline-mode/native/FilterDataProvider.swift": "27cf83dd8a57464564a431377adc3767493441e1da549d0f63d4292e71340559"
+  },
+  "evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-session-protocol/20261220T061117Z",
+  "preserved": {
+    "issue40_branch": "86edba1c1a6433cb119ba586577f495d4f6b1348",
+    "rc3_sha256": "dfabd49cf584b85c742fcd824b418e71d3fd550a7e097098ff9018ea3dccf13c",
+    "browser_and_provider_activation_gates": "still disabled; provider clock corrected"
+  },
+  "limitations": [
+    "Positive protocol peers are synthetic compile-time fixtures.",
+    "Real peer verifier rejects local XPC dictionaries and non-dictionaries; successful cross-process signing verification is not observed.",
+    "Live XPC transport, authenticated hello delivery and per-message verifier wiring remain open.",
+    "Admission snapshots are trusted inputs; race-free process admission is not implemented.",
+    "State invalidation does not establish existing-flow revocation or provider-failure containment.",
+    "No filter activation, production enrollment, physical trials or independent acceptance.",
+    "No candidate archive rebuilt or published; no hosted CI for these local changes."
+  ],
+  "commands": [
+    "python3 -B tests/ui/check_native_offline_policy.py",
+    "python3 -B scripts/run_ci_tests.py --report REPORT",
+    "python3 -B -m unittest discover -s tests/ui -p test_handbook_sources.py -v",
+    "python3 -B scripts/check_data_inventory.py",
+    "python3 -B scripts/release_traceability.py --check",
+    "python3 -B scripts/check_release.py --root .",
+    "bash -n bootstrap.sh",
+    "make plan",
+    "make content-plan PROFILE=starter",
+    "git diff --check"
+  ],
+  "review_findings": [
+    {
+      "finding": "Uptime-based leases paused during system sleep",
+      "resolution": "Use CLOCK_MONOTONIC_RAW, which includes sleep; add simulated sleep-jump expiry regression."
+    }
+  ]
+}

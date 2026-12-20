@@ -18,6 +18,10 @@ The disposable inherited-sandbox experiment failed with Chromium sandbox initial
 
 The native adapter is an integration scaffold. It has no activation manifest, entitlement, signing identity, installation command, XPC control channel or executable readiness probe. Its pure policy fixtures cannot authorize browser launch. The gate must remain closed until all requirements below are implemented and observed.
 
+## Session protocol
+
+[The native session protocol](SESSION_PROTOCOL.md) adds ordered, bounded messages, exact acknowledgements and terminal lease invalidation. Its peer verifier checks the OS-associated XPC sender against a locally pinned signing requirement. Disposable fixtures exercise the state machine; live cross-process authentication and transport wiring remain unqualified. Every acknowledgement reports enforcement unavailable.
+
 ## Required before enabling a session
 
 1. Authenticate both ends of a native controller/provider channel using OS audit identity and pinned code-signing requirements. Production identity selection and enrollment remain separate gates. Do not accept a caller-supplied PID, bundle ID, JSON receipt or `active` flag as proof.
