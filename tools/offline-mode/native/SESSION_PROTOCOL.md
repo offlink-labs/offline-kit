@@ -1,10 +1,10 @@
 # Native session protocol
 
-The session protocol is implemented as a native state machine with disposable fixtures. It does not start an XPC listener, activate a filter or authorize browser startup. Production enrollment, physical trials and independent acceptance remain open.
+The session protocol includes native state machines and authenticated XPC channel adapters. The installed application starts no XPC listener, activates no filter and cannot use this path to authorize browser startup. A disposable test registers and removes its own temporary launchd service. Production enrollment, physical trials and independent acceptance remain open.
 
 ## Peer identity
 
-`OfflinePeer.authenticate` checks the sender associated with a received XPC message using `SecCodeCreateWithXPCMessage` and a locally pinned signing requirement. A locally constructed dictionary, payload identity or missing requirement cannot create an authenticated peer. The transport must apply this check to every controller and provider message. A session also retains the connection identity; a different connection cannot continue it.
+`OfflinePeer.authenticate` checks the sender associated with a received XPC message using `SecCodeCreateWithXPCMessage` and a locally pinned signing requirement. A locally constructed dictionary, payload identity or missing requirement cannot create an authenticated peer. `ProviderChannel` and `ControllerChannel` apply this check to every received handshake, command and acknowledgement. A session also retains the connection identity; a different connection cannot continue it.
 
 The signing requirement must come from trusted enrollment configuration, never a message field. No production requirements or credentials are supplied. Test identities exist only when compiling with `OFFLINK_PROTOCOL_FIXTURES`. The normal source is separately type-checked without that flag.
 
@@ -25,10 +25,14 @@ Messages use bounded JSON with a 64 KiB limit. Session state is protected by a l
 
 Run `python3 -B tests/ui/check_native_offline_policy.py`. The existing macOS CI step runs this command.
 
-The runner type-checks the production sources, then compiles temporary policy and protocol fixture executables. Fixtures cover preparation, renewal beyond the original expiry, revocation, invalidation, wrong peers, altered acknowledgements, unknown processes, role/binding changes, stale epochs, replay, ordering, malformed/oversized messages, expiry and clock rollback. Local XPC dictionaries and strings are rejected by the real authentication entry point. Positive peer identities in these state-machine tests are synthetic; they do not prove an authenticated cross-process exchange.
+The runner type-checks the production sources, then compiles temporary policy and protocol fixture executables. Fixtures cover preparation, renewal beyond the original expiry, revocation, invalidation, wrong peers, altered acknowledgements, unknown processes, role/binding changes, stale epochs, replay, ordering, malformed/oversized messages, expiry and clock rollback. Local XPC dictionaries and strings are rejected by the real authentication entry point. Positive peer identities in these state-machine tests are synthetic. The separate live transport test supplies cross-process evidence.
+
+Run `python3 -B tests/ui/check_native_session_transport.py --output /private/tmp/native-session-transport.json` for the live transport check. It compiles temporary executables, signs them ad hoc, pins their exact code hash and registers a uniquely named launchd fixture in the current GUI domain. It exercises both peer-authentication directions, normal prepare/renew/revoke, reconnect, replay, oversized input, expiry and provider interruption. It removes the service and verifies removal in a `finally` block. No production key, account or NetworkExtension enrollment is used.
+
+The fixture reports success only when a negative case reaches its intended stage. After killing the disposable provider, it checks controller invalidation and a new authenticated connection. This proves control-channel behavior; it does not prove packet containment after a filter crash.
 
 ## Still required before activation
 
-A live XPC transport must authenticate every message in both directions, enforce the size limit before copying a payload, serialize its connection lifecycle and invalidate the session on transport errors. A provisioned disposable signing test must prove positive and negative peer authentication across real processes. The process-admission broker must establish identities before first network activity. Existing-flow revocation and provider-failure containment need OS-level observations.
+The channel adapters authenticate every message, bound the payload before copying it and invalidate protocol state on errors. They still need wiring into a provisioned native controller/provider lifecycle. The live test uses ad-hoc code-hash requirements; production identity selection and enrollment remain separate. The process-admission broker must establish identities before first network activity. Existing-flow revocation and provider-failure containment need OS-level observations.
 
 The fixture decision method is not wired to `FilterDataProvider`. Its `startFilter` still rejects activation, and the Python browser entry still exits before creating any child. Completing this protocol does not close #38 or qualify browser-wide traffic restrictions. Preserve #40 and RC3; keep enrollment, physical trials, independent acceptance and publication open.

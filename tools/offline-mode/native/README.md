@@ -20,7 +20,7 @@ The native adapter is an integration scaffold. It has no activation manifest, en
 
 ## Session protocol
 
-[The native session protocol](SESSION_PROTOCOL.md) adds ordered, bounded messages, exact acknowledgements and terminal lease invalidation. Its peer verifier checks the OS-associated XPC sender against a locally pinned signing requirement. Disposable fixtures exercise the state machine; live cross-process authentication and transport wiring remain unqualified. Every acknowledgement reports enforcement unavailable.
+[The native session protocol](SESSION_PROTOCOL.md) adds ordered, bounded messages, exact acknowledgements and terminal lease invalidation. Its peer verifier checks the OS-associated XPC sender against a locally pinned signing requirement. Disposable state-machine fixtures and ad-hoc signed XPC processes exercise authentication in both directions and channel interruption. Production lifecycle wiring, process admission and flow containment remain unqualified. Every acknowledgement reports enforcement unavailable.
 
 ## Required before enabling a session
 

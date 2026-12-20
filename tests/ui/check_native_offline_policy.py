@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(prefix='offlink-native-policy-') as temporary:
     tmp = Path(temporary)
     common = ['xcrun', 'swiftc', '-module-cache-path', str(tmp/'modules')]
     subprocess.run([*common, '-typecheck', str(source/'NetworkPolicy.swift'),
-                    str(source/'FilterDataProvider.swift'), str(source/'SessionProtocol.swift')], check=True, timeout=90)
+                    str(source/'FilterDataProvider.swift'), str(source/'SessionProtocol.swift'), str(source/'SessionTransport.swift')], check=True, timeout=90)
     binary = tmp/'policy-fixtures'
     subprocess.run([*common, str(source/'NetworkPolicy.swift'),
                     str(ROOT/'tests/native/offline_policy/main.swift'), '-o', str(binary)],

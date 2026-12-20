@@ -1,7 +1,7 @@
 {
   "base_commit": "c862f3b4b70ed6946e11e99094b5aafa3c59870a",
   "branch": "codex/native-session-protocol",
-  "scope": "Reviewed native session protocol and OS-bound XPC verifier; transport and activation gated",
+  "scope": "Reviewed session protocol and live disposable XPC transport; native filter activation remains disabled",
   "repository_suite": {
     "platform": "darwin",
     "python": "3.13.7",
@@ -26,26 +26,29 @@
   },
   "source_sha256": {
     "tools/offline-mode/native/SessionProtocol.swift": "e074a366fa6643c02aec6c73a2c5928901a512dc1b79669f9a252be704f6c96b",
-    "tools/offline-mode/native/SESSION_PROTOCOL.md": "0d603256fad9451c5a314331c8e53c1b3ce40fc56c5a9e0a0687d10bb4304781",
-    "tools/offline-mode/native/README.md": "7f590eed35925cf9893ba24a624148b69494fa99892790d91f859e6ee2b48afc",
+    "tools/offline-mode/native/SESSION_PROTOCOL.md": "0a7bfccf34576984a6dd519187f9a26a5044d34e54a796b38fe37d49eaa29c13",
+    "tools/offline-mode/native/README.md": "52f67b319a411acd45401d5f4743261bafddcf36590e4361fdf382567e3c240e",
     "tests/native/session_protocol/main.swift": "30c3abb7821c446d4eae0c5dfe072b22df0a2e5b64a3e0cfb17fe0ec906524aa",
-    "tests/ui/check_native_offline_policy.py": "dc4a6bc0e83e01e735053408a57a630f4fd8845cb62fc6d53db6ac3ecce6881e",
-    "tools/offline-mode/native/FilterDataProvider.swift": "27cf83dd8a57464564a431377adc3767493441e1da549d0f63d4292e71340559"
+    "tests/ui/check_native_offline_policy.py": "2aa5fd87a0b0d85227bfb1b5c1844a62a7805b3527a6145071385738c2320b5b",
+    "tools/offline-mode/native/FilterDataProvider.swift": "27cf83dd8a57464564a431377adc3767493441e1da549d0f63d4292e71340559",
+    "tools/offline-mode/native/SessionTransport.swift": "365f0699c7e9dfb4764825161e4d3c81d238ffaadf1329436a6d442755bff519",
+    "tests/native/session_transport/main.swift": "83b8bae4ceb213176150a8f1ec9135560ca8cd3f4da9c151872e0670b891d051",
+    "tests/ui/check_native_session_transport.py": "2349f2de8ab020a9ac633128770da5ec1eb5aa4f1edca3d7801a07d2f9801c71",
+    ".github/workflows/offline-tests.yml": "2332d532be8b2979e55774cdeab93c09a8d476c949183c4cdf4f4b53fa02ed31"
   },
-  "evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-session-protocol/20261220T061117Z",
+  "evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-session-protocol/review-and-transport",
   "preserved": {
     "issue40_branch": "86edba1c1a6433cb119ba586577f495d4f6b1348",
     "rc3_sha256": "dfabd49cf584b85c742fcd824b418e71d3fd550a7e097098ff9018ea3dccf13c",
     "browser_and_provider_activation_gates": "still disabled; provider clock corrected"
   },
   "limitations": [
-    "Positive protocol peers are synthetic compile-time fixtures.",
-    "Real peer verifier rejects local XPC dictionaries and non-dictionaries; successful cross-process signing verification is not observed.",
-    "Live XPC transport, authenticated hello delivery and per-message verifier wiring remain open.",
-    "Admission snapshots are trusted inputs; race-free process admission is not implemented.",
-    "State invalidation does not establish existing-flow revocation or provider-failure containment.",
-    "No filter activation, production enrollment, physical trials or independent acceptance.",
-    "No candidate archive rebuilt or published; no hosted CI for these local changes."
+    "Production code identity and enrollment remain open; live fixtures pin disposable ad-hoc code hashes.",
+    "The installed application has no native controller/provider listener lifecycle.",
+    "Admission snapshots are trusted inputs; race-free process admission remains unimplemented.",
+    "Controller invalidation after fixture provider KILL is observed; existing-flow revocation and provider-failure packet containment are unqualified.",
+    "Browser-wide connected/disconnected qualification is blocked by the deliberately disabled provider.",
+    "No physical trials or independent acceptance. No candidate archive or production filter activated."
   ],
   "commands": [
     "python3 -B tests/ui/check_native_offline_policy.py",
@@ -57,12 +60,66 @@
     "bash -n bootstrap.sh",
     "make plan",
     "make content-plan PROFILE=starter",
-    "git diff --check"
+    "git diff --check",
+    "python3 -B tests/ui/check_native_session_transport.py --output REPORT"
   ],
   "review_findings": [
     {
       "finding": "Uptime-based leases paused during system sleep",
       "resolution": "Use CLOCK_MONOTONIC_RAW, which includes sleep; add simulated sleep-jump expiry regression."
     }
-  ]
+  ],
+  "live_transport": {
+    "status": "passed",
+    "cases": [
+      {
+        "case": "allow",
+        "status": "passed",
+        "detail": "PASS authenticated prepare/renew/revoke; enforcement unavailable"
+      },
+      {
+        "case": "allow",
+        "status": "passed",
+        "detail": "PASS authenticated prepare/renew/revoke; enforcement unavailable"
+      },
+      {
+        "case": "wrong-client",
+        "status": "passed",
+        "detail": "xpc error invalid=false interrupted=true\nPASS rejected wrong-client"
+      },
+      {
+        "case": "wrong-provider",
+        "status": "passed",
+        "detail": "PASS rejected wrong-provider"
+      },
+      {
+        "case": "replay",
+        "status": "passed",
+        "detail": "xpc error invalid=false interrupted=true\nPASS rejected replay"
+      },
+      {
+        "case": "oversize",
+        "status": "passed",
+        "detail": "xpc error invalid=false interrupted=true\nPASS rejected oversize"
+      },
+      {
+        "case": "expire",
+        "status": "passed",
+        "detail": "xpc error invalid=false interrupted=true\nPASS rejected expire"
+      },
+      {
+        "case": "interrupted",
+        "status": "passed",
+        "detail": "PASS rejected interrupted"
+      },
+      {
+        "case": "allow",
+        "status": "passed",
+        "detail": "PASS authenticated prepare/renew/revoke; enforcement unavailable"
+      }
+    ],
+    "cleanup": "temporary launchd service removed",
+    "scope": "Ad-hoc signed fixture processes only; filter activation, enrollment and physical acceptance remain open."
+  },
+  "previous_evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-session-protocol/20261220T061117Z"
 }

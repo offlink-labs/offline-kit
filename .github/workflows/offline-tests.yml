@@ -71,6 +71,7 @@ jobs:
         run: |
           python tests/ui/check_native_offline_policy.py
           python tests/ui/check_offline_policy_boundary.py --output "$RUNNER_TEMP/offline-boundary.json"
+          python tests/ui/check_native_session_transport.py --output "$RUNNER_TEMP/native-session-transport.json"
       - name: Disposable data journey traces
         run: python scripts/trace_data_journeys.py --output "$RUNNER_TEMP/data-journeys.json"
       - name: Offline release checks
