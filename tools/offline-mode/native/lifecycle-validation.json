@@ -16,8 +16,8 @@
     "tests/native/session_transport/main.swift": "63eba127f2a90a6b73782d196e9f1bbbad99fadc75fab5d29662e60ecbafafee",
     "tests/test_data_inventory.py": "b6b454f21d2cf2009e3413f1aad172b00194c69db7bec5d5c09b8020984af823",
     "tests/ui/check_native_offline_policy.py": "325636a7d36f8278900799a04209221a8fd8f176fb76fe70db8100bf2b6b43cd",
-    "tests/ui/check_native_session_lifecycle.py": "ae4a28ba1b301272c0c5a81dcaefbb7421947e8f8e60397467c46753ea011e40",
-    "tests/ui/check_native_session_transport.py": "ecf56b2030de4d5b20e2945fc67164b663a5d59f8d63cbc663246a28ba408958",
+    "tests/ui/check_native_session_lifecycle.py": "6aabc10db5e3415d22957884d79febe3e630b01ff33e804795890ada5af1c368",
+    "tests/ui/check_native_session_transport.py": "31e26aa59a76e241124f2a499289df924f468b17983ee575aeebe7bbf51759a2",
     "tools/offline-mode/native/FilterDataProvider.swift": "4a9cb24557a491352d31b7063c2e7bd1b5f5080986925a85a21a445d8526a6b9",
     "tools/offline-mode/native/NetworkPolicy.swift": "e297352fd3433dc3390b990f08d5844f7f4892c7dd55ce68228bf267579b4c6f",
     "tools/offline-mode/native/ProcessAdmission.swift": "10a27d17dbc6d41ba102678d1dbba5c8cbfcc736229157d1faeb52426db1729e",
@@ -25,9 +25,11 @@
     "tools/offline-mode/native/SESSION_PROTOCOL.md": "6437e4e6c2be963647c5dbda1c760671e8b090653798d0bdd216d36dc9ec6bc2",
     "tools/offline-mode/native/SessionLifecycle.swift": "30d7a20f12293e0510ea431d28fb116954682d29386512787899f7d208e96a86",
     "tools/offline-mode/native/SessionProtocol.swift": "04e3e98b321858ac7b5d71a7cbd0463f827cb77f215564afeed23eb4d03b446e",
-    "tools/offline-mode/native/SessionTransport.swift": "a9d3b240732d60d4986d971cdd25a4d913668cbf56c39578a144d54771684564"
+    "tools/offline-mode/native/SessionTransport.swift": "a9d3b240732d60d4986d971cdd25a4d913668cbf56c39578a144d54771684564",
+    "tests/ui/native_fixture_cleanup.py": "40ae9542bdac360a526215efc861cce7742038e3c1e894fa95fd1ae068a10c2f",
+    "tests/test_native_fixture_cleanup.py": "4adf7bc11c0a21b84e670e2176257b5283b6c16c818c5685ca992dfb536730b0"
   },
-  "evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-admission-lifecycle/review-20261220T071900Z",
+  "evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-admission-lifecycle/ci-20261220T072332Z",
   "tests": {
     "native_policy": 25,
     "session_protocol": 89,
@@ -44,7 +46,7 @@
       "unexpected_skips": [],
       "status": "passed"
     },
-    "repository_suite_scope": "Full suite on reviewed implementation and inventory; no implementation edits after this run.",
+    "repository_suite_scope": "1,868 tests passed on 24e2fdc. This follow-up changes fixture cleanup only; seven cleanup regressions and both disposable XPC suites passed locally. Hosted CI will run the full updated suite.",
     "inventory_focused_tests": 18,
     "inventory_stores": 84,
     "inventory_operations": 21,
@@ -76,28 +78,28 @@
           "case": "expire",
           "status": "passed",
           "trigger_evidence": "server-state-before-client-disconnect",
-          "child_reaped": true,
-          "child_executed": false,
           "opened": true,
+          "child_executed": false,
+          "child_reaped": true,
           "drops": 2
         },
         {
           "case": "disconnect",
           "status": "passed",
           "trigger_evidence": "server-state-after-client-exit",
-          "drops": 2,
-          "child_reaped": true,
           "child_executed": false,
-          "opened": true
+          "drops": 2,
+          "opened": true,
+          "child_reaped": true
         },
         {
           "case": "workspace",
           "status": "passed",
           "trigger_evidence": "server-state-before-client-disconnect",
-          "opened": true,
+          "child_reaped": true,
           "child_executed": false,
-          "drops": 2,
-          "child_reaped": true
+          "opened": true,
+          "drops": 2
         },
         {
           "case": "startup-timeout",
@@ -111,7 +113,8 @@
       ],
       "cleanup": "disposable processes and launchd services removed",
       "scope": "Real suspended-child identities and XPC lifecycle; simulated flow-drop callbacks, no active NetworkExtension or packet qualification."
-    }
+    },
+    "fixture_cleanup_regressions": 7
   },
   "limits": [
     "Production activation and child resume remain disabled. No installed listener or desktop launcher hookup.",
@@ -131,7 +134,7 @@
     "uncovered": []
   },
   "revision_binding": "Reviewed source hashes against base_commit; the containing Git commit identifies this revision.",
-  "previous_evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-admission-lifecycle/20261220T071129Z",
+  "previous_evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-admission-lifecycle/review-20261220T071900Z",
   "review_findings": [
     {
       "finding": "A stale data decision could authorize or remove a replacement flow record with the same ID.",
@@ -146,5 +149,12 @@
       "finding": "Launch arguments were absent from native-state classification; the spawn comment incorrectly excluded inherited OS credentials.",
       "resolution": "Include executable path and arguments in the inventory; clarify that OS credentials are inherited."
     }
-  ]
+  ],
+  "ci_fix": {
+    "failed_job": "https://github.com/offlink-labs/offline-kit/actions/runs/50595764987/job/156119345865",
+    "finding": "Immediate launchctl print after successful bootout still found the temporary service on macOS 15 Intel.",
+    "resolution": "Shared fixture cleanup polls for an explicit missing-service response for up to ten seconds after bootout. Lingering services, unexpected errors and timeout still fail. Only generated fixture service names are accepted.",
+    "hosted_status_at_capture": "pending new commit",
+    "production_sources_changed": false
+  }
 }

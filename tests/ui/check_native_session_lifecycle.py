@@ -12,6 +12,8 @@ import tempfile
 import time
 import uuid
 
+from native_fixture_cleanup import remove_fixture_service
+
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', type=Path, required=True)
@@ -81,8 +83,7 @@ with tempfile.TemporaryDirectory(prefix='offlink-lifecycle-', dir='/private/tmp'
                                                  else 'server-state-after-client-exit'), **result})
         finally:
             if registered:
-                subprocess.run(['launchctl','bootout',target],check=True,capture_output=True,timeout=15)
-                assert subprocess.run(['launchctl','print',target],capture_output=True,timeout=10).returncode != 0
+                remove_fixture_service(target)
 report = {'status':'passed','cases':results,'cleanup':'disposable processes and launchd services removed',
           'scope':'Real suspended-child identities and XPC lifecycle; simulated flow-drop callbacks, no active NetworkExtension or packet qualification.'}
 args.output.parent.mkdir(parents=True,exist_ok=True)
