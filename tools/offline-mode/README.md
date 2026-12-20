@@ -1,6 +1,33 @@
-# Offline Mode lifecycle prototype
+# Offline Mode policy prototype
 
 This prototype supervises the SSD wrapper and verifies ownership of its private model endpoint. It is not packaged or deployed to the installed editions. The endpoint changes start from release commit `dd9c3e8fa24eb37ea668e0e61eae3fd44c6a47c8`; the historical lifecycle record below covers the earlier implementation.
+
+## Current startup gate
+
+The current checkout refuses Offline Mode startup before launching a browser, backend or model. The shared local-capability policy is implemented, but trusted native browser enforcement is not available in this build. No environment flag or JSON status file can enable it. Installed SSD wrappers and the normal application launchers are unchanged.
+
+A disposable experiment applied the existing macOS network restriction to Chromium while keeping Chromium's own sandbox enabled. Chromium's network-service and helper sandboxes failed to initialize. The chosen path is a gated native network-filter integration. Chromium's sandbox remains enabled; no system filter, firewall rule, extension or enrollment was installed.
+
+[Native integration status and acceptance contract](native/README.md) describes the inactive adapter, admission requirements and remaining work. Do not treat the historical browser results below as qualification of the new native filter.
+
+## Shared capability policy
+
+`packages/contracts/offline-capabilities.json` defines local API routes and network roles. The API boundary rejects online operations, external app handoffs and unknown routes before handlers run. Browser request filtering and the backend Python audit guard use the same policy. The backend permits only the owned model endpoint; its inherited macOS policy also denies nonloopback TCP and UDP in native children.
+
+The native Swift decision engine reads the same contract. Its fixture tests cover exact loopback destinations, process audit tokens, short leases, expiry and revocation. The provider adapter is type-checked but always rejects activation. Browser-wide enforcement, authenticated native control and complete process admission remain unqualified.
+
+Run these checks with disposable state:
+
+```sh
+python3 -B -m unittest discover -s tests -p test_offline_policy.py -v
+python3 -B tests/ui/check_native_offline_policy.py
+python3 -B tests/ui/check_offline_policy_boundary.py --output /private/tmp/offline-boundary.json
+python3 -IB tests/ui/check_offline_backend_policy.py \
+  --model-store /Volumes/OFFLINE-KIT/offline-kit/models/ollama \
+  --output /private/tmp/offline-backend.json
+```
+
+The first command tests capability denial and the startup gate. The native check compiles the inactive adapter and runs policy fixtures without registering it. The OS check tests backend/model restrictions with local controls. The final command requires the existing test environment and model blobs; it verifies local inference and cleanup without launching a browser.
 
 ## Startup and shutdown
 
@@ -45,13 +72,13 @@ The end-to-end check exercises local inference and browser closure, backend KILL
 
 ## Validation record
 
-The final run passed 1,838 repository tests with no skips, 17 lifecycle regressions (included in that count), 49 separate updater tests and five real browser/model scenarios. All observed descendants stopped; both UI listeners closed in every case that reached readiness. The verified offline frontend build, both handbook source checks, read-only plans, inventory, traceability and release scan also passed.
+The historical lifecycle run passed 1,838 repository tests with no skips, 17 lifecycle regressions (included in that count), 49 separate updater tests and five real browser/model scenarios. All observed descendants stopped; both UI listeners closed in every case that reached readiness. The verified offline frontend build, both handbook source checks, read-only plans, inventory, traceability and release scan also passed.
 
 The recorded run uses copied local dependencies and model blobs on the current macOS host. Its scope is software validation, not physical or independent acceptance. The [portable validation record](validation.json) includes results, dependency versions, source hashes and open gates. Full local logs remain under `development/qualification/offline-mode-lifecycle` on the SSD. No release archive was rebuilt or published. The pending #40 branch and frozen RC3 remain unchanged.
 
 Production enrollment, physical trials and independent acceptance remain open. Before integration, review the branch and its evidence, resolve the remaining browser-network findings, and decide how the wrapper will enter the supported package and launcher paths.
 
-## Existing installed usage
+## Historical installed wrapper usage
 
 Double-click **Offline Kit Offline Only.command** or **Offline Kit Library Offline Only.command** in Finder. Use the new Chromium window. Keep the SSD connected until you close that window and the command finishes. Close the normal app first to avoid overlapping sessions.
 

@@ -4278,6 +4278,13 @@
       ]
     },
     {
+      "source": "src/offline_kit/offline_policy.py",
+      "module": "socket",
+      "operations": [
+        "local-inference"
+      ]
+    },
+    {
       "source": "src/offline_kit/repository_library.py",
       "module": "socket",
       "operations": [

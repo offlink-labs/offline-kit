@@ -177,6 +177,16 @@ def main():
     parser.add_argument('--model-store', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    sys.path.insert(0, str(ROOT/'src'))
+    from offline_kit.offline_policy import require_native_browser_enforcement, NativeEnforcementUnavailable
+    try:
+        require_native_browser_enforcement()
+    except NativeEnforcementUnavailable as exc:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps({'status':'blocked', 'scenarios':[],
+            'reason':str(exc), 'native_enforcement':'not-qualified'}, indent=2)+'\n')
+        print(str(exc))
+        return 2
     result = {'status':'running', 'scenarios':[], 'model':'gemma3:1b',
               'limitations':['Software-only local host observation; no physical acceptance.',
                              'No process-wide packet capture or production enrollment.']}
@@ -205,4 +215,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

@@ -591,7 +591,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                app_paths: dict[str, Path] | None = None, launcher=None, job_runner=None,
                answer_responder=None, model_probe=None, revealer=None, model_list_probe=None,
                login_password=None, login_output_fd=None, runtime_context: RuntimeContext | None = None,
-               launcher_sessions=None, cli_reader_ports=None, model_opener=None):
+               launcher_sessions=None, cli_reader_ports=None, model_opener=None, offline_policy=None):
     packaged = runtime_context is not None
     if cli_reader_ports and (packaged or cli_reader_ports[0] == cli_reader_ports[1]):
         raise ValueError('The CLI renderer requires its own listener in CLI mode')
@@ -700,6 +700,18 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                 return JSONResponse({'detail': 'This capability is unavailable in the packaged first-use runtime.',
                                      'code': 'capability_unavailable'}, status_code=503)
             return await call_next(request)
+    if offline_policy is not None:
+        from .offline_policy import OfflinePolicy
+        if type(offline_policy) is not OfflinePolicy:
+            raise ValueError('Offline Mode requires the shared capability policy')
+
+        @app.middleware('http')
+        async def offline_boundary(request, call_next):
+            if not offline_policy.route_allowed(request.method, request.url.path):
+                return JSONResponse({'detail': 'Unavailable in Offline Mode.',
+                                     'code': 'offline_capability_unavailable'}, status_code=403)
+            return await call_next(request)
+
     cli_login = None
     if launcher_sessions is None:
         cli_login = protect_browser(app, login_password, login_output_fd, root=root, reader_ports=cli_reader_ports)
@@ -848,6 +860,10 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
 
     @app.get('/api/capabilities')
     def capabilities():
+        if offline_policy is not None:
+            return {'mode': 'offline', 'enabled': [cap for cap in offline_policy.capabilities
+                                                   if not packaged or cap in runtime_context.capabilities],
+                    'policy': offline_policy.id, 'browser_enforcement': 'native-integration-required'}
         return {'mode': 'packaged' if packaged else 'cli',
                 'enabled': list(runtime_context.capabilities) if packaged else None}
 

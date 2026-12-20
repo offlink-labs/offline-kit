@@ -1,17 +1,22 @@
 """Use a private, browser-sandboxed context with only the two listener origins allowed."""
 import os,signal,subprocess,sys
 from pathlib import Path
-from urllib.parse import urlsplit
-from playwright.sync_api import sync_playwright
 os.umask(0o077)
 here=Path(__file__).resolve().parent
-sys.path.insert(0,str(here))
+sys.path[:0]=[str(here),str(here.parents[1]/'src')]
+from offline_kit.offline_policy import OfflinePolicy, require_native_browser_enforcement, NativeEnforcementUnavailable
+try:
+    require_native_browser_enforcement()
+except NativeEnforcementUnavailable as exc:
+    raise SystemExit(str(exc)) from None
+from playwright.sync_api import sync_playwright
+policy=OfflinePolicy()
 from lifecycle import spawn_guarded, ready, stop_group
 smoke_check='--smoke-check' in sys.argv
 check='--check' in sys.argv or smoke_check
 def interrupt(*args):raise KeyboardInterrupt
 for sig in (signal.SIGHUP,signal.SIGTERM):signal.signal(sig,interrupt)
-proc=spawn_guarded(['/usr/bin/sandbox-exec','-f',here/'loopback.sb',sys.executable,'-IBu',here/'session.py',*sys.argv[1:]],cleanup_timeout=20,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+proc=spawn_guarded(['/usr/bin/sandbox-exec','-p',policy.sandbox_profile(),sys.executable,'-IBu',here/'session.py',*sys.argv[1:]],cleanup_timeout=20,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 try:
     ports=ready(proc, timeout=150 if check else 45, on_line=lambda line: print(line,flush=True))
     url='http://127.0.0.1:'+str(ports[0])
@@ -21,8 +26,7 @@ try:
                   '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--disable-extensions'])
         ctx=browser.new_context(service_workers='block')
         def route(r):
-            dest=urlsplit(r.request.url)
-            if dest.scheme=='http' and dest.hostname=='127.0.0.1' and dest.port in ports:r.continue_()
+            if policy.browser_request_allowed(r.request.method,r.request.url,ports):r.continue_()
             else:r.abort()
         ctx.route('**/*',route)
         ctx.route_web_socket('**/*',lambda ws:ws.close())

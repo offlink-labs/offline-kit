@@ -27,6 +27,9 @@ elif not drive.is_mount():
     raise SystemExit('Mount the OFFLINE-KIT drive first.')
 os.chdir(root)
 sys.path[:0]=[str(root),str(root/'src')]
+from offline_kit.offline_policy import OfflinePolicy, BackendNetworkGuard
+policy=OfflinePolicy()
+owned_endpoint=None
 check=args.check or args.smoke_check
 for name in list(os.environ):
     if name.lower().endswith('_proxy'): os.environ.pop(name)
@@ -39,28 +42,14 @@ def guard():
                 if probe.connect_ex((addr,443)) not in (errno.EPERM,errno.EACCES):
                     raise SystemExit('Offline policy missing. Session cancelled.')
 guard()
-def audit(event,args):
-    if event not in ('socket.getaddrinfo','socket.connect','socket.sendto','socket.gethostbyname','socket.gethostbyaddr'):return
-    addr=args[1] if event in ('socket.connect','socket.sendto') else args[0]
-    if isinstance(addr,tuple):addr=addr[0]
-    if isinstance(addr,bytes):addr=addr.decode('ascii','strict')
-    if event=='socket.connect' and isinstance(args[1],tuple) and args[1][1] in (11434,11435,11436):raise PermissionError('Only private Ollama allowed')
-    if addr not in ('127.0.0.1','::1','localhost',None) and not str(addr).startswith('/'):
-        raise PermissionError('Network access disabled')
-sys.addaudithook(audit)
+sys.addaudithook(BackendNetworkGuard(policy,lambda:owned_endpoint))
 import uvicorn
 from offline_kit.cli_server import listen
 from offline_kit.web import create_app
-from fastapi.responses import JSONResponse
-
-
 stop=ShutdownSignals()
 for sig in (signal.SIGHUP,signal.SIGTERM):signal.signal(sig,stop)
-def blocked(path):
-    return (path.startswith(('/api/google/','/api/discover/refresh','/api/jobs/download','/api/jobs/signed-download',
-                             '/api/repositories/clone','/api/maps/download','/api/runtime/start-chat','/api/onboarding/install'))
-            or '/google/' in path or path.endswith(('/open','/open-vlc','/locate','/browse','/install','/upload','/refresh','/clone')))
 def launch(tmp):
+    global owned_endpoint
     if check:
         try:socket.getaddrinfo('example.invalid',443)
         except PermissionError:print('PASS denied external DNS lookup',flush=True)
@@ -75,6 +64,7 @@ def launch(tmp):
         OLLAMA_MODELS=str(root/'models/ollama'),OLLAMA_NUM_PARALLEL='1'),
         stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     endpoint=OwnedModelEndpoint(proc)
+    owned_endpoint=endpoint
     print('Offline Only',edition,'controller',os.getpid(),'model supervisor',proc.pid,flush=True)
     try:
         deadline=time.monotonic()+30
@@ -95,11 +85,9 @@ def launch(tmp):
             ports=ui.getsockname()[1],reader.getsockname()[1]
             url='http://127.0.0.1:'+str(ports[0])
             app=create_app(root,root/'frontend/dist',cli_reader_ports=ports,app_paths={},
-                           model_list_probe=endpoint.models,model_opener=endpoint.open)
+                           model_list_probe=endpoint.models,model_opener=endpoint.open,offline_policy=policy)
             @app.middleware('http')
             async def enforce(request,call_next):
-                if blocked(request.url.path) and request.url.path!='/api/google/status':
-                    return JSONResponse({'detail':'Unavailable in Offline Only mode'},status_code=403)
                 resp=await call_next(request)
                 if request.url.path=='/':
                     resp.headers['X-DNS-Prefetch-Control']='off'
