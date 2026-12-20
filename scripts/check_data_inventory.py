@@ -115,6 +115,8 @@ def validate(data, root=ROOT):
     if errors:
         return errors
     known = set(ids)
+    if (root / 'tools/offline-mode/native/ProcessAdmission.swift').is_file():
+        require('native-offline-session' in known, 'Unclassified native admission/session state')
     bindings, tables = {}, []
     def evidence(row):
         refs = row.get('evidence', [])

@@ -12,7 +12,7 @@ Apple documents that [SecCodeCreateWithXPCMessage](https://developer.apple.com/d
 
 ## Session exchange
 
-1. The future admission broker supplies a frozen snapshot of roles, full process audit tokens and port bindings. The provider validates role names, token lengths and uniqueness, exact binding names, port ranges and collisions. A controller message cannot add a process or change a binding.
+1. The local admission broker supplies a frozen snapshot of roles, full process audit tokens and port bindings. The provider validates role names, token lengths and uniqueness, exact binding names, port ranges and collisions. A controller message cannot add a process or change a binding.
 2. Each provider session creates fresh epoch and session identifiers, protocol version 1 and policy `offline-local-v1`. The controller must receive this hello from the authenticated provider. The initial handshake expires after five seconds.
 3. The controller sends `prepare` with sequence 1, the exact hello and admission snapshot, and a lease lifetime of at most five seconds. The provider sets expiry using its own continuous monotonic clock, which advances during system sleep.
 4. The provider echoes the complete accepted command. The controller accepts it only from its authenticated provider, before its conservative local deadline and while that exact command is outstanding. Every acknowledgement has `enforcementReady: false`.
@@ -31,8 +31,28 @@ Run `python3 -B tests/ui/check_native_session_transport.py --output /private/tmp
 
 The fixture reports success only when a negative case reaches its intended stage. After killing the disposable provider, it checks controller invalidation and a new authenticated connection. This proves control-channel behavior; it does not prove packet containment after a filter crash.
 
+## Owned process admission
+
+`ProcessAdmission` launches only children it owns, using an absolute executable path and `POSIX_SPAWN_START_SUSPENDED`. It obtains the child's complete audit token through its OS task-name port, checks the pinned signing requirement against that token and rechecks the identity before recording it. Missing task access, mismatched code, malformed inputs and invalid roles fail closed. The broker accepts no PID or audit-token admission request from the controller.
+
+A sealed roster contains at most 64 owned processes. Its roles and bindings must match the shared policy, and it cannot gain new members. The lifecycle checks current audit identity and code validity while monitoring the session. Production code has no child-resume method. Only the fixture build can resume its disposable child. Teardown kills and reaps owned children; the embedding host must leave child reaping exclusively to this broker. No signal is sent to a caller-supplied PID.
+
+This covers explicitly launched children. Chromium's internally spawned helpers are not automatically admitted. Unknown tokens are denied, and a new roster requires a new session. Browser helper discovery, race-free admission throughout the browser process tree and supported signing requirements remain required before activation. Task-port access may be unavailable for some production executables; the broker then rejects startup.
+
+## Lifecycle and existing flows
+
+`NativeSessionLifecycle` owns the admission broker, provider channel, flow table and a 100 ms watchdog. The initial handshake has a five-second deadline. Session leases use the existing continuous monotonic clock and expire even without new traffic. Authentication failure, malformed commands, revocation, lease expiry, clock rollback, workspace loss and teardown close the session and reap owned children. `NativeProviderConnection` routes XPC interruption and invalidation into this teardown path.
+
+`ManagedFlows` retains identity and destination metadata for at most 4,096 flows; it stores no payload. A full table or duplicate flow identifier closes the table. Session invalidation drops all retained flows. A completed flow is released after both directions finish. Data decisions retain a generation identifier, so a decision for a removed flow cannot authorize or remove a replacement record with the same flow ID.
+
+The prepared `OfflineFilterDataProvider` adapter routes new-flow and data callbacks through that lifecycle. Permitted flows request continued filtering in both directions; each data callback rechecks the session and passes only that callback's bytes. Revocation queues a terminal drop for retained socket flows using Apple's [flow-update API](https://developer.apple.com/documentation/networkextension/nefilterdataprovider/update(_:using:for:)), outside the provider callback. These calls are type-checked against the SDK. Their effect on queued packets, timing and provider failure requires an active extension test setup.
+
+Run `python3 -B tests/ui/check_native_session_lifecycle.py --output /private/tmp/native-session-lifecycle.json` for disposable admission and lifecycle checks. The runner signs its own executable ad hoc, starts suspended fixture children and registers temporary launchd services. It tests real XPC preparation followed by revoke, expiry, disconnect, workspace loss and startup timeout. Revoke, expiry and workspace-loss checks observe server teardown before the client disconnects. Flow-drop callbacks are simulated. All fixture services are removed; no model, browser, user workspace or production enrollment is used.
+
 ## Still required before activation
 
-The channel adapters authenticate every message, bound the payload before copying it and invalidate protocol state on errors. They still need wiring into a provisioned native controller/provider lifecycle. The live test uses ad-hoc code-hash requirements; production identity selection and enrollment remain separate. The process-admission broker must establish identities before first network activity. Existing-flow revocation and provider-failure containment need OS-level observations.
+The prepared adapter has lifecycle and connection hooks, but no installed listener or activation configuration. The desktop launcher does not call these native hooks. `startFilter` still returns an error and the Python browser entry still exits before creating a child. Every protocol acknowledgement continues to report enforcement unavailable.
 
-The fixture decision method is not wired to `FilterDataProvider`. Its `startFilter` still rejects activation, and the Python browser entry still exits before creating any child. Completing this protocol does not close #38 or qualify browser-wide traffic restrictions. Preserve #40 and RC3; keep enrollment, physical trials, independent acceptance and publication open.
+Provisioned tests must establish browser helper admission, unrelated-application behavior, flow-update ordering, actual packet revocation and provider-crash containment. The standalone SDK provider-construction attempt crashed, so production adapter runtime behavior is not claimed from the disposable harness. Completing this slice does not close #38 or qualify browser-wide traffic restrictions.
+
+Preserve #40 and RC3. Production enrollment, physical trials, independent acceptance and publication remain open.

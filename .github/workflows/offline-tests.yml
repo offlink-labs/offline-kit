@@ -43,6 +43,7 @@ jobs:
           python tests/ui/check_native_offline_policy.py
           python tests/ui/check_offline_policy_boundary.py --output "$RUNNER_TEMP/offline-boundary.json"
           python tests/ui/check_native_session_transport.py --output "$RUNNER_TEMP/native-session-transport.json"
+          python tests/ui/check_native_session_lifecycle.py --output "$RUNNER_TEMP/native-session-lifecycle.json"
       - name: Data ownership inventory and generated reference
         run: |
           python scripts/check_data_inventory.py

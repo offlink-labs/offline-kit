@@ -16,11 +16,11 @@ Apple exposes per-process audit tokens on filter flows and a data-provider inter
 
 The disposable inherited-sandbox experiment failed with Chromium sandbox initialization errors. It did not produce a usable protected browser. Chromium applies its own process sandboxes, so disabling them to make an outer policy work is outside this design. [Chromium sandbox design](https://chromium.googlesource.com/chromium/src/sandbox/+/refs/heads/main/mac/)
 
-The native adapter is an integration scaffold. It has no activation manifest, entitlement, signing identity, installation command, XPC control channel or executable readiness probe. Its pure policy fixtures cannot authorize browser launch. The gate must remain closed until all requirements below are implemented and observed.
+The native adapter has a prepared-session lifecycle and an authenticated XPC connection owner. It has no activation manifest, entitlement, production signing identity, installation command or installed listener. Its fixture results cannot authorize browser launch. The gate must remain closed until all requirements below are implemented and observed.
 
 ## Session protocol
 
-[The native session protocol](SESSION_PROTOCOL.md) adds ordered, bounded messages, exact acknowledgements and terminal lease invalidation. Its peer verifier checks the OS-associated XPC sender against a locally pinned signing requirement. Disposable state-machine fixtures and ad-hoc signed XPC processes exercise authentication in both directions and channel interruption. Production lifecycle wiring, process admission and flow containment remain unqualified. Every acknowledgement reports enforcement unavailable.
+[The native session protocol](SESSION_PROTOCOL.md) adds ordered, bounded messages, exact acknowledgements and terminal lease invalidation. Its peer verifier checks the OS-associated XPC sender against a locally pinned signing requirement. Disposable state-machine fixtures and ad-hoc signed XPC processes exercise authentication in both directions and channel interruption. The owned-child broker, lifecycle teardown and simulated flow revocation have disposable tests. Browser helper coverage and OS packet containment remain unqualified. Every acknowledgement reports enforcement unavailable.
 
 ## Required before enabling a session
 
@@ -33,6 +33,6 @@ The native adapter is an integration scaffold. It has no activation manifest, en
 
 ## Evidence boundaries
 
-The current native tests compile the adapter and exercise pure decisions. The OS probe verifies inherited restrictions for backend/model processes, not Chromium. The backend integration probe copies verified model blobs and checks inference, route denial and cleanup. The full browser lifecycle harness is intentionally blocked by the native startup gate in this revision; earlier #63/#64 results remain historical evidence.
+The native tests compile the production adapter, exercise policy decisions, verify real suspended-child identities and run disposable authenticated lifecycle exchanges. The flow-drop callbacks are simulated. Constructing the NetworkExtension provider in a standalone test process crashed; its SDK integration remains type-checked only until an extension test setup is provisioned. The OS probe verifies inherited restrictions for backend/model processes, not Chromium. The backend integration probe copies verified model blobs and checks inference, route denial and cleanup. The full browser lifecycle harness is intentionally blocked by the native startup gate in this revision; earlier #63/#64 results remain historical evidence.
 
 #40 and RC3 are preserved. Production enrollment, physical trials, independent acceptance, exact-candidate qualification and publication remain open. No host-wide firewall or proxy settings are changed.
