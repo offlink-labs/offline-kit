@@ -9,10 +9,17 @@ with tempfile.TemporaryDirectory(prefix='offlink-native-policy-') as temporary:
     tmp = Path(temporary)
     common = ['xcrun', 'swiftc', '-module-cache-path', str(tmp/'modules')]
     subprocess.run([*common, '-typecheck', str(source/'NetworkPolicy.swift'),
-                    str(source/'FilterDataProvider.swift')], check=True, timeout=90)
+                    str(source/'FilterDataProvider.swift'), str(source/'SessionProtocol.swift'), str(source/'SessionTransport.swift')], check=True, timeout=90)
     binary = tmp/'policy-fixtures'
     subprocess.run([*common, str(source/'NetworkPolicy.swift'),
                     str(ROOT/'tests/native/offline_policy/main.swift'), '-o', str(binary)],
                    check=True, timeout=90)
     subprocess.run([str(binary), str(ROOT/'packages/contracts/offline-capabilities.json')], check=True, timeout=10)
+    session_binary = tmp/'session-fixtures'
+    subprocess.run([*common, '-D', 'OFFLINK_PROTOCOL_FIXTURES',
+                    str(source/'NetworkPolicy.swift'), str(source/'SessionProtocol.swift'),
+                    str(ROOT/'tests/native/session_protocol/main.swift'), '-o', str(session_binary)],
+                   check=True, timeout=90)
+    subprocess.run([str(session_binary), str(ROOT/'packages/contracts/offline-capabilities.json')],
+                   check=True, timeout=10)
 print('Provider activation remains disabled; this is not native traffic qualification.')

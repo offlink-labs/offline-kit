@@ -1,0 +1,134 @@
+{
+  "base_commit": "c862f3b4b70ed6946e11e99094b5aafa3c59870a",
+  "branch": "codex/native-session-protocol",
+  "scope": "Reviewed session protocol and live disposable XPC transport; native filter activation remains disabled",
+  "repository_suite": {
+    "platform": "darwin",
+    "python": "3.13.7",
+    "tests_run": 1867,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "native_policy_fixtures": 25,
+  "session_protocol_fixtures": 89,
+  "production_typecheck": "passed without fixture compilation flag",
+  "checks": {
+    "both_handbook_sources": "passed",
+    "inventory": "83 stores, 21 operations; passed",
+    "traceability": "passed",
+    "source_release_scan": "passed",
+    "shell_syntax": "passed",
+    "read_only_plans": "passed",
+    "diff_check": "passed"
+  },
+  "source_sha256": {
+    "tools/offline-mode/native/SessionProtocol.swift": "e074a366fa6643c02aec6c73a2c5928901a512dc1b79669f9a252be704f6c96b",
+    "tools/offline-mode/native/SESSION_PROTOCOL.md": "0a7bfccf34576984a6dd519187f9a26a5044d34e54a796b38fe37d49eaa29c13",
+    "tools/offline-mode/native/README.md": "52f67b319a411acd45401d5f4743261bafddcf36590e4361fdf382567e3c240e",
+    "tests/native/session_protocol/main.swift": "30c3abb7821c446d4eae0c5dfe072b22df0a2e5b64a3e0cfb17fe0ec906524aa",
+    "tests/ui/check_native_offline_policy.py": "2aa5fd87a0b0d85227bfb1b5c1844a62a7805b3527a6145071385738c2320b5b",
+    "tools/offline-mode/native/FilterDataProvider.swift": "27cf83dd8a57464564a431377adc3767493441e1da549d0f63d4292e71340559",
+    "tools/offline-mode/native/SessionTransport.swift": "f104968d7958a5b344c5368d2e48d3ddf88b4c782dc84b5d46b28126dac3b058",
+    "tests/native/session_transport/main.swift": "63eba127f2a90a6b73782d196e9f1bbbad99fadc75fab5d29662e60ecbafafee",
+    "tests/ui/check_native_session_transport.py": "ecf56b2030de4d5b20e2945fc67164b663a5d59f8d63cbc663246a28ba408958",
+    ".github/workflows/offline-tests.yml": "ee063708a66909fd6e22534aac64111651a8e78c4d1100c0e013ee8ea390c8a4"
+  },
+  "evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-session-protocol/review-and-transport",
+  "preserved": {
+    "issue40_branch": "86edba1c1a6433cb119ba586577f495d4f6b1348",
+    "rc3_sha256": "dfabd49cf584b85c742fcd824b418e71d3fd550a7e097098ff9018ea3dccf13c",
+    "browser_and_provider_activation_gates": "still disabled; provider clock corrected"
+  },
+  "limitations": [
+    "Production code identity and enrollment remain open; live fixtures pin disposable ad-hoc code hashes.",
+    "The installed application has no native controller/provider listener lifecycle.",
+    "Admission snapshots are trusted inputs; race-free process admission remains unimplemented.",
+    "Controller invalidation after fixture provider KILL is observed; existing-flow revocation and provider-failure packet containment are unqualified.",
+    "Browser-wide connected/disconnected qualification is blocked by the deliberately disabled provider.",
+    "No physical trials or independent acceptance. No candidate archive or production filter activated."
+  ],
+  "commands": [
+    "python3 -B tests/ui/check_native_offline_policy.py",
+    "python3 -B scripts/run_ci_tests.py --report REPORT",
+    "python3 -B -m unittest discover -s tests/ui -p test_handbook_sources.py -v",
+    "python3 -B scripts/check_data_inventory.py",
+    "python3 -B scripts/release_traceability.py --check",
+    "python3 -B scripts/check_release.py --root .",
+    "bash -n bootstrap.sh",
+    "make plan",
+    "make content-plan PROFILE=starter",
+    "git diff --check",
+    "python3 -B tests/ui/check_native_session_transport.py --output REPORT"
+  ],
+  "review_findings": [
+    {
+      "finding": "Uptime-based leases paused during system sleep",
+      "resolution": "Use CLOCK_MONOTONIC_RAW, which includes sleep; add simulated sleep-jump expiry regression."
+    },
+    {
+      "finding": "macOS 15 SDK requires a non-null pointer for empty XPC payloads",
+      "resolution": "Encode empty payloads with a valid zero-length buffer; use SDK-neutral pointer bindings."
+    }
+  ],
+  "live_transport": {
+    "status": "passed",
+    "cases": [
+      {
+        "case": "allow",
+        "status": "passed",
+        "detail": "PASS authenticated prepare/renew/revoke; enforcement unavailable"
+      },
+      {
+        "case": "allow",
+        "status": "passed",
+        "detail": "PASS authenticated prepare/renew/revoke; enforcement unavailable"
+      },
+      {
+        "case": "wrong-client",
+        "status": "passed",
+        "detail": "xpc error invalid=false interrupted=true\nPASS rejected wrong-client"
+      },
+      {
+        "case": "wrong-provider",
+        "status": "passed",
+        "detail": "PASS rejected wrong-provider"
+      },
+      {
+        "case": "replay",
+        "status": "passed",
+        "detail": "xpc error invalid=false interrupted=true\nPASS rejected replay"
+      },
+      {
+        "case": "oversize",
+        "status": "passed",
+        "detail": "xpc error invalid=false interrupted=true\nPASS rejected oversize"
+      },
+      {
+        "case": "expire",
+        "status": "passed",
+        "detail": "xpc error invalid=false interrupted=true\nPASS rejected expire"
+      },
+      {
+        "case": "interrupted",
+        "status": "passed",
+        "detail": "PASS rejected interrupted"
+      },
+      {
+        "case": "allow",
+        "status": "passed",
+        "detail": "PASS authenticated prepare/renew/revoke; enforcement unavailable"
+      }
+    ],
+    "cleanup": "temporary launchd service removed",
+    "scope": "Ad-hoc signed fixture processes only; filter activation, enrollment and physical acceptance remain open."
+  },
+  "previous_evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-session-protocol/20261220T061117Z",
+  "live_transport_repeated": true,
+  "fixture_notes": [
+    "All server inputs are copied to temporary storage; explicit startup readiness and stage-specific negative assertions are required.",
+    "The native CI step runs before dependency installation and the main suite."
+  ]
+}

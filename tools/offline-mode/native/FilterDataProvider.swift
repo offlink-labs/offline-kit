@@ -37,7 +37,7 @@ final class OfflineFilterDataProvider: NEFilterDataProvider {
         }
         guard lease.permits(policy: policy, token: flow.sourceProcessAuditToken,
                             host: host, port: port, transport: "tcp",
-                            now: DispatchTime.now().uptimeNanoseconds) else { return .drop() }
+                            now: clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) else { return .drop() }
         return .allow()
     }
 }
