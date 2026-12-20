@@ -1,7 +1,6 @@
 """Local-only sessions for the two SSD workspaces. Start via the .command files."""
-import argparse, contextlib, errno, http.client, json, os, signal, socket, subprocess, sys, tempfile, threading, time
+import argparse, errno, json, os, signal, socket, subprocess, sys, tempfile, threading, time
 from pathlib import Path
-from urllib.parse import urlsplit
 
 if not __debug__ or os.getuid()==0: raise SystemExit('Use a standard, unoptimized session.')
 os.umask(0o077)
@@ -15,7 +14,8 @@ args=parser.parse_args()
 drive=Path('/Volumes/OFFLINE-KIT')
 edition=args.edition
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from lifecycle import spawn_guarded, stop_group, monitor, stop_server, wait_server
+from lifecycle import spawn_guarded, stop_group, monitor, stop_server, wait_server, ShutdownSignals
+from model_endpoint import OwnedModelEndpoint, ModelNotReady
 root=args.fixture_root if args.fixture_root else drive/edition
 if not root.is_absolute() or root.resolve()!=root or not root.is_dir():
     raise SystemExit('Unexpected workspace path')
@@ -54,7 +54,7 @@ from offline_kit.web import create_app
 from fastapi.responses import JSONResponse
 
 
-def stop(*args):raise KeyboardInterrupt
+stop=ShutdownSignals()
 for sig in (signal.SIGHUP,signal.SIGTERM):signal.signal(sig,stop)
 def blocked(path):
     return (path.startswith(('/api/google/','/api/discover/refresh','/api/jobs/download','/api/jobs/signed-download',
@@ -68,48 +68,34 @@ def launch(tmp):
     config=json.loads((root/'config/ai.json').read_text())
     host=config['rag']['ollama_host']
     if host not in ('127.0.0.1:11434','127.0.0.1:11435','127.0.0.1:11436'): raise SystemExit('Incorrect local model address.')
-    with socket.socket() as probe:
-        probe.bind(('127.0.0.1',0))
-        port=probe.getsockname()[1]
-    configured=int(host.split(':')[1])
-    host=f'127.0.0.1:{port}'
-    # Limit redirection to Python connections to this process's configured Ollama address.
-    original=socket.create_connection
-    def private_connection(address,*args,**kwargs):
-        if address==('127.0.0.1',configured):
-            if proc.poll() is not None:raise ConnectionRefusedError('Private Ollama stopped')
-            address=('127.0.0.1',port)
-        return original(address,*args,**kwargs)
-    socket.create_connection=private_connection
+    host='127.0.0.1:0'
     model=Path('/Applications/Ollama.app/Contents/Resources/ollama')
     if not model.is_file():raise SystemExit('Install local Ollama before starting.')
     proc=spawn_guarded([model,'serve'],env=dict(os.environ,HOME=tmp,OLLAMA_HOST=host,
         OLLAMA_MODELS=str(root/'models/ollama'),OLLAMA_NUM_PARALLEL='1'),
         stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    endpoint=OwnedModelEndpoint(proc)
     print('Offline Only',edition,'controller',os.getpid(),'model supervisor',proc.pid,flush=True)
     try:
         deadline=time.monotonic()+30
         while time.monotonic()<deadline:
             if proc.poll() is not None:raise SystemExit('Local Ollama failed to start.')
             try:
-                with contextlib.closing(http.client.HTTPConnection(host,timeout=2)) as conn:
-                    conn.request('GET','/api/tags')
-                    tags=json.loads(conn.getresponse().read())
+                models=endpoint.models()
                 break
-            except OSError:time.sleep(.15)
+            except ModelNotReady:time.sleep(.15)
         else:raise SystemExit('Local Ollama did not become ready.')
         if check:
-            with contextlib.closing(http.client.HTTPConnection('127.0.0.1',configured,timeout=90)) as conn:
-                conn.request('POST','/api/generate',body=json.dumps(dict(model=config['rag']['default_model'],prompt='Say hello.',stream=False,options={'num_predict':10})),headers={'Content-Type':'application/json'})
-                response=conn.getresponse()
-                assert response.status==200 and json.loads(response.read())['response'].strip()
-                print('PASS private model inference',flush=True)
-        if not any(x['name']==config['rag']['default_model'] for x in tags['models']):
+            response=json.loads(endpoint.request('POST','/api/generate',body=json.dumps(dict(model=config['rag']['default_model'],prompt='Say hello.',stream=False,options={'num_predict':10})),timeout=90))
+            assert response['response'].strip()
+            print('PASS private model inference',flush=True)
+        if config['rag']['default_model'] not in models:
             raise SystemExit('Configured model missing. No download was attempted.')
         with listen(0) as ui,listen(0) as reader:
             ports=ui.getsockname()[1],reader.getsockname()[1]
             url='http://127.0.0.1:'+str(ports[0])
-            app=create_app(root,root/'frontend/dist',cli_reader_ports=ports,app_paths={})
+            app=create_app(root,root/'frontend/dist',cli_reader_ports=ports,app_paths={},
+                           model_list_probe=endpoint.models,model_opener=endpoint.open)
             @app.middleware('http')
             async def enforce(request,call_next):
                 if blocked(request.url.path) and request.url.path!='/api/google/status':
@@ -127,9 +113,10 @@ def launch(tmp):
                 print('READY',*ports,flush=True)
                 monitor(proc,thread,sys.stdin)
             finally:
+                stop.begin()
                 stop_server(srv,thread)
     finally:
-        socket.create_connection=original
+        stop.begin()
         stop_group(proc)
 if __name__=='__main__':
     with tempfile.TemporaryDirectory(dir='/private/tmp') as tmp:

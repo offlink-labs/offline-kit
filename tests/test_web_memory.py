@@ -4,6 +4,7 @@ import os
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
@@ -29,6 +30,44 @@ class WebMemoryTests(unittest.TestCase):
     def tearDown(self):
         self.client.close()
         self.tmp.cleanup()
+
+    def test_owned_model_transport_reaches_chat_and_repository_routes(self):
+        transport = mock.Mock()
+        with TestClient(create_app(self.root, login_password='fixture-only', model_opener=transport),
+                        base_url='http://127.0.0.1') as client:
+            client.auth = ('kit', 'fixture-only')
+            headers = {'Origin': 'http://127.0.0.1',
+                       'X-CSRF-Token': client.get('/api/session').json()['csrf_token']}
+            with mock.patch('offline_kit.web.local_answer', return_value=('owned answer', [])) as answer:
+                result = client.post('/api/chat', json={'prompt': 'Explain this passage'}, headers=headers)
+                self.assertEqual(result.status_code, 200, result.text)
+                self.assertIs(answer.call_args.kwargs['opener'], transport)
+                with mock.patch('offline_kit.repository_library.lookup_repository',
+                                return_value={'indexing_status':'indexed', 'path':'projects/demo'}):
+                    result = client.post('/api/repositories/ask',
+                        json={'repository_id':'fixture', 'prompt':'Explain this function'}, headers=headers)
+                self.assertEqual(result.status_code, 200, result.text)
+                self.assertIs(answer.call_args.kwargs['opener'], transport)
+
+    def test_transport_ownership_failure_is_safe_and_does_not_save_chat(self):
+        (self.root / 'scripts').mkdir()
+        (self.root / 'scripts/ai.py').write_text(
+            'class AIError(Exception): pass\n'
+            'class NoMatchingContent(AIError): pass\n'
+            'class IncompleteAnswer(AIError): pass\n'
+            'def ask(prompt, *, opener=None, **kwargs):\n'
+            '    return opener(prompt), []\n')
+        transport = mock.Mock(side_effect=OSError('private endpoint diagnostic'))
+        with TestClient(create_app(self.root, login_password='fixture-only', model_opener=transport),
+                        base_url='http://127.0.0.1') as client:
+            client.auth = ('kit', 'fixture-only')
+            headers = {'Origin': 'http://127.0.0.1',
+                       'X-CSRF-Token': client.get('/api/session').json()['csrf_token']}
+            result = client.post('/api/chat', json={'prompt':'Explain this passage'}, headers=headers)
+            self.assertEqual(result.status_code, 503)
+            self.assertEqual(result.json()['detail'], 'Local answer unavailable; check the catalog and Ollama service')
+            self.assertEqual(client.get('/api/conversations').json()['items'], [])
+            transport.assert_called_once()
 
     def test_chat_retention_and_source_preservation(self):
         source = self.root / 'knowledge/source.txt'

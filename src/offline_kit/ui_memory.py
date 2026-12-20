@@ -440,11 +440,12 @@ class UIMemory:
                 con.execute('DELETE FROM pending_deletions WHERE conversation_id=?', (cid,))
 
 
-def local_answer(root: Path, prompt: str, model: str | None = None, responder=None, *, path_scope=None, file_paths=None, followup=None, evidence_sink=None, requirement_mode=False):
+def local_answer(root: Path, prompt: str, model: str | None = None, responder=None, *, path_scope=None, file_paths=None, followup=None, evidence_sink=None, requirement_mode=False, opener=None):
     """Use the existing grounded M5 adapter with a root-scoped catalog.
 
     `responder` is an injectable function for temporary-root tests. The default
     adapter permits only the fixed loopback Ollama URL defined in scripts/ai.py.
+    `opener` supplies an explicit transport for a supervised private endpoint.
     """
     if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 2000:
         raise ValueError('Prompt must contain 1 to 2000 characters')
@@ -466,7 +467,7 @@ def local_answer(root: Path, prompt: str, model: str | None = None, responder=No
     module.DB = root / 'index' / 'catalog.sqlite'
     module.CONFIG = root / 'config' / 'ai.json'
     try:
-        return module.ask(prompt, model=model, structured=True, path_scope=path_scope,
+        return module.ask(prompt, model=model, structured=True, path_scope=path_scope, opener=opener,
                           file_paths=file_paths, followup=followup, evidence_sink=evidence_sink, requirement_mode=requirement_mode)
     except module.NoMatchingContent as exc:
         raise MemoryErrorSafe(
@@ -478,6 +479,6 @@ def local_answer(root: Path, prompt: str, model: str | None = None, responder=No
             'The local model reached its answer limit. No partial answer was saved. '
             'Try a narrower question.'
         ) from exc
-    except module.AIError as exc:
+    except (module.AIError, OSError) as exc:
         # The M5 adapter's transport exception can contain sensitive details.
         raise MemoryErrorSafe('Local answer unavailable; check the catalog and Ollama service') from exc

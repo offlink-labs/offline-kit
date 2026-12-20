@@ -1,6 +1,6 @@
 # Offline Mode lifecycle prototype
 
-This branch adds lifecycle supervision to the SSD wrapper. It is not packaged or deployed to the installed editions. The base is release commit `e38b580136e3dca7fa84d8eead33af4d15c33813`.
+This prototype supervises the SSD wrapper and verifies ownership of its private model endpoint. It is not packaged or deployed to the installed editions. The endpoint changes start from release commit `dd9c3e8fa24eb37ea668e0e61eae3fd44c6a47c8`; the historical lifecycle record below covers the earlier implementation.
 
 ## Startup and shutdown
 
@@ -8,9 +8,25 @@ The browser controller waits up to 45 seconds for backend readiness, or 150 seco
 
 A separate supervisor owns each backend and model process group. Only the owner holds the write end of a private pipe. The supervisor receives EOF if that owner exits or receives SIGKILL, then sends TERM to the child group and escalates to KILL if needed. The model and its descendants never inherit the private pipe. Child exit status reaches the owner through the supervisor.
 
-The backend supervisor allows 20 seconds for cleanup; the model supervisor allows two seconds. The browser controller gives its supervisor 25 seconds to finish before starting TERM/KILL fallback. These budgets leave time for server shutdown, which requests graceful exit, then force_exit, and reports a thread that remains alive. Permission errors for live process groups and nonzero supervisor cleanup exits remain errors.
+The backend supervisor allows 20 seconds for cleanup; the model supervisor allows two seconds. The browser controller gives its supervisor 25 seconds to finish before starting TERM/KILL fallback. These budgets leave time for server shutdown, which requests graceful exit, then force_exit, and reports a thread that remains alive. Once cleanup begins, repeated termination signals no longer interrupt it; the supervisor still enforces the cleanup deadline. Permission errors for live process groups and nonzero supervisor cleanup exits remain errors.
 
-The supervisor itself must remain alive to provide this containment. Simultaneous KILL of a supervisor and its owner, or descendants that deliberately create a new process group, are outside this prototype's guarantee. Browser-wide egress, model listener ownership and capability-policy integration still need review before release integration.
+The supervisor itself must remain alive to provide this containment. Simultaneous KILL of a supervisor and its owner, or descendants that deliberately create a new process group, are outside this prototype's guarantee. Browser-wide egress and capability-policy integration still need review before release integration.
+
+## Model endpoint ownership
+
+The model binds `127.0.0.1:0` itself, letting macOS assign an available port. The backend identifies the model supervisor's sole child through native process inspection, then reads that child's listening socket with `lsof`. It pins the child PID and port for the session. There is no reserve-and-release port window or global socket monkeypatch.
+
+Before sending discovery requests or prompts, the transport checks the listener owner and the server side of the accepted TCP connection. An unrelated listener, wildcard or IPv6 listener, changed child, ambiguous socket record, or unavailable ownership inspection stops the request. The accepted connection check covers a listener replacement between the initial check and connection. Requests do not fall back to the normal Ollama ports or follow redirects. Transport ownership failures return a safe unavailable response, and failed chat exchanges are not saved.
+
+Chat and repository questions receive this transport explicitly through the existing answer adapter. Normal launcher behavior is unchanged. These checks rely on macOS process and socket observations and a live supervisor; they do not defend against a compromised operating system or a malicious model process. This implementation remains an unpackaged prototype.
+
+Run the ownership regressions with:
+
+```sh
+python3 -B -m unittest discover -s tests -p test_offline_model_endpoint.py -v
+```
+
+The historical lifecycle record below describes the earlier revision. The endpoint implementation and its tests have a separate [validation record](endpoint-validation.json).
 
 ## Run disposable validation
 
@@ -23,7 +39,7 @@ python3 -IB tests/ui/check_offline_mode_lifecycle.py \
   --output /private/tmp/offlink-lifecycle-results.json
 ```
 
-The end-to-end check exercises local inference and browser closure, backend KILL, model KILL, browser-controller KILL and backend KILL during startup. Each case checks for surviving observed descendants and open UI listeners. These tests need local process-table access and permission to run the macOS sandbox.
+The end-to-end check exercises local inference and browser closure, backend KILL, model KILL, browser-controller KILL and backend KILL during startup. Each case checks for surviving observed descendants and open UI listeners. Normal browser closure must also finish without tracebacks or error logs. These tests need local process-table access and permission to run the macOS sandbox.
 
 `--fixture-root` is restricted to temporary directories. `--smoke-check` checks model inference, model discovery, blocked actions and an external browser request. The existing `--check` also exercises translation; the lifecycle fixture does not supply translation packages.
 
@@ -33,7 +49,7 @@ The final run passed 1,838 repository tests with no skips, 17 lifecycle regressi
 
 The recorded run uses copied local dependencies and model blobs on the current macOS host. Its scope is software validation, not physical or independent acceptance. The [portable validation record](validation.json) includes results, dependency versions, source hashes and open gates. Full local logs remain under `development/qualification/offline-mode-lifecycle` on the SSD. No release archive was rebuilt or published. The pending #40 branch and frozen RC3 remain unchanged.
 
-Production enrollment, physical trials and independent acceptance remain open. Before integration, review the branch and its evidence, resolve the remaining network and listener-ownership findings, and decide how the wrapper will enter the supported package and launcher paths.
+Production enrollment, physical trials and independent acceptance remain open. Before integration, review the branch and its evidence, resolve the remaining browser-network findings, and decide how the wrapper will enter the supported package and launcher paths.
 
 ## Existing installed usage
 

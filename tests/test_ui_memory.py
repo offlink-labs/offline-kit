@@ -103,6 +103,19 @@ class MemoryTests(unittest.TestCase):
             local_answer(self.root, 'fixture question')
         self.assertEqual(self.memory.list_conversations(), [])
 
+    def test_explicit_model_transport_reaches_grounded_adapter(self):
+        (self.root / 'scripts').mkdir()
+        (self.root / 'scripts/ai.py').write_text(
+            'def ask(prompt, *, opener=None, **kwargs):\n'
+            '    return opener(prompt), []\n')
+        seen=[]
+        def transport(prompt):
+            seen.append(prompt)
+            return 'owned endpoint reply'
+        self.assertEqual(local_answer(self.root, 'fixture question', opener=transport),
+                         ('owned endpoint reply', []))
+        self.assertEqual(seen,['fixture question'])
+
     def test_local_answer_injectable(self):
         self.assertEqual(local_answer(self.root, 'hello', responder=lambda prompt, model: ('answer', ['local'])),
                          ('answer', ['local']))
