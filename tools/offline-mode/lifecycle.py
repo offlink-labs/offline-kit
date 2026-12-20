@@ -7,6 +7,21 @@ import sys
 import time
 
 
+class ShutdownSignals:
+    """Raise once during normal work; leave bounded cleanup uninterrupted."""
+
+    def __init__(self):
+        self.requested = False
+
+    def __call__(self, *args):
+        if not self.requested:
+            self.begin()
+            raise KeyboardInterrupt
+
+    def begin(self):
+        self.requested = True
+
+
 def spawn(args, **kwargs):
     return subprocess.Popen(args, start_new_session=True, **kwargs)
 

@@ -17,6 +17,16 @@ spec.loader.exec_module(life)
 
 
 class LifecycleTests(unittest.TestCase):
+    def test_repeated_shutdown_signals_do_not_interrupt_cleanup(self):
+        shutdown = life.ShutdownSignals()
+        with self.assertRaises(KeyboardInterrupt):
+            shutdown(signal.SIGTERM, None)
+        shutdown(signal.SIGTERM, None)
+        shutdown(signal.SIGHUP, None)
+        shutdown = life.ShutdownSignals()
+        shutdown.begin()  # EOF already requested cleanup.
+        shutdown(signal.SIGTERM, None)
+
     def child(self, code):
         proc = life.spawn([sys.executable, '-u', '-c', code],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE)

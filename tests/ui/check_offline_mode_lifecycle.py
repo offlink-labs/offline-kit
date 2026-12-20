@@ -129,10 +129,12 @@ def run_case(root, home, scenario):
         while not lines.empty():
             logs.append(lines.get_nowait())
         if not triggered:
-            raise AssertionError('Browser never became ready: '+ '\n'.join(logs[-15:]))
+            raise AssertionError('Browser never became ready: '+ '\n'.join(logs[-60:]))
         if scenario == 'inference_and_browser_close':
             if proc.returncode != 0:
-                raise AssertionError('Smoke check failed: '+ '\n'.join(logs[-15:]))
+                raise AssertionError('Smoke check failed: '+ '\n'.join(logs[-60:]))
+            if any('Traceback (most recent call last)' in line or line.startswith('ERROR:') for line in logs):
+                raise AssertionError('Normal closure emitted an error: '+ '\n'.join(logs[-60:]))
             for required in ('PASS private model inference', 'PASS installed model discovery',
                              'PASS blocked actions and external browser request'):
                 if not any(required in line for line in logs):

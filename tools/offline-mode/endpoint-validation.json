@@ -1,0 +1,242 @@
+{
+  "base_commit": "dd9c3e8fa24eb37ea668e0e61eae3fd44c6a47c8",
+  "branch": "codex/offline-model-endpoint",
+  "scope": "Reviewed model endpoint ownership diff based on release; unpackaged macOS prototype.",
+  "status": "passed",
+  "repository_tests": {
+    "platform": "darwin",
+    "python": "3.13.7",
+    "tests_run": 1856,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "ownership_regressions": 14,
+  "adapter_and_web_transport_regressions": 3,
+  "browser_model_scenarios": {
+    "status": "passed",
+    "scenarios": [
+      {
+        "scenario": "inference_and_browser_close",
+        "status": "passed",
+        "exit_code": 0,
+        "observed_processes": 23,
+        "live_descendants_after_cleanup": 0,
+        "closed_ui_listeners": 2,
+        "seconds_after_ready": 0.41,
+        "log": [
+          "PASS denied external DNS lookup",
+          "Offline Only offline-kit controller 41439 model supervisor 41446",
+          "PASS private model inference",
+          "READY 60821 60822",
+          "Local UI ready (60821, 60822) browser PIDs [41508, 41513, 41510, 41512]",
+          "PASS installed model discovery",
+          "PASS blocked actions and external browser request"
+        ]
+      },
+      {
+        "scenario": "backend_kill",
+        "status": "passed",
+        "exit_code": 1,
+        "observed_processes": 17,
+        "live_descendants_after_cleanup": 0,
+        "closed_ui_listeners": 2,
+        "seconds_after_ready": 0.54,
+        "log": [
+          "Offline Only offline-kit controller 41557 model supervisor 41565",
+          "READY 60833 60834",
+          "Local UI ready (60833, 60834) browser PIDs [41591, 41595, 41593, 41594]",
+          "Close this browser to end the local session.",
+          "Traceback (most recent call last):",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/browser.py\", line 64, in <module>",
+          "    if failed is not None:raise RuntimeError('Offline backend exited during session')",
+          "                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "RuntimeError: Offline backend exited during session",
+          "",
+          "During handling of the above exception, another exception occurred:",
+          "",
+          "Traceback (most recent call last):",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/browser.py\", line 70, in <module>",
+          "    stop_group(proc, timeout=25)",
+          "    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/lifecycle.py\", line 58, in stop_group",
+          "    raise RuntimeError(f'Offline supervisor exited with status {result} during cleanup')",
+          "RuntimeError: Offline supervisor exited with status 137 during cleanup"
+        ]
+      },
+      {
+        "scenario": "model_kill",
+        "status": "passed",
+        "exit_code": 1,
+        "observed_processes": 15,
+        "live_descendants_after_cleanup": 0,
+        "closed_ui_listeners": 2,
+        "seconds_after_ready": 0.54,
+        "log": [
+          "Offline Only offline-kit controller 41614 model supervisor 41629",
+          "READY 60843 60844",
+          "Local UI ready (60843, 60844) browser PIDs [41651, 41655, 41653, 41654]",
+          "Close this browser to end the local session.",
+          "Traceback (most recent call last):",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/session.py\", line 114, in launch",
+          "    monitor(proc,thread,sys.stdin)",
+          "    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/lifecycle.py\", line 117, in monitor",
+          "    raise RuntimeError('Private model exited')",
+          "RuntimeError: Private model exited",
+          "",
+          "During handling of the above exception, another exception occurred:",
+          "",
+          "Traceback (most recent call last):",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/session.py\", line 123, in <module>",
+          "    try:launch(tmp)",
+          "        ~~~~~~^^^^^",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/session.py\", line 120, in launch",
+          "    stop_group(proc)",
+          "    ~~~~~~~~~~^^^^^^",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/lifecycle.py\", line 58, in stop_group",
+          "    raise RuntimeError(f'Offline supervisor exited with status {result} during cleanup')",
+          "RuntimeError: Offline supervisor exited with status 137 during cleanup",
+          "Traceback (most recent call last):",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/browser.py\", line 64, in <module>",
+          "    if failed is not None:raise RuntimeError('Offline backend exited during session')",
+          "                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "RuntimeError: Offline backend exited during session",
+          "",
+          "During handling of the above exception, another exception occurred:",
+          "",
+          "Traceback (most recent call last):",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/browser.py\", line 70, in <module>",
+          "    stop_group(proc, timeout=25)",
+          "    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/lifecycle.py\", line 58, in stop_group",
+          "    raise RuntimeError(f'Offline supervisor exited with status {result} during cleanup')",
+          "RuntimeError: Offline supervisor exited with status 1 during cleanup"
+        ]
+      },
+      {
+        "scenario": "browser_controller_kill",
+        "status": "passed",
+        "exit_code": -9,
+        "observed_processes": 17,
+        "live_descendants_after_cleanup": 0,
+        "closed_ui_listeners": 2,
+        "seconds_after_ready": 0.28,
+        "log": [
+          "Offline Only offline-kit controller 41677 model supervisor 41683",
+          "READY 60856 60857",
+          "Local UI ready (60856, 60857) browser PIDs [41711, 41715, 41713, 41714]",
+          "Close this browser to end the local session."
+        ]
+      },
+      {
+        "scenario": "backend_startup_kill",
+        "status": "passed",
+        "exit_code": 1,
+        "observed_processes": 6,
+        "live_descendants_after_cleanup": 0,
+        "closed_ui_listeners": 0,
+        "seconds_after_ready": 0.14,
+        "log": [
+          "Offline Only offline-kit controller 41727 model supervisor 41736",
+          "Traceback (most recent call last):",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/browser.py\", line 16, in <module>",
+          "    ports=ready(proc, timeout=150 if check else 45, on_line=lambda line: print(line,flush=True))",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/lifecycle.py\", line 90, in ready",
+          "    raise RuntimeError('Offline backend closed startup output')",
+          "RuntimeError: Offline backend closed startup output",
+          "",
+          "During handling of the above exception, another exception occurred:",
+          "",
+          "Traceback (most recent call last):",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/browser.py\", line 70, in <module>",
+          "    stop_group(proc, timeout=25)",
+          "    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^",
+          "  File \"/Volumes/OFFLINE-KIT/development/worktrees/offline-model-endpoint/tools/offline-mode/lifecycle.py\", line 58, in stop_group",
+          "    raise RuntimeError(f'Offline supervisor exited with status {result} during cleanup')",
+          "RuntimeError: Offline supervisor exited with status 137 during cleanup"
+        ]
+      }
+    ],
+    "model": "gemma3:1b",
+    "limitations": [
+      "Software-only local host observation; no physical acceptance.",
+      "No process-wide packet capture or production enrollment."
+    ],
+    "model_manifest_sha256": "313f48e331f7326ce703657512ab64022d8813bbaa512e06d0ace43cb026cf16"
+  },
+  "native_collision": {
+    "status": "passed",
+    "native_process_and_socket_inspection": true,
+    "foreign_listener_connections": 0,
+    "foreign_listener_request_bytes": 0
+  },
+  "checks": {
+    "both_handbook_sources": "passed",
+    "data_inventory": "passed",
+    "traceability": "passed",
+    "source_release_scan": "passed",
+    "shell_syntax": "passed",
+    "read_only_plans": "passed",
+    "diff_whitespace": "passed"
+  },
+  "source_sha256": {
+    "src/offline_kit/ui_memory.py": "466f6097017eb4bf54ce41444c3624ec96da06be105e70ddad3d2f681befbd2b",
+    "src/offline_kit/web.py": "cdaa424aeeb2e79cbe3aa300c7453461d88111df1e155b4ae180c562268d5ab3",
+    "tests/test_offline_mode_lifecycle.py": "1750adfe43b237fc852e10a1e76adf2af36ea09004034409b883beecc99b5401",
+    "tests/test_offline_model_endpoint.py": "f3d4820976bd2eb1ff309c4e89c033d63ddb52dd418186a252662d803c3af30a",
+    "tests/test_ui_memory.py": "8ba6698293e062c4769baf5bcf4394f23c4a27c842fa72e2d631da794e9dcce5",
+    "tests/test_web_memory.py": "ddc19e690105f56648c5164d6ae5886e1aa2a8cdb849c4944de033d9837016a3",
+    "tests/ui/check_offline_mode_lifecycle.py": "58aef7bf4d662238a64654eaa6a5c1c692f7f9d8d375550122bf68bbab697276",
+    "tools/offline-mode/README.md": "0ce894f34bc9edd502844a7de754256247788ec58dcbc6e1d8e87edd7911bdf0",
+    "tools/offline-mode/lifecycle.py": "cb61875e7bd465bb58820f66412413c787717e0a84938098aa78f6936fb8a9eb",
+    "tools/offline-mode/model_endpoint.py": "4d5d234b0b8906cfe6181763288d4e992f2310063e2af436ccc60c6c7658200a",
+    "tools/offline-mode/session.py": "2096260f02d10d9f209c96e50826e3c8eb645729eaaeef7b829d2cdb1fc20c80"
+  },
+  "evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/offline-model-endpoint/review-20261220T041848Z",
+  "preserved": {
+    "issue_40_branch_commit": "86edba1c1a6433cb119ba586577f495d4f6b1348",
+    "rc3_archive_sha256": "dfabd49cf584b85c742fcd824b418e71d3fd550a7e097098ff9018ea3dccf13c",
+    "installed_editions": "unchanged",
+    "archives": "unpublished"
+  },
+  "limitations": [
+    "Software observations on the current macOS host, using disposable browser state and copied model blobs.",
+    "OS process/socket observation and a live supervisor are required; inspection failures reject requests.",
+    "The frontend output was reused from the prior verified build with unchanged frontend inputs. No new frontend build was performed.",
+    "The installed-frontend release scan could not run because this isolated checkout lacks frontend/node_modules. The source release scan passed.",
+    "The separate updater suite was not rerun; updater implementation was unchanged.",
+    "Production enrollment, physical trials and independent acceptance remain open.",
+    "Browser-wide egress enforcement and supported package/launcher integration remain open."
+  ],
+  "resolved_validation_findings": [
+    "Sandboxed ps execution is denied; child ownership now uses native libproc inspection.",
+    "Native child enumeration returns a PID count; a regression protects that contract."
+  ],
+  "lifecycle_regressions": 18,
+  "previous_evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/offline-model-endpoint/20261220T040741Z",
+  "review_findings": [
+    {
+      "finding": "Ownership transport errors could escape the requirement-record inference path as an unhandled exception.",
+      "resolution": "Convert OSError at the answer adapter boundary to a safe unavailable response; regression requires HTTP 503 and no saved exchange."
+    },
+    {
+      "finding": "The earlier normal-close scenario contained a server-thread traceback despite its passed status.",
+      "resolution": "Do not interrupt bounded cleanup with repeated shutdown signals. The normal-close scenario now rejects tracebacks and error logs; fresh run passed."
+    }
+  ],
+  "commands": [
+    "python3 -B scripts/run_ci_tests.py --report REPORT",
+    "python3 -IB tests/ui/check_offline_mode_lifecycle.py --model-store MODEL_STORE --output REPORT",
+    "python3 -B -m unittest discover -s tests/ui -p test_handbook_sources.py -v",
+    "bash -n bootstrap.sh",
+    "make plan",
+    "make content-plan PROFILE=starter",
+    "python3 -B scripts/check_data_inventory.py",
+    "python3 -B scripts/release_traceability.py --check",
+    "python3 -B scripts/check_release.py --root .",
+    "git diff --check"
+  ]
+}

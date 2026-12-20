@@ -591,7 +591,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
                app_paths: dict[str, Path] | None = None, launcher=None, job_runner=None,
                answer_responder=None, model_probe=None, revealer=None, model_list_probe=None,
                login_password=None, login_output_fd=None, runtime_context: RuntimeContext | None = None,
-               launcher_sessions=None, cli_reader_ports=None):
+               launcher_sessions=None, cli_reader_ports=None, model_opener=None):
     packaged = runtime_context is not None
     if cli_reader_ports and (packaged or cli_reader_ports[0] == cli_reader_ports[1]):
         raise ValueError('The CLI renderer requires its own listener in CLI mode')
@@ -1484,7 +1484,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             if selected_model and selected_model not in model_state()['models']:
                 raise HTTPException(503, 'Selected local model unavailable; check runtime settings')
             try:
-                answer, citations = local_answer(root, question, selected_model, responder=answer_responder,
+                answer, citations = local_answer(root, question, selected_model, responder=answer_responder, opener=model_opener,
                     path_scope=path_scope, file_paths=file_paths, followup=followup, evidence_sink=passages, requirement_mode=data.requirement_mode)
             except ValueError as exc:
                 raise HTTPException(400, str(exc)) from exc
@@ -1545,7 +1545,7 @@ def create_app(root: Path = ROOT, static_dir: Path | None = None,
             raise HTTPException(503, 'Selected local model unavailable; check runtime settings')
         try:
             answer, citations = local_answer(root, data.prompt, selected_model,
-                responder=answer_responder, path_scope=record['path'] + '/')
+                responder=answer_responder, opener=model_opener, path_scope=record['path'] + '/')
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
         except MemoryErrorSafe as exc:
