@@ -142,10 +142,11 @@ class AcceptanceTests(unittest.TestCase):
         self.approve()
         self.assertTrue(self.errors())
 
-    def test_updater_jobs_are_required_and_cannot_be_waived(self):
-        for name in ('beta-updater (ubuntu-24.04)', 'beta-updater (macos-15)'):
+    def test_updater_and_browser_session_jobs_are_required_and_cannot_be_waived(self):
+        for name in ('beta-updater (ubuntu-24.04)', 'beta-updater (macos-15)',
+                     'Packaged browser session tests'):
             self.assertIn(name, runner.POLICY['ci'])
-            for state in ('missing', 'failure', 'cancelled', 'skipped'):
+            for state in ('missing', 'pending', 'failure', 'cancelled', 'skipped'):
                 with self.subTest(name=name, state=state):
                     self.setUp()
                     self.ci[name] = [state, URL]
@@ -163,6 +164,13 @@ class AcceptanceTests(unittest.TestCase):
         old_policy = copy.deepcopy(runner.POLICY)
         old_policy['ci'] = [name for name in old_policy['ci']
                             if not name.startswith('beta-updater (')]
+        self.record['build']['policy_sha256'] = runner.fingerprint(old_policy)
+        self.approve()
+        self.assertIn('Artifact, source, schema or policy changed', self.errors())
+
+    def test_pre_browser_session_policy_cannot_reuse_approval(self):
+        old_policy = copy.deepcopy(runner.POLICY)
+        old_policy['ci'].remove('Packaged browser session tests')
         self.record['build']['policy_sha256'] = runner.fingerprint(old_policy)
         self.approve()
         self.assertIn('Artifact, source, schema or policy changed', self.errors())

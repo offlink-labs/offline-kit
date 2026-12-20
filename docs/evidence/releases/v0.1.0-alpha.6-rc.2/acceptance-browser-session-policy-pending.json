@@ -1,0 +1,406 @@
+{
+  "schema": 1,
+  "build": {
+    "tag": "v0.1.0-alpha.6-rc.2",
+    "build_sha": "93949f3fee0f73f6799a5042b58bdae884432e20",
+    "artifact": "offline-kit-alpha6-rc2.tar.gz",
+    "sha256": "ef334e1256ce2b4f086509224205b02d848f53b3a07f6c715e5abadd7fff4f7e",
+    "files": 1668,
+    "tracked_matches": 559,
+    "mitigation_expires": "2026-12-24",
+    "advisory_expires": "2026-12-24",
+    "inventory_sha256": "cfe47e9340d5b6898247d5b010a5e66def07bc60febbb77716cb984d77a4c6de",
+    "policy_sha256": "1515f1d615fdd860792feb6e694ec93cde76b3bd74255e9deb633ef030f75b08"
+  },
+  "ci": {
+    "tests (ubuntu-24.04)": "missing",
+    "tests (macos-15-intel)": "missing",
+    "ui": "missing",
+    "advisories": "missing",
+    "Packaged manual release gate": "missing",
+    "Packaged browser session tests": "missing",
+    "author-identity": "missing",
+    "release-bundle-verification": "missing",
+    "beta-updater (ubuntu-24.04)": "missing",
+    "beta-updater (macos-15)": "missing"
+  },
+  "collected": "2026-12-20",
+  "environments": {
+    "A": {
+      "target": [
+        "M1",
+        8,
+        14,
+        "APFS SSD",
+        "clean"
+      ],
+      "os_version": "",
+      "machine": "",
+      "browser": "",
+      "runtime": ""
+    },
+    "B": {
+      "target": [
+        "M1",
+        8,
+        14,
+        "APFS USB flash",
+        "clean"
+      ],
+      "os_version": "",
+      "machine": "",
+      "browser": "",
+      "runtime": ""
+    },
+    "C": {
+      "target": [
+        "M5",
+        24,
+        26,
+        "encrypted APFS SSD",
+        "existing"
+      ],
+      "os_version": "",
+      "machine": "",
+      "browser": "",
+      "runtime": ""
+    },
+    "D": {
+      "target": [
+        "M5",
+        24,
+        26,
+        "APFS USB flash",
+        "existing"
+      ],
+      "os_version": "",
+      "machine": "",
+      "browser": "",
+      "runtime": ""
+    }
+  },
+  "checks": {
+    "privacy": {
+      "expected": "Review actual archive inventory and generated assets for private data.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "licenses": {
+      "expected": "Review distribution rights, corresponding source and bundled notices for this exact artifact.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "clean-first-use": {
+      "expected": "An independent tester completes first setup on a genuinely clean supported Mac.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "unsupported-media": {
+      "expected": "On disposable unsupported media confirm rejection before any installation or data writes.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "disconnect-recovery": {
+      "expected": "Review unexpected disconnect recovery on disposable media under an approved fault test plan.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "A/clean": {
+      "expected": "On a clean Mac follow the documented prompts from an empty external folder. No undocumented tools or prior kit required.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "A/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "A/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "A/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "A/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "A/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "A/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "A/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "A/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "A/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "B/clean": {
+      "expected": "On a clean Mac follow the documented prompts from an empty external folder. No undocumented tools or prior kit required.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "B/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "B/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "B/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "B/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "B/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "B/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "B/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "B/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "B/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "C/existing": {
+      "expected": "Existing Ollama on 11434 survives setup and shutdown. Kit uses 11435. A separate 11435 collision stops setup safely.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "C/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "C/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "C/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "C/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "C/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "C/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "C/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "C/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "C/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "D/existing": {
+      "expected": "Existing Ollama on 11434 survives setup and shutdown. Kit uses 11435. A separate 11435 collision stops setup safely.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "D/login": {
+      "expected": "After macOS sign-in launch locally. Default browser opens directly. Exercise configured authentication if enabled.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "D/models": {
+      "expected": "Load gemma3:1b and qwen2.5-coder:3b separately. Record first response times and memory pressure.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "D/index": {
+      "expected": "Index a supported synthetic file with a unique fact twice without duplicate results.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "D/search": {
+      "expected": "Find the unique phrase and open the correct source passage.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "D/chat": {
+      "expected": "Verify the answer against its local citation and check that a missing fact gets no fabricated citation.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "D/offline": {
+      "expected": "Disable all network paths including Wi-Fi, restart and repeat models, search and grounded chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "D/interruption": {
+      "expected": "Cancel a model transfer normally. Retry completes without corrupting existing data.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "D/eject": {
+      "expected": "Use eject_offline.sh. Wait for safe removal and confirm unrelated services survive.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    },
+    "D/reconnect": {
+      "expected": "Physically reconnect after safe eject, unlock and relaunch offline. Verify prior index, models and chat.",
+      "observed": "",
+      "status": "deferred",
+      "evidence": "",
+      "reviewer": ""
+    }
+  },
+  "decision": "reject",
+  "approval": null,
+  "refresh": {
+    "previous_record": "docs/evidence/releases/v0.1.0-alpha.6-rc.2/acceptance-beta-updater-policy-pending.json",
+    "reason": "The release policy now also requires packaged browser-session CI.",
+    "scope": "Candidate identity copied from the earlier record. No new archive inspection, CI collection, hardware run or independent review was performed for this historical candidate. Every check is pending; exact-archive verification and fresh evidence remain required."
+  }
+}
