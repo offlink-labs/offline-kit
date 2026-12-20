@@ -174,15 +174,23 @@ func exchange(_ frame:xpc_object_t) throws -> xpc_object_t {
     return reply
 }
 try controller.acceptHello(exchange(SessionFrame.make("hello")))
-try controller.acceptAck(exchange(controller.command(.prepare,lifetime:500_000_000)))
+let prepareStarted = clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)
+// Non-expiry cases must finish well before their lease can supply teardown.
+let lifetime: UInt64 = caseName == "expire" ? 500_000_000 : SessionWire.maxLifetime
+try controller.acceptAck(exchange(controller.command(.prepare,lifetime:lifetime)))
 if caseName == "revoke" { try controller.acceptAck(exchange(controller.command(.revoke,lifetime:0))) }
-if ["revoke", "expire", "workspace"].contains(caseName) {
-    // Observe server teardown before cancelling this connection. Otherwise
-    // disconnect could hide a missing watchdog or workspace-loss handler.
-    for _ in 0..<250 where !FileManager.default.fileExists(atPath:statePath) { usleep(10_000) }
+if caseName == "disconnect" { xpc_connection_cancel(connection) }
+if ["revoke", "expire", "workspace", "disconnect"].contains(caseName) {
+    let observationDeadline = prepareStarted + 4_000_000_000
+    while !FileManager.default.fileExists(atPath:statePath),
+          clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) < observationDeadline { usleep(10_000) }
+    precondition(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) < observationDeadline
+                 && FileManager.default.fileExists(atPath:statePath),
+                 "teardown not observed within the trigger-specific window")
     let state = try JSONSerialization.jsonObject(with:Data(contentsOf:URL(fileURLWithPath:statePath))) as! [String:Any]
     precondition(state["drops"] as? Int == 2 && state["child_reaped"] as? Bool == true)
-    print("PASS teardown observed before client disconnect")
+    print(caseName == "disconnect" ? "PASS teardown observed after client cancel before exit"
+          : "PASS teardown observed before client disconnect")
 }
 xpc_connection_cancel(connection)
 print("PASS lifecycle client \(caseName)")

@@ -71,6 +71,8 @@ with tempfile.TemporaryDirectory(prefix='offlink-lifecycle-', dir='/private/tmp'
                 assert run.returncode == 0, case+': '+run.stdout+run.stderr
                 if case in {'revoke', 'expire', 'workspace'}:
                     assert 'PASS teardown observed before client disconnect' in run.stdout
+                elif case == 'disconnect':
+                    assert 'PASS teardown observed after client cancel before exit' in run.stdout
             deadline = time.monotonic()+7
             while time.monotonic()<deadline and not state.exists(): time.sleep(.05)
             result = json.loads(state.read_text())
@@ -80,7 +82,7 @@ with tempfile.TemporaryDirectory(prefix='offlink-lifecycle-', dir='/private/tmp'
             results.append({'case':case,'status':'passed',
                             'trigger_evidence': ('server-state-before-client-disconnect' if case in {'revoke','expire','workspace'}
                                                  else 'server-state-without-client' if case == 'startup-timeout'
-                                                 else 'server-state-after-client-exit'), **result})
+                                                 else 'server-state-after-client-cancel-before-exit'), **result})
         finally:
             if registered:
                 remove_fixture_service(target)
