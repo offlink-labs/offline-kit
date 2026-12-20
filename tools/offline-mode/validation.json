@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "base_commit": "e38b580136e3dca7fa84d8eead33af4d15c33813",
+  "scope": "Unpackaged Offline Mode lifecycle prototype; local software checks",
+  "review_fix": "Surface nonzero supervisor cleanup exits after both normal waiting and the timeout TERM/KILL fallback.",
+  "full_suite": {
+    "platform": "darwin",
+    "python": "3.13.7",
+    "tests_run": 1838,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "lifecycle_tests": 17,
+  "separate_updater_tests": 49,
+  "browser_model": {
+    "status": "passed",
+    "model": "gemma3:1b",
+    "limitations": [
+      "Software-only local host observation; no physical acceptance.",
+      "No process-wide packet capture or production enrollment."
+    ],
+    "model_manifest_sha256": "313f48e331f7326ce703657512ab64022d8813bbaa512e06d0ace43cb026cf16"
+  },
+  "browser_scenarios": [
+    {
+      "scenario": "inference_and_browser_close",
+      "status": "passed",
+      "exit_code": 0,
+      "observed_processes": 13,
+      "live_descendants_after_cleanup": 0,
+      "closed_ui_listeners": 2,
+      "seconds_after_ready": 0.2
+    },
+    {
+      "scenario": "backend_kill",
+      "status": "passed",
+      "exit_code": 1,
+      "observed_processes": 12,
+      "live_descendants_after_cleanup": 0,
+      "closed_ui_listeners": 2,
+      "seconds_after_ready": 0.54
+    },
+    {
+      "scenario": "model_kill",
+      "status": "passed",
+      "exit_code": 1,
+      "observed_processes": 12,
+      "live_descendants_after_cleanup": 0,
+      "closed_ui_listeners": 2,
+      "seconds_after_ready": 0.59
+    },
+    {
+      "scenario": "browser_controller_kill",
+      "status": "passed",
+      "exit_code": -9,
+      "observed_processes": 12,
+      "live_descendants_after_cleanup": 0,
+      "closed_ui_listeners": 2,
+      "seconds_after_ready": 0.1
+    },
+    {
+      "scenario": "backend_startup_kill",
+      "status": "passed",
+      "exit_code": 1,
+      "observed_processes": 5,
+      "live_descendants_after_cleanup": 0,
+      "closed_ui_listeners": 0,
+      "seconds_after_ready": 0.14
+    }
+  ],
+  "commands": [
+    "python3 -B scripts/run_ci_tests.py --report REPORT",
+    "python3 -B -m unittest discover -s tests -p test_offline_mode_lifecycle.py -v",
+    "python3 -B -m unittest discover -s tests/updater -v",
+    "python3 -IB tests/ui/check_offline_mode_lifecycle.py --model-store MODEL_STORE --output REPORT",
+    "python3 -B -m unittest discover -s tests/ui -p test_handbook_sources.py -v",
+    "bash -n bootstrap.sh scripts/eject_offline.sh scripts/serve_ui_offline.sh scripts/ssd_mount.sh",
+    "zsh -n tools/offline-mode/*.command",
+    "make plan",
+    "make content-plan PROFILE=starter",
+    "python3 -B scripts/check_data_inventory.py",
+    "python3 -B scripts/release_traceability.py --check",
+    "python3 -B scripts/check_release.py --root . --installed-frontend"
+  ],
+  "checks": "All listed commands passed; no skipped tests. Prior verified offline UI build applies to unchanged frontend inputs.",
+  "browser_environment": {
+    "pyyaml": "6.0.3",
+    "httpx": "0.28.1",
+    "idna": "3.20",
+    "httpcore": "1.0.9",
+    "h11": "0.16.0",
+    "certifi": "2026.10.23",
+    "anyio": "4.16.0",
+    "typing_extensions": "4.16.0",
+    "uvicorn": "0.48.0",
+    "click": "8.5.1",
+    "fastapi": "0.136.3",
+    "annotated-doc": "0.0.6",
+    "typing-inspection": "0.4.5",
+    "pydantic": "2.14.3",
+    "pydantic_core": "2.50.4",
+    "annotated-types": "0.8.0",
+    "starlette": "1.10.0",
+    "playwright": "1.62.0",
+    "greenlet": "3.5.2",
+    "pyee": "13.0.1"
+  },
+  "source_sha256": {
+    "tests/test_offline_mode_lifecycle.py": "b5b9bab6fc4f80c754c87baffbe68f149601841bae6dbb69de3690c35c66fd1b",
+    "tests/ui/check_offline_mode_lifecycle.py": "0858bf43a998d163bafd5c7062d18b0d5556241fd9b96ebbb659a121dec9a837",
+    "tools/offline-mode/Offline Kit Library Offline Only.command": "02654bae862f3193695bf33220c14875e311cc99801a0158010eaa643e8da57c",
+    "tools/offline-mode/Offline Kit Offline Only.command": "83bfd08f0dc07d40574c4000616ccad5bdbebf7d831598f6a537ed8384b82c74",
+    "tools/offline-mode/browser.py": "1aad878b5458ad2764e299ac11a0ad76e8af1fb3b4f404cfcd3a128ad571b014",
+    "tools/offline-mode/lifecycle.py": "4df9cf03f8a71dc1da1dc2f2bba2eb6c71cedbc35bf7554c4ff6be2e1b4258f1",
+    "tools/offline-mode/loopback.sb": "195e869d91240f0d790817c0be99bca0827b0be59a896b9e8e7f19a5715fffac",
+    "tools/offline-mode/session.py": "c507032a4d6fe7ff1e40ea1cb45af15ed5a762a330cfbed71d60b7bb0bd11310"
+  },
+  "preserved": {
+    "documentation_40_head": "86edba1c1a6433cb119ba586577f495d4f6b1348",
+    "rc3_sha256": "dfabd49cf584b85c742fcd824b418e71d3fd550a7e097098ff9018ea3dccf13c",
+    "installed_wrapper_modified": false,
+    "release_published": false
+  },
+  "open_gates": [
+    "Production enrollment",
+    "Physical trials",
+    "Independent acceptance",
+    "Browser-wide egress verification",
+    "Model listener ownership",
+    "Capability-policy and supported package integration",
+    "CI platform matrix"
+  ],
+  "containment_limits": [
+    "Supervisor must survive its owner.",
+    "Deliberately detached process groups and simultaneous supervisor KILL require host-level supervision."
+  ]
+}

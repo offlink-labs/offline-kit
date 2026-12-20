@@ -1,0 +1,5 @@
+(version 1)
+(allow default)
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:*") (remote unix-socket))
+(deny process-exec (literal "/usr/bin/open") (literal "/usr/bin/osascript"))
