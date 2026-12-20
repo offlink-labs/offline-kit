@@ -8,7 +8,7 @@ import tempfile
 import threading
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 FILE = Path(__file__).resolve().parents[1]/'tools/offline-mode/lifecycle.py'
 spec = importlib.util.spec_from_file_location('offline_lifecycle', FILE)
@@ -200,3 +200,16 @@ class LifecycleTests(unittest.TestCase):
         for timeout in (0,-1,float('inf'),float('nan'),61):
             with self.subTest(timeout=timeout), self.assertRaises(ValueError):
                 life.spawn_guarded(['unused'],cleanup_timeout=timeout)
+
+    def test_guardian_failure_after_grace_timeout_is_reported(self):
+        reader, writer = os.pipe()
+        try:
+            proc = Mock(pid=123, _lifeline=writer)
+            proc.wait.side_effect = [subprocess.TimeoutExpired('guardian', .01), 1]
+            with patch.object(life, 'signal_group', return_value=False):
+                with self.assertRaisesRegex(RuntimeError, 'supervisor exited with status 1'):
+                    life.stop_group(proc, .01)
+            self.assertIsNone(proc._lifeline)
+            self.assertEqual(proc.wait.call_count, 2)
+        finally:
+            os.close(reader)

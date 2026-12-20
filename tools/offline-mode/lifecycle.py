@@ -55,7 +55,9 @@ def stop_group(proc, timeout=5):
                 if not signal_group(proc, 0):
                     break
                 time.sleep(.025)
-    proc.wait(timeout=timeout)
+    result = proc.wait(timeout=timeout)
+    if lifeline is not None and result != 0:
+        raise RuntimeError(f'Offline supervisor exited with status {result} during cleanup')
 
 
 def ready(proc, timeout=45, on_line=None):

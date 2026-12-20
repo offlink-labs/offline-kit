@@ -29,7 +29,7 @@ The end-to-end check exercises local inference and browser closure, backend KILL
 
 ## Validation record
 
-The final run passed 1,837 repository tests with no skips, 16 lifecycle regressions (included in that count), 49 separate updater tests and five real browser/model scenarios. All observed descendants stopped; both UI listeners closed in every case that reached readiness. The verified offline frontend build, both handbook source checks, read-only plans, inventory, traceability and release scan also passed.
+The final run passed 1,838 repository tests with no skips, 17 lifecycle regressions (included in that count), 49 separate updater tests and five real browser/model scenarios. All observed descendants stopped; both UI listeners closed in every case that reached readiness. The verified offline frontend build, both handbook source checks, read-only plans, inventory, traceability and release scan also passed.
 
 The recorded run uses copied local dependencies and model blobs on the current macOS host. Its scope is software validation, not physical or independent acceptance. The [portable validation record](validation.json) includes results, dependency versions, source hashes and open gates. Full local logs remain under `development/qualification/offline-mode-lifecycle` on the SSD. No release archive was rebuilt or published. The pending #40 branch and frozen RC3 remain unchanged.
 
