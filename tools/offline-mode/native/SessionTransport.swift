@@ -11,19 +11,26 @@ enum SessionFrame {
             frame = reply
         } else { frame = xpc_dictionary_create(nil, nil, 0) }
         xpc_dictionary_set_string(frame, "kind", kind)
-        bytes.withUnsafeBytes { xpc_dictionary_set_data(frame, "payload", $0.baseAddress, $0.count) }
+        if bytes.isEmpty {
+            var empty: UInt8 = 0
+            withUnsafePointer(to: &empty) { xpc_dictionary_set_data(frame, "payload", $0, 0) }
+        } else {
+            bytes.withUnsafeBytes { xpc_dictionary_set_data(frame, "payload", $0.baseAddress!, $0.count) }
+        }
         return frame
     }
     static func read(_ frame: xpc_object_t, expected: String) throws -> Data {
         guard xpc_get_type(frame) == XPC_TYPE_DICTIONARY, xpc_dictionary_get_count(frame) == 2,
               let kind = xpc_dictionary_get_value(frame, "kind"), xpc_get_type(kind) == XPC_TYPE_STRING,
-              xpc_string_get_length(kind) <= 16,
-              let string = xpc_string_get_string_ptr(kind), String(cString: string) == expected,
+              xpc_string_get_length(kind) <= 16 else { throw SessionError.invalid }
+        let characters: UnsafePointer<CChar>? = xpc_string_get_string_ptr(kind)
+        guard let string = characters, String(cString: string) == expected,
               let payload = xpc_dictionary_get_value(frame, "payload"), xpc_get_type(payload) == XPC_TYPE_DATA,
               xpc_data_get_length(payload) <= SessionWire.maxBytes else { throw SessionError.invalid }
         let size = xpc_data_get_length(payload)
         if size == 0 { return Data() }
-        guard let bytes = xpc_data_get_bytes_ptr(payload) else { throw SessionError.invalid }
+        let pointer: UnsafeRawPointer? = xpc_data_get_bytes_ptr(payload)
+        guard let bytes = pointer else { throw SessionError.invalid }
         return Data(bytes: bytes, count: size)
     }
 }

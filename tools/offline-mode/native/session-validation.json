@@ -31,10 +31,10 @@
     "tests/native/session_protocol/main.swift": "30c3abb7821c446d4eae0c5dfe072b22df0a2e5b64a3e0cfb17fe0ec906524aa",
     "tests/ui/check_native_offline_policy.py": "2aa5fd87a0b0d85227bfb1b5c1844a62a7805b3527a6145071385738c2320b5b",
     "tools/offline-mode/native/FilterDataProvider.swift": "27cf83dd8a57464564a431377adc3767493441e1da549d0f63d4292e71340559",
-    "tools/offline-mode/native/SessionTransport.swift": "365f0699c7e9dfb4764825161e4d3c81d238ffaadf1329436a6d442755bff519",
-    "tests/native/session_transport/main.swift": "83b8bae4ceb213176150a8f1ec9135560ca8cd3f4da9c151872e0670b891d051",
-    "tests/ui/check_native_session_transport.py": "2349f2de8ab020a9ac633128770da5ec1eb5aa4f1edca3d7801a07d2f9801c71",
-    ".github/workflows/offline-tests.yml": "2332d532be8b2979e55774cdeab93c09a8d476c949183c4cdf4f4b53fa02ed31"
+    "tools/offline-mode/native/SessionTransport.swift": "f104968d7958a5b344c5368d2e48d3ddf88b4c782dc84b5d46b28126dac3b058",
+    "tests/native/session_transport/main.swift": "63eba127f2a90a6b73782d196e9f1bbbad99fadc75fab5d29662e60ecbafafee",
+    "tests/ui/check_native_session_transport.py": "ecf56b2030de4d5b20e2945fc67164b663a5d59f8d63cbc663246a28ba408958",
+    ".github/workflows/offline-tests.yml": "ee063708a66909fd6e22534aac64111651a8e78c4d1100c0e013ee8ea390c8a4"
   },
   "evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-session-protocol/review-and-transport",
   "preserved": {
@@ -67,6 +67,10 @@
     {
       "finding": "Uptime-based leases paused during system sleep",
       "resolution": "Use CLOCK_MONOTONIC_RAW, which includes sleep; add simulated sleep-jump expiry regression."
+    },
+    {
+      "finding": "macOS 15 SDK requires a non-null pointer for empty XPC payloads",
+      "resolution": "Encode empty payloads with a valid zero-length buffer; use SDK-neutral pointer bindings."
     }
   ],
   "live_transport": {
@@ -121,5 +125,10 @@
     "cleanup": "temporary launchd service removed",
     "scope": "Ad-hoc signed fixture processes only; filter activation, enrollment and physical acceptance remain open."
   },
-  "previous_evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-session-protocol/20261220T061117Z"
+  "previous_evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-session-protocol/20261220T061117Z",
+  "live_transport_repeated": true,
+  "fixture_notes": [
+    "All server inputs are copied to temporary storage; explicit startup readiness and stage-specific negative assertions are required.",
+    "The native CI step runs before dependency installation and the main suite."
+  ]
 }

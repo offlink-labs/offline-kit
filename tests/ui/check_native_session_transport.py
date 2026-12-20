@@ -19,6 +19,8 @@ results = []
 with tempfile.TemporaryDirectory(prefix='offlink-xpc-', dir='/private/tmp') as directory:
     tmp = Path(directory)
     binary = tmp/'fixture'
+    policy = tmp/'policy.json'
+    shutil.copyfile(ROOT/'packages/contracts/offline-capabilities.json',policy)
     sources = ROOT/'tools/offline-mode/native'
     subprocess.run(['xcrun', 'swiftc', '-module-cache-path', str(tmp/'modules'),
                     *[str(sources/name) for name in ('NetworkPolicy.swift','SessionProtocol.swift','SessionTransport.swift')],
@@ -36,7 +38,7 @@ with tempfile.TemporaryDirectory(prefix='offlink-xpc-', dir='/private/tmp') as d
     target = domain+'/'+service
     plist = tmp/'fixture.plist'
     plist.write_bytes(plistlib.dumps({'Label':service,'ProgramArguments':[str(binary),'server',service,requirement,
-        str(ROOT/'packages/contracts/offline-capabilities.json')], 'MachServices':{service:True},
+        str(policy)], 'MachServices':{service:True},
         'StandardOutPath':str(tmp/'server.log'),'StandardErrorPath':str(tmp/'server.err')}))
     registered = False
     try:
@@ -47,11 +49,15 @@ with tempfile.TemporaryDirectory(prefix='offlink-xpc-', dir='/private/tmp') as d
         while time.monotonic() < deadline:
             if (tmp/'server.err').exists() and 'server ready' in (tmp/'server.err').read_text(): break
             time.sleep(.05)
-        else: raise AssertionError('Disposable server did not become ready')
+        else:
+            state = subprocess.run(['launchctl','print',target],capture_output=True,text=True,timeout=10).stdout
+            details = [line.strip() for line in state.splitlines() if any(key in line for key in ('state =','pid =','last exit','last terminating'))]
+            errors = (tmp/'server.err').read_text() if (tmp/'server.err').exists() else 'No stderr file'
+            raise AssertionError('Disposable server did not become ready: '+repr(details)+' '+errors[:1000])
         for mode, executable, pin in [('allow',binary,requirement),('allow',binary,requirement),
                 ('wrong-client',stranger,requirement),('wrong-provider',binary,'identifier "org.offlink.nonexistent"'),
                 ('replay',binary,requirement),('oversize',binary,requirement),('expire',binary,requirement),('interrupted',binary,requirement),('allow',binary,requirement)]:
-            command = [str(executable),mode,service,pin,str(ROOT/'packages/contracts/offline-capabilities.json')]
+            command = [str(executable),mode,service,pin,str(policy)]
             if mode == 'interrupted':
                 with subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as client:
                     import selectors

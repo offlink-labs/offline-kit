@@ -9,7 +9,8 @@ let policy = try JSONDecoder().decode(OfflineNetworkPolicy.self,from:Data(conten
 let grants = [SessionGrant(role:"browser",tokens:[Data(repeating:3,count:32)],bindings:["ui":42001,"reader":42002])]
 let queue = DispatchQueue(label:"org.offlink.session-fixture")
 if mode == "server" {
-    let listener = xpc_connection_create_mach_service(service,queue,UInt64(XPC_CONNECTION_MACH_SERVICE_LISTENER))
+    let createdListener: xpc_connection_t? = xpc_connection_create_mach_service(service,queue,UInt64(XPC_CONNECTION_MACH_SERVICE_LISTENER))
+    guard let listener = createdListener else { exit(2) }
     xpc_connection_set_event_handler(listener) { connection in
         guard xpc_get_type(connection) == XPC_TYPE_CONNECTION else { exit(2) }
         let channel = ProviderChannel(requirement:requirement,policy:policy,admitted:grants)
@@ -24,7 +25,8 @@ if mode == "server" {
     fputs("server ready\n",stderr)
     dispatchMain()
 }
-let connection = xpc_connection_create_mach_service(service,queue,0)
+let createdConnection: xpc_connection_t? = xpc_connection_create_mach_service(service,queue,0)
+guard let connection = createdConnection else { exit(2) }
 let channel = ControllerChannel(requirement:requirement,grants:grants)
 xpc_connection_set_event_handler(connection) { event in
     if xpc_get_type(event) == XPC_TYPE_ERROR { channel.invalidate() }
@@ -54,7 +56,7 @@ do {
         stage = "oversize"
         let frame = try SessionFrame.make("command")
         Data(repeating:1,count:SessionWire.maxBytes+1).withUnsafeBytes {
-            xpc_dictionary_set_data(frame,"payload",$0.baseAddress,$0.count)
+            xpc_dictionary_set_data(frame,"payload",$0.baseAddress!,$0.count)
         }
         _ = try exchange(frame)
         exit(3)
