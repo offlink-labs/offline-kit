@@ -60,6 +60,11 @@ class DataInventoryTests(unittest.TestCase):
                 del data['stores'][0][field]
                 self.assert_invalid('workspace-boundary:', data)
 
+    def test_native_session_state_requires_classification(self):
+        data = copy.deepcopy(self.data)
+        data['stores'] = [s for s in data['stores'] if s['id'] != 'native-offline-session']
+        self.assert_invalid('Unclassified native admission/session state', data)
+
     def test_duplicate_and_unknown_policy_block(self):
         data = copy.deepcopy(self.data)
         data['stores'].append(data['stores'][0])

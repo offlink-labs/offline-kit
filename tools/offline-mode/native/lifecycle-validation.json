@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "base_commit": "a989a35194eeeed41c80f6793abe5166a4e2c990",
+  "branch": "codex/native-admission-lifecycle",
+  "scope": "Prepared native admission/lifecycle implementation; activation remains gated",
+  "source_sha256": {
+    ".github/workflows/offline-tests.yml": "5cd448457fab454418275a49647918641d899155092875382ac2fe22a94826d7",
+    "config/data-ownership.json": "217786f5274e3c5415750611fab3eb14d3be633988b04d481abbe0a28ef0522f",
+    "docs/reference/DATA_OWNERSHIP.md": "0636fa26cf5a59e99a931df67fc9657217a4630b384033e11e161162df9b558b",
+    "packages/contracts/offline-capabilities.json": "0407904fb84c7b5c1b9097469dad0fc1e48ec1d19641d66f3e92081f59ea45f0",
+    "scripts/check_data_inventory.py": "a37bd45284b483ea054efe3e410042b1e3b6597bcab153b0dfa1240f1ee8c39b",
+    "scripts/run_ci_tests.py": "ffa21b03ad55c179cdf40a9ae4db5646ccbee06d3abfe8b20401b278b8e74d39",
+    "tests/native/offline_policy/main.swift": "a26fd993245937600afb828d38987e83463f35a2c5685e16f7459d4d042d6788",
+    "tests/native/session_lifecycle/main.swift": "8b38f6e68bf91e88a73cbf36beab2b82ac8175ab20bbc0b684e1abada1998241",
+    "tests/native/session_protocol/main.swift": "30c3abb7821c446d4eae0c5dfe072b22df0a2e5b64a3e0cfb17fe0ec906524aa",
+    "tests/native/session_transport/main.swift": "63eba127f2a90a6b73782d196e9f1bbbad99fadc75fab5d29662e60ecbafafee",
+    "tests/test_data_inventory.py": "b6b454f21d2cf2009e3413f1aad172b00194c69db7bec5d5c09b8020984af823",
+    "tests/ui/check_native_offline_policy.py": "325636a7d36f8278900799a04209221a8fd8f176fb76fe70db8100bf2b6b43cd",
+    "tests/ui/check_native_session_lifecycle.py": "41bf4d3ed8c1f3409de3e95089c0e6bcf487968e45982022bfe050c5d6c858d5",
+    "tests/ui/check_native_session_transport.py": "31e26aa59a76e241124f2a499289df924f468b17983ee575aeebe7bbf51759a2",
+    "tools/offline-mode/native/FilterDataProvider.swift": "4a9cb24557a491352d31b7063c2e7bd1b5f5080986925a85a21a445d8526a6b9",
+    "tools/offline-mode/native/NetworkPolicy.swift": "e297352fd3433dc3390b990f08d5844f7f4892c7dd55ce68228bf267579b4c6f",
+    "tools/offline-mode/native/ProcessAdmission.swift": "10a27d17dbc6d41ba102678d1dbba5c8cbfcc736229157d1faeb52426db1729e",
+    "tools/offline-mode/native/README.md": "ffd9a6470eb33728c13684bea947e3e162a4b7320930bb38924d7efed231d5a2",
+    "tools/offline-mode/native/SESSION_PROTOCOL.md": "0d9ed980b5792fd1bcc8870540bdc42f69d88021b3318497beb735e7bf09b3e4",
+    "tools/offline-mode/native/SessionLifecycle.swift": "30d7a20f12293e0510ea431d28fb116954682d29386512787899f7d208e96a86",
+    "tools/offline-mode/native/SessionProtocol.swift": "04e3e98b321858ac7b5d71a7cbd0463f827cb77f215564afeed23eb4d03b446e",
+    "tools/offline-mode/native/SessionTransport.swift": "a9d3b240732d60d4986d971cdd25a4d913668cbf56c39578a144d54771684564",
+    "tests/ui/native_fixture_cleanup.py": "40ae9542bdac360a526215efc861cce7742038e3c1e894fa95fd1ae068a10c2f",
+    "tests/test_native_fixture_cleanup.py": "4adf7bc11c0a21b84e670e2176257b5283b6c16c818c5685ca992dfb536730b0"
+  },
+  "evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-admission-lifecycle/final-review-20261220T183644Z",
+  "tests": {
+    "native_policy": 25,
+    "session_protocol": 89,
+    "live_transport": 9,
+    "admission_and_flow_assertions": 111,
+    "live_lifecycle_scenarios": 5,
+    "repository_suite": {
+      "platform": "darwin",
+      "python": "3.13.7",
+      "tests_run": 1868,
+      "failures": 0,
+      "errors": 0,
+      "allowed_platform_skips": 0,
+      "unexpected_skips": [],
+      "status": "passed"
+    },
+    "repository_suite_scope": "1,875 tests passed in CI on parent 19280ce. This final-review follow-up changes lifecycle fixture assertions and documentation only; the strengthened live scenarios, seven cleanup regressions and both handbook-source checks passed locally.",
+    "inventory_focused_tests": 18,
+    "inventory_stores": 84,
+    "inventory_operations": 21,
+    "production_typecheck": "passed without fixture compilation flag",
+    "traceability": "passed",
+    "both_handbook_sources": "passed",
+    "source_release_scan": "passed",
+    "shell_syntax": "passed",
+    "read_only_plans": "passed",
+    "diff_check": "passed",
+    "lifecycle_trigger_evidence": {
+      "status": "passed",
+      "cases": [
+        {
+          "case": "owned-admission-and-flow-regression",
+          "detail": "Admission and lifecycle checks passed: 111",
+          "status": "passed"
+        },
+        {
+          "case": "revoke",
+          "status": "passed",
+          "trigger_evidence": "server-state-before-client-disconnect",
+          "child_executed": false,
+          "child_reaped": true,
+          "opened": true,
+          "drops": 2
+        },
+        {
+          "case": "expire",
+          "status": "passed",
+          "trigger_evidence": "server-state-before-client-disconnect",
+          "drops": 2,
+          "child_executed": false,
+          "opened": true,
+          "child_reaped": true
+        },
+        {
+          "case": "disconnect",
+          "status": "passed",
+          "trigger_evidence": "server-state-after-client-cancel-before-exit",
+          "child_reaped": true,
+          "child_executed": false,
+          "opened": true,
+          "drops": 2
+        },
+        {
+          "case": "workspace",
+          "status": "passed",
+          "trigger_evidence": "server-state-before-client-disconnect",
+          "opened": true,
+          "drops": 2,
+          "child_reaped": true,
+          "child_executed": false
+        },
+        {
+          "case": "startup-timeout",
+          "status": "passed",
+          "trigger_evidence": "server-state-without-client",
+          "child_executed": false,
+          "opened": false,
+          "child_reaped": true,
+          "drops": 0
+        }
+      ],
+      "cleanup": "disposable processes and launchd services removed",
+      "scope": "Real suspended-child identities and XPC lifecycle; simulated flow-drop callbacks, no active NetworkExtension or packet qualification."
+    },
+    "fixture_cleanup_regressions": 7
+  },
+  "limits": [
+    "Production activation and child resume remain disabled. No installed listener or desktop launcher hookup.",
+    "Admission covers explicitly broker-launched children. Automatic Chromium helper admission and unrelated-application behavior remain unqualified.",
+    "Flow-drop callbacks were simulated; NEFilterDataProvider integration was type-checked only. A standalone provider-construction probe exited with SIGSEGV before activation; excluded from supported fixture execution.",
+    "Existing-flow packet revocation, update ordering, queued bytes and provider-crash containment require a provisioned extension test setup.",
+    "The host must leave owned-child reaping exclusively to the broker. Abrupt host death is not qualified by these tests.",
+    "Production enrollment, physical trials, independent acceptance and publication remain open."
+  ],
+  "preserved": {
+    "issue40_branch": "86edba1c1a6433cb119ba586577f495d4f6b1348",
+    "rc3_sha256": "dfabd49cf584b85c742fcd824b418e71d3fd550a7e097098ff9018ea3dccf13c"
+  },
+  "documentation_review": {
+    "skill": "offlink-writing-tone",
+    "sections_reviewed": 11,
+    "uncovered": []
+  },
+  "revision_binding": "Reviewed source hashes against base_commit; the containing Git commit identifies this revision.",
+  "previous_evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/native-admission-lifecycle/ci-20261220T072332Z",
+  "review_findings": [
+    {
+      "finding": "A stale data decision could authorize or remove a replacement flow record with the same ID.",
+      "resolution": "Compare the captured flow generation before allowing data or removing a record.",
+      "regression": "Reproduced pre-fix with a failing assertion; allow and deny replacement cases now pass."
+    },
+    {
+      "finding": "Client disconnect could mask missing expiry or workspace-loss teardown.",
+      "resolution": "Require server teardown evidence while the client connection remains open, and record trigger provenance."
+    },
+    {
+      "finding": "Launch arguments were absent from native-state classification; the spawn comment incorrectly excluded inherited OS credentials.",
+      "resolution": "Include executable path and arguments in the inventory; clarify that OS credentials are inherited."
+    }
+  ],
+  "ci_fix": {
+    "failed_job": "https://github.com/offlink-labs/offline-kit/actions/runs/50595764987/job/156119345865",
+    "finding": "Immediate launchctl print after successful bootout still found the temporary service on macOS 15 Intel.",
+    "resolution": "Shared fixture cleanup polls for an explicit missing-service response for up to ten seconds after bootout. Lingering services, unexpected errors and timeout still fail. Only generated fixture service names are accepted.",
+    "hosted_status_at_capture": "pending new commit",
+    "production_sources_changed": false
+  },
+  "final_review": {
+    "finding": "Lease expiry could mask missing workspace-loss or disconnect teardown in the fixture.",
+    "resolution": "Use five-second leases for non-expiry cases and observe teardown within four seconds of preparation. Keep the disconnect client alive until teardown is verified.",
+    "controls_before": [
+      {
+        "disabled_handler": "workspace",
+        "result": "false-positive-before-fix",
+        "reason": "removed handler was masked by lease expiry",
+        "scope": "mutated disposable fixture sources only; repository sources unchanged"
+      },
+      {
+        "disabled_handler": "disconnect",
+        "result": "false-positive-before-fix",
+        "reason": "removed handler was masked by lease expiry",
+        "scope": "mutated disposable fixture sources only; repository sources unchanged"
+      }
+    ],
+    "controls_after": [
+      {
+        "disabled_handler": "workspace",
+        "result": "expected-failure",
+        "reason": "teardown not observed within the trigger-specific window",
+        "scope": "mutated disposable fixture sources only; repository sources unchanged"
+      },
+      {
+        "disabled_handler": "disconnect",
+        "result": "expected-failure",
+        "reason": "teardown not observed within the trigger-specific window",
+        "scope": "mutated disposable fixture sources only; repository sources unchanged"
+      }
+    ],
+    "production_sources_changed": false,
+    "hosted_status_at_capture": "pending new commit"
+  }
+}

@@ -11,6 +11,8 @@ import tempfile
 import time
 import uuid
 
+from native_fixture_cleanup import remove_fixture_service
+
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', type=Path, required=True)
@@ -78,9 +80,7 @@ with tempfile.TemporaryDirectory(prefix='offlink-xpc-', dir='/private/tmp') as d
             results.append({'case':mode,'status':'passed','detail':run.stdout.strip()})
     finally:
         if registered:
-            subprocess.run(['launchctl','bootout',target],check=True,capture_output=True,timeout=15)
-            absent = subprocess.run(['launchctl','print',target],capture_output=True,timeout=10)
-            assert absent.returncode != 0, 'Fixture launchd service remained registered'
+            remove_fixture_service(target)
 report = {'status':'passed','cases':results,'cleanup':'temporary launchd service removed',
           'scope':'Ad-hoc signed fixture processes only; filter activation, enrollment and physical acceptance remain open.'}
 args.output.parent.mkdir(parents=True,exist_ok=True)

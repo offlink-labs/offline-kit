@@ -57,6 +57,7 @@ Container entries describe boundaries, not recursive ownership. Specific entries
 - **fixture-copy-preserve:** Keep staged and previous installation copies, including later edits, until explicit fixture cleanup. Abandonment does not recursively delete staged bytes; rollback exchanges copies without lowering trust state.
 - **launcher-session-retention:** Browser restoration can retain or recover older client credentials. Authorization lasts at most eight hours, until a successful replacement handoff, explicit sign out, backend shutdown or workspace invalidation. Browser close is not logout.
 - **launcher-session-delete:** Sign out revokes all browser credentials and pending handoff links for this backend, then removes the requesting tab copy when possible. Other tabs and browser-managed session files may retain invalid bytes; no secure erasure promise.
+- **native-session-retention:** Prepared native session memory only. Initial handshake and individual leases last at most five seconds; a 100 ms watchdog closes expired sessions. Invalidation clears tracked flows and terminates owned children. No persisted session receipt or payload log is created; OS memory, swap and crash copies are outside this guarantee.
 
 ## Stores
 
@@ -1055,6 +1056,18 @@ Hold disposable python-tuf cache and target bytes while checking a locally suppl
 - Default: Created only by explicit disposable-fixture initialization or update; production enrollment is disabled.
 - Lifecycle: retention: **temporary-retention**; deletion: **temporary-delete**; backup: **backup-external**; upgrade: **upgrade-session**; rollback: **rollback-session**.
 - Implementation: [src/offline_kit/update_trust.py](../../src/offline_kit/update_trust.py) (`TemporaryDirectory(prefix='offline-update-verifier-'`).
+
+### native-offline-session
+
+Bind owned suspended processes and flow decisions to an authenticated prepared session. Native activation remains disabled.
+
+- Owner: tools/offline-mode/native/SessionLifecycle.swift. Classification: **temporary**. Sensitivity: process identity and local network metadata.
+- Location: process — `Native controller/provider, admission broker and managed-flow memory`.
+- Fields: executable path and arguments during spawn, audit tokens including process generation, owned child handles, pinned code requirements, roles and loopback port bindings, session identifiers and sequence numbers, lease deadlines, flow identifiers and destinations.
+- Format: In-memory Swift objects and bounded authenticated XPC frames; no workspace file format.
+- Default: Created only by an explicitly prepared native session or disposable fixture; the installed launcher does not create this state.
+- Lifecycle: retention: **native-session-retention**; deletion: **session-delete**; backup: **backup-excluded**; upgrade: **upgrade-session**; rollback: **rollback-session**.
+- Implementation: [tools/offline-mode/native/ProcessAdmission.swift](../../tools/offline-mode/native/ProcessAdmission.swift) (`POSIX_SPAWN_START_SUSPENDED`), [tools/offline-mode/native/SessionLifecycle.swift](../../tools/offline-mode/native/SessionLifecycle.swift) (`private var entries: [UUID: Entry] = [:]`), [tools/offline-mode/native/SessionProtocol.swift](../../tools/offline-mode/native/SessionProtocol.swift) (`static let maxLifetime: UInt64 = 5_000_000_000`).
 
 ## Operations
 

@@ -41,11 +41,14 @@ final class ProviderChannel {
     private let requirement: String
     private let policy: OfflineNetworkPolicy
     private let admitted: [SessionGrant]
+    private let onInvalidation: () -> Void
     private let lock = NSLock()
     private var session: ProviderSession?
     private var closed = false
-    init(requirement: String, policy: OfflineNetworkPolicy, admitted: [SessionGrant]) {
+    init(requirement: String, policy: OfflineNetworkPolicy, admitted: [SessionGrant],
+         onInvalidation: @escaping () -> Void = {}) {
         self.requirement = requirement; self.policy = policy; self.admitted = admitted
+        self.onInvalidation = onInvalidation
     }
     func handle(_ frame: xpc_object_t) throws -> xpc_object_t {
         lock.lock(); defer { lock.unlock() }
@@ -57,14 +60,22 @@ final class ProviderChannel {
                 return try SessionFrame.make("ack", response, replyingTo: frame)
             }
             guard try SessionFrame.read(frame, expected: "hello").isEmpty else { throw SessionError.invalid }
-            let created = try ProviderSession(controller: peer, policy: policy, admitted: admitted)
+            let created = try ProviderSession(controller: peer, policy: policy, admitted: admitted, onInvalidation: onInvalidation)
             session = created
             return try SessionFrame.make("hello", JSONEncoder().encode(created.hello), replyingTo: frame)
-        } catch { closed = true; session?.invalidate(); throw error }
+        } catch { closed = true; session?.invalidate(); onInvalidation(); throw error }
+    }
+    func valid() -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        return !closed && (session?.valid() ?? true)
+    }
+    func decision(token: Data, host: String, port: Int, transport: String) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        return !closed && (session?.decision(token: token, host: host, port: port, transport: transport) ?? false)
     }
     func invalidate() {
         lock.lock(); defer { lock.unlock() }
-        closed = true; session?.invalidate()
+        closed = true; session?.invalidate(); onInvalidation()
     }
 }
 

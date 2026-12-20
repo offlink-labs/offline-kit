@@ -84,11 +84,11 @@ enum SessionWire {
 }
 
 // A single session per connection. All mutable state is serialized under lock.
-// admitted is a frozen snapshot from the future trusted process-admission broker,
-// not a list copied from the controller's request. No broker is implemented here.
+// admitted is a frozen local broker snapshot, never a controller request roster.
 final class ProviderSession {
     let hello: SessionHello
     private let controller: OfflinePeer
+    private let onInvalidation: () -> Void
     private let admitted: [SessionGrant]
     private let policy: OfflineNetworkPolicy
     private let clock: () -> UInt64
@@ -100,8 +100,21 @@ final class ProviderSession {
     private var closed = false
 
     init(controller: OfflinePeer, policy: OfflineNetworkPolicy, admitted: [SessionGrant],
-         clock: @escaping () -> UInt64 = { clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) }) throws {
-        guard controller.role == .controller, policy.schema == 1, policy.id == "offline-local-v1",
+         clock: @escaping () -> UInt64 = { clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) },
+         onInvalidation: @escaping () -> Void = {}) throws {
+        guard controller.role == .controller else { throw SessionError.unauthorized }
+        try Self.validateAdmission(policy: policy, admitted: admitted)
+        self.onInvalidation = onInvalidation
+        self.controller = controller; self.policy = policy; self.admitted = admitted
+        self.clock = clock
+        let now = clock()
+        guard now <= UInt64.max - SessionWire.maxLifetime else { throw SessionError.invalid }
+        lastTime = now; deadline = now + SessionWire.maxLifetime
+        hello = SessionHello(version: 1, epoch: UUID(), session: UUID(), policy: policy.id)
+    }
+
+    static func validateAdmission(policy: OfflineNetworkPolicy, admitted: [SessionGrant]) throws {
+        guard policy.schema == 1, policy.id == "offline-local-v1",
               !admitted.isEmpty, admitted.count <= 3 else { throw SessionError.invalid }
         var roles = Set<String>(); var tokens = Set<Data>(); var ports = Set<Int>()
         for grant in admitted {
@@ -116,12 +129,17 @@ final class ProviderSession {
                 guard (1...65535).contains(port), ports.insert(port).inserted else { throw SessionError.invalid }
             }
         }
-        self.controller = controller; self.policy = policy; self.admitted = admitted
-        self.clock = clock
-        let now = clock()
-        guard now <= UInt64.max - SessionWire.maxLifetime else { throw SessionError.invalid }
-        lastTime = now; deadline = now + SessionWire.maxLifetime
-        hello = SessionHello(version: 1, epoch: UUID(), session: UUID(), policy: policy.id)
+    }
+
+    private func unlockAndNotify() {
+        let notify = closed
+        lock.unlock()
+        if notify { onInvalidation() }
+    }
+
+    func valid() -> Bool {
+        lock.lock(); defer { unlockAndNotify() }
+        return (try? checkTime()) != nil
     }
 
     private func checkTime() throws -> UInt64 {
@@ -134,7 +152,7 @@ final class ProviderSession {
     }
 
     func receive(_ bytes: Data, from peer: OfflinePeer) throws -> Data {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock(); defer { unlockAndNotify() }
         do {
             let now = try checkTime()
             guard peer == controller else { throw SessionError.unauthorized }
@@ -159,9 +177,9 @@ final class ProviderSession {
         }
     }
 
-    // Decision fixtures only. The native filter never calls this method yet.
+    // Used by the gated lifecycle for new and existing managed flows.
     func decision(token: Data, host: String, port: Int, transport: String) -> Bool {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock(); defer { unlockAndNotify() }
         guard (try? checkTime()) != nil, prepared else { return false }
         return admitted.contains { grant in
             grant.tokens.contains(token) && policy.permits(role: grant.role, host: host,
@@ -172,7 +190,7 @@ final class ProviderSession {
     // Transport interruption, invalidation, workspace loss and explicit stop
     // must call this. A new connection requires a fresh ProviderSession.
     func invalidate() {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock(); defer { unlockAndNotify() }
         closed = true; prepared = false
     }
 }
