@@ -1,0 +1,174 @@
+{
+  "base_commit": "28e371c6a260a1c9cea9e9b037c0acf15da67ce2",
+  "branch": "codex/offline-capability-policy",
+  "status": "software-checks-passed; native browser enforcement blocked",
+  "scope": "Reviewed shared capability policy and inactive native integration scaffold; no native activation.",
+  "full_repository_suite": {
+    "platform": "darwin",
+    "python": "3.13.7",
+    "tests_run": 1867,
+    "failures": 0,
+    "errors": 0,
+    "allowed_platform_skips": 0,
+    "unexpected_skips": [],
+    "status": "passed"
+  },
+  "updated_policy_suite": {
+    "tests": 11,
+    "status": "passed",
+    "included_in_full_suite": true
+  },
+  "native_decision_fixtures": {
+    "checks": 25,
+    "status": "passed",
+    "provider_typecheck": "passed",
+    "activation": "disabled"
+  },
+  "backend_os_boundary": {
+    "status": "passed",
+    "direct": {
+      "denied": [
+        {
+          "family": 2,
+          "kind": 1,
+          "denied": true
+        },
+        {
+          "family": 2,
+          "kind": 2,
+          "denied": true
+        },
+        {
+          "family": 30,
+          "kind": 1,
+          "denied": true
+        },
+        {
+          "family": 30,
+          "kind": 2,
+          "denied": true
+        }
+      ],
+      "local_control": "passed"
+    },
+    "inherited_child": {
+      "denied": [
+        {
+          "family": 2,
+          "kind": 1,
+          "denied": true
+        },
+        {
+          "family": 2,
+          "kind": 2,
+          "denied": true
+        },
+        {
+          "family": 30,
+          "kind": 1,
+          "denied": true
+        },
+        {
+          "family": 30,
+          "kind": 2,
+          "denied": true
+        }
+      ],
+      "local_control": "passed"
+    },
+    "external_tcp_udp_denials": 8,
+    "local_positive_controls": 2,
+    "scope": "Backend/model inherited profile only; native browser filter remains inactive."
+  },
+  "backend_model": {
+    "status": "passed",
+    "owned_model_inference": "passed",
+    "capability_deny": "passed",
+    "live_observed_descendants": 0,
+    "model_manifest_sha256": "313f48e331f7326ce703657512ab64022d8813bbaa512e06d0ace43cb026cf16",
+    "scope": "Backend/model only. Native browser enforcement remains gated."
+  },
+  "browser_scope": {
+    "inherited_sandbox_experiment": "failed: Chromium sandbox initialization not permitted",
+    "chromium_sandbox": "retained",
+    "full_browser_lifecycle": "blocked before model copy and browser launch",
+    "native_browser_qualification": "not performed"
+  },
+  "checks": {
+    "both_handbook_sources": "passed",
+    "inventory": "passed: 83 stores, 21 operations",
+    "traceability": "passed",
+    "source_release_scan": "passed",
+    "shell_syntax": "passed",
+    "read_only_plans": "passed",
+    "whitespace": "passed"
+  },
+  "evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/offline-capability-policy/review-20261220T051941Z",
+  "source_sha256": {
+    ".github/workflows/offline-tests.yml": "a3f2a19e4d2c4a82822c99acb295e47b38082e7b3a35c505a48a28858187f7af",
+    "config/data-ownership.json": "7df8743e0c1c002ff6be4e798a8342cc2db909ec284e408b23bf220fa162b701",
+    "packages/contracts/offline-capabilities.json": "0407904fb84c7b5c1b9097469dad0fc1e48ec1d19641d66f3e92081f59ea45f0",
+    "src/offline_kit/offline_policy.py": "acaceb1721a615f3310a29a56266b2335938d8758829e9956ea2d6e20f7d9247",
+    "src/offline_kit/web.py": "9b5fffb350f06206f905193c2fb8656fb11957918ea8cd0569395049e3269d4c",
+    "tests/native/offline_policy/main.swift": "a26fd993245937600afb828d38987e83463f35a2c5685e16f7459d4d042d6788",
+    "tests/test_offline_policy.py": "a1092a80bed726da06cc36bb61c519dfe05393b5d524a575fd37fb3c64bbe941",
+    "tests/ui/check_native_offline_policy.py": "11c60e9a51eb8cb929c259b69dfc44c724631d4461f6292df1599b231d5b6a13",
+    "tests/ui/check_offline_backend_policy.py": "1a117797a83454635ae55fa8506612d21a9d7d84f708597911bde8759b3d022e",
+    "tests/ui/check_offline_mode_lifecycle.py": "a6e457861411a6a16442b98982d4cd7b05f1a9a454ea314b10c9676eefbfef2e",
+    "tests/ui/check_offline_policy_boundary.py": "463030a889e025073e05c8824e02863e6138341a2a0bf9bf35aebd1c3763f235",
+    "tools/offline-mode/README.md": "bc34beb5bda57496644c6accf4489a0578aad6c3663e60cdb3b6988417f423a7",
+    "tools/offline-mode/browser.py": "bef29a878e11d2c472b79a7595d16ab7c1f0e1953900350da368ce9e22c5dd2c",
+    "tools/offline-mode/native/FilterDataProvider.swift": "6e44dc77f548f82d9c5ecbc410fd469449e36f3117b670fbff8e56f91eb65700",
+    "tools/offline-mode/native/NetworkPolicy.swift": "e297352fd3433dc3390b990f08d5844f7f4892c7dd55ce68228bf267579b4c6f",
+    "tools/offline-mode/native/README.md": "827e16d11c6c008a73ac898a29a6022da08635ddf96c9f82979b5b8d072ac513",
+    "tools/offline-mode/session.py": "59c32925a0bd2166b43df4efee5b12dd092bbe77e86785e8d41049ee388c1ca8"
+  },
+  "preserved": {
+    "issue_40_branch": "86edba1c1a6433cb119ba586577f495d4f6b1348",
+    "rc3_sha256": "dfabd49cf584b85c742fcd824b418e71d3fd550a7e097098ff9018ea3dccf13c",
+    "installed_editions": "unchanged",
+    "archives": "unpublished"
+  },
+  "open_gates": [
+    "authenticated native control channel",
+    "race-free process admission",
+    "live flow revocation and provider-failure containment",
+    "browser-wide traffic qualification",
+    "production enrollment",
+    "physical trials",
+    "independent acceptance",
+    "supported package integration"
+  ],
+  "limitations": [
+    "Native fixtures test policy decisions only; they cannot authorize browser startup.",
+    "No entitlements, signed extension, installation, provider activation or system firewall changes.",
+    "Frontend output reused from the prior verified build with unchanged frontend inputs.",
+    "The separate updater suite and full browser lifecycle suite were not rerun; browser lifecycle is intentionally gated.",
+    "Native CI steps are added; hosted CI results must be collected on the publishing commit. Native activation is not qualified by those tests."
+  ],
+  "previous_evidence_directory": "/Volumes/OFFLINE-KIT/development/qualification/offline-capability-policy/20261220T051205Z",
+  "review_findings": [
+    {
+      "finding": "socket.sendmsg bypassed the Python backend destination audit check for unrelated loopback UDP listeners.",
+      "resolution": "Audit both explicit and connected sendmsg destinations. Disposable connected/unconnected regressions verify zero datagram delivery."
+    }
+  ],
+  "review_coverage": [
+    "Native lease fixtures also cover stale policy identity, zero-length and excessive leases, and malformed audit tokens."
+  ],
+  "commands": [
+    "python3 -B scripts/run_ci_tests.py --report REPORT",
+    "python3 -B -m unittest discover -s tests -p test_offline_policy.py -v",
+    "python3 -B tests/ui/check_native_offline_policy.py",
+    "python3 -B tests/ui/check_offline_policy_boundary.py --output REPORT",
+    "python3 -IB tests/ui/check_offline_backend_policy.py --model-store MODEL_STORE --output REPORT",
+    "python3 -B -m unittest discover -s tests/ui -p test_handbook_sources.py -v",
+    "python3 -B scripts/check_data_inventory.py",
+    "python3 -B scripts/release_traceability.py --check",
+    "python3 -B scripts/check_release.py --root .",
+    "bash -n bootstrap.sh",
+    "make plan",
+    "make content-plan PROFILE=starter",
+    "git diff --check"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "offline-local-v1",
+  "capabilities": ["library", "search", "preview", "reader", "chat", "maps", "music", "translation", "index", "diagnostics", "local-settings"],
+  "network": {"host": "127.0.0.1", "transport": "tcp", "roles": {"browser": ["ui", "reader"], "backend": ["model"], "model": ["runner"]}},
+  "routes": {
+    "GET": ["/", "/reader", "/assets/.+", "/favicon\\.ico", "/api/(health|capabilities|session|home|onboarding|runtime|settings|categories|catalog|search|books|knowledge-index|packs|discover)", "/api/google/status", "/api/workspace/(status|verify)", "/api/items/[0-9]+(/(preview|book|book-cover|reading-state))?", "/api/chat/(sources|evidence/[0-9]+)", "/api/conversations(/[A-Za-z0-9_-]+)?", "/api/(content/search|library/packs|content/plans/[A-Za-z0-9_-]+|content/receipts/[A-Za-z0-9_-]+)", "/api/jobs/[A-Za-z0-9_-]+", "/api/registered/[A-Za-z0-9_-]+", "/api/runtime/apps/[A-Za-z0-9_-]+/setup", "/api/repositories(/files|/[A-Za-z0-9_-]+/search)?", "/api/translation/(status|saved|models/[^/]+|engine/.+)", "/api/music/(tracks|tracks/by-id|albums|artists|artwork/[^/]+|tracks/[^/]+|tracks/[^/]+/audio|scan|playlists|playlists/[^/]+|favorites|history|playback)", "/api/maps/(status|assets/.+|search|search/status|search/regions|search/regions/[^/]+|geopackages|regions|regions/[^/]+|regions/[^/]+/features|regions/[^/]+/region\\.pmtiles|regions/jobs|regions/jobs/[^/]+|sources/locations|sources/locations/[^/]+/artifacts|sources/artifacts/[^/]+)"],
+    "POST": ["/api/session/revoke", "/api/onboarding/(events|ask)", "/api/translation/saved", "/api/diagnostics/report", "/api/settings/reset", "/api/chat", "/api/chat/choose-source", "/api/repositories/ask", "/api/repositories/[^/]+/index", "/api/jobs/index", "/api/jobs/[^/]+/cancel", "/api/items/[0-9]+/recent", "/api/knowledge-index/(preview|apply)", "/api/music/(scan|scan/cancel|history)", "/api/workspace/size"],
+    "PUT": ["/api/(runtime|settings|books/import|library/files|library/zim)", "/api/items/[0-9]+/reading-state", "/api/music/(playlists/[^/]+|favorites/[^/]+|playback)"],
+    "DELETE": ["/api/(diagnostics|memory)", "/api/conversations/[^/]+", "/api/translation/saved/[^/]+", "/api/music/(playlists/[^/]+|history)"]
+  }
+}
