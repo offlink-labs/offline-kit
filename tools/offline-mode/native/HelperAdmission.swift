@@ -77,12 +77,9 @@ final class HelperAdmission {
               confirmed.contains(token) || pending.contains(token) else {
             let call = closeLocked(); lock.unlock(); if call { onFailure() }; return false
         }
-        lastSequence = sequence
-        if token == root {
-            let call = closeLocked(); lock.unlock(); if call { onFailure() }; return false
-        }
-        confirmed.remove(token); pending.remove(token)
-        lock.unlock(); return true
+        // There is no per-token flow revocation yet. Close the entire session
+        // so a departed helper cannot retain a previously permitted flow.
+        let call = closeLocked(); lock.unlock(); if call { onFailure() }; return false
     }
     func eligible(_ token: Data) -> Bool {
         lock.lock(); defer { lock.unlock() }

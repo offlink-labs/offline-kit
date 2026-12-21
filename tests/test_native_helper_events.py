@@ -23,15 +23,19 @@ class HelperEventTests(unittest.TestCase):
     def assert_closed(self):
         self.assertTrue(self.model.closed)
         self.assertEqual(self.model.roster, set())
+        self.assertEqual(self.model.pending, set())
         self.assertEqual(self.drops, ['all'])
         self.model.stop()
         self.assertEqual(self.drops, ['all'])
 
     def test_signed_child_and_exit(self):
         self.assertTrue(self.model.created(1, module.ProcessIdentity(token(2), token(1), 'signed-browser'), True))
-        self.assertTrue(self.model.flow_allowed(token(2)))
-        self.assertTrue(self.model.exited(2, token(2)))
         self.assertFalse(self.model.flow_allowed(token(2)))
+        self.assertTrue(self.model.provider_acknowledged(token(2)))
+        self.assertTrue(self.model.flow_allowed(token(2)))
+        self.assertFalse(self.model.exited(2, token(2)))
+        self.assertFalse(self.model.flow_allowed(token(2)))
+        self.assert_closed()
 
     def test_wrong_parent_or_signature_closes_all_flows(self):
         for parent, code, valid in [(token(9), 'signed-browser', True),
@@ -48,8 +52,13 @@ class HelperEventTests(unittest.TestCase):
 
     def test_sequence_gap_and_replacement(self):
         self.assertTrue(self.model.created(1, module.ProcessIdentity(token(2), token(1), 'signed-browser'), True))
-        self.assertTrue(self.model.exited(2, token(2)))
-        self.assertFalse(self.model.created(4, module.ProcessIdentity(token(2), token(1), 'signed-browser'), True))
+        self.assertFalse(self.model.created(3, module.ProcessIdentity(token(3), token(1), 'signed-browser'), True))
+        self.assert_closed()
+
+    def test_late_ack_and_pending_exit(self):
+        self.assertTrue(self.model.created(1, module.ProcessIdentity(token(2), token(1), 'signed-browser'), True))
+        self.assertFalse(self.model.exited(2, token(2)))
+        self.assertFalse(self.model.provider_acknowledged(token(2)))
         self.assert_closed()
 
     def test_overflow_and_root_exit(self):
