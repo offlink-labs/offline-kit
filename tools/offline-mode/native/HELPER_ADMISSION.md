@@ -15,3 +15,5 @@ This document records the blocking contract. It is not implementation or release
 ## Disposable decision fixture
 
 Run `python3 -B -m unittest discover -s tests -p test_native_helper_events.py -v`. The fixture checks roster decisions for signed children, unknown flows, wrong parent or code, exit, token replacement, event gaps, source loss and overflow. Signature validity and process events are supplied by the test; this does not verify their authenticity, event timing, a live Chromium process, or packet behavior. It is not connected to the launcher or provider.
+
+`HelperAdmission.swift` implements the same fail-closed roster transition in native code. The macOS policy runner type-checks it without fixture flags and runs disposable Swift cases. A helper remains ineligible until an explicit provider acknowledgement; unknown exits, missing event sequence, invalid identity, source loss and capacity overflow close the roster. The acknowledgement method is not connected to an authenticated provider, and the class has no production caller. These tests establish state transitions only.
