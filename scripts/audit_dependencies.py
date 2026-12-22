@@ -247,6 +247,18 @@ def apply_review(root, report, policy_path):
         if not isinstance(item, dict) or item.get('classification') != 'reviewed_unreachable' or not item.get('rationale'):
             raise AuditError('Malformed advisory applicability entry')
         coordinate = _package(item.get('ecosystem'), item.get('name'), item.get('version'))
+        source_evidence = item.get('callpath_evidence')
+        if not isinstance(source_evidence, dict) or not isinstance(source_evidence.get('sha256'), str):
+            raise AuditError('Advisory review requires bound callpath evidence')
+        source_bytes = _relative_file(root, source_evidence.get('path')).read_bytes()
+        if hashlib.sha256(source_bytes).hexdigest() != source_evidence['sha256']:
+            raise AuditError('Advisory callpath evidence changed')
+        source_proof = json.loads(source_bytes)
+        if (source_proof.get('package') != f'{coordinate[1]}@{coordinate[2]}' or
+                source_proof.get('advisory_id') != item.get('advisory_id') or
+                source_proof.get('npm_archive_sha256') != tool['artifact_sha256'] or
+                source_proof.get('reviewed_commands') != expected_commands):
+            raise AuditError('Advisory callpath evidence does not match the reviewed tool and commands')
         if coordinate[0] != 'npm' or scopes.get(coordinate) != {'build-tool-npm'} or coordinate in frontend:
             raise AuditError('Review applies only to exclusive npm build-tool inventory entries')
         key = (*coordinate, item.get('advisory_id'))

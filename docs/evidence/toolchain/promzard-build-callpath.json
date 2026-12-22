@@ -1,0 +1,32 @@
+{
+  "advisory_id": "GHSA-fc4x-77cm-c82f",
+  "package": "promzard@3.0.1",
+  "npm_archive_sha256": "8ad8563b81e71b90ef405b140bccf3ba9b5e7884ab210bd49ee4e2f4bc6f61f5",
+  "reviewed_commands": {
+    "offline": [
+      ["npm", "ci", "--ignore-scripts", "--offline", "--no-audit", "--no-fund"],
+      ["npm", "run", "build"]
+    ],
+    "online": [
+      ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"],
+      ["npm", "run", "build"]
+    ]
+  },
+  "source_review": {
+    "method": "Scanned all JavaScript files in the exact pinned npm archive for require/import of promzard and init-package-json; inspected both matching files and their command path.",
+    "matches": [
+      {
+        "path": "package/lib/commands/init.js",
+        "sha256": "8f757b29f436c3a08fa935a2eb74ed6ffaba9c5b5d9b5fb4b1cb9aba6c3e8757",
+        "import": "init-package-json"
+      },
+      {
+        "path": "package/node_modules/init-package-json/lib/init-package-json.js",
+        "sha256": "26c355f6c3b4fd938e470bf72f88a757d5c04a1f14ecfe7fcdc2fb1dd644ddb1",
+        "import": "promzard"
+      }
+    ],
+    "promzard_source_sha256": "4d15120547acffc5d1d453e1630167677b9c2d732de4bacc33d902b5242710a0",
+    "finding": "The affected template-loading library is called by npm init. The reviewed ci and run build commands do not call npm init; the frontend declares no init hook or workspace. This classification covers these commands only. The bundled library remains vulnerable if a different command reaches it with attacker-controlled context keys."
+  }
+}
