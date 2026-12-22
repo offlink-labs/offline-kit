@@ -37,7 +37,7 @@ The fixture reports success only when a negative case reaches its intended stage
 
 A sealed roster contains at most 64 owned processes. Its roles and bindings must match the shared policy, and it cannot gain new members. The lifecycle checks current audit identity and code validity while monitoring the session. Production code has no child-resume method. Only the fixture build can resume its disposable child. Teardown kills and reaps owned children; the embedding host must leave child reaping exclusively to this broker. No signal is sent to a caller-supplied PID.
 
-This covers explicitly launched children. Chromium's internally spawned helpers are not automatically admitted. Unknown tokens are denied, and a new roster requires a new session. Browser helper discovery, race-free admission throughout the browser process tree and supported signing requirements remain required before activation. Task-port access may be unavailable for some production executables; the broker then rejects startup.
+This covers explicitly launched children. Chromium's internally spawned helpers are not automatically admitted. Unknown tokens are denied, and a new roster requires a new session. Browser helper discovery, race-free admission throughout the browser process tree and supported signing requirements remain required before activation. Task-port access may be unavailable for some production executables; the broker then rejects startup. The [helper admission boundary](HELPER_ADMISSION.md) records the process-event contract and failure checks needed before launcher integration.
 
 ## Lifecycle and existing flows
 
