@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "build-tool-npm",
-  "reviewed_at": "2026-12-15",
-  "expires_at": "2026-12-24",
+  "reviewed_at": "2026-12-22",
+  "expires_at": "2027-01-20",
   "purpose": "Exact build-command reachability classification, not a vulnerability waiver; raw advisory matches remain visible. Reassess when any bound file, tool artifact, scope or advisory changes.",
   "bound_inputs_sha256": {
     "frontend/package.json": "1f0b1acb4612b472c3d16f96f517eb8a4c5105d52324eb1aa6b1e400743aa071",
@@ -21,5 +21,18 @@
     "path": "docs/evidence/toolchain/npm-qualification.json",
     "sha256": "cd3ab57a0593101bc8c3f88ca594dcc3316ccda95a7e3369a772fa94aea81211"
   },
-  "reviews": []
+  "reviews": [
+    {
+      "ecosystem": "npm",
+      "name": "promzard",
+      "version": "3.0.1",
+      "advisory_id": "GHSA-fc4x-77cm-c82f",
+      "classification": "reviewed_unreachable",
+      "rationale": "Exact pinned npm source reaches promzard through npm init only; qualified ci and run build commands do not invoke init. See bound callpath evidence.",
+      "callpath_evidence": {
+        "path": "docs/evidence/toolchain/promzard-build-callpath.json",
+        "sha256": "c8c20ddda557260598fb56372edeb933443145df8edef5b6eb61ef793b803c18"
+      }
+    }
+  ]
 }

@@ -278,6 +278,12 @@ class DependencyAuditTests(unittest.TestCase):
         proof = {'npm': '11.21.2', 'node': '22.23.5', 'executions': executions,
                  'frontend_inputs_sha256': {name: inputs['frontend/' + name] for name in ('package.json', 'package-lock.json')}}
         (self.root / 'proof.json').write_text(json.dumps(proof))
+        callpath = {'package': 'minimatch@10.2.5', 'advisory_id': 'GHSA-g3hv-75wg-m249',
+                    'npm_archive_sha256': 'a' * 64,
+                    'reviewed_commands': {
+                        mode: [entry['command'] for entry in run['commands']]
+                        for mode, run in executions.items()}}
+        (self.root / 'callpath.json').write_text(json.dumps(callpath))
         today = datetime.now(timezone.utc).date()
         self.policy = {'schema_version': 1, 'scope': 'build-tool-npm',
             'reviewed_at': today.isoformat(), 'expires_at': (today + timedelta(days=30)).isoformat(),
@@ -286,7 +292,9 @@ class DependencyAuditTests(unittest.TestCase):
             'evidence': {'path': 'proof.json', 'sha256': hashlib.sha256((self.root / 'proof.json').read_bytes()).hexdigest()},
             'reviews': [{'ecosystem': 'npm', 'name': 'minimatch', 'version': '10.2.5',
                          'advisory_id': 'GHSA-g3hv-75wg-m249', 'classification': 'reviewed_unreachable',
-                         'rationale': 'Exact fixture command does not invoke the affected API'}]}
+                         'rationale': 'Exact fixture command does not invoke the affected API',
+                         'callpath_evidence': {'path': 'callpath.json',
+                             'sha256': hashlib.sha256((self.root / 'callpath.json').read_bytes()).hexdigest()}}]}
         self.policy_path = self.root / 'policy.json'
         self.save_policy()
 
@@ -383,6 +391,19 @@ class DependencyAuditTests(unittest.TestCase):
         self.assertEqual(self.reviewed_audit()[1], 2)
         (self.root / 'config/provisioning.json').write_text(original)
         (self.root / 'proof.json').write_text('{}')
+        self.assertEqual(self.reviewed_audit()[1], 2)
+
+    def test_changed_or_mismatched_callpath_evidence_fails_closed(self):
+        self.make_policy()
+        original = (self.root / 'callpath.json').read_text()
+        (self.root / 'callpath.json').write_text('{}')
+        self.assertEqual(self.reviewed_audit()[1], 2)
+        callpath = json.loads(original)
+        callpath['reviewed_commands']['online'][0].append('--unreviewed')
+        (self.root / 'callpath.json').write_text(json.dumps(callpath))
+        self.policy['reviews'][0]['callpath_evidence']['sha256'] = hashlib.sha256(
+            (self.root / 'callpath.json').read_bytes()).hexdigest()
+        self.save_policy()
         self.assertEqual(self.reviewed_audit()[1], 2)
 
     def test_changed_npm_bootstrap_helper_invalidates_review(self):

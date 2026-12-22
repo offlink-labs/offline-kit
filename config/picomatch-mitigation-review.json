@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "advisory_id": "GHSA-fc5q-39xc-vjpf",
-  "reviewed_at": "2026-12-15",
-  "expires_at": "2026-12-24",
+  "reviewed_at": "2026-12-22",
+  "expires_at": "2027-01-20",
   "purpose": "Enforced exact-artifact build-only restriction, not a version waiver. Raw findings remain. Both current builds and executable controls are mandatory.",
   "bound_inputs_sha256": {
     "frontend/reader/build.mjs": "3dab09aa067442946b03a69e387e0aa6ba6129646e31b8f62211758d3eeab5e4",
@@ -21,7 +21,7 @@
     "scripts/qualify_npm.py": "5fde7f3ec49943024f6cf35dbfa96da99f889485a25585211cdd55f1c3f64a0e",
     "config/npm-toolchain-components.json": "f5352a0fc0a1094c78e232b324381a7ed4744cb7ec41a8118cae656be590cc4e",
     "scripts/npm-toolchain/pacote-extract.js": "0181c398f5b6fec0df71dbcb7934cd934928b773f55a19c353eadf259ed587f4",
-    "scripts/audit_dependencies.py": "db54180647508c0d19a039402c959fd97cff8b889846066ce4a5cfe008510278",
+    "scripts/audit_dependencies.py": "a2754eb021b8eaec7adb706ccaaa46d2bc8e015f4348f2da92ffb3cc874b0f04",
     "scripts/verify_picomatch_build.py": "b15e4499dc14e32a1cadfc70602aaf91254379e116c9069c0241db9e6cdf5531",
     "config/picomatch-mitigation.json": "d23ec39dacec5c31d46f70d29f5e444d471ba8f8d804bb7eecfd4d9c5f11c2f3",
     "tests/ui/check_picomatch_guard.cjs": "bad1b5e2d43957d7c941f468f1a7e06c8b7b99f461ebac88140f5b4b1bbebcbd",
